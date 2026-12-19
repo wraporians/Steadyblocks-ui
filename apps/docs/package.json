@@ -1,0 +1,9 @@
+{
+  "name": "@wrapcraft/docs",
+  "private": true,
+  "version": "0.0.0",
+  "scripts": {
+    "dev": "echo 'docs placeholder'",
+    "build": "echo 'docs placeholder'"
+  }
+}
