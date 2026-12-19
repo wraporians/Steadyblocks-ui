@@ -23,3 +23,5 @@
 [data-wc-palette="citrus-pop"][data-wc-mode="dark"]{--wc-surface:#181e10;--wc-surface-raised:#232a19;--wc-text:#e2e8d9;--wc-muted:#b0bc9f;--wc-border:#404b30;--wc-accent:#99cb4d;--wc-on-accent:#10151c;--wc-focus:#99cb4d}
 [data-wc-palette="espresso"][data-wc-mode="light"]{--wc-surface:#fbf8f6;--wc-surface-raised:#ffffff;--wc-text:#2a2018;--wc-muted:#6c5a4b;--wc-border:#e0d5cc;--wc-accent:#a2612f;--wc-on-accent:#ffffff;--wc-focus:#a2612f}
 [data-wc-palette="espresso"][data-wc-mode="dark"]{--wc-surface:#1e1610;--wc-surface-raised:#2a2019;--wc-text:#e8dfd9;--wc-muted:#bcab9f;--wc-border:#4b3b30;--wc-accent:#cb844d;--wc-on-accent:#10151c;--wc-focus:#cb844d}
+:root,[data-wc-mode="light"]{--wc-danger:#b3261e;--wc-on-danger:#ffffff;--wc-success:#1b6b3a;--wc-on-success:#ffffff;--wc-warning:#8a5a00;--wc-on-warning:#ffffff}
+[data-wc-mode="dark"]{--wc-danger:#f2b8b5;--wc-on-danger:#3a0d0b;--wc-success:#8fd6a8;--wc-on-success:#0d2b18;--wc-warning:#f2cf8f;--wc-on-warning:#33240a}

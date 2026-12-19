@@ -3,9 +3,9 @@
 > Agent-ready, framework-agnostic UI components with comfort-first tokens.
 
 ## Install
-- React: `import { Button, Input, Dialog, Card } from "@wrapcraft/react"` plus `import "@wrapcraft/tokens/tokens.css"` and the component CSS (`button.css`, `input.css`, `dialog.css`, `card.css`)
-- Vue: `import { Button, Input, Dialog, Card } from "@wrapcraft/vue"` plus the same CSS imports
-- React Native: `import { WrapcraftProvider, Button, Input, Card } from "@wrapcraft/react-native"` — no CSS; WrapcraftProvider palette/mode, mode="system" follows OS Appearance. Dialog not yet in RN adapter.
+- React: `import { Button, Input, Dialog, Card, Badge, Avatar, Separator, Skeleton, Spinner, Progress } from "@wrapcraft/react"` plus `import "@wrapcraft/tokens/tokens.css"` and the component CSS (`button.css`, `input.css`, `dialog.css`, `card.css`, `display.css` for badge/avatar/separator/skeleton/spinner/progress)
+- Vue: `import { Button, Input, Dialog, Card, Badge, Avatar, Separator, Skeleton, Spinner, Progress } from "@wrapcraft/vue"` plus the same CSS imports
+- React Native: `import { WrapcraftProvider, Button, Input, Card, Badge, Avatar, Separator, Skeleton, Spinner, Progress } from "@wrapcraft/react-native"` — no CSS; WrapcraftProvider palette/mode, mode="system" follows OS Appearance. Dialog not yet in RN adapter.
 
 ## Button
 - Variants: primary, secondary, ghost, danger. Sizes: sm, md, lg. Props: loading, disabled, type (default "button").
@@ -24,10 +24,18 @@
 - Variants elevated/outlined/flat; parts CardHeader/CardTitle/CardDescription/CardContent/CardFooter.
 - Never clickable: whole-card navigation is one real link with class wc-card__link. CardTitle heading level must fit the page outline.
 
+## Display primitives
+- Badge: variants default/secondary/outline/danger/success/warning. Plain text, never clickable; status in the text, not colour alone.
+- Avatar: sizes sm/md/lg; always pass name (alt + initials fallback + label); broken images fall back to initials.
+- Separator: horizontal/vertical, decorative by default (aria-hidden); decorative={false} for semantic divider.
+- Skeleton: text/circular/rectangular, always aria-hidden; announce loading on the region (aria-busy + status).
+- Spinner: sm/md/lg, role="status" with label naming the task; hide when adjacent text already announces loading.
+- Progress: label required; value/max determinate (clamped), omit value for indeterminate (no aria-valuenow).
+
 ## Themes
-- React Native: getNativeTokens(palette, mode) from @wrapcraft/tokens returns plain JS token values (incl. danger/onDanger); spacing/radius/fontSize scales exported too.
+- React Native: getNativeTokens(palette, mode) from @wrapcraft/tokens returns plain JS token values (incl. danger/onDanger, success/onSuccess, warning/onWarning); spacing/radius/fontSize scales exported too.
 - 12 palettes × light/dark. Set data-wc-palette (comfort-sage, ocean-depth, indigo-studio, violet-dusk, rosewood, terracotta, amber-sand, slate-mono, teal-lagoon, crimson-signal, citrus-pop, espresso) and data-wc-mode (light|dark) on <html>.
-- Style only through semantic tokens: --wc-surface, --wc-surface-raised, --wc-text, --wc-muted, --wc-border, --wc-accent, --wc-on-accent, --wc-focus.
+- Style only through semantic tokens: --wc-surface, --wc-surface-raised, --wc-text, --wc-muted, --wc-border, --wc-accent, --wc-on-accent, --wc-focus, --wc-danger/--wc-on-danger, --wc-success/--wc-on-success, --wc-warning/--wc-on-warning.
 
 ## CLI
 - `wrapcraft init [--palette <name>] [--mode light|dark|system]` detects the framework from package.json (react-native/expo beats react; next=React, nuxt=Vue), writes wrapcraft.json {framework, palette, mode, components}, prints install/import/theme steps. mode system is React Native only.

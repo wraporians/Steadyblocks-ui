@@ -51,3 +51,39 @@ export function cardColors(variant: CardVariant, t: NativeTokens): CardColors {
   if (variant === "flat") return { backgroundColor: t.surface, borderColor: "transparent" };
   return { backgroundColor: t.surfaceRaised, borderColor: t.border };
 }
+
+import type { AvatarSize, BadgeVariant, SkeletonVariant, SpinnerSize } from "@wrapcraft/core";
+
+export function badgeColors(variant: BadgeVariant, t: NativeTokens): { backgroundColor: string; borderColor: string; color: string } {
+  switch (variant) {
+    case "secondary": return { backgroundColor: t.surfaceRaised, borderColor: t.border, color: t.text };
+    case "outline": return { backgroundColor: "transparent", borderColor: t.border, color: t.text };
+    case "danger": return { backgroundColor: t.danger, borderColor: "transparent", color: t.onDanger };
+    case "success": return { backgroundColor: t.success, borderColor: "transparent", color: t.onSuccess };
+    case "warning": return { backgroundColor: t.warning, borderColor: "transparent", color: t.onWarning };
+    default: return { backgroundColor: t.accent, borderColor: "transparent", color: t.onAccent };
+  }
+}
+
+export const avatarMetrics: Record<AvatarSize, { size: number; fontSize: number }> = {
+  sm: { size: 32, fontSize: 12 },
+  md: { size: 40, fontSize: 14 },
+  lg: { size: 56, fontSize: 18 },
+};
+
+export const spinnerMetrics: Record<SpinnerSize, "small" | "large"> = {
+  sm: "small",
+  md: "small",
+  lg: "large",
+};
+
+export function skeletonRadius(variant: SkeletonVariant, width?: number, height?: number): number {
+  if (variant === "circular") return Math.max(width ?? 40, height ?? width ?? 40) / 2;
+  return variant === "text" ? 4 : 8;
+}
+
+/** RN accessibilityValue for Progress; indeterminate omits `now`. */
+export function progressAccessibilityValue(value: number | null | undefined, max = 100): { min: number; max: number; now?: number } {
+  if (value === null || value === undefined || Number.isNaN(value)) return { min: 0, max };
+  return { min: 0, max, now: Math.min(max, Math.max(0, value)) };
+}

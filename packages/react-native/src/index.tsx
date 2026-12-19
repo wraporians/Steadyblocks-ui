@@ -6,3 +6,5 @@ export { Input } from "./input.js";
 export type { InputProps } from "./input.js";
 export { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from "./card.js";
 export type { CardProps } from "./card.js";
+export { Badge, Avatar, Separator, Skeleton, Spinner, Progress } from "./display.js";
+export type { BadgeProps, AvatarProps, SeparatorProps, SkeletonProps, SpinnerProps, ProgressProps } from "./display.js";

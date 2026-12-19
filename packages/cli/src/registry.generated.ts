@@ -110,6 +110,138 @@ export const registry = {
         "default",
         "hover"
       ]
+    },
+    {
+      "name": "badge",
+      "spec": "@wrapcraft/core/badge",
+      "implementations": {
+        "react": "@wrapcraft/react",
+        "vue": "@wrapcraft/vue",
+        "react-native": "@wrapcraft/react-native"
+      },
+      "styles": [
+        "@wrapcraft/tokens/tokens.css",
+        "@wrapcraft/tokens/display.css"
+      ],
+      "status": "implemented",
+      "variants": [
+        "default",
+        "secondary",
+        "outline",
+        "danger",
+        "success",
+        "warning"
+      ],
+      "states": [
+        "default"
+      ]
+    },
+    {
+      "name": "avatar",
+      "spec": "@wrapcraft/core/avatar",
+      "implementations": {
+        "react": "@wrapcraft/react",
+        "vue": "@wrapcraft/vue",
+        "react-native": "@wrapcraft/react-native"
+      },
+      "styles": [
+        "@wrapcraft/tokens/tokens.css",
+        "@wrapcraft/tokens/display.css"
+      ],
+      "status": "implemented",
+      "sizes": [
+        "sm",
+        "md",
+        "lg"
+      ],
+      "states": [
+        "image",
+        "fallback"
+      ]
+    },
+    {
+      "name": "separator",
+      "spec": "@wrapcraft/core/separator",
+      "implementations": {
+        "react": "@wrapcraft/react",
+        "vue": "@wrapcraft/vue",
+        "react-native": "@wrapcraft/react-native"
+      },
+      "styles": [
+        "@wrapcraft/tokens/tokens.css",
+        "@wrapcraft/tokens/display.css"
+      ],
+      "status": "implemented",
+      "variants": [
+        "horizontal",
+        "vertical"
+      ],
+      "states": [
+        "decorative",
+        "semantic"
+      ]
+    },
+    {
+      "name": "skeleton",
+      "spec": "@wrapcraft/core/skeleton",
+      "implementations": {
+        "react": "@wrapcraft/react",
+        "vue": "@wrapcraft/vue",
+        "react-native": "@wrapcraft/react-native"
+      },
+      "styles": [
+        "@wrapcraft/tokens/tokens.css",
+        "@wrapcraft/tokens/display.css"
+      ],
+      "status": "implemented",
+      "variants": [
+        "text",
+        "circular",
+        "rectangular"
+      ],
+      "states": [
+        "loading"
+      ]
+    },
+    {
+      "name": "spinner",
+      "spec": "@wrapcraft/core/spinner",
+      "implementations": {
+        "react": "@wrapcraft/react",
+        "vue": "@wrapcraft/vue",
+        "react-native": "@wrapcraft/react-native"
+      },
+      "styles": [
+        "@wrapcraft/tokens/tokens.css",
+        "@wrapcraft/tokens/display.css"
+      ],
+      "status": "implemented",
+      "sizes": [
+        "sm",
+        "md",
+        "lg"
+      ],
+      "states": [
+        "spinning"
+      ]
+    },
+    {
+      "name": "progress",
+      "spec": "@wrapcraft/core/progress",
+      "implementations": {
+        "react": "@wrapcraft/react",
+        "vue": "@wrapcraft/vue",
+        "react-native": "@wrapcraft/react-native"
+      },
+      "styles": [
+        "@wrapcraft/tokens/tokens.css",
+        "@wrapcraft/tokens/display.css"
+      ],
+      "status": "implemented",
+      "states": [
+        "determinate",
+        "indeterminate"
+      ]
     }
   ],
   "themes": {
