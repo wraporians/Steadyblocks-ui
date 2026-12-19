@@ -16,7 +16,7 @@ export const cardSpec: ComponentSpec = {
     "Links and buttons inside the card keep their native Tab order",
   ],
   agentRules: [
-    'Import from the framework package root: import { Card, CardHeader, CardTitle, CardContent } from "@wrapcraft/react" (or "@wrapcraft/vue").',
+    'Import from the framework package root: import { Card, CardHeader, CardTitle, CardContent } from "@wrapcraft/react" (or "@wrapcraft/vue", "@wrapcraft/react-native").',
     "Never make the whole card a click target or add onClick to the card; put one real link/button inside.",
     "CardTitle must use the heading level that fits the surrounding page outline.",
     "Do not nest interactive elements inside a stretched link.",

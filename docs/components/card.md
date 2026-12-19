@@ -36,6 +36,20 @@ import "@wrapcraft/tokens/card.css";
 </template>
 ```
 
+## React Native
+
+```tsx
+import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter, Button } from "@wrapcraft/react-native";
+
+<Card>
+  <CardHeader><CardTitle>Comfort Sage</CardTitle><CardDescription>Softened dark theme.</CardDescription></CardHeader>
+  <CardContent><CardDescription>12 palettes × light/dark.</CardDescription></CardContent>
+  <CardFooter><Button>Use theme</Button></CardFooter>
+</Card>
+```
+
+`View`/`Text` parts; `CardTitle` is `accessibilityRole="header"`; never a press target. See `docs/react-native.md`.
+
 ## Accessibility contract
 
 - The card itself is not focusable and never a click target. Whole-card navigation uses one real link with class `wc-card__link` (stretched-link pattern); the focus ring wraps the card.
