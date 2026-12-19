@@ -1,0 +1,15 @@
+import "@wrapcraft/tokens/tokens.css";
+import "@wrapcraft/tokens/button.css";
+import "@wrapcraft/tokens/input.css";
+import "@wrapcraft/tokens/dialog.css";
+import "@wrapcraft/tokens/card.css";
+
+// Comfort Sage, light by default. Flip data-wc-palette / data-wc-mode on
+// <html> in devtools to preview the other 11 palettes and dark mode.
+document.documentElement.dataset.wcPalette = "comfort-sage";
+document.documentElement.dataset.wcMode = "light";
+document.body.style.background = "var(--wc-surface)";
+document.body.style.color = "var(--wc-text)";
+document.body.style.fontFamily = "system-ui, sans-serif";
+
+export const parameters = { layout: "padded" };

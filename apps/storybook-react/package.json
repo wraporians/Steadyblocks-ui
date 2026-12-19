@@ -1,0 +1,26 @@
+{
+  "name": "@wrapcraft/storybook-react",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "storybook": "storybook dev -p 6006",
+    "build-storybook": "storybook build",
+    "lint": "echo ok",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@wrapcraft/react": "workspace:*",
+    "@wrapcraft/tokens": "workspace:*",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@storybook/react-vite": "^11.0.0",
+    "@types/react": "^19.0.0",
+    "@vitejs/plugin-react": "^6.0.0",
+    "storybook": "^11.0.0",
+    "typescript": "^5.9.0",
+    "vite": "^8.0.0"
+  }
+}

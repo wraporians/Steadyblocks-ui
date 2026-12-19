@@ -1,0 +1,5 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": { "moduleResolution": "Bundler", "noEmit": true, "types": ["vite/client"] },
+  "include": [".storybook/**/*.ts"]
+}

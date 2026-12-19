@@ -3,13 +3,25 @@
 > Agent-ready, framework-agnostic UI components with comfort-first tokens.
 
 ## Install
-- React: `import { Button } from "@wrapcraft/react"` plus `import "@wrapcraft/tokens/tokens.css"` and `import "@wrapcraft/tokens/button.css"`
-- Vue: `import { Button } from "@wrapcraft/vue"` plus the same two CSS imports
+- React: `import { Button, Input, Dialog, Card } from "@wrapcraft/react"` plus `import "@wrapcraft/tokens/tokens.css"` and the component CSS (`button.css`, `input.css`, `dialog.css`, `card.css`)
+- Vue: `import { Button, Input, Dialog, Card } from "@wrapcraft/vue"` plus the same CSS imports
 
 ## Button
 - Variants: primary, secondary, ghost, danger. Sizes: sm, md, lg. Props: loading, disabled, type (default "button").
 - Icon-only buttons require aria-label. Loading keeps the label, sets aria-busy, disables activation.
 - Native button only; Enter/Space activate; keep the visible focus ring.
+
+## Input
+- Sizes sm/md/lg. Always pass a visible label; placeholder is never the label.
+- description/error wire aria-describedby; error sets aria-invalid and role="alert". Set type/autoComplete/inputMode/name.
+
+## Dialog
+- Controlled: open + onClose (React) / v-model:open (Vue). Title required (aria-labelledby), description optional.
+- Focus moves in on open, Tab cycles inside, Escape/backdrop/close button close, focus returns to the opener.
+
+## Card
+- Variants elevated/outlined/flat; parts CardHeader/CardTitle/CardDescription/CardContent/CardFooter.
+- Never clickable: whole-card navigation is one real link with class wc-card__link. CardTitle heading level must fit the page outline.
 
 ## Themes
 - 12 palettes × light/dark. Set data-wc-palette (comfort-sage, ocean-depth, indigo-studio, violet-dusk, rosewood, terracotta, amber-sand, slate-mono, teal-lagoon, crimson-signal, citrus-pop, espresso) and data-wc-mode (light|dark) on <html>.

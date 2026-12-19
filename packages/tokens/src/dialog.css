@@ -1,0 +1,16 @@
+/* Wrapcraft Dialog styles — driven only by semantic tokens. */
+.wc-dialog{border:1px solid var(--wc-border);border-radius:1rem;background:var(--wc-surface-raised);color:var(--wc-text);padding:0;width:calc(100vw - 2rem);box-shadow:0 24px 64px rgb(0 0 0 / .28)}
+.wc-dialog::backdrop{background:rgb(0 0 0 / .48)}
+.wc-dialog--sm{max-width:24rem}
+.wc-dialog--md{max-width:32rem}
+.wc-dialog--lg{max-width:44rem}
+.wc-dialog__header{display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;padding:1.25rem 1.25rem 0}
+.wc-dialog__title{margin:0;font-size:1.25rem;line-height:1.3}
+.wc-dialog__description{margin:.375rem 0 0;color:var(--wc-muted)}
+.wc-dialog__close{flex:none;display:inline-flex;align-items:center;justify-content:center;width:2.75rem;height:2.75rem;border:1px solid transparent;border-radius:.625rem;background:transparent;color:var(--wc-text);font:inherit;font-size:1.25rem;cursor:pointer}
+.wc-dialog__close:hover{background:var(--wc-surface)}
+.wc-dialog__close:focus-visible{outline:2px solid var(--wc-focus);outline-offset:2px}
+.wc-dialog__body{padding:1rem 1.25rem}
+.wc-dialog__footer{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:.75rem;padding:0 1.25rem 1.25rem}
+@media (prefers-reduced-motion:no-preference){.wc-dialog[open]{animation:wc-dialog-in .16s ease-out}@keyframes wc-dialog-in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}}
+@media (forced-colors:active){.wc-dialog{border-color:ButtonText}.wc-dialog__close:focus-visible{outline-color:Highlight}}
