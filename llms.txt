@@ -3,8 +3,17 @@
 > Agent-ready, framework-agnostic UI components with comfort-first tokens.
 
 ## Install
-- React: `npx wrapcraft add button --framework react` then `import { Button } from "@wrapcraft/react"`
-- Vue: `import { Button } from "@wrapcraft/vue"`
+- React: `import { Button } from "@wrapcraft/react"` plus `import "@wrapcraft/tokens/tokens.css"` and `import "@wrapcraft/tokens/button.css"`
+- Vue: `import { Button } from "@wrapcraft/vue"` plus the same two CSS imports
+
+## Button
+- Variants: primary, secondary, ghost, danger. Sizes: sm, md, lg. Props: loading, disabled, type (default "button").
+- Icon-only buttons require aria-label. Loading keeps the label, sets aria-busy, disables activation.
+- Native button only; Enter/Space activate; keep the visible focus ring.
+
+## Themes
+- 12 palettes × light/dark. Set data-wc-palette (comfort-sage, ocean-depth, indigo-studio, violet-dusk, rosewood, terracotta, amber-sand, slate-mono, teal-lagoon, crimson-signal, citrus-pop, espresso) and data-wc-mode (light|dark) on <html>.
+- Style only through semantic tokens: --wc-surface, --wc-surface-raised, --wc-text, --wc-muted, --wc-border, --wc-accent, --wc-on-accent, --wc-focus.
 
 ## Rules for agents
 - Detect framework first. Use package-root imports. Use semantic tokens. Keep ARIA/keyboard/focus contracts. Include all states.
