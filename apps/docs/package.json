@@ -1,9 +1,13 @@
 {
   "name": "@wrapcraft/docs",
   "private": true,
-  "version": "0.0.0",
   "scripts": {
-    "dev": "echo 'docs placeholder'",
-    "build": "echo 'docs placeholder'"
-  }
+    "build": "node src/build.mjs",
+    "dev": "node src/dev.mjs",
+    "lint": "echo ok",
+    "test": "node --test \"test/*.test.mjs\"",
+    "typecheck": "node --check src/site.mjs && node --check src/build.mjs && node --check src/dev.mjs"
+  },
+  "type": "module",
+  "version": "0.0.0"
 }

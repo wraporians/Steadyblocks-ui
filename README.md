@@ -53,3 +53,15 @@ Set `data-wc-palette` / `data-wc-mode` on `<html>` to theme. See `docs/component
 Storybook: `pnpm storybook:react` (6006) / `pnpm storybook:vue` (6007); `pnpm build-storybook` builds both static sites.
 
 React Native: `import { WrapcraftProvider, Button, Input, Card } from "@wrapcraft/react-native"` — no CSS imports; `mode="system"` follows OS Appearance. See `docs/react-native.md`.
+
+## Docs site
+
+`apps/docs` is the client/user-facing documentation website: home, getting
+started (CLI + MCP), theming, component pages with live demos, React Native,
+accessibility, and agents/MCP. It is a zero-dependency static site generator
+(Node standard library only) driven by `registry/registry.json` and the real
+token/component CSS, so availability, palettes and demos cannot drift from the
+packages. `pnpm docs:build` emits static HTML to `apps/docs/dist/` (content
+works without JavaScript; JS only enhances the palette/mode switcher and the
+Dialog demo); `pnpm docs:dev` builds and serves it on
+http://localhost:4321.
