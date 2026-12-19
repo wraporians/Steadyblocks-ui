@@ -3,7 +3,7 @@
 `@wrapcraft/react-native` — same core specs and 12 comfort palettes as web, mapped to native primitives. No DOM, no CSS: tokens are plain JS values, styling is `StyleSheet`, accessibility uses RN props (`accessibilityRole`, `accessibilityLabel`, `accessibilityState`, `accessibilityHint`) instead of ARIA.
 
 ```tsx
-import { WrapcraftProvider, Button, Input, Card, CardHeader, CardTitle, CardContent, CardFooter } from "@wrapcraft/react-native";
+import { WrapcraftProvider, Button, Input, Card, CardHeader, CardTitle, CardContent, CardFooter, Badge, Avatar, Separator, Skeleton, Spinner, Progress } from "@wrapcraft/react-native";
 
 export default function App() {
   return (
@@ -32,6 +32,12 @@ export default function App() {
 - **Button** — `Pressable`, variants primary/secondary/ghost/danger, sizes sm/md/lg. Loading keeps the label, shows `ActivityIndicator`, sets `accessibilityState={{ disabled: true, busy: true }}`. String children become the `accessibilityLabel`; icon-only buttons must pass `accessibilityLabel`. Touch target ≥44dp (sm is 36dp + `hitSlop`).
 - **Input** — visible label `Text` + `TextInput`. `description`/`error` feed `accessibilityHint`; error also renders alert text (`role="alert"`, polite live region) and `aria-invalid` — never colour alone. `disabled`/`readOnly` map to `editable={false}`. Set `keyboardType`, `autoComplete`, `textContentType` for the data collected.
 - **Card** — `View` parts (Header/Title/Description/Content/Footer), variants elevated/outlined/flat. `CardTitle` is `accessibilityRole="header"`. The card is never a press target; put a real `Button`/`Pressable` inside.
+- **Badge** — `View`+`Text`, variants default/secondary/outline/danger/success/warning; never a press target, status in the text.
+- **Avatar** — `Image` over initials fallback (`name` required for label + initials), sizes sm/md/lg, `accessibilityRole="image"`.
+- **Separator** — 1dp `View` in `--wc-border` equivalent token; decorative by default (hidden from VoiceOver/TalkBack).
+- **Skeleton** — animated-opacity `View`, hidden from accessibility; announce loading on the region.
+- **Spinner** — `ActivityIndicator` with `accessibilityRole="progressbar"`, busy state and task label.
+- **Progress** — track/bar `View`s, `accessibilityRole="progressbar"` + `accessibilityValue`; omit `value` for indeterminate.
 - **Dialog** — not in this adapter yet; native `Modal` version follows the same core spec in a later PR.
 
 ## Stories and tests

@@ -14,7 +14,11 @@ Storybook is wired per adapter because a Storybook instance has one renderer: `a
 
 ## React Native adapter
 
-`@wrapcraft/react-native` reuses the same core specs and palettes with native mappings: tokens as plain JS values (`getNativeTokens`, `spacing`, `radius`, `fontSize` from `@wrapcraft/tokens`; no CSS variables/DOM), `WrapcraftProvider` resolving `mode="system"` through RN `useColorScheme`/Appearance, Button on `Pressable`, Input on `TextInput`, Card on `View`/`Text` parts, and RN accessibility props (`accessibilityRole/Label/State/Hint`) instead of ARIA. Pure style/a11y logic lives in `src/logic.ts` with no `react-native` imports so it unit-tests in plain Node; on-device/Expo rendering is preview-gated. Dialog (native `Modal`) is not in this adapter yet.
+`@wrapcraft/react-native` reuses the same core specs and palettes with native mappings: tokens as plain JS values (`getNativeTokens`, `spacing`, `radius`, `fontSize` from `@wrapcraft/tokens`; no CSS variables/DOM), `WrapcraftProvider` resolving `mode="system"` through RN `useColorScheme`/Appearance, Button on `Pressable`, Input on `TextInput`, Card on `View`/`Text` parts, display primitives on `View`/`Text`/`Image`/`ActivityIndicator`, and RN accessibility props (`accessibilityRole/Label/State/Hint`) instead of ARIA. Pure style/a11y logic lives in `src/logic.ts` with no `react-native` imports so it unit-tests in plain Node; on-device/Expo rendering is preview-gated. Dialog (native `Modal`) is not in this adapter yet.
+
+## Display primitives
+
+Badge, Avatar, Separator, Skeleton, Spinner and Progress follow the same pattern: neutral core specs (states, ARIA/accessibility contract, agent rules, class names, plus pure helpers `avatarInitials` and `progressPercent`), shared web CSS in `@wrapcraft/tokens/display.css`, and thin React/Vue/React Native adapters. Status colours are semantic tokens (`--wc-danger/success/warning` + on-* pairs, AA-tested; native equivalents in `getNativeTokens`). Display components are never interactive: badge status reads in text, skeletons stay hidden from assistive tech, spinner/progress carry explicit labels.
 
 ## CLI + MCP
 

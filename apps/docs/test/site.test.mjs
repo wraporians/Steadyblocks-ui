@@ -77,7 +77,7 @@ test("internal links resolve to emitted files", () => {
 });
 
 test("real token/component CSS and machine-readable files are emitted", () => {
-  for (const name of ["tokens.css", "button.css", "input.css", "dialog.css", "card.css", "site.css", "site.js"]) {
+  for (const name of ["tokens.css", "button.css", "input.css", "dialog.css", "card.css", "display.css", "site.css", "site.js"]) {
     assert.ok(existsSync(join(outDir, "assets", name)), name);
   }
   const tokens = read("assets/tokens.css");
@@ -99,4 +99,7 @@ test("palette switcher lists every registry palette; skip link and landmarks pre
   // Live demos use the real class contract.
   assert.match(read("components/button/index.html"), /wc-button wc-button--primary/);
   assert.match(read("components/dialog/index.html"), /<dialog class="wc-dialog/);
+  assert.match(read("components/badge/index.html"), /wc-badge wc-badge--success/);
+  assert.match(read("components/progress/index.html"), /role="progressbar" aria-label="Upload progress"/);
+  assert.match(read("components/avatar/index.html"), /wc-avatar wc-avatar--lg/);
 });

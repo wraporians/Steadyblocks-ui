@@ -18,3 +18,8 @@ test("native tokens are plain JS for every palette/mode, danger AA",()=>{
     assert.ok(contrast(t.danger,t.surfaceRaised)>=3,`${n}/${mode} danger border`);}
   assert.equal(spacing.md,12); assert.equal(radius.md,10);
 });
+test("status tokens pass AA in both modes",()=>{
+  for(const mode of ["light","dark"]){const t=getNativeTokens("comfort-sage",mode);
+    for(const [fg,bg] of [["onDanger","danger"],["onSuccess","success"],["onWarning","warning"]])
+      assert.ok(contrast(t[fg],t[bg])>=4.5,`${mode} ${fg} on ${bg}`);}
+});

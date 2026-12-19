@@ -35,24 +35,25 @@ server returns the same plans to coding agents (`detect_framework`,
 `wrapcraft migrate`) are not implemented yet and say so. See `docs/cli.md`
 and `docs/mcp.md`.
 
-## Components (implemented): Button, Input, Dialog, Card (React Native: Button, Input, Card)
+## Components (implemented): Button, Input, Dialog, Card, Badge, Avatar, Separator, Skeleton, Spinner, Progress (React Native: all except Dialog)
 
-`Button`, `Input`, `Dialog` and `Card` ship in React and Vue from the package root, driven by 12 comfort palettes × light/dark semantic tokens:
+Button, Input, Dialog, Card and the display primitives (Badge, Avatar, Separator, Skeleton, Spinner, Progress) ship in React and Vue from the package root, driven by 12 comfort palettes × light/dark semantic tokens:
 
 ```tsx
-import { Button, Input, Dialog, Card } from "@wrapcraft/react";
+import { Button, Input, Dialog, Card, Badge, Avatar, Separator, Skeleton, Spinner, Progress } from "@wrapcraft/react";
 import "@wrapcraft/tokens/tokens.css";
 import "@wrapcraft/tokens/button.css";
 import "@wrapcraft/tokens/input.css";
 import "@wrapcraft/tokens/dialog.css";
 import "@wrapcraft/tokens/card.css";
+import "@wrapcraft/tokens/display.css";
 ```
 
-Set `data-wc-palette` / `data-wc-mode` on `<html>` to theme. See `docs/components/` (button, input, dialog, card).
+Set `data-wc-palette` / `data-wc-mode` on `<html>` to theme. See `docs/components/` (button, input, dialog, card, badge, avatar, separator, skeleton, spinner, progress). Display primitives share `display.css` on web.
 
 Storybook: `pnpm storybook:react` (6006) / `pnpm storybook:vue` (6007); `pnpm build-storybook` builds both static sites.
 
-React Native: `import { WrapcraftProvider, Button, Input, Card } from "@wrapcraft/react-native"` — no CSS imports; `mode="system"` follows OS Appearance. See `docs/react-native.md`.
+React Native: `import { WrapcraftProvider, Button, Input, Card, Badge, Avatar, Separator, Skeleton, Spinner, Progress } from "@wrapcraft/react-native"` — no CSS imports; `mode="system"` follows OS Appearance. See `docs/react-native.md`.
 
 ## Docs site
 

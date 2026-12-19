@@ -288,10 +288,10 @@ export function tokensToCssVariables(tokens: ThemeTokens): Record<string, string
 export function themeSelector(palette: PaletteName, mode: ThemeMode): string { return `[data-wc-palette="${palette}"][data-wc-mode="${mode}"]`; }
 
 /** Native (React Native) token export: plain JS values, no CSS variables or DOM. */
-export interface NativeTokens extends ThemeTokens { danger: string; onDanger: string; }
-export const dangerTokens: Record<ThemeMode, { danger: string; onDanger: string }> = {
-  light: { danger: "#b3261e", onDanger: "#ffffff" },
-  dark: { danger: "#f2b8b5", onDanger: "#3a0d0b" },
+export interface NativeTokens extends ThemeTokens { danger: string; onDanger: string; success: string; onSuccess: string; warning: string; onWarning: string; }
+export const dangerTokens: Record<ThemeMode, { danger: string; onDanger: string; success: string; onSuccess: string; warning: string; onWarning: string }> = {
+  light: { danger: "#b3261e", onDanger: "#ffffff", success: "#1b6b3a", onSuccess: "#ffffff", warning: "#8a5a00", onWarning: "#ffffff" },
+  dark: { danger: "#f2b8b5", onDanger: "#3a0d0b", success: "#8fd6a8", onSuccess: "#0d2b18", warning: "#f2cf8f", onWarning: "#33240a" },
 };
 export function getNativeTokens(palette: PaletteName = defaultPalette, mode: ThemeMode = "light"): NativeTokens {
   return { ...getTokens(palette, mode), ...dangerTokens[mode] };

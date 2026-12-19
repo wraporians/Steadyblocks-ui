@@ -26,6 +26,10 @@
     "./card": {
       "types": "./dist/card.d.ts",
       "import": "./dist/card.js"
+    },
+    "./display": {
+      "types": "./dist/display.d.ts",
+      "import": "./dist/display.js"
     }
   },
   "scripts": {

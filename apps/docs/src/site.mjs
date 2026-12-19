@@ -212,6 +212,172 @@ import "@wrapcraft/tokens/card.css";
     rnNote:
       'View/Text parts; CardTitle is accessibilityRole="header"; never a press target — put a real Button/Pressable inside.',
   },
+  badge: {
+    summary: "Plain-text status label — never clickable, and status meaning reads in the text, never colour alone.",
+    a11y: [
+      "Not focusable, no role; it is plain text.",
+      "Status must be in the text itself (Passed/Failed), never colour alone.",
+    ],
+    agentRules: [
+      "Import from the package root: import { Badge } from \"@wrapcraft/react\" (or \"@wrapcraft/vue\", \"@wrapcraft/react-native\").",
+      "Never make a badge clickable; Button for actions, link for navigation.",
+      "Style only through semantic tokens; never hard-code colours.",
+    ],
+    react: `import { Badge } from \"@wrapcraft/react\";
+import \"@wrapcraft/tokens/tokens.css\";
+import \"@wrapcraft/tokens/display.css\";
+
+<Badge variant=\"success\">Passed</Badge>`,
+    vue: `<script setup>
+import { Badge } from \"@wrapcraft/vue\";
+import \"@wrapcraft/tokens/tokens.css\";
+import \"@wrapcraft/tokens/display.css\";
+</script>
+<template><Badge variant=\"success\">Passed</Badge></template>`,
+    rn: `import { Badge } from \"@wrapcraft/react-native\";
+
+<Badge variant=\"success\">Passed</Badge>`,
+    rnNote: "View+Text, never a press target; status colours are native status tokens.",
+  },
+  avatar: {
+    summary: "Image with initials fallback. Always pass name — it drives alt text, initials and the accessible label.",
+    a11y: [
+      "Image alt is the person's name; empty alt only when the name is adjacent text.",
+      "Fallback initials are decorative; the full name is the accessible label.",
+      "Not focusable; wrap in a real link/button to navigate.",
+    ],
+    agentRules: [
+      "Import from the package root: import { Avatar } from \"@wrapcraft/react\" (or \"@wrapcraft/vue\", \"@wrapcraft/react-native\").",
+      "Always pass name so fallback and label work when the image fails.",
+      "Style only through semantic tokens; never hard-code colours.",
+    ],
+    react: `import { Avatar } from \"@wrapcraft/react\";
+import \"@wrapcraft/tokens/tokens.css\";
+import \"@wrapcraft/tokens/display.css\";
+
+<Avatar name=\"Suraj Sanwal\" src=\"/avatar.png\" />`,
+    vue: `<script setup>
+import { Avatar } from \"@wrapcraft/vue\";
+import \"@wrapcraft/tokens/tokens.css\";
+import \"@wrapcraft/tokens/display.css\";
+</script>
+<template><Avatar name=\"Suraj Sanwal\" src=\"/avatar.png\" /></template>`,
+    rn: `import { Avatar } from \"@wrapcraft/react-native\";
+
+<Avatar name=\"Suraj Sanwal\" src=\"https://example.com/avatar.png\" />`,
+    rnNote: "Image over initials; accessibilityRole=\"image\" with the name as label.",
+  },
+  separator: {
+    summary: "Divider, horizontal or vertical. Decorative by default; semantic only when sections need dividing for screen readers.",
+    a11y: [
+      "Decorative separators are aria-hidden.",
+      "Semantic horizontal renders a native hr; vertical uses role separator with aria-orientation.",
+      "Not focusable.",
+    ],
+    agentRules: [
+      "Import from the package root: import { Separator } from \"@wrapcraft/react\" (or \"@wrapcraft/vue\", \"@wrapcraft/react-native\").",
+      "Default to decorative; vertical needs a sized parent.",
+      "Style only through semantic tokens; never hard-code colours.",
+    ],
+    react: `import { Separator } from \"@wrapcraft/react\";
+import \"@wrapcraft/tokens/tokens.css\";
+import \"@wrapcraft/tokens/display.css\";
+
+<Separator />`,
+    vue: `<script setup>
+import { Separator } from \"@wrapcraft/vue\";
+import \"@wrapcraft/tokens/tokens.css\";
+import \"@wrapcraft/tokens/display.css\";
+</script>
+<template><Separator /></template>`,
+    rn: `import { Separator } from \"@wrapcraft/react-native\";
+
+<Separator />`,
+    rnNote: "1dp View in the border token; decorative hidden from VoiceOver/TalkBack.",
+  },
+  skeleton: {
+    summary: "Decorative loading placeholder matching the shape of incoming content, pulse removed under reduced motion.",
+    a11y: [
+      "Always aria-hidden; never announced.",
+      "Announce loading once on the region with aria-busy and status text.",
+    ],
+    agentRules: [
+      "Import from the package root: import { Skeleton } from \"@wrapcraft/react\" (or \"@wrapcraft/vue\", \"@wrapcraft/react-native\").",
+      "Match the shape it replaces to avoid layout shift.",
+      "Style only through semantic tokens; never hard-code colours.",
+    ],
+    react: `import { Skeleton } from \"@wrapcraft/react\";
+import \"@wrapcraft/tokens/tokens.css\";
+import \"@wrapcraft/tokens/display.css\";
+
+<Skeleton variant=\"text\" width=\"70%\" />`,
+    vue: `<script setup>
+import { Skeleton } from \"@wrapcraft/vue\";
+import \"@wrapcraft/tokens/tokens.css\";
+import \"@wrapcraft/tokens/display.css\";
+</script>
+<template><Skeleton variant=\"text\" width=\"70%\" /></template>`,
+    rn: `import { Skeleton } from \"@wrapcraft/react-native\";
+
+<Skeleton variant=\"text\" width={180} />`,
+    rnNote: "Animated-opacity View hidden from accessibility; announce on the region.",
+  },
+  spinner: {
+    summary: "Loading indicator with a status label naming the actual task.",
+    a11y: [
+      "role status with an accessible label, default Loading.",
+      "Hide it when adjacent text already announces loading.",
+      "Not focusable.",
+    ],
+    agentRules: [
+      "Import from the package root: import { Spinner } from \"@wrapcraft/react\" (or \"@wrapcraft/vue\", \"@wrapcraft/react-native\").",
+      "Label the task: label=\"Saving\", not a generic spinner.",
+      "Style only through semantic tokens; never hard-code colours.",
+    ],
+    react: `import { Spinner } from \"@wrapcraft/react\";
+import \"@wrapcraft/tokens/tokens.css\";
+import \"@wrapcraft/tokens/display.css\";
+
+<Spinner label=\"Saving\" />`,
+    vue: `<script setup>
+import { Spinner } from \"@wrapcraft/vue\";
+import \"@wrapcraft/tokens/tokens.css\";
+import \"@wrapcraft/tokens/display.css\";
+</script>
+<template><Spinner label=\"Saving\" /></template>`,
+    rn: `import { Spinner } from \"@wrapcraft/react-native\";
+
+<Spinner label=\"Saving\" />`,
+    rnNote: "ActivityIndicator with accessibilityRole progressbar, busy state and label.",
+  },
+  progress: {
+    summary: "Determinate or indeterminate progress with a required accessible label.",
+    a11y: [
+      "role progressbar with valuemin/max and valuenow when determinate.",
+      "Indeterminate omits valuenow; never fake a percentage.",
+      "Label is required and names what is progressing.",
+    ],
+    agentRules: [
+      "Import from the package root: import { Progress } from \"@wrapcraft/react\" (or \"@wrapcraft/vue\", \"@wrapcraft/react-native\").",
+      "Always label it: label=\"Upload progress\".",
+      "Style only through semantic tokens; never hard-code colours.",
+    ],
+    react: `import { Progress } from \"@wrapcraft/react\";
+import \"@wrapcraft/tokens/tokens.css\";
+import \"@wrapcraft/tokens/display.css\";
+
+<Progress label=\"Upload progress\" value={40} />`,
+    vue: `<script setup>
+import { Progress } from \"@wrapcraft/vue\";
+import \"@wrapcraft/tokens/tokens.css\";
+import \"@wrapcraft/tokens/display.css\";
+</script>
+<template><Progress label=\"Upload progress\" :value=\"40\" /></template>`,
+    rn: `import { Progress } from \"@wrapcraft/react-native\";
+
+<Progress label=\"Upload progress\" value={40} />`,
+    rnNote: "Track/bar Views with accessibilityRole progressbar and accessibilityValue.",
+  },
 };
 
 const MCP_TOOLS = {
@@ -349,7 +515,60 @@ ${card("flat", "Indigo Studio", "Semantic tokens only, never hard-coded colours.
 </article></div>`;
 }
 
-const DEMOS = { button: buttonDemo, input: inputDemo, dialog: dialogDemo, card: cardDemo };
+
+function badgeDemo() {
+  return `<div class="demo"><p class="demo__label">Live demo — variants</p>
+<div class="demo__row">
+<span class="wc-badge wc-badge--default">Default</span>
+<span class="wc-badge wc-badge--secondary">Secondary</span>
+<span class="wc-badge wc-badge--outline">Outline</span>
+<span class="wc-badge wc-badge--success">Passed</span>
+<span class="wc-badge wc-badge--warning">Pending</span>
+<span class="wc-badge wc-badge--danger">Failed</span>
+</div></div>`;
+}
+function avatarDemo() {
+  return `<div class="demo"><p class="demo__label">Live demo — initials fallback, sizes</p>
+<div class="demo__row">
+<span class="wc-avatar wc-avatar--sm" role="img" aria-label="Suraj Sanwal"><span aria-hidden="true">SS</span></span>
+<span class="wc-avatar wc-avatar--md" role="img" aria-label="Ada Lovelace"><span aria-hidden="true">AL</span></span>
+<span class="wc-avatar wc-avatar--lg" role="img" aria-label="Grace Hopper"><span aria-hidden="true">GH</span></span>
+</div></div>`;
+}
+function separatorDemo() {
+  return `<div class="demo"><p class="demo__label">Live demo</p>
+<p>Above the divider</p>
+<div class="wc-separator wc-separator--horizontal" aria-hidden="true"></div>
+<p>Below the divider</p>
+<div class="demo__row" style="height:2.5rem"><span>Left</span><div class="wc-separator wc-separator--vertical" aria-hidden="true"></div><span>Right</span></div></div>`;
+}
+function skeletonDemo() {
+  return `<div class="demo"><p class="demo__label">Live demo — aria-hidden placeholders</p>
+<div aria-busy="true" style="display:grid;gap:.625rem;max-width:20rem">
+<span class="wc-skeleton wc-skeleton--circular" aria-hidden="true" style="width:2.5rem;height:2.5rem"></span>
+<span class="wc-skeleton wc-skeleton--text" aria-hidden="true" style="width:70%"></span>
+<span class="wc-skeleton wc-skeleton--text" aria-hidden="true" style="width:45%"></span>
+<span class="wc-skeleton wc-skeleton--rectangular" aria-hidden="true" style="height:6rem"></span>
+</div></div>`;
+}
+function spinnerDemo() {
+  return `<div class="demo"><p class="demo__label">Live demo — sizes</p>
+<div class="demo__row">
+<span class="wc-spinner wc-spinner--sm" role="status" aria-label="Loading small"></span>
+<span class="wc-spinner wc-spinner--md" role="status" aria-label="Loading"></span>
+<span class="wc-spinner wc-spinner--lg" role="status" aria-label="Loading large"></span>
+</div></div>`;
+}
+function progressDemo() {
+  return `<div class="demo"><p class="demo__label">Live demo — determinate and indeterminate</p>
+<div style="display:grid;gap:1rem;max-width:22.5rem">
+<div class="wc-progress" role="progressbar" aria-label="Upload progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="40" aria-valuetext="40%"><span class="wc-progress__bar" style="width:40%"></span></div>
+<div class="wc-progress" role="progressbar" aria-label="Almost done" aria-valuemin="0" aria-valuemax="100" aria-valuenow="92" aria-valuetext="92%"><span class="wc-progress__bar" style="width:92%"></span></div>
+<div class="wc-progress wc-progress--indeterminate" role="progressbar" aria-label="Loading projects" aria-valuemin="0" aria-valuemax="100"><span class="wc-progress__bar"></span></div>
+</div></div>`;
+}
+
+const DEMOS = { button: buttonDemo, input: inputDemo, dialog: dialogDemo, card: cardDemo, badge: badgeDemo, avatar: avatarDemo, separator: separatorDemo, skeleton: skeletonDemo, spinner: spinnerDemo, progress: progressDemo };
 
 // --- Pages -------------------------------------------------------------------
 
@@ -412,13 +631,19 @@ Wrapcraft components (registry v${registry.version}):
   button   react yes  vue yes  react-native yes
   input    react yes  vue yes  react-native yes
   dialog   react yes  vue yes  react-native —
-  card     react yes  vue yes  react-native yes`)}
+  card     react yes  vue yes  react-native yes
+  badge    react yes  vue yes  react-native yes
+  avatar   react yes  vue yes  react-native yes
+  separator react yes  vue yes  react-native yes
+  skeleton react yes  vue yes  react-native yes
+  spinner  react yes  vue yes  react-native yes
+  progress react yes  vue yes  react-native yes`)}
 <p><code>wrapcraft list --json</code> prints the same data machine-readably, for agents and scripts.</p>
 <h2>Or install manually</h2>
 <h3>React</h3>
 ${code(`pnpm add @wrapcraft/react @wrapcraft/tokens
 
-import { Button, Input, Dialog, Card } from "@wrapcraft/react";
+import { Button, Input, Dialog, Card, Badge, Avatar, Separator, Skeleton, Spinner, Progress } from "@wrapcraft/react";
 import "@wrapcraft/tokens/tokens.css";
 import "@wrapcraft/tokens/button.css"; // one CSS file per component you use
 
@@ -426,12 +651,12 @@ import "@wrapcraft/tokens/button.css"; // one CSS file per component you use
 <h3>Vue</h3>
 ${code(`pnpm add @wrapcraft/vue @wrapcraft/tokens
 
-import { Button, Input, Dialog, Card } from "@wrapcraft/vue";
+import { Button, Input, Dialog, Card, Badge, Avatar, Separator, Skeleton, Spinner, Progress } from "@wrapcraft/vue";
 // same token + component CSS imports as React`)}
 <h3>React Native</h3>
 ${code(`pnpm add @wrapcraft/react-native
 
-import { WrapcraftProvider, Button, Input, Card } from "@wrapcraft/react-native";
+import { WrapcraftProvider, Button, Input, Card, Badge, Avatar, Separator, Skeleton, Spinner, Progress } from "@wrapcraft/react-native";
 
 <WrapcraftProvider palette="comfort-sage" mode="system">
   {/* your app — no CSS imports; mode="system" follows OS Appearance */}
@@ -506,7 +731,7 @@ function componentsIndexPage(registry, prefix) {
   return `
 <p class="eyebrow">Components</p>
 <h1>Components</h1>
-<p class="lede">Four primitives, one neutral spec each — states, ARIA, keyboard behaviour and agent rules — with thin adapters per framework.</p>
+<p class="lede">Ten primitives, one neutral spec each — states, ARIA, keyboard behaviour and agent rules — with thin adapters per framework.</p>
 ${availabilityTable(registry, prefix)}
 <div class="demo__grid">${cards}</div>
 <p>Import every component from its framework package root (<code>@wrapcraft/react</code>, <code>@wrapcraft/vue</code>, <code>@wrapcraft/react-native</code>). Dialog is not in the React Native adapter yet.</p>`;
@@ -682,6 +907,7 @@ function layout({ registry, title, description, path, body }) {
 <link rel="stylesheet" href="${prefix}assets/input.css">
 <link rel="stylesheet" href="${prefix}assets/dialog.css">
 <link rel="stylesheet" href="${prefix}assets/card.css">
+<link rel="stylesheet" href="${prefix}assets/display.css">
 <link rel="stylesheet" href="${prefix}assets/site.css">
 <script>(function(){try{var p=localStorage.getItem("wc-palette"),m=localStorage.getItem("wc-mode");if(p)document.documentElement.setAttribute("data-wc-palette",p);if(m==="light"||m==="dark")document.documentElement.setAttribute("data-wc-mode",m);}catch(e){}})();</script>
 </head>
@@ -722,12 +948,12 @@ export function renderPages(registry = loadRegistry()) {
   add("", "Agent-ready UI components", "Framework-agnostic UI components with comfort tokens, accessible by contract, installed correctly by AI coding agents.", homePage(registry, ""));
   add("getting-started/", "Getting started", "Install Wrapcraft with the CLI or manually for React, Vue and React Native, and connect the MCP server.", gettingStartedPage(registry, prefixFor("getting-started/")));
   add("theming/", "Theming", "12 comfort palettes × light/dark semantic tokens via data-wc-palette and data-wc-mode.", themingPage(registry));
-  add("components/", "Components", "Button, Input, Dialog and Card for React, Vue and React Native.", componentsIndexPage(registry, prefixFor("components/")));
+  add("components/", "Components", "Button, Input, Dialog, Card and display primitives for React, Vue and React Native.", componentsIndexPage(registry, prefixFor("components/")));
   for (const component of registry.components) {
     const path = `components/${component.name}/`;
     add(path, cap(component.name), DETAILS[component.name].summary.replace(/<[^>]+>/g, ""), componentPage(component, prefixFor(path)));
   }
-  add("react-native/", "React Native", "WrapcraftProvider, native tokens and Button/Input/Card on React Native. Dialog not yet in the adapter.", reactNativePage(registry, prefixFor("react-native/")));
+  add("react-native/", "React Native", "WrapcraftProvider, native tokens and components on React Native. Dialog not yet in the adapter.", reactNativePage(registry, prefixFor("react-native/")));
   add("accessibility/", "Accessibility", "Accessibility contracts for every Wrapcraft component: native elements, visible focus, WCAG AA tokens.", accessibilityPage(registry, prefixFor("accessibility/")));
   add("agents/", "Agents & MCP", "llms.txt, registry.json and the Wrapcraft MCP server tools for AI coding agents.", agentsPage(registry, prefixFor("agents/")));
   return pages;
@@ -740,7 +966,7 @@ export function buildSite({ outDir = join(docsDir, "dist"), root = repoRoot } = 
   mkdirSync(join(outDir, "assets"), { recursive: true });
 
   // Real token/component CSS from packages/tokens — demos use production styles.
-  for (const name of ["tokens.css", "button.css", "input.css", "dialog.css", "card.css"]) {
+  for (const name of ["tokens.css", "button.css", "input.css", "dialog.css", "card.css", "display.css"]) {
     cpSync(join(root, "packages", "tokens", "src", name), join(outDir, "assets", name));
   }
   cpSync(join(here, "site.css"), join(outDir, "assets", "site.css"));
