@@ -5,6 +5,7 @@
 ## Install
 - React: `import { Button, Input, Dialog, Card } from "@wrapcraft/react"` plus `import "@wrapcraft/tokens/tokens.css"` and the component CSS (`button.css`, `input.css`, `dialog.css`, `card.css`)
 - Vue: `import { Button, Input, Dialog, Card } from "@wrapcraft/vue"` plus the same CSS imports
+- React Native: `import { WrapcraftProvider, Button, Input, Card } from "@wrapcraft/react-native"` — no CSS; WrapcraftProvider palette/mode, mode="system" follows OS Appearance. Dialog not yet in RN adapter.
 
 ## Button
 - Variants: primary, secondary, ghost, danger. Sizes: sm, md, lg. Props: loading, disabled, type (default "button").
@@ -24,6 +25,7 @@
 - Never clickable: whole-card navigation is one real link with class wc-card__link. CardTitle heading level must fit the page outline.
 
 ## Themes
+- React Native: getNativeTokens(palette, mode) from @wrapcraft/tokens returns plain JS token values (incl. danger/onDanger); spacing/radius/fontSize scales exported too.
 - 12 palettes × light/dark. Set data-wc-palette (comfort-sage, ocean-depth, indigo-studio, violet-dusk, rosewood, terracotta, amber-sand, slate-mono, teal-lagoon, crimson-signal, citrus-pop, espresso) and data-wc-mode (light|dark) on <html>.
 - Style only through semantic tokens: --wc-surface, --wc-surface-raised, --wc-text, --wc-muted, --wc-border, --wc-accent, --wc-on-accent, --wc-focus.
 

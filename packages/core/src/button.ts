@@ -10,7 +10,7 @@ export const buttonSpec: ComponentSpec = {
   aria: { role: "button (native <button>)", "aria-busy": "true while loading", "aria-label": "required for icon-only buttons" },
   keyboard: ["Enter activates", "Space activates", "Tab reaches, Shift+Tab leaves; never trap focus"],
   agentRules: [
-    'Import from the framework package root: import { Button } from "@wrapcraft/react" (or "@wrapcraft/vue").',
+    'Import from the framework package root: import { Button } from "@wrapcraft/react" (or "@wrapcraft/vue", "@wrapcraft/react-native").',
     "Use a native button element; never a clickable div.",
     "Default type is \"button\"; set type=\"submit\" only inside a form that should submit.",
     "Icon-only buttons must have an aria-label.",

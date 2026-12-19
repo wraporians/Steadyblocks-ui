@@ -286,3 +286,16 @@ export function getTokens(palette: PaletteName = defaultPalette, mode: ThemeMode
 const cssVar: Record<keyof ThemeTokens, string> = { surface: "--wc-surface", surfaceRaised: "--wc-surface-raised", text: "--wc-text", muted: "--wc-muted", border: "--wc-border", accent: "--wc-accent", onAccent: "--wc-on-accent", focus: "--wc-focus" };
 export function tokensToCssVariables(tokens: ThemeTokens): Record<string, string> { return Object.fromEntries(Object.entries(tokens).map(([k, v]) => [cssVar[k as keyof ThemeTokens], v])); }
 export function themeSelector(palette: PaletteName, mode: ThemeMode): string { return `[data-wc-palette="${palette}"][data-wc-mode="${mode}"]`; }
+
+/** Native (React Native) token export: plain JS values, no CSS variables or DOM. */
+export interface NativeTokens extends ThemeTokens { danger: string; onDanger: string; }
+export const dangerTokens: Record<ThemeMode, { danger: string; onDanger: string }> = {
+  light: { danger: "#b3261e", onDanger: "#ffffff" },
+  dark: { danger: "#f2b8b5", onDanger: "#3a0d0b" },
+};
+export function getNativeTokens(palette: PaletteName = defaultPalette, mode: ThemeMode = "light"): NativeTokens {
+  return { ...getTokens(palette, mode), ...dangerTokens[mode] };
+}
+export const spacing = { xs: 4, sm: 8, md: 12, lg: 16, xl: 20, xxl: 24 } as const;
+export const radius = { sm: 6, md: 10, lg: 16, full: 999 } as const;
+export const fontSize = { sm: 14, md: 16, lg: 17, title: 18 } as const;
