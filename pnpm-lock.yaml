@@ -87,7 +87,21 @@ importers:
 
   packages/core: {}
 
-  packages/mcp: {}
+  packages/mcp:
+    dependencies:
+      '@wrapcraft/cli':
+        specifier: workspace:*
+        version: link:../cli
+      '@wrapcraft/core':
+        specifier: workspace:*
+        version: link:../core
+      '@wrapcraft/tokens':
+        specifier: workspace:*
+        version: link:../tokens
+    devDependencies:
+      '@types/node':
+        specifier: ^22.0.0
+        version: 22.20.8
 
   packages/react:
     dependencies:

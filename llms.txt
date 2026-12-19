@@ -29,10 +29,22 @@
 - 12 palettes × light/dark. Set data-wc-palette (comfort-sage, ocean-depth, indigo-studio, violet-dusk, rosewood, terracotta, amber-sand, slate-mono, teal-lagoon, crimson-signal, citrus-pop, espresso) and data-wc-mode (light|dark) on <html>.
 - Style only through semantic tokens: --wc-surface, --wc-surface-raised, --wc-text, --wc-muted, --wc-border, --wc-accent, --wc-on-accent, --wc-focus.
 
+## CLI
+- `wrapcraft init [--palette <name>] [--mode light|dark|system]` detects the framework from package.json (react-native/expo beats react; next=React, nuxt=Vue), writes wrapcraft.json {framework, palette, mode, components}, prints install/import/theme steps. mode system is React Native only.
+- `wrapcraft add <component...>` validates against the registry, prints exact install command + package-root import + CSS imports (web) or WrapcraftProvider setup (RN), records components in wrapcraft.json. Dialog in a react-native project errors: not in the RN adapter yet.
+- `wrapcraft list [--json]` shows components × framework availability. The CLI prints steps; it never installs packages or edits source. `wrapcraft migrate` is not implemented yet.
+- Svelte/Angular/Solid are detected but have no adapter yet — do not invent @wrapcraft/svelte (etc.) imports.
+
+## MCP
+- @wrapcraft/mcp (stdio JSON-RPC): detect_framework, list_components, get_component (core spec + exact import/CSS lines), get_tokens (real values per palette/mode), install_component (plan only, executes nothing), check_accessibility (static snippet/config check vs core spec rules, not a full audit).
+- migration_plan and upgrade_diff are NOT implemented: they return structured not_yet_implemented results. Never present them as working migration or version diffing.
+
 ## Rules for agents
-- Detect framework first. Use package-root imports. Use semantic tokens. Keep ARIA/keyboard/focus contracts. Include all states.
+- Detect framework first (MCP detect_framework or wrapcraft init). Use package-root imports. Use semantic tokens. Keep ARIA/keyboard/focus contracts. Include all states.
 
 ## Docs
 - Registry: /registry.json
 - Components: /docs/components
-- Migration: /docs/migration
+- CLI: /docs/cli
+- MCP: /docs/mcp
+- Migration: not implemented yet (see MCP migration_plan)

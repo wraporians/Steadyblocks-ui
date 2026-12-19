@@ -1,0 +1,581 @@
+/**
+ * Wrapcraft MCP tool logic as pure exported functions. The stdio JSON-RPC
+ * server in index.ts is a thin shell over `callTool`; everything testable
+ * lives here. Detection/install planning is shared with the CLI via
+ * @wrapcraft/cli/lib so agents and humans get identical answers.
+ *
+ * Honesty contract: migration_plan and upgrade_diff are structured
+ * "not yet" results. Nothing here executes installs or edits files.
+ */
+import {
+  WrapcraftError,
+  adapterFrameworks,
+  componentNames,
+  detectFramework,
+  detectPackageManager,
+  exportName,
+  getComponent,
+  listComponents,
+  palettes,
+  planInit,
+  planInstall,
+  plannedFrameworks,
+  registryData,
+  validatePalette,
+  version,
+  type AdapterFramework,
+  type Framework,
+  type PackageJsonLike,
+  type PackageManager,
+  type ThemeMode,
+} from "@wrapcraft/cli/lib";
+import { buttonSpec, cardSpec, dialogSpec, inputSpec, type ComponentSpec } from "@wrapcraft/core";
+import {
+  defaultPalette,
+  fontSize,
+  getNativeTokens,
+  getTokens,
+  paletteNames,
+  radius,
+  spacing,
+  themeSelector,
+  tokensToCssVariables,
+  type PaletteName,
+} from "@wrapcraft/tokens";
+
+export const tools = [
+  "detect_framework",
+  "list_components",
+  "get_component",
+  "get_tokens",
+  "install_component",
+  "check_accessibility",
+  "migration_plan",
+  "upgrade_diff",
+] as const;
+export type ToolName = (typeof tools)[number];
+
+const specs: Record<string, ComponentSpec> = {
+  button: buttonSpec,
+  input: inputSpec,
+  dialog: dialogSpec,
+  card: cardSpec,
+};
+
+type Args = Record<string, unknown>;
+
+function str(args: Args, key: string): string | undefined {
+  const value = args[key];
+  return typeof value === "string" && value.length ? value : undefined;
+}
+
+function requireStr(args: Args, key: string, tool: string): string {
+  const value = str(args, key);
+  if (!value) throw new WrapcraftError("missing_argument", `${tool} requires a "${key}" string argument.`);
+  return value;
+}
+
+function packageJsonArg(args: Args): PackageJsonLike | undefined {
+  const pkg = args.packageJson;
+  if (pkg && typeof pkg === "object") return pkg as PackageJsonLike;
+  const deps = args.dependencies;
+  if (deps && typeof deps === "object") {
+    // Accept either a dependency map or a plain list of dependency names.
+    if (Array.isArray(deps)) {
+      return { dependencies: Object.fromEntries(deps.map((d) => [String(d), "*"])) };
+    }
+    return { dependencies: deps as Record<string, string> };
+  }
+  return undefined;
+}
+
+function resolveFrameworkArg(args: Args, tool: string): Framework {
+  const explicit = str(args, "framework");
+  if (explicit) return explicit as Framework;
+  const pkg = packageJsonArg(args);
+  if (pkg) return detectFramework(pkg).framework;
+  throw new WrapcraftError(
+    "missing_argument",
+    `${tool} needs either "framework" or "packageJson"/"dependencies" so the framework can be detected. ` +
+      `Call detect_framework first. Adapters available: ${adapterFrameworks.join(", ")}.`,
+  );
+}
+
+/* ------------------------------------------------------------------ */
+
+export function detectFrameworkTool(args: Args = {}) {
+  const pkg = packageJsonArg(args);
+  if (!pkg) {
+    throw new WrapcraftError(
+      "missing_argument",
+      'detect_framework requires "packageJson" (the parsed package.json object) or "dependencies" (map or list of names).',
+    );
+  }
+  const detection = detectFramework(pkg);
+  const files = Array.isArray(args.files) ? args.files.map(String) : undefined;
+  return {
+    ...detection,
+    packageManager: files ? detectPackageManager(files) : undefined,
+    availableAdapters: [...adapterFrameworks],
+    plannedAdapters: [...plannedFrameworks],
+    nextStep: detection.adapterAvailable
+      ? `Run \`wrapcraft init\` (or install_component) for ${detection.framework}.`
+      : "No adapter for the detected framework yet — do not invent imports for it.",
+  };
+}
+
+export function listComponentsTool(args: Args = {}) {
+  const framework = str(args, "framework") as AdapterFramework | undefined;
+  const components = listComponents().map((c) => ({
+    ...c,
+    ...(framework ? { available: c.availableIn.includes(framework) } : {}),
+  }));
+  return {
+    version,
+    framework: framework ?? null,
+    components,
+    note: "Dialog is React/Vue only; React Native has Button, Input, Card.",
+  };
+}
+
+export function getComponentTool(args: Args = {}) {
+  const name = requireStr(args, "name", "get_component");
+  const component = getComponent(name);
+  const framework = str(args, "framework") as Framework | undefined;
+  const base = {
+    name: component.name,
+    exportName: exportName(component.name),
+    status: component.status,
+    spec: specs[component.name],
+    specPackage: component.spec,
+    variants: component.variants,
+    sizes: component.sizes,
+    states: component.states,
+    implementations: component.implementations,
+    availableIn: adapterFrameworks.filter((f) => component.implementations[f]),
+    styles: component.styles,
+    docs: `docs/components/${component.name}.md`,
+  };
+  if (!framework) return base;
+  // Throws a clear WrapcraftError when unavailable (e.g. dialog + react-native).
+  const plan = planInstall({ component: component.name, framework });
+  return {
+    ...base,
+    framework: plan.framework,
+    importLine: plan.importLine,
+    cssImports: plan.cssImports,
+    installCommand: plan.installCommand,
+    setupSnippet: plan.setupSnippet,
+    notes: plan.notes,
+  };
+}
+
+export function getTokensTool(args: Args = {}) {
+  const palette = validatePalette(str(args, "palette") ?? defaultPalette) as PaletteName;
+  const modeArg = str(args, "mode");
+  if (modeArg === "system") {
+    return {
+      palette,
+      mode: "system",
+      note:
+        "system is resolved at runtime: React Native WrapcraftProvider mode=\"system\" follows OS Appearance. " +
+        "Both resolved token sets are returned; on web set data-wc-mode to light or dark.",
+      light: getNativeTokens(palette, "light"),
+      dark: getNativeTokens(palette, "dark"),
+      palettes: [...paletteNames],
+    };
+  }
+  const mode = modeArg === "dark" ? "dark" : "light";
+  if (modeArg && modeArg !== "light" && modeArg !== "dark") {
+    throw new WrapcraftError("unknown_mode", `Unknown mode "${modeArg}". Use light, dark or system.`);
+  }
+  const tokens = getTokens(palette, mode);
+  return {
+    palette,
+    mode,
+    tokens,
+    nativeTokens: getNativeTokens(palette, mode),
+    cssVariables: tokensToCssVariables(tokens),
+    selector: themeSelector(palette, mode),
+    htmlAttributes: { "data-wc-palette": palette, "data-wc-mode": mode },
+    scales: { spacing, radius, fontSize },
+    palettes: [...paletteNames],
+    defaultPalette,
+    rule: "Style only through semantic tokens (--wc-surface, --wc-text, --wc-accent, --wc-focus); never hard-code colours.",
+  };
+}
+
+export function installComponentTool(args: Args = {}) {
+  const component = requireStr(args, "component", "install_component");
+  const framework = resolveFrameworkArg(args, "install_component");
+  const files = Array.isArray(args.files) ? args.files.map(String) : undefined;
+  const packageManager = (str(args, "packageManager") ??
+    (files ? detectPackageManager(files) : "npm")) as PackageManager;
+  const plan = planInstall({
+    component,
+    framework,
+    packageManager,
+    palette: str(args, "palette"),
+    mode: str(args, "mode") as ThemeMode | undefined,
+  });
+  return {
+    ...plan,
+    steps: [
+      `Run: ${plan.installCommand}`,
+      ...(plan.cssImports.length
+        ? [`Add CSS imports once in the app entry: ${plan.cssImports.join(" ")}`]
+        : ["No CSS imports (React Native). Wrap the app root in WrapcraftProvider once."]),
+      `Import: ${plan.importLine}`,
+      `Record "${plan.component}" in wrapcraft.json components (or run: wrapcraft add ${plan.component}).`,
+    ],
+    note: "Plan only — this tool does not execute installs or edit files. The human/agent runs the commands.",
+  };
+}
+
+export function initPlanTool(args: Args = {}) {
+  // Not an MCP tool of its own; exported for parity with `wrapcraft init`.
+  const framework = resolveFrameworkArg(args, "init");
+  return planInit({
+    framework,
+    packageManager: str(args, "packageManager") as PackageManager | undefined,
+    palette: str(args, "palette"),
+    mode: str(args, "mode") as ThemeMode | undefined,
+  });
+}
+
+/* ------------------------------------------------------------------ */
+/* check_accessibility: static checks against the core spec rules.     */
+/* This inspects a snippet/config textually — it is not a DOM audit    */
+/* and does not replace axe/VoiceOver/TalkBack testing.                */
+/* ------------------------------------------------------------------ */
+
+export interface A11yFinding {
+  severity: "error" | "warning";
+  rule: string;
+  message: string;
+  fix: string;
+}
+
+const has = (text: string, pattern: RegExp) => pattern.test(text);
+
+export function checkAccessibilityTool(args: Args = {}) {
+  const component = getComponent(requireStr(args, "component", "check_accessibility"));
+  const snippet = str(args, "snippet") ?? "";
+  const config = (args.config && typeof args.config === "object" ? args.config : {}) as Record<string, unknown>;
+  const props = (config.props && typeof config.props === "object" ? config.props : config) as Record<string, unknown>;
+  if (!snippet && !Object.keys(props).length) {
+    throw new WrapcraftError(
+      "missing_argument",
+      'check_accessibility requires "snippet" (usage code) or "config"/"props" (prop map) to check.',
+    );
+  }
+  const framework = str(args, "framework");
+  const isNative = framework === "react-native";
+  const findings: A11yFinding[] = [];
+  const checked: string[] = [];
+  const prop = (name: string) => props[name] !== undefined && props[name] !== false && props[name] !== "";
+  const snippetHasProp = (name: string) => has(snippet, new RegExp(`\\b${name}\\s*=`));
+  const anyProp = (...names: string[]) => names.some((n) => prop(n) || snippetHasProp(n));
+
+  // Rules that apply to every component (core spec agent rules).
+  checked.push("semantic-tokens", "focus-ring-preserved");
+  if (has(snippet, /#[0-9a-fA-F]{3,8}\b/) || Object.values(props).some((v) => typeof v === "string" && /#[0-9a-fA-F]{3,8}\b/.test(v))) {
+    findings.push({
+      severity: "warning",
+      rule: "semantic-tokens",
+      message: "Hard-coded colour found. Wrapcraft styling goes through semantic tokens only.",
+      fix: isNative
+        ? "Use tokens from useWrapcraftTheme()/getNativeTokens(palette, mode)."
+        : "Use var(--wc-surface), var(--wc-text), var(--wc-accent), var(--wc-focus), etc.",
+    });
+  }
+  if (has(snippet, /outline\s*:\s*["']?(none|0)\b/) || has(snippet, /\boutline-none\b/)) {
+    findings.push({
+      severity: "error",
+      rule: "focus-ring-preserved",
+      message: "Focus outline is removed. The visible focus ring is part of the core spec contract.",
+      fix: "Remove the outline override; keep the --wc-focus ring on :focus-visible.",
+    });
+  }
+
+  if (component.name === "button") {
+    checked.push("button-accessible-name", "button-native-element", "button-loading-label");
+    const labelNames = isNative ? ["accessibilityLabel", "aria-label"] : ["aria-label", "accessibilityLabel"];
+    // Text children: >Save<, children="Save", or a children prop with text.
+    const textChildren =
+      has(snippet, />\s*[A-Za-z][^<{]*</) ||
+      (typeof props.children === "string" && /[A-Za-z]/.test(props.children));
+    if (!textChildren && !anyProp(...labelNames)) {
+      findings.push({
+        severity: "error",
+        rule: "button-accessible-name",
+        message: "Button has no visible text label and no accessible label (icon-only buttons require one).",
+        fix: isNative
+          ? 'Pass accessibilityLabel="…" (string children become the label automatically).'
+          : 'Pass aria-label="…" for icon-only buttons, or give the button visible text.',
+      });
+    }
+    if (has(snippet, /<div[^>]*\bonClick\s*=/)) {
+      findings.push({
+        severity: "error",
+        rule: "button-native-element",
+        message: "Clickable <div> used as a button. The spec requires a native button element.",
+        fix: `Use <Button> from the adapter package (native <button>${isNative ? " / Pressable" : ""}, Enter/Space, focus ring included).`,
+      });
+    }
+    if ((prop("loading") || snippetHasProp("loading")) && !textChildren) {
+      findings.push({
+        severity: "warning",
+        rule: "button-loading-label",
+        message: "Loading button without a visible label: loading must keep the label visible with aria-busy.",
+        fix: "Keep text children while loading; the adapter sets aria-busy/accessibilityState busy and disables activation.",
+      });
+    }
+  }
+
+  if (component.name === "input") {
+    checked.push("input-visible-label", "input-placeholder-not-label", "input-error-text");
+    const hasLabel = anyProp("label") || has(snippet, /<label[\s>]/);
+    if (!hasLabel) {
+      findings.push({
+        severity: "error",
+        rule: "input-visible-label",
+        message: "Input has no visible label. The core spec requires a visible label always.",
+        fix: 'Pass label="…" to <Input>; description/error are wired via aria-describedby automatically.',
+      });
+      if (anyProp("placeholder")) {
+        findings.push({
+          severity: "error",
+          rule: "input-placeholder-not-label",
+          message: "Placeholder is being used as the only label — placeholder is never the label.",
+          fix: "Add a visible label; keep placeholder only as a format hint, if at all.",
+        });
+      }
+    }
+    if (anyProp("error") && props.error === true) {
+      findings.push({
+        severity: "warning",
+        rule: "input-error-text",
+        message: "Error state without error text: invalid state must not rely on colour alone.",
+        fix: 'Pass error="Enter a valid email." so aria-invalid is paired with announced text.',
+      });
+    }
+  }
+
+  if (component.name === "dialog") {
+    checked.push("dialog-title", "dialog-controlled");
+    if (!anyProp("title") && !has(snippet, /aria-labelledby\s*=/)) {
+      findings.push({
+        severity: "error",
+        rule: "dialog-title",
+        message: "Dialog has no title. Title is required — it becomes the accessible name via aria-labelledby.",
+        fix: 'Pass title="…" to <Dialog>.',
+      });
+    }
+    if (!anyProp("open") || !(anyProp("onClose") || has(snippet, /v-model:open/))) {
+      findings.push({
+        severity: "warning",
+        rule: "dialog-controlled",
+        message: "Dialog does not look controlled (open + onClose / v-model:open).",
+        fix: "Control it: pass open and handle onClose so focus trap, Escape and focus return work as specced.",
+      });
+    }
+  }
+
+  if (component.name === "card") {
+    checked.push("card-not-click-target", "card-heading");
+    if (has(snippet, /<Card[^>]*\bon(Click|Press)\s*=/) || prop("onClick") || prop("onPress")) {
+      findings.push({
+        severity: "error",
+        rule: "card-not-click-target",
+        message: "Card has a click/press handler. A card is never a click target.",
+        fix: "Put one real link/button inside the card; whole-card navigation uses the stretched link (wc-card__link).",
+      });
+    }
+    if (!has(snippet, /CardTitle/) && !anyProp("title")) {
+      findings.push({
+        severity: "warning",
+        rule: "card-heading",
+        message: "No CardTitle found. Card titles render a heading that must fit the page outline.",
+        fix: "Add <CardTitle> with the heading level that fits the surrounding outline.",
+      });
+    }
+  }
+
+  return {
+    component: component.name,
+    framework: framework ?? null,
+    ok: !findings.some((f) => f.severity === "error"),
+    findings,
+    checkedRules: checked,
+    specRules: specs[component.name]?.agentRules ?? [],
+    note: "Static snippet/config check against the core spec rules — not a full accessibility audit. Still test with keyboard, axe, and VoiceOver/TalkBack on device.",
+  };
+}
+
+/* ------------------------------------------------------------------ */
+/* Honest not-yet tools                                                */
+/* ------------------------------------------------------------------ */
+
+export function migrationPlanTool(args: Args = {}) {
+  return {
+    status: "not_yet_implemented",
+    from: str(args, "from") ?? null,
+    message:
+      "Wrapcraft has no migration engine yet (no shadcn/Tailwind codemods, no `wrapcraft migrate`). " +
+      "This result describes what exists today and the planned phases — do not present it as an automated migration.",
+    existsToday: {
+      components: componentNames(),
+      adapters: [...adapterFrameworks],
+      cli: registryData.tooling.cli.commands.map((c) => `wrapcraft ${c}`),
+      tokens: `${palettes.length} palettes x light/dark semantic tokens (@wrapcraft/tokens)`,
+      registry: "registry/registry.json",
+    },
+    plannedPhases: [
+      "1. Tokens first: map existing CSS variables/Tailwind theme to --wc-* semantic tokens (reversible).",
+      "2. Primitives: swap Button/Input/Dialog/Card usages to the framework adapter, one component at a time.",
+      "3. Blocks: composite patterns once primitives are in place.",
+    ],
+    manualPathToday:
+      "Adopt tokens first (import @wrapcraft/tokens/tokens.css, set data-wc-palette/data-wc-mode), then replace primitives with `wrapcraft add <component>` plans, keeping ARIA/keyboard contracts from get_component.",
+  };
+}
+
+export function upgradeDiffTool(args: Args = {}) {
+  return {
+    status: "not_yet_implemented",
+    fromVersion: str(args, "fromVersion") ?? str(args, "from") ?? null,
+    toVersion: str(args, "toVersion") ?? str(args, "to") ?? null,
+    currentVersion: version,
+    message:
+      `Wrapcraft is pre-release (registry v${version}, nothing published to npm yet), so there are no released versions to diff. ` +
+      "upgrade_diff will compare registry/component contracts between two published versions once releases exist.",
+    existsToday: {
+      registry: "registry/registry.json (components, implementations, themes, tooling)",
+      components: componentNames(),
+      adapters: [...adapterFrameworks],
+    },
+  };
+}
+
+/* ------------------------------------------------------------------ */
+
+export const toolDefinitions: Array<{
+  name: ToolName;
+  description: string;
+  inputSchema: Record<string, unknown>;
+}> = [
+  {
+    name: "detect_framework",
+    description:
+      "Detect the consumer framework from package.json dependencies (react-native/expo wins over react). Call this before suggesting any Wrapcraft import.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        packageJson: { type: "object", description: "Parsed package.json object" },
+        dependencies: { description: "Dependency map or list of dependency names" },
+        files: { type: "array", items: { type: "string" }, description: "Project root file names (lockfile detection)" },
+      },
+    },
+  },
+  {
+    name: "list_components",
+    description: "List Wrapcraft components with per-framework availability (dialog is not in react-native).",
+    inputSchema: {
+      type: "object",
+      properties: { framework: { type: "string", enum: [...adapterFrameworks] } },
+    },
+  },
+  {
+    name: "get_component",
+    description: "Get a component's core spec (states, ARIA, keyboard, agent rules) and, with framework, its exact import/CSS/install lines.",
+    inputSchema: {
+      type: "object",
+      required: ["name"],
+      properties: {
+        name: { type: "string", enum: componentNames() },
+        framework: { type: "string", enum: [...adapterFrameworks] },
+      },
+    },
+  },
+  {
+    name: "get_tokens",
+    description: "Get semantic token values, CSS variables and scales for a palette/mode (12 palettes, light/dark/system).",
+    inputSchema: {
+      type: "object",
+      properties: {
+        palette: { type: "string", enum: palettes },
+        mode: { type: "string", enum: ["light", "dark", "system"] },
+      },
+    },
+  },
+  {
+    name: "install_component",
+    description:
+      "Return an install plan (exact install command, import line, CSS/provider setup) for a component in a framework. Plan only — executes nothing.",
+    inputSchema: {
+      type: "object",
+      required: ["component"],
+      properties: {
+        component: { type: "string", enum: componentNames() },
+        framework: { type: "string", enum: [...adapterFrameworks] },
+        packageJson: { type: "object" },
+        dependencies: {},
+        packageManager: { type: "string", enum: ["pnpm", "npm", "yarn", "bun"] },
+        files: { type: "array", items: { type: "string" } },
+        palette: { type: "string", enum: palettes },
+        mode: { type: "string", enum: ["light", "dark", "system"] },
+      },
+    },
+  },
+  {
+    name: "check_accessibility",
+    description:
+      "Statically check a component usage snippet or prop config against the core spec accessibility rules (label, aria, focus, tokens). Not a full audit.",
+    inputSchema: {
+      type: "object",
+      required: ["component"],
+      properties: {
+        component: { type: "string", enum: componentNames() },
+        snippet: { type: "string", description: "Usage code to check" },
+        config: { type: "object", description: "Prop map, or { props: {...} }" },
+        framework: { type: "string", enum: [...adapterFrameworks] },
+      },
+    },
+  },
+  {
+    name: "migration_plan",
+    description: "Migration from shadcn/Tailwind. NOT implemented yet — returns a structured not-yet result with what exists and planned phases.",
+    inputSchema: { type: "object", properties: { from: { type: "string" } } },
+  },
+  {
+    name: "upgrade_diff",
+    description: "Diff Wrapcraft versions. NOT implemented yet (pre-release, nothing published) — returns a structured not-yet result.",
+    inputSchema: {
+      type: "object",
+      properties: { fromVersion: { type: "string" }, toVersion: { type: "string" } },
+    },
+  },
+];
+
+const handlers: Record<ToolName, (args: Args) => unknown> = {
+  detect_framework: detectFrameworkTool,
+  list_components: listComponentsTool,
+  get_component: getComponentTool,
+  get_tokens: getTokensTool,
+  install_component: installComponentTool,
+  check_accessibility: checkAccessibilityTool,
+  migration_plan: migrationPlanTool,
+  upgrade_diff: upgradeDiffTool,
+};
+
+export function callTool(name: string, args: Args = {}): unknown {
+  const handler = handlers[name as ToolName];
+  if (!handler) {
+    throw new WrapcraftError(
+      "unknown_tool",
+      `Unknown tool "${name}". Tools: ${tools.join(", ")}.`,
+    );
+  }
+  return handler(args ?? {});
+}
