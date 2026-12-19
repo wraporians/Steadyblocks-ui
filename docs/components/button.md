@@ -26,6 +26,19 @@ import "@wrapcraft/tokens/button.css";
 <template><Button variant="secondary">Cancel</Button></template>
 ```
 
+## React Native
+
+```tsx
+import { WrapcraftProvider, Button } from "@wrapcraft/react-native";
+
+<WrapcraftProvider palette="ocean-depth" mode="system">
+  <Button onPress={save}>Save changes</Button>
+  <Button variant="danger" loading={deleting}>Delete</Button>
+</WrapcraftProvider>
+```
+
+`Pressable` with `accessibilityRole="button"`; string children become the `accessibilityLabel` (icon-only must pass it explicitly); loading sets `accessibilityState={{disabled:true,busy:true}}` and shows `ActivityIndicator`; touch target ≥44dp (sm via `hitSlop`). See `docs/react-native.md`.
+
 ## Accessibility contract
 
 - Native button element: Enter/Space activate, Tab order is natural, focus is never trapped.

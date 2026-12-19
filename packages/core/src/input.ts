@@ -19,7 +19,7 @@ export const inputSpec: ComponentSpec = {
     "Enter submits only when the input is inside a form with a submit control",
   ],
   agentRules: [
-    'Import from the framework package root: import { Input } from "@wrapcraft/react" (or "@wrapcraft/vue").',
+    'Import from the framework package root: import { Input } from "@wrapcraft/react" (or "@wrapcraft/vue", "@wrapcraft/react-native").',
     "Always pass a visible label; never use placeholder as the only label.",
     "Pass description for format hints and error for validation messages; both are wired via aria-describedby.",
     "Set type, autoComplete, inputMode and name for the data being collected (email, tel, one-time-code, etc.).",

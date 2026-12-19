@@ -7,7 +7,8 @@
       "spec": "@wrapcraft/core/button",
       "implementations": {
         "react": "@wrapcraft/react",
-        "vue": "@wrapcraft/vue"
+        "vue": "@wrapcraft/vue",
+        "react-native": "@wrapcraft/react-native"
       },
       "styles": [
         "@wrapcraft/tokens/tokens.css",
@@ -39,7 +40,8 @@
       "spec": "@wrapcraft/core/input",
       "implementations": {
         "react": "@wrapcraft/react",
-        "vue": "@wrapcraft/vue"
+        "vue": "@wrapcraft/vue",
+        "react-native": "@wrapcraft/react-native"
       },
       "styles": [
         "@wrapcraft/tokens/tokens.css",
@@ -89,7 +91,8 @@
       "spec": "@wrapcraft/core/card",
       "implementations": {
         "react": "@wrapcraft/react",
-        "vue": "@wrapcraft/vue"
+        "vue": "@wrapcraft/vue",
+        "react-native": "@wrapcraft/react-native"
       },
       "styles": [
         "@wrapcraft/tokens/tokens.css",
@@ -130,6 +133,7 @@
     "attributes": [
       "data-wc-palette",
       "data-wc-mode"
-    ]
+    ],
+    "native": "getNativeTokens(palette, mode) JS values via @wrapcraft/tokens; WrapcraftProvider mode=system follows Appearance"
   }
 }

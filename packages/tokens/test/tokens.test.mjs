@@ -11,3 +11,10 @@ test("all palettes pass WCAG AA text contrast in both modes",()=>{
     assert.ok(contrast(t.focus,t.surface)>=3,`${n}/${mode} focus ring`);
   }});
 test("css variables use semantic names",()=>{const v=tokensToCssVariables(getTokens());assert.ok(v["--wc-surface"]);assert.ok(v["--wc-on-accent"]);});
+import { getNativeTokens, paletteNames as nativePalettes, spacing, radius } from "../dist/index.js";
+test("native tokens are plain JS for every palette/mode, danger AA",()=>{
+  for(const n of nativePalettes)for(const mode of ["light","dark"]){const t=getNativeTokens(n,mode);
+    assert.match(t.surface,/^#[0-9a-f]{6}$/i); assert.ok(contrast(t.onDanger,t.danger)>=4.5,`${n}/${mode} danger`);
+    assert.ok(contrast(t.danger,t.surfaceRaised)>=3,`${n}/${mode} danger border`);}
+  assert.equal(spacing.md,12); assert.equal(radius.md,10);
+});

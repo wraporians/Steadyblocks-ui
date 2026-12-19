@@ -28,6 +28,17 @@ const email = ref("");
 </template>
 ```
 
+## React Native
+
+```tsx
+import { Input } from "@wrapcraft/react-native";
+
+<Input label="Email" keyboardType="email-address" autoComplete="email" required
+  description="Work email only." error={error} />
+```
+
+Visible label `Text` + `TextInput`; description/error feed `accessibilityHint`, error renders alert text and `aria-invalid`; `disabled`/`readOnly` map to `editable={false}`. See `docs/react-native.md`.
+
 ## Accessibility contract
 
 - Visible `<label>` always, associated via `htmlFor`/`for`. Placeholder is never the label.
