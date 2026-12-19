@@ -43,7 +43,8 @@
 - Detect framework first (MCP detect_framework or wrapcraft init). Use package-root imports. Use semantic tokens. Keep ARIA/keyboard/focus contracts. Include all states.
 
 ## Docs
-- Registry: /registry.json
+- Docs site (apps/docs, static, registry-driven): home, /getting-started (CLI+MCP), /theming, /components + /components/<name>, /react-native, /accessibility, /agents. Build: pnpm docs:build; serve: pnpm docs:dev (:4321). Live demos use real token/component CSS; palette/mode switcher re-themes via data-wc-palette/data-wc-mode.
+- Registry: /registry.json (also emitted into the docs site dist/)
 - Components: /docs/components
 - CLI: /docs/cli
 - MCP: /docs/mcp

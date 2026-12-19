@@ -1,0 +1,102 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { existsSync, mkdtempSync, readFileSync, readdirSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { dirname, join, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
+import { buildSite, loadRegistry } from "../src/site.mjs";
+
+const here = dirname(fileURLToPath(import.meta.url));
+const outDir = mkdtempSync(join(tmpdir(), "wrapcraft-docs-"));
+const { pages } = buildSite({ outDir });
+const registry = loadRegistry();
+
+const read = (path) => readFileSync(join(outDir, path), "utf8");
+const htmlFiles = [];
+(function walk(dir) {
+  for (const entry of readdirSync(dir, { withFileTypes: true })) {
+    const full = join(dir, entry.name);
+    if (entry.isDirectory()) walk(full);
+    else if (entry.name.endsWith(".html")) htmlFiles.push(full);
+  }
+})(outDir);
+
+test("emits every docs page", () => {
+  const expected = [
+    "",
+    "getting-started/",
+    "theming/",
+    "components/",
+    ...registry.components.map((c) => `components/${c.name}/`),
+    "react-native/",
+    "accessibility/",
+    "agents/",
+  ];
+  assert.deepEqual([...pages].sort(), expected.sort());
+  for (const page of expected) assert.ok(existsSync(join(outDir, page, "index.html")), page);
+});
+
+test("registry components are present with honest availability", () => {
+  const index = read("components/index.html");
+  for (const component of registry.components) {
+    assert.ok(index.includes(`components/${component.name}/`), component.name);
+    const page = read(`components/${component.name}/index.html`);
+    for (const variant of component.variants ?? []) assert.ok(page.includes(variant), variant);
+    for (const state of component.states) assert.ok(page.includes(state), state);
+    for (const pkg of Object.values(component.implementations)) assert.ok(page.includes(pkg), pkg);
+  }
+  // Dialog is not in the React Native adapter — the site must say so.
+  assert.match(read("components/dialog/index.html"), /not in the React Native adapter yet/);
+  assert.match(read("react-native/index.html"), /Dialog is not in the React Native adapter yet/);
+});
+
+test("no placeholder text, honest pre-release status", () => {
+  for (const file of htmlFiles) {
+    const html = readFileSync(file, "utf8");
+    assert.doesNotMatch(html, /docs placeholder|placeholder for the|coming soon/i, file);
+    assert.doesNotMatch(html, /lorem/i, file);
+  }
+  assert.match(read("index.html"), /Nothing is published to npm yet/);
+  assert.match(read("getting-started/index.html"), /migrate.*not implemented/is);
+  assert.match(read("agents/index.html"), /migration_plan.*not implemented/is);
+});
+
+test("internal links resolve to emitted files", () => {
+  for (const file of htmlFiles) {
+    const html = readFileSync(file, "utf8");
+    for (const match of html.matchAll(/(?:href|src)="([^"]+)"/g)) {
+      const target = match[1];
+      if (/^(https?:|mailto:|#)/.test(target)) continue;
+      const clean = target.split("#")[0];
+      if (!clean) continue;
+      let resolved = resolve(dirname(file), clean);
+      if (clean.endsWith("/")) resolved = join(resolved, "index.html");
+      assert.ok(existsSync(resolved), `${file}: ${target} -> ${resolved}`);
+    }
+  }
+});
+
+test("real token/component CSS and machine-readable files are emitted", () => {
+  for (const name of ["tokens.css", "button.css", "input.css", "dialog.css", "card.css", "site.css", "site.js"]) {
+    assert.ok(existsSync(join(outDir, "assets", name)), name);
+  }
+  const tokens = read("assets/tokens.css");
+  for (const palette of registry.themes.palettes) assert.ok(tokens.includes(`data-wc-palette="${palette}"`), palette);
+  assert.deepEqual(JSON.parse(read("registry.json")), registry);
+  assert.match(read("llms.txt"), /# Wrapcraft/);
+});
+
+test("palette switcher lists every registry palette; skip link and landmarks present", () => {
+  const home = read("index.html");
+  for (const palette of registry.themes.palettes) {
+    assert.ok(home.includes(`<option value="${palette}">`), palette);
+  }
+  assert.match(home, /class="skip-link" href="#main"/);
+  assert.match(home, /<header/);
+  assert.match(home, /<nav[^>]+aria-label="Documentation"/);
+  assert.match(home, /<main id="main">/);
+  assert.match(home, /<footer/);
+  // Live demos use the real class contract.
+  assert.match(read("components/button/index.html"), /wc-button wc-button--primary/);
+  assert.match(read("components/dialog/index.html"), /<dialog class="wc-dialog/);
+});
