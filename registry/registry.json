@@ -9,7 +9,55 @@
         "react": "@wrapcraft/react",
         "vue": "@wrapcraft/vue"
       },
-      "status": "scaffold"
+      "styles": [
+        "@wrapcraft/tokens/tokens.css",
+        "@wrapcraft/tokens/button.css"
+      ],
+      "variants": [
+        "primary",
+        "secondary",
+        "ghost",
+        "danger"
+      ],
+      "sizes": [
+        "sm",
+        "md",
+        "lg"
+      ],
+      "states": [
+        "default",
+        "hover",
+        "focus-visible",
+        "active",
+        "disabled",
+        "loading"
+      ],
+      "status": "implemented"
     }
-  ]
+  ],
+  "themes": {
+    "palettes": [
+      "comfort-sage",
+      "ocean-depth",
+      "indigo-studio",
+      "violet-dusk",
+      "rosewood",
+      "terracotta",
+      "amber-sand",
+      "slate-mono",
+      "teal-lagoon",
+      "crimson-signal",
+      "citrus-pop",
+      "espresso"
+    ],
+    "modes": [
+      "light",
+      "dark"
+    ],
+    "default": "comfort-sage/light",
+    "attributes": [
+      "data-wc-palette",
+      "data-wc-mode"
+    ]
+  }
 }

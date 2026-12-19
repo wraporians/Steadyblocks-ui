@@ -1,0 +1,10 @@
+import { h } from "vue";
+import { Button } from "../src/index.js";
+export default { title: "Components/Button", component: Button };
+export const Primary = () => h(Button, null, () => "Save changes");
+export const Secondary = () => h(Button, { variant: "secondary" }, () => "Cancel");
+export const Ghost = () => h(Button, { variant: "ghost" }, () => "Learn more");
+export const Danger = () => h(Button, { variant: "danger" }, () => "Delete");
+export const Loading = () => h(Button, { loading: true }, () => "Saving");
+export const Disabled = () => h(Button, { disabled: true }, () => "Unavailable");
+export const IconOnly = () => h(Button, { "aria-label": "Close" }, () => "×");
