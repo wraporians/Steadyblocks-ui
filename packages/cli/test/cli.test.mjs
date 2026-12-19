@@ -1,0 +1,224 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { execFileSync, spawnSync } from "node:child_process";
+import { mkdtempSync, readFileSync, writeFileSync, existsSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+import {
+  WrapcraftError,
+  addToConfig,
+  defaultConfig,
+  detectFramework,
+  detectPackageManager,
+  formatList,
+  listComponents,
+  parseConfig,
+  planInit,
+  planInstall,
+  registry,
+} from "../dist/lib.js";
+
+const here = dirname(fileURLToPath(import.meta.url));
+const bin = join(here, "..", "dist", "index.js");
+
+function tmpProject(pkg, extraFiles = {}) {
+  const dir = mkdtempSync(join(tmpdir(), "wrapcraft-cli-"));
+  if (pkg) writeFileSync(join(dir, "package.json"), JSON.stringify(pkg));
+  for (const [name, content] of Object.entries(extraFiles)) {
+    writeFileSync(join(dir, name), content);
+  }
+  return dir;
+}
+
+function run(args, cwd) {
+  return spawnSync(process.execPath, [bin, ...args], { cwd, encoding: "utf8" });
+}
+
+test("embedded registry matches registry/registry.json (single source)", () => {
+  const source = JSON.parse(
+    readFileSync(join(here, "..", "..", "..", "registry", "registry.json"), "utf8"),
+  );
+  assert.deepEqual(JSON.parse(JSON.stringify(registry)), source);
+});
+
+test("detectFramework: react-native/expo wins over react", () => {
+  const rn = detectFramework({ dependencies: { react: "^19", "react-native": "0.81" } });
+  assert.equal(rn.framework, "react-native");
+  assert.equal(rn.adapterPackage, "@wrapcraft/react-native");
+  assert.ok(rn.evidence.includes("react-native"));
+
+  const expo = detectFramework({ dependencies: { react: "^19", expo: "~54" } });
+  assert.equal(expo.framework, "react-native");
+
+  const web = detectFramework({ dependencies: { react: "^19", next: "^15" } });
+  assert.equal(web.framework, "react");
+
+  assert.equal(detectFramework({ dependencies: { vue: "^3" } }).framework, "vue");
+  assert.equal(detectFramework({ devDependencies: { nuxt: "^4" } }).framework, "vue");
+  assert.equal(detectFramework({ dependencies: {} }).framework, "unknown");
+  assert.equal(detectFramework(null).framework, "unknown");
+});
+
+test("detectFramework: svelte/angular/solid detected but adapter not implemented", () => {
+  for (const [dep, framework] of [["svelte", "svelte"], ["@angular/core", "angular"], ["solid-js", "solid"]]) {
+    const d = detectFramework({ dependencies: { [dep]: "*" } });
+    assert.equal(d.framework, framework);
+    assert.equal(d.adapterAvailable, false);
+    assert.match(d.note, /not implemented yet/);
+  }
+  assert.throws(
+    () => planInstall({ component: "button", framework: "svelte" }),
+    (err) => err instanceof WrapcraftError && err.code === "adapter_not_implemented",
+  );
+});
+
+test("detectPackageManager from lockfiles", () => {
+  assert.equal(detectPackageManager(["package.json", "pnpm-lock.yaml"]), "pnpm");
+  assert.equal(detectPackageManager(["yarn.lock"]), "yarn");
+  assert.equal(detectPackageManager(["bun.lockb"]), "bun");
+  assert.equal(detectPackageManager(["package-lock.json"]), "npm");
+  assert.equal(detectPackageManager([]), "npm");
+});
+
+test("list: dialog unavailable in react-native, others everywhere", () => {
+  const components = listComponents();
+  assert.deepEqual(components.map((c) => c.name), ["button", "input", "dialog", "card"]);
+  const dialog = components.find((c) => c.name === "dialog");
+  assert.deepEqual(dialog.availableIn, ["react", "vue"]);
+  assert.deepEqual(dialog.unavailableIn, ["react-native"]);
+  for (const name of ["button", "input", "card"]) {
+    assert.deepEqual(components.find((c) => c.name === name).availableIn, ["react", "vue", "react-native"]);
+  }
+  assert.match(formatList(), /dialog\s+react yes\s+vue yes\s+react-native —/);
+});
+
+test("planInstall web: exact install, import and CSS lines", () => {
+  const plan = planInstall({ component: "Button", framework: "react", packageManager: "pnpm" });
+  assert.equal(plan.installCommand, "pnpm add @wrapcraft/react @wrapcraft/tokens");
+  assert.equal(plan.importLine, 'import { Button } from "@wrapcraft/react";');
+  assert.deepEqual(plan.cssImports, [
+    'import "@wrapcraft/tokens/tokens.css";',
+    'import "@wrapcraft/tokens/button.css";',
+  ]);
+  assert.equal(plan.executes, false);
+});
+
+test("planInstall react-native: no CSS, provider setup, adapter-only install", () => {
+  const plan = planInstall({ component: "input", framework: "react-native", packageManager: "npm" });
+  assert.equal(plan.installCommand, "npm install @wrapcraft/react-native");
+  assert.equal(plan.importLine, 'import { Input } from "@wrapcraft/react-native";');
+  assert.deepEqual(plan.cssImports, []);
+  assert.match(plan.setupSnippet, /WrapcraftProvider palette="comfort-sage" mode="system"/);
+});
+
+test("planInstall: dialog to react-native errors clearly", () => {
+  assert.throws(
+    () => planInstall({ component: "dialog", framework: "react-native" }),
+    (err) =>
+      err instanceof WrapcraftError &&
+      err.code === "component_unavailable" &&
+      /Dialog is not available in @wrapcraft\/react-native/.test(err.message) &&
+      /Available in: react, vue/.test(err.message),
+  );
+  assert.throws(
+    () => planInstall({ component: "tooltip", framework: "react" }),
+    /Unknown component "tooltip"\. Available components: button, input, dialog, card/,
+  );
+});
+
+test("planInit validates palette/mode and defaults per framework", () => {
+  const web = planInit({ framework: "vue", palette: "ocean-depth", mode: "dark" });
+  assert.deepEqual(web.config, { framework: "vue", palette: "ocean-depth", mode: "dark", components: [] });
+  assert.match(web.setupSnippet, /data-wc-palette="ocean-depth" data-wc-mode="dark"/);
+  assert.equal(planInit({ framework: "react-native" }).config.mode, "system");
+  assert.throws(() => planInit({ framework: "react", mode: "system" }), /React Native only/);
+  assert.throws(() => planInit({ framework: "react", palette: "nope" }), /Unknown palette/);
+});
+
+test("config parse/add round-trip", () => {
+  const config = parseConfig({ framework: "react", palette: "espresso", mode: "dark", components: ["Input"] });
+  assert.deepEqual(config.components, ["input"]);
+  const added = addToConfig(config, "button");
+  assert.deepEqual(added.config.components, ["button", "input"]);
+  assert.equal(added.alreadyRecorded, false);
+  assert.equal(addToConfig(added.config, "button").alreadyRecorded, true);
+  assert.deepEqual(defaultConfig("react-native").mode, "system");
+});
+
+test("CLI init + add + list in a React project (pnpm)", () => {
+  const dir = tmpProject(
+    { name: "app", dependencies: { react: "^19" } },
+    { "pnpm-lock.yaml": "" },
+  );
+  const init = run(["init", "--palette", "ocean-depth", "--mode", "dark"], dir);
+  assert.equal(init.status, 0, init.stderr);
+  assert.match(init.stdout, /framework: react \(detected from react\)/);
+  assert.match(init.stdout, /pnpm add @wrapcraft\/react @wrapcraft\/tokens/);
+  assert.match(init.stdout, /data-wc-palette="ocean-depth" data-wc-mode="dark"/);
+  assert.deepEqual(JSON.parse(readFileSync(join(dir, "wrapcraft.json"), "utf8")), {
+    framework: "react",
+    palette: "ocean-depth",
+    mode: "dark",
+    components: [],
+  });
+
+  // Second init without --force fails and does not clobber.
+  const again = run(["init"], dir);
+  assert.equal(again.status, 1);
+  assert.match(again.stderr, /already exists/);
+
+  const add = run(["add", "button", "card"], dir);
+  assert.equal(add.status, 0, add.stderr);
+  assert.match(add.stdout, /import \{ Button \} from "@wrapcraft\/react";/);
+  assert.match(add.stdout, /import "@wrapcraft\/tokens\/card\.css";/);
+  assert.match(add.stdout, /Recorded in wrapcraft\.json: button, card/);
+  assert.deepEqual(JSON.parse(readFileSync(join(dir, "wrapcraft.json"), "utf8")).components, ["button", "card"]);
+
+  const list = run(["list"], dir);
+  assert.equal(list.status, 0);
+  assert.match(list.stdout, /react-native —/);
+  const listJson = JSON.parse(execFileSync(process.execPath, [bin, "list", "--json"], { cwd: dir, encoding: "utf8" }));
+  assert.equal(listJson.components.length, 4);
+});
+
+test("CLI in a React Native project: dialog add fails, config untouched", () => {
+  const dir = tmpProject({ name: "app", dependencies: { react: "^19", expo: "~54" } });
+  const init = run(["init"], dir);
+  assert.equal(init.status, 0, init.stderr);
+  assert.match(init.stdout, /framework: react-native/);
+  assert.match(init.stdout, /WrapcraftProvider palette="comfort-sage" mode="system"/);
+
+  const add = run(["add", "dialog"], dir);
+  assert.equal(add.status, 1);
+  assert.match(add.stderr, /Dialog is not available in @wrapcraft\/react-native/);
+  assert.deepEqual(JSON.parse(readFileSync(join(dir, "wrapcraft.json"), "utf8")).components, []);
+
+  const ok = run(["add", "button"], dir);
+  assert.equal(ok.status, 0, ok.stderr);
+  assert.match(ok.stdout, /npm install @wrapcraft\/react-native/);
+  assert.doesNotMatch(ok.stdout, /tokens\.css/);
+});
+
+test("CLI errors: unknown component, no package.json, migrate stub, help/version", () => {
+  const dir = tmpProject({ name: "app", dependencies: { vue: "^3" } });
+  const bad = run(["add", "tooltip"], dir);
+  assert.equal(bad.status, 1);
+  assert.match(bad.stderr, /Unknown component/);
+  assert.equal(existsSync(join(dir, "wrapcraft.json")), false);
+
+  const empty = tmpProject(null);
+  const noPkg = run(["init"], empty);
+  assert.equal(noPkg.status, 1);
+  assert.match(noPkg.stderr, /No package\.json/);
+  const forced = run(["init", "--framework", "vue"], empty);
+  assert.equal(forced.status, 0, forced.stderr);
+
+  const migrate = run(["migrate"], dir);
+  assert.equal(migrate.status, 1);
+  assert.match(migrate.stderr, /not implemented yet/);
+
+  assert.match(run(["--help"], dir).stdout, /add <component\.\.\.>/);
+  assert.match(run(["--version"], dir).stdout, /wrapcraft 0\.0\.0/);
+  assert.equal(run(["frobnicate"], dir).status, 1);
+});

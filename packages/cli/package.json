@@ -1,7 +1,7 @@
 {
   "name": "@wrapcraft/cli",
   "version": "0.0.0",
-  "description": "Wrapcraft CLI",
+  "description": "Wrapcraft CLI: init/add/list for agent-ready UI components",
   "license": "MIT",
   "type": "module",
   "main": "./dist/index.js",
@@ -10,18 +10,22 @@
     ".": {
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js"
+    },
+    "./lib": {
+      "types": "./dist/lib.d.ts",
+      "import": "./dist/lib.js"
     }
-  },
-  "scripts": {
-    "build": "tsc -p tsconfig.json",
-    "typecheck": "tsc -p tsconfig.json --noEmit",
-    "lint": "echo ok",
-    "test": "node --test"
-  },
-  "devDependencies": {
-    "@types/node": "^22.0.0"
   },
   "bin": {
     "wrapcraft": "./dist/index.js"
+  },
+  "scripts": {
+    "build": "node scripts/sync-registry.mjs && tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "lint": "echo ok",
+    "test": "node --test \"test/*.test.mjs\""
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0"
   }
 }

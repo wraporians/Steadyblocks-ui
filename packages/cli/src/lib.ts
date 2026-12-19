@@ -1,0 +1,492 @@
+/**
+ * Pure Wrapcraft CLI logic: framework detection, registry lookups, install
+ * plans and config handling. No filesystem or process access here — the bin
+ * entry (index.ts) does the I/O, and @wrapcraft/mcp wraps these same
+ * functions as MCP tools, so CLI and MCP can never disagree.
+ *
+ * Registry data is embedded from registry/registry.json (single source of
+ * truth) via scripts/sync-registry.mjs at build time.
+ */
+import { registry } from "./registry.generated.js";
+
+export { registry };
+
+export type Framework =
+  | "react"
+  | "vue"
+  | "react-native"
+  | "svelte"
+  | "angular"
+  | "solid"
+  | "unknown";
+
+/** Frameworks with a shipped adapter package today. */
+export const adapterFrameworks = ["react", "vue", "react-native"] as const;
+export type AdapterFramework = (typeof adapterFrameworks)[number];
+
+/** Detected frameworks whose adapter is planned but not implemented yet. */
+export const plannedFrameworks = ["svelte", "angular", "solid"] as const;
+
+export const adapterPackages: Record<AdapterFramework, string> = {
+  react: "@wrapcraft/react",
+  vue: "@wrapcraft/vue",
+  "react-native": "@wrapcraft/react-native",
+};
+
+export type PackageManager = "pnpm" | "npm" | "yarn" | "bun";
+
+export interface RegistryComponent {
+  name: string;
+  spec: string;
+  implementations: Partial<Record<AdapterFramework, string>>;
+  styles: string[];
+  variants?: string[];
+  sizes?: string[];
+  states?: string[];
+  status: string;
+}
+
+export interface RegistryData {
+  name: string;
+  version: string;
+  components: RegistryComponent[];
+  themes: {
+    palettes: string[];
+    modes: string[];
+    default: string;
+    attributes: string[];
+    native: string;
+  };
+  tooling: {
+    cli: { package: string; bin: string; commands: string[] };
+    mcp: { package: string; bin: string; transport: string; tools: string[] };
+    configFile: string;
+    note: string;
+  };
+}
+
+export const registryData = registry as unknown as RegistryData;
+export const version = registryData.version;
+export const configFileName = registryData.tooling.configFile;
+export const palettes: string[] = registryData.themes.palettes;
+export const defaultPalette = registryData.themes.default.split("/")[0] ?? "comfort-sage";
+
+export class WrapcraftError extends Error {
+  readonly code: string;
+  constructor(code: string, message: string) {
+    super(message);
+    this.name = "WrapcraftError";
+    this.code = code;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Framework detection                                                 */
+/* ------------------------------------------------------------------ */
+
+export interface PackageJsonLike {
+  dependencies?: Record<string, string>;
+  devDependencies?: Record<string, string>;
+  peerDependencies?: Record<string, string>;
+  [key: string]: unknown;
+}
+
+export interface FrameworkDetection {
+  framework: Framework;
+  /** Dependency names that decided the result, most specific first. */
+  evidence: string[];
+  /** True when a Wrapcraft adapter exists for the detected framework. */
+  adapterAvailable: boolean;
+  adapterPackage?: string;
+  note?: string;
+}
+
+// Order matters: react-native/expo must win over react (every RN app also
+// depends on react), and meta-frameworks map to their base framework.
+const detectionRules: Array<{ framework: Framework; deps: string[]; note?: string }> = [
+  {
+    framework: "react-native",
+    deps: ["react-native", "expo", "@expo/cli", "react-native-web"],
+    note: "react-native/expo present, so this is treated as React Native, not web React.",
+  },
+  { framework: "angular", deps: ["@angular/core"] },
+  { framework: "svelte", deps: ["svelte", "@sveltejs/kit"], note: "@sveltejs/kit is SvelteKit (Svelte)." },
+  { framework: "solid", deps: ["solid-js", "solid-start"] },
+  { framework: "vue", deps: ["vue", "nuxt", "@nuxt/kit"], note: "nuxt is Vue-based." },
+  { framework: "react", deps: ["react", "next", "react-dom"], note: "next is React-based." },
+];
+
+export function detectFramework(pkg: PackageJsonLike | null | undefined): FrameworkDetection {
+  const deps = new Set<string>([
+    ...Object.keys(pkg?.dependencies ?? {}),
+    ...Object.keys(pkg?.devDependencies ?? {}),
+    ...Object.keys(pkg?.peerDependencies ?? {}),
+  ]);
+  for (const rule of detectionRules) {
+    const evidence = rule.deps.filter((d) => deps.has(d));
+    if (evidence.length) {
+      const available = (adapterFrameworks as readonly string[]).includes(rule.framework);
+      return {
+        framework: rule.framework,
+        evidence,
+        adapterAvailable: available,
+        adapterPackage: available ? adapterPackages[rule.framework as AdapterFramework] : undefined,
+        note: available
+          ? rule.note
+          : `Detected ${rule.framework}, but @wrapcraft/${rule.framework} is not implemented yet. ` +
+            `Adapters available today: ${adapterFrameworks.join(", ")}.`,
+      };
+    }
+  }
+  return {
+    framework: "unknown",
+    evidence: [],
+    adapterAvailable: false,
+    note:
+      "No known framework dependency found in package.json. " +
+      `Wrapcraft adapters available today: ${adapterFrameworks.join(", ")} ` +
+      `(planned: ${plannedFrameworks.join(", ")}). Pass --framework to override.`,
+  };
+}
+
+export function detectPackageManager(fileNames: string[]): PackageManager {
+  if (fileNames.includes("pnpm-lock.yaml")) return "pnpm";
+  if (fileNames.includes("yarn.lock")) return "yarn";
+  if (fileNames.includes("bun.lockb") || fileNames.includes("bun.lock")) return "bun";
+  return "npm"; // package-lock.json or no lockfile
+}
+
+export function installCommand(pm: PackageManager, packages: string[]): string {
+  const verb = pm === "npm" ? "install" : "add";
+  return `${pm} ${verb} ${packages.join(" ")}`;
+}
+
+/* ------------------------------------------------------------------ */
+/* Registry lookups                                                    */
+/* ------------------------------------------------------------------ */
+
+export function componentNames(): string[] {
+  return registryData.components.map((c) => c.name);
+}
+
+/** Accepts "button", "Button" or "BUTTON"; returns the registry entry. */
+export function getComponent(name: string): RegistryComponent {
+  const normalized = name.trim().toLowerCase();
+  const found = registryData.components.find((c) => c.name === normalized);
+  if (!found) {
+    throw new WrapcraftError(
+      "unknown_component",
+      `Unknown component "${name}". Available components: ${componentNames().join(", ")}.`,
+    );
+  }
+  return found;
+}
+
+export function exportName(componentName: string): string {
+  return componentName.charAt(0).toUpperCase() + componentName.slice(1);
+}
+
+export interface ComponentAvailability {
+  name: string;
+  exportName: string;
+  status: string;
+  variants?: string[];
+  sizes?: string[];
+  states?: string[];
+  implementations: Partial<Record<AdapterFramework, string>>;
+  availableIn: AdapterFramework[];
+  unavailableIn: AdapterFramework[];
+  styles: string[];
+}
+
+export function listComponents(): ComponentAvailability[] {
+  return registryData.components.map((c) => {
+    const availableIn = adapterFrameworks.filter((f) => c.implementations[f]);
+    return {
+      name: c.name,
+      exportName: exportName(c.name),
+      status: c.status,
+      variants: c.variants,
+      sizes: c.sizes,
+      states: c.states,
+      implementations: c.implementations,
+      availableIn,
+      unavailableIn: adapterFrameworks.filter((f) => !c.implementations[f]),
+      styles: c.styles,
+    };
+  });
+}
+
+export function formatList(): string {
+  const rows = listComponents().map((c) => {
+    const marks = adapterFrameworks
+      .map((f) => `${f} ${c.availableIn.includes(f) ? "yes" : "—"}`)
+      .join("  ");
+    const extras = [
+      c.variants ? `variants: ${c.variants.join("/")}` : null,
+      c.sizes ? `sizes: ${c.sizes.join("/")}` : null,
+    ]
+      .filter(Boolean)
+      .join("; ");
+    return `  ${c.name.padEnd(8)} ${marks}${extras ? `  (${extras})` : ""}`;
+  });
+  return [
+    `Wrapcraft components (registry v${version}, status: implemented unless noted):`,
+    ...rows,
+    "",
+    "Dialog is React/Vue only — the React Native adapter has Button, Input and Card so far.",
+    "Add one with: wrapcraft add <component>   (run `wrapcraft init` first in your project)",
+  ].join("\n");
+}
+
+/* ------------------------------------------------------------------ */
+/* Config (wrapcraft.json)                                             */
+/* ------------------------------------------------------------------ */
+
+export type ThemeMode = "light" | "dark" | "system";
+
+export interface WrapcraftConfig {
+  framework: AdapterFramework;
+  palette: string;
+  mode: ThemeMode;
+  components: string[];
+}
+
+export function assertAdapterFramework(framework: Framework): AdapterFramework {
+  if ((adapterFrameworks as readonly string[]).includes(framework)) {
+    return framework as AdapterFramework;
+  }
+  if (framework === "unknown") {
+    throw new WrapcraftError(
+      "framework_unknown",
+      "Could not detect a framework from package.json. " +
+        `Pass --framework <${adapterFrameworks.join("|")}> or run in a project that depends on one of them.`,
+    );
+  }
+  throw new WrapcraftError(
+    "adapter_not_implemented",
+    `Detected ${framework}, but @wrapcraft/${framework} is not implemented yet. ` +
+      `Adapters available today: ${adapterFrameworks.join(", ")}. ` +
+      `Planned: ${plannedFrameworks.join(", ")}.`,
+  );
+}
+
+export function validatePalette(palette: string): string {
+  if (!palettes.includes(palette)) {
+    throw new WrapcraftError(
+      "unknown_palette",
+      `Unknown palette "${palette}". Palettes: ${palettes.join(", ")}.`,
+    );
+  }
+  return palette;
+}
+
+export function validateMode(mode: string, framework: AdapterFramework): ThemeMode {
+  if (mode !== "light" && mode !== "dark" && mode !== "system") {
+    throw new WrapcraftError("unknown_mode", `Unknown mode "${mode}". Use light, dark or system.`);
+  }
+  if (mode === "system" && framework !== "react-native") {
+    throw new WrapcraftError(
+      "mode_not_supported",
+      `mode "system" is React Native only (WrapcraftProvider follows OS Appearance). ` +
+        `On web set data-wc-mode to "light" or "dark" (switch it from your own prefers-color-scheme listener if you want system behaviour).`,
+    );
+  }
+  return mode;
+}
+
+export function defaultConfig(
+  framework: AdapterFramework,
+  palette: string = defaultPalette,
+  mode?: ThemeMode,
+): WrapcraftConfig {
+  return {
+    framework,
+    palette: validatePalette(palette),
+    mode: validateMode(mode ?? (framework === "react-native" ? "system" : "light"), framework),
+    components: [],
+  };
+}
+
+export function parseConfig(raw: unknown): WrapcraftConfig {
+  if (!raw || typeof raw !== "object") {
+    throw new WrapcraftError("invalid_config", `${configFileName} must contain a JSON object.`);
+  }
+  const obj = raw as Record<string, unknown>;
+  const framework = assertAdapterFramework(String(obj.framework ?? "unknown") as Framework);
+  const palette = validatePalette(String(obj.palette ?? defaultPalette));
+  const mode = validateMode(String(obj.mode ?? (framework === "react-native" ? "system" : "light")), framework);
+  const components = Array.isArray(obj.components)
+    ? [...new Set(obj.components.map((c) => getComponent(String(c)).name))].sort()
+    : [];
+  return { framework, palette, mode, components };
+}
+
+/** Returns a new config with the component recorded (sorted, de-duplicated). */
+export function addToConfig(
+  config: WrapcraftConfig,
+  componentName: string,
+): { config: WrapcraftConfig; alreadyRecorded: boolean } {
+  const name = getComponent(componentName).name;
+  const alreadyRecorded = config.components.includes(name);
+  return {
+    config: { ...config, components: [...new Set([...config.components, name])].sort() },
+    alreadyRecorded,
+  };
+}
+
+/* ------------------------------------------------------------------ */
+/* Install plans (shared by CLI `init`/`add` and MCP install_component) */
+/* ------------------------------------------------------------------ */
+
+export interface InstallPlan {
+  component: string;
+  exportName: string;
+  framework: AdapterFramework;
+  adapterPackage: string;
+  /** Packages the consumer installs directly. */
+  packages: string[];
+  installCommand: string;
+  importLine: string;
+  /** CSS imports to add once (web only; empty for React Native). */
+  cssImports: string[];
+  /** Theme/provider setup snippet for the framework. */
+  setupSnippet: string;
+  notes: string[];
+  executes: false;
+}
+
+export function themeSnippet(framework: AdapterFramework, palette: string, mode: ThemeMode): string {
+  if (framework === "react-native") {
+    return [
+      `import { WrapcraftProvider } from "@wrapcraft/react-native";`,
+      ``,
+      `// Wrap your app root once. mode="system" follows OS Appearance.`,
+      `<WrapcraftProvider palette="${palette}" mode="${mode}">`,
+      `  {/* your app */}`,
+      `</WrapcraftProvider>`,
+    ].join("\n");
+  }
+  return [
+    `<!-- Set palette/mode on <html> (or any subtree root): -->`,
+    `<html data-wc-palette="${palette}" data-wc-mode="${mode}">`,
+  ].join("\n");
+}
+
+function assertComponentAvailable(component: RegistryComponent, framework: AdapterFramework): string {
+  const pkg = component.implementations[framework];
+  if (pkg) return pkg;
+  const available = adapterFrameworks.filter((f) => component.implementations[f]);
+  const hint =
+    component.name === "dialog" && framework === "react-native"
+      ? " The React Native Dialog (native Modal) is planned but not in the adapter yet."
+      : "";
+  throw new WrapcraftError(
+    "component_unavailable",
+    `${exportName(component.name)} is not available in ${adapterPackages[framework]} yet.${hint} ` +
+      `Available in: ${available.join(", ") || "none"}. ` +
+      `Components in ${framework}: ${listComponents()
+        .filter((c) => c.availableIn.includes(framework))
+        .map((c) => c.name)
+        .join(", ")}.`,
+  );
+}
+
+export function planInstall(input: {
+  component: string;
+  framework: Framework;
+  packageManager?: PackageManager;
+  palette?: string;
+  mode?: ThemeMode;
+}): InstallPlan {
+  const framework = assertAdapterFramework(input.framework);
+  const component = getComponent(input.component);
+  const adapterPackage = assertComponentAvailable(component, framework);
+  const pm = input.packageManager ?? "npm";
+  const palette = validatePalette(input.palette ?? defaultPalette);
+  const mode = validateMode(input.mode ?? (framework === "react-native" ? "system" : "light"), framework);
+  const isNative = framework === "react-native";
+  // Web consumers import token/component CSS directly, so @wrapcraft/tokens is
+  // a direct dependency. RN consumers get tokens through the adapter/provider.
+  const packages = isNative ? [adapterPackage] : [adapterPackage, "@wrapcraft/tokens"];
+  const notes: string[] = [
+    "Import from the package root; never copy component source into components/ui/.",
+    "Style only through semantic tokens (--wc-surface, --wc-text, --wc-accent, --wc-focus); never hard-code colours.",
+  ];
+  if (component.name === "card") {
+    notes.push(
+      `Card parts import from the same root: import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from "${adapterPackage}";`,
+      "Card is never a click target; whole-card navigation is one real link (wc-card__link).",
+    );
+  }
+  if (isNative) {
+    notes.push(
+      "No CSS imports on React Native — tokens are JS values via WrapcraftProvider / getNativeTokens.",
+      "Accessibility uses RN props (accessibilityRole/Label/State), not ARIA attributes.",
+    );
+  }
+  return {
+    component: component.name,
+    exportName: exportName(component.name),
+    framework,
+    adapterPackage,
+    packages,
+    installCommand: installCommand(pm, packages),
+    importLine: `import { ${exportName(component.name)} } from "${adapterPackage}";`,
+    cssImports: isNative ? [] : component.styles.map((s) => `import "${s}";`),
+    setupSnippet: themeSnippet(framework, palette, mode),
+    notes,
+    executes: false,
+  };
+}
+
+export interface InitPlan {
+  framework: AdapterFramework;
+  adapterPackage: string;
+  config: WrapcraftConfig;
+  packages: string[];
+  installCommand: string;
+  cssImports: string[];
+  setupSnippet: string;
+  steps: string[];
+  executes: false;
+}
+
+export function planInit(input: {
+  framework: Framework;
+  packageManager?: PackageManager;
+  palette?: string;
+  mode?: ThemeMode;
+}): InitPlan {
+  const framework = assertAdapterFramework(input.framework);
+  const config = defaultConfig(framework, input.palette, input.mode);
+  const adapterPackage = adapterPackages[framework];
+  const isNative = framework === "react-native";
+  const packages = isNative ? [adapterPackage] : [adapterPackage, "@wrapcraft/tokens"];
+  const cssImports = isNative ? [] : [`import "@wrapcraft/tokens/tokens.css";`];
+  const steps = [
+    `Install: ${installCommand(input.packageManager ?? "npm", packages)}`,
+    ...(isNative
+      ? ["Wrap your app root in WrapcraftProvider (snippet below). No CSS imports on React Native."]
+      : [
+          "Import the token CSS once in your app entry: import \"@wrapcraft/tokens/tokens.css\"; (each component adds its own CSS via `wrapcraft add`).",
+          `Set data-wc-palette="${config.palette}" and data-wc-mode="${config.mode}" on <html>.`,
+        ]),
+    `Add components: wrapcraft add button   (available: ${listComponents()
+      .filter((c) => c.availableIn.includes(framework))
+      .map((c) => c.name)
+      .join(", ")})`,
+    `Config written to ${configFileName} (framework, palette, mode, components).`,
+  ];
+  return {
+    framework,
+    adapterPackage,
+    config,
+    packages,
+    installCommand: installCommand(input.packageManager ?? "npm", packages),
+    cssImports,
+    setupSnippet: themeSnippet(framework, config.palette, config.mode),
+    steps,
+    executes: false,
+  };
+}

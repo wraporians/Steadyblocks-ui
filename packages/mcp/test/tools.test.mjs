@@ -1,0 +1,232 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { spawnSync } from "node:child_process";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+import { callTool, toolDefinitions, tools } from "../dist/tools.js";
+import { handleJsonRpc, handleLine } from "../dist/index.js";
+
+const here = dirname(fileURLToPath(import.meta.url));
+const bin = join(here, "..", "dist", "index.js");
+
+test("tool list matches the registry contract", () => {
+  assert.deepEqual([...tools], [
+    "detect_framework",
+    "list_components",
+    "get_component",
+    "get_tokens",
+    "install_component",
+    "check_accessibility",
+    "migration_plan",
+    "upgrade_diff",
+  ]);
+  assert.deepEqual(toolDefinitions.map((t) => t.name), [...tools]);
+  for (const def of toolDefinitions) {
+    assert.equal(def.inputSchema.type, "object", def.name);
+    assert.ok(def.description.length > 20, def.name);
+  }
+});
+
+test("detect_framework: RN vs React disambiguation, package manager", () => {
+  const rn = callTool("detect_framework", {
+    packageJson: { dependencies: { react: "^19", "react-native": "0.81" } },
+    files: ["package.json", "pnpm-lock.yaml"],
+  });
+  assert.equal(rn.framework, "react-native");
+  assert.equal(rn.adapterAvailable, true);
+  assert.equal(rn.packageManager, "pnpm");
+
+  const web = callTool("detect_framework", { dependencies: ["react", "next"] });
+  assert.equal(web.framework, "react");
+
+  const svelte = callTool("detect_framework", { dependencies: { svelte: "^5" } });
+  assert.equal(svelte.framework, "svelte");
+  assert.equal(svelte.adapterAvailable, false);
+  assert.match(svelte.nextStep, /do not invent imports/);
+
+  assert.throws(() => callTool("detect_framework", {}), /requires "packageJson"/);
+});
+
+test("list_components + get_component with spec and framework lines", () => {
+  const list = callTool("list_components", { framework: "react-native" });
+  const dialog = list.components.find((c) => c.name === "dialog");
+  assert.equal(dialog.available, false);
+  assert.equal(list.components.find((c) => c.name === "button").available, true);
+
+  const button = callTool("get_component", { name: "button", framework: "vue" });
+  assert.equal(button.importLine, 'import { Button } from "@wrapcraft/vue";');
+  assert.ok(button.spec.agentRules.some((r) => r.includes("aria-label")));
+  assert.ok(button.spec.states.includes("loading"));
+  assert.deepEqual(button.cssImports, [
+    'import "@wrapcraft/tokens/tokens.css";',
+    'import "@wrapcraft/tokens/button.css";',
+  ]);
+
+  assert.throws(
+    () => callTool("get_component", { name: "dialog", framework: "react-native" }),
+    /Dialog is not available in @wrapcraft\/react-native/,
+  );
+  assert.throws(() => callTool("get_component", { name: "tooltip" }), /Unknown component/);
+});
+
+test("get_tokens returns real values, css vars, system pair", () => {
+  const t = callTool("get_tokens", { palette: "ocean-depth", mode: "dark" });
+  assert.match(t.tokens.surface, /^#[0-9a-f]{6}$/i);
+  assert.equal(t.cssVariables["--wc-surface"], t.tokens.surface);
+  assert.equal(t.selector, '[data-wc-palette="ocean-depth"][data-wc-mode="dark"]');
+  assert.equal(t.palettes.length, 12);
+  assert.match(t.nativeTokens.danger, /^#/);
+
+  const system = callTool("get_tokens", { mode: "system" });
+  assert.ok(system.light.surface && system.dark.surface);
+  assert.notEqual(system.light.surface, system.dark.surface);
+
+  assert.throws(() => callTool("get_tokens", { palette: "nope" }), /Unknown palette/);
+});
+
+test("install_component returns a plan, executes nothing", () => {
+  const plan = callTool("install_component", {
+    component: "card",
+    packageJson: { dependencies: { react: "^19", expo: "~54" } },
+    files: ["yarn.lock"],
+  });
+  assert.equal(plan.framework, "react-native");
+  assert.equal(plan.installCommand, "yarn add @wrapcraft/react-native");
+  assert.equal(plan.importLine, 'import { Card } from "@wrapcraft/react-native";');
+  assert.deepEqual(plan.cssImports, []);
+  assert.equal(plan.executes, false);
+  assert.ok(plan.steps.some((s) => s.includes("wrapcraft add card")));
+
+  assert.throws(
+    () => callTool("install_component", { component: "dialog", framework: "react-native" }),
+    /not available in @wrapcraft\/react-native/,
+  );
+  assert.throws(
+    () => callTool("install_component", { component: "button" }),
+    /needs either "framework" or "packageJson"/,
+  );
+});
+
+test("check_accessibility catches spec violations, passes good usage", () => {
+  const iconOnly = callTool("check_accessibility", {
+    component: "button",
+    snippet: '<Button variant="ghost">×</Button>',
+  });
+  assert.equal(iconOnly.ok, false);
+  assert.ok(iconOnly.findings.some((f) => f.rule === "button-accessible-name" && f.severity === "error"));
+
+  const goodButton = callTool("check_accessibility", {
+    component: "button",
+    snippet: '<Button aria-label="Close">×</Button>',
+  });
+  assert.equal(goodButton.ok, true);
+
+  const divButton = callTool("check_accessibility", {
+    component: "button",
+    snippet: '<div onClick={save} style={{ color: "#ff0000", outline: "none" }}>Save</div>',
+  });
+  assert.ok(divButton.findings.some((f) => f.rule === "button-native-element"));
+  assert.ok(divButton.findings.some((f) => f.rule === "focus-ring-preserved"));
+  assert.ok(divButton.findings.some((f) => f.rule === "semantic-tokens" && f.severity === "warning"));
+
+  const placeholderOnly = callTool("check_accessibility", {
+    component: "input",
+    snippet: '<Input placeholder="Email" />',
+  });
+  assert.equal(placeholderOnly.ok, false);
+  assert.ok(placeholderOnly.findings.some((f) => f.rule === "input-visible-label"));
+  assert.ok(placeholderOnly.findings.some((f) => f.rule === "input-placeholder-not-label"));
+
+  const goodInput = callTool("check_accessibility", {
+    component: "input",
+    config: { props: { label: "Email", error: "Enter a valid email." } },
+  });
+  assert.equal(goodInput.ok, true);
+  assert.deepEqual(goodInput.findings, []);
+
+  const dialog = callTool("check_accessibility", {
+    component: "dialog",
+    snippet: "<Dialog open={open} onClose={close}>…</Dialog>",
+  });
+  assert.ok(dialog.findings.some((f) => f.rule === "dialog-title" && f.severity === "error"));
+
+  const card = callTool("check_accessibility", {
+    component: "card",
+    snippet: "<Card onClick={go}><CardTitle>Hi</CardTitle></Card>",
+  });
+  assert.ok(card.findings.some((f) => f.rule === "card-not-click-target"));
+
+  assert.throws(() => callTool("check_accessibility", { component: "button" }), /requires "snippet"/);
+});
+
+test("migration_plan and upgrade_diff are honest not-yet results", () => {
+  const migration = callTool("migration_plan", { from: "shadcn" });
+  assert.equal(migration.status, "not_yet_implemented");
+  assert.match(migration.message, /no migration engine yet/);
+  assert.deepEqual(migration.existsToday.components, ["button", "input", "dialog", "card"]);
+  assert.ok(migration.plannedPhases.length >= 3);
+
+  const upgrade = callTool("upgrade_diff", { fromVersion: "0.0.0", toVersion: "0.1.0" });
+  assert.equal(upgrade.status, "not_yet_implemented");
+  assert.equal(upgrade.currentVersion, "0.0.0");
+  assert.match(upgrade.message, /nothing published/);
+});
+
+test("JSON-RPC: initialize, tools/list, tools/call, errors, notifications", () => {
+  const init = handleJsonRpc({
+    jsonrpc: "2.0",
+    id: 1,
+    method: "initialize",
+    params: { protocolVersion: "2025-06-18", capabilities: {}, clientInfo: { name: "test", version: "0" } },
+  });
+  assert.equal(init.result.protocolVersion, "2025-06-18");
+  assert.equal(init.result.serverInfo.name, "wrapcraft");
+  assert.deepEqual(init.result.capabilities, { tools: {} });
+
+  assert.equal(handleJsonRpc({ jsonrpc: "2.0", method: "notifications/initialized" }), null);
+  assert.deepEqual(handleJsonRpc({ jsonrpc: "2.0", id: 2, method: "ping" }).result, {});
+
+  const list = handleJsonRpc({ jsonrpc: "2.0", id: 3, method: "tools/list" });
+  assert.equal(list.result.tools.length, 8);
+
+  const call = handleJsonRpc({
+    jsonrpc: "2.0",
+    id: 4,
+    method: "tools/call",
+    params: { name: "list_components", arguments: {} },
+  });
+  assert.equal(call.result.isError, false);
+  assert.equal(call.result.structuredContent.components.length, 4);
+  assert.equal(JSON.parse(call.result.content[0].text).components.length, 4);
+
+  const badCall = handleJsonRpc({
+    jsonrpc: "2.0",
+    id: 5,
+    method: "tools/call",
+    params: { name: "install_component", arguments: { component: "dialog", framework: "react-native" } },
+  });
+  assert.equal(badCall.result.isError, true);
+  assert.equal(badCall.result.structuredContent.error, "component_unavailable");
+
+  assert.equal(handleJsonRpc({ jsonrpc: "2.0", id: 6, method: "nope" }).error.code, -32601);
+  assert.equal(JSON.parse(handleLine("not json")).error.code, -32700);
+  assert.equal(handleLine("   "), null);
+});
+
+test("stdio server end-to-end over a pipe", () => {
+  const input = [
+    JSON.stringify({ jsonrpc: "2.0", id: 1, method: "initialize", params: { protocolVersion: "2025-03-26" } }),
+    JSON.stringify({ jsonrpc: "2.0", method: "notifications/initialized" }),
+    JSON.stringify({
+      jsonrpc: "2.0",
+      id: 2,
+      method: "tools/call",
+      params: { name: "detect_framework", arguments: { dependencies: ["react", "expo"] } },
+    }),
+  ].join("\n");
+  const proc = spawnSync(process.execPath, [bin], { input, encoding: "utf8", timeout: 10000 });
+  assert.equal(proc.status, 0, proc.stderr);
+  const lines = proc.stdout.trim().split("\n").map((l) => JSON.parse(l));
+  assert.equal(lines.length, 2); // notification gets no response
+  assert.equal(lines[1].result.structuredContent.framework, "react-native");
+});

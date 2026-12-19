@@ -1,0 +1,81 @@
+# MCP server — `@wrapcraft/mcp`
+
+A Model Context Protocol server over stdio (newline-delimited JSON-RPC 2.0)
+so AI coding agents install Wrapcraft correctly: detect the framework first,
+then get exact import/CSS/install lines from the same registry the CLI uses.
+Implemented with the Node standard library only — no MCP SDK dependency.
+Tool logic is pure exported functions in `packages/mcp/src/tools.ts`
+(`@wrapcraft/mcp/tools`); `src/index.ts` is the thin protocol shell
+(`initialize`, `ping`, `tools/list`, `tools/call`).
+
+> Pre-release: nothing is published to npm yet. Inside this repo, point your
+> MCP client at the built server: `node packages/mcp/dist/index.js` after
+> `pnpm build`. After the first publish the config below works as-is.
+
+## Client config
+
+```json
+{
+  "mcpServers": {
+    "wrapcraft": {
+      "command": "npx",
+      "args": ["-y", "@wrapcraft/mcp"]
+    }
+  }
+}
+```
+
+(Locally, before publish: `"command": "node", "args": ["/path/to/wrapcraft/packages/mcp/dist/index.js"]`.)
+
+## Tools
+
+| Tool | What it does |
+| --- | --- |
+| `detect_framework` | Detect framework from `packageJson` (or `dependencies` map/list) + optional root `files` for package-manager detection. `react-native`/`expo` wins over `react`; svelte/angular/solid are detected with `adapterAvailable: false`. Call this before suggesting any import. |
+| `list_components` | Components with variants/sizes/states and per-framework availability; pass `framework` to get an `available` flag per component. |
+| `get_component` | Core spec (states, ARIA, keyboard, agent rules) from `@wrapcraft/core`; with `framework`, also the exact import line, CSS imports, install command and setup snippet. Errors clearly for unavailable combos (dialog + react-native). |
+| `get_tokens` | Real token values from `@wrapcraft/tokens` for a palette/mode: semantic tokens, native tokens (incl. danger), CSS variables, theme selector, spacing/radius/fontSize scales, all 12 palette names. `mode: "system"` returns both resolved sets. |
+| `install_component` | Install **plan** for a component: exact install command for the detected/given package manager, import line, CSS or provider setup, ordered steps, `executes: false`. It never runs installs or edits files. Accepts `framework`, or `packageJson`/`dependencies` to detect from. |
+| `check_accessibility` | Static check of a usage `snippet` or prop `config` against the core spec rules: accessible name/label, placeholder-as-label, dialog title + controlled state, card click target, focus-outline removal, hard-coded colours. Returns findings with severity, rule, message and fix. |
+| `migration_plan` | **Not implemented yet** — structured `not_yet_implemented` result: what exists today, planned phases (tokens → primitives → blocks), and the manual adoption path. |
+| `upgrade_diff` | **Not implemented yet** — pre-release (v0.0.0, nothing published), so there are no released versions to diff. Returns a structured `not_yet_implemented` result. |
+
+Tool errors are returned in-band (`isError: true` with
+`{ error: <code>, message }`), per MCP convention — e.g.
+`install_component { component: "dialog", framework: "react-native" }`
+returns `error: "component_unavailable"` explaining Dialog is React/Vue only
+so far.
+
+## Example session
+
+```jsonc
+// → tools/call detect_framework
+{ "packageJson": { "dependencies": { "react": "^19", "expo": "~54" } },
+  "files": ["package.json", "pnpm-lock.yaml"] }
+// ← { "framework": "react-native", "evidence": ["expo"], "adapterAvailable": true,
+//     "adapterPackage": "@wrapcraft/react-native", "packageManager": "pnpm", … }
+
+// → tools/call install_component
+{ "component": "button", "framework": "react-native", "packageManager": "pnpm" }
+// ← { "installCommand": "pnpm add @wrapcraft/react-native",
+//     "importLine": "import { Button } from \"@wrapcraft/react-native\";",
+//     "cssImports": [], "setupSnippet": "<WrapcraftProvider …>", "executes": false, … }
+
+// → tools/call check_accessibility
+{ "component": "input", "snippet": "<Input placeholder=\"Email\" />" }
+// ← { "ok": false, "findings": [
+//       { "severity": "error", "rule": "input-visible-label", … },
+//       { "severity": "error", "rule": "input-placeholder-not-label", … } ], … }
+```
+
+## Honest limits
+
+- `check_accessibility` is a textual snippet/config check against the core
+  spec rules — not a DOM audit. It does not replace keyboard testing, axe,
+  or VoiceOver/TalkBack on device.
+- `migration_plan` / `upgrade_diff` describe intent, not capability. Do not
+  present them to users as automated migration or version diffing.
+- The server is read-only: no tool writes files, installs packages, or
+  reaches the network. Registry data comes from `registry/registry.json`
+  (embedded via `@wrapcraft/cli`), specs from `@wrapcraft/core`, token values
+  from `@wrapcraft/tokens` — one source each, shared with the CLI.
