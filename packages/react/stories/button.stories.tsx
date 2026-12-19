@@ -1,0 +1,10 @@
+import { Button } from "../src/index.js";
+export default { title: "Components/Button", component: Button };
+export const Primary = () => <Button>Save changes</Button>;
+export const Secondary = () => <Button variant="secondary">Cancel</Button>;
+export const Ghost = () => <Button variant="ghost">Learn more</Button>;
+export const Danger = () => <Button variant="danger">Delete</Button>;
+export const Sizes = () => (<div style={{ display: "flex", gap: 12, alignItems: "center" }}><Button size="sm">Small</Button><Button>Medium</Button><Button size="lg">Large</Button></div>);
+export const Loading = () => <Button loading>Saving</Button>;
+export const Disabled = () => <Button disabled>Unavailable</Button>;
+export const IconOnly = () => <Button aria-label="Close">×</Button>;

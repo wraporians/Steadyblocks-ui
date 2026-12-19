@@ -18,3 +18,15 @@ import { Button } from "@wrapcraft/react";
 | `@wrapcraft/mcp` | MCP server for AI coding agents |
 
 Status: pre-release scaffold. Nothing is published to npm yet.
+
+## Button + themes (implemented)
+
+`Button` ships in React and Vue from the package root, driven by 12 comfort palettes × light/dark semantic tokens:
+
+```tsx
+import { Button } from "@wrapcraft/react";
+import "@wrapcraft/tokens/tokens.css";
+import "@wrapcraft/tokens/button.css";
+```
+
+Set `data-wc-palette` / `data-wc-mode` on `<html>` to theme. See `docs/components/button.md`.

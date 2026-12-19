@@ -8,3 +8,4 @@ Rules for AI coding agents working in this repo and in consumer projects:
 - Preserve ARIA roles, labels, keyboard behaviour and focus ring from the core spec. Do not remove outlines.
 - Every interactive element needs loading, disabled, error and empty states where applicable.
 - Detect the consumer framework first (MCP `detect_framework`) before suggesting imports.
+- Button: variants primary/secondary/ghost/danger, sizes sm/md/lg; loading keeps label + aria-busy; themes via data-wc-palette/data-wc-mode (12 palettes, light/dark). See docs/components/button.md.

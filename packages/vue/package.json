@@ -10,18 +10,26 @@
     ".": {
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js"
+    },
+    "./button": {
+      "types": "./dist/button.d.ts",
+      "import": "./dist/button.js"
     }
   },
   "scripts": {
-    "build": "tsc -p tsconfig.json",
+    "build": "tsc -p tsconfig.build.json",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "lint": "echo ok",
-    "test": "node --test"
+    "test": "node --test \"test/*.test.mjs\""
   },
   "peerDependencies": {
     "vue": "^3.5.0"
   },
   "devDependencies": {
     "vue": "^3.5.0"
+  },
+  "dependencies": {
+    "@wrapcraft/core": "workspace:*",
+    "@wrapcraft/tokens": "workspace:*"
   }
 }
