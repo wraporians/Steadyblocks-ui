@@ -1,0 +1,43 @@
+# Card
+
+Container with header/title/description/content/footer parts, styled only by semantic tokens. Variants: `elevated` (default), `outlined`, `flat`. `as` selects `div` (default), `article` or `section`.
+
+## React
+
+```tsx
+import { Button, Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from "@wrapcraft/react";
+import "@wrapcraft/tokens/tokens.css";
+import "@wrapcraft/tokens/card.css";
+import "@wrapcraft/tokens/button.css";
+
+<Card as="article">
+  <CardHeader>
+    <CardTitle as="h2">Comfort Sage</CardTitle>
+    <CardDescription>Softened dark theme.</CardDescription>
+  </CardHeader>
+  <CardContent>12 palettes × light/dark.</CardContent>
+  <CardFooter><Button>Use theme</Button></CardFooter>
+</Card>
+```
+
+## Vue
+
+```vue
+<script setup>
+import { Card, CardHeader, CardTitle, CardContent } from "@wrapcraft/vue";
+import "@wrapcraft/tokens/tokens.css";
+import "@wrapcraft/tokens/card.css";
+</script>
+<template>
+  <Card as="article">
+    <CardHeader><CardTitle as="h2">Comfort Sage</CardTitle></CardHeader>
+    <CardContent>12 palettes × light/dark.</CardContent>
+  </Card>
+</template>
+```
+
+## Accessibility contract
+
+- The card itself is not focusable and never a click target. Whole-card navigation uses one real link with class `wc-card__link` (stretched-link pattern); the focus ring wraps the card.
+- `CardTitle` renders a heading — pick the level (`as="h2"`…`h6`) that fits the page outline.
+- Do not nest interactive elements inside a stretched link; other controls stay above it.

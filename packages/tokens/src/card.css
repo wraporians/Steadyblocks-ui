@@ -1,0 +1,16 @@
+/* Wrapcraft Card styles — driven only by semantic tokens. */
+.wc-card{position:relative;border-radius:1rem;background:var(--wc-surface-raised);color:var(--wc-text);border:1px solid var(--wc-border)}
+.wc-card--elevated{box-shadow:0 8px 28px rgb(0 0 0 / .10)}
+.wc-card--outlined{box-shadow:none}
+.wc-card--flat{background:var(--wc-surface);border-color:transparent;box-shadow:none}
+.wc-card__header{display:flex;flex-direction:column;gap:.375rem;padding:1.25rem 1.25rem 0}
+.wc-card__title{margin:0;font-size:1.125rem;line-height:1.35}
+.wc-card__description{margin:0;color:var(--wc-muted)}
+.wc-card__content{padding:1rem 1.25rem}
+.wc-card__footer{display:flex;flex-wrap:wrap;align-items:center;gap:.75rem;padding:0 1.25rem 1.25rem}
+/* Stretched-link pattern: one real link covers the card; other controls stay above it. */
+.wc-card__link::after{content:"";position:absolute;inset:0;border-radius:inherit}
+.wc-card__link:focus-visible{outline:none}
+.wc-card__link:focus-visible::after{outline:2px solid var(--wc-focus);outline-offset:2px}
+.wc-card :is(button,input,select,textarea){position:relative;z-index:1}
+@media (forced-colors:active){.wc-card{border-color:ButtonText}.wc-card__link:focus-visible::after{outline-color:Highlight}}

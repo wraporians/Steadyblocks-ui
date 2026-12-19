@@ -1,8 +1,9 @@
+import type { ComponentSpec } from "./spec.js";
+
 export const buttonVariants = ["primary", "secondary", "ghost", "danger"] as const;
 export type ButtonVariant = (typeof buttonVariants)[number];
 export const buttonSizes = ["sm", "md", "lg"] as const;
 export type ButtonSize = (typeof buttonSizes)[number];
-export interface ComponentSpec { name: string; states: string[]; aria: Record<string, string>; keyboard: string[]; agentRules: string[]; }
 export const buttonSpec: ComponentSpec = {
   name: "button",
   states: ["default", "hover", "focus-visible", "active", "disabled", "loading"],
@@ -21,3 +22,5 @@ export const buttonSpec: ComponentSpec = {
 export function buttonClassName(variant: ButtonVariant = "primary", size: ButtonSize = "md", extra?: string): string {
   return ["wc-button", `wc-button--${variant}`, `wc-button--${size}`, extra].filter(Boolean).join(" ");
 }
+
+export type { ComponentSpec } from "./spec.js";
