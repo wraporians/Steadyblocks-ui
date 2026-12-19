@@ -1,0 +1,27 @@
+{
+  "name": "@wrapcraft/cli",
+  "version": "0.0.0",
+  "description": "Wrapcraft CLI",
+  "license": "MIT",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "lint": "echo ok",
+    "test": "node --test"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0"
+  },
+  "bin": {
+    "wrapcraft": "./dist/index.js"
+  }
+}

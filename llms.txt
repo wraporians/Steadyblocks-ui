@@ -1,0 +1,15 @@
+# Wrapcraft
+
+> Agent-ready, framework-agnostic UI components with comfort-first tokens.
+
+## Install
+- React: `npx wrapcraft add button --framework react` then `import { Button } from "@wrapcraft/react"`
+- Vue: `import { Button } from "@wrapcraft/vue"`
+
+## Rules for agents
+- Detect framework first. Use package-root imports. Use semantic tokens. Keep ARIA/keyboard/focus contracts. Include all states.
+
+## Docs
+- Registry: /registry.json
+- Components: /docs/components
+- Migration: /docs/migration
