@@ -33,6 +33,78 @@
         "loading"
       ],
       "status": "implemented"
+    },
+    {
+      "name": "input",
+      "spec": "@wrapcraft/core/input",
+      "implementations": {
+        "react": "@wrapcraft/react",
+        "vue": "@wrapcraft/vue"
+      },
+      "styles": [
+        "@wrapcraft/tokens/tokens.css",
+        "@wrapcraft/tokens/input.css"
+      ],
+      "status": "implemented",
+      "sizes": [
+        "sm",
+        "md",
+        "lg"
+      ],
+      "states": [
+        "default",
+        "hover",
+        "focus-visible",
+        "disabled",
+        "readonly",
+        "invalid",
+        "required"
+      ]
+    },
+    {
+      "name": "dialog",
+      "spec": "@wrapcraft/core/dialog",
+      "implementations": {
+        "react": "@wrapcraft/react",
+        "vue": "@wrapcraft/vue"
+      },
+      "styles": [
+        "@wrapcraft/tokens/tokens.css",
+        "@wrapcraft/tokens/dialog.css"
+      ],
+      "status": "implemented",
+      "sizes": [
+        "sm",
+        "md",
+        "lg"
+      ],
+      "states": [
+        "closed",
+        "open",
+        "closing"
+      ]
+    },
+    {
+      "name": "card",
+      "spec": "@wrapcraft/core/card",
+      "implementations": {
+        "react": "@wrapcraft/react",
+        "vue": "@wrapcraft/vue"
+      },
+      "styles": [
+        "@wrapcraft/tokens/tokens.css",
+        "@wrapcraft/tokens/card.css"
+      ],
+      "status": "implemented",
+      "variants": [
+        "elevated",
+        "outlined",
+        "flat"
+      ],
+      "states": [
+        "default",
+        "hover"
+      ]
     }
   ],
   "themes": {

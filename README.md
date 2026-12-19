@@ -19,14 +19,19 @@ import { Button } from "@wrapcraft/react";
 
 Status: pre-release scaffold. Nothing is published to npm yet.
 
-## Button + themes (implemented)
+## Components (implemented): Button, Input, Dialog, Card
 
-`Button` ships in React and Vue from the package root, driven by 12 comfort palettes × light/dark semantic tokens:
+`Button`, `Input`, `Dialog` and `Card` ship in React and Vue from the package root, driven by 12 comfort palettes × light/dark semantic tokens:
 
 ```tsx
-import { Button } from "@wrapcraft/react";
+import { Button, Input, Dialog, Card } from "@wrapcraft/react";
 import "@wrapcraft/tokens/tokens.css";
 import "@wrapcraft/tokens/button.css";
+import "@wrapcraft/tokens/input.css";
+import "@wrapcraft/tokens/dialog.css";
+import "@wrapcraft/tokens/card.css";
 ```
 
-Set `data-wc-palette` / `data-wc-mode` on `<html>` to theme. See `docs/components/button.md`.
+Set `data-wc-palette` / `data-wc-mode` on `<html>` to theme. See `docs/components/` (button, input, dialog, card).
+
+Storybook: `pnpm storybook:react` (6006) / `pnpm storybook:vue` (6007); `pnpm build-storybook` builds both static sites.
