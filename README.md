@@ -15,10 +15,25 @@ import { Button } from "@wrapcraft/react";
 | `@wrapcraft/react` | React adapter |
 | `@wrapcraft/vue` | Vue 3 adapter |
 | `@wrapcraft/react-native` | React Native adapter (Pressable/TextInput/View, Appearance themes) |
-| `@wrapcraft/cli` | `npx wrapcraft add/init/migrate` |
-| `@wrapcraft/mcp` | MCP server for AI coding agents |
+| `@wrapcraft/cli` | `wrapcraft init/add/list` — framework detection, `wrapcraft.json`, exact install/import steps |
+| `@wrapcraft/mcp` | MCP server (stdio) for AI coding agents: detect/list/get/install-plan/a11y-check tools |
 
-Status: pre-release scaffold. Nothing is published to npm yet.
+Status: pre-release. Nothing is published to npm yet, so `npx wrapcraft` does not resolve until the first publish; in-repo, use the built bins (`node packages/cli/dist/index.js`, `node packages/mcp/dist/index.js`).
+
+## CLI + MCP
+
+```console
+$ wrapcraft init --palette ocean-depth --mode dark   # detects framework, writes wrapcraft.json
+$ wrapcraft add button                               # prints install/import/CSS steps, records the component
+$ wrapcraft list                                     # components × framework availability
+```
+
+The CLI prints steps instead of running installs or editing source; the MCP
+server returns the same plans to coding agents (`detect_framework`,
+`list_components`, `get_component`, `get_tokens`, `install_component`,
+`check_accessibility`). `migration_plan` / `upgrade_diff` (and
+`wrapcraft migrate`) are not implemented yet and say so. See `docs/cli.md`
+and `docs/mcp.md`.
 
 ## Components (implemented): Button, Input, Dialog, Card (React Native: Button, Input, Card)
 

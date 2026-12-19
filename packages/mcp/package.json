@@ -1,7 +1,7 @@
 {
   "name": "@wrapcraft/mcp",
   "version": "0.0.0",
-  "description": "Wrapcraft MCP server",
+  "description": "Wrapcraft MCP server (stdio, JSON-RPC) for AI coding agents",
   "license": "MIT",
   "type": "module",
   "main": "./dist/index.js",
@@ -10,12 +10,27 @@
     ".": {
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js"
+    },
+    "./tools": {
+      "types": "./dist/tools.d.ts",
+      "import": "./dist/tools.js"
     }
+  },
+  "bin": {
+    "wrapcraft-mcp": "./dist/index.js"
   },
   "scripts": {
     "build": "tsc -p tsconfig.json",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "lint": "echo ok",
-    "test": "node --test"
+    "test": "node --test \"test/*.test.mjs\""
+  },
+  "dependencies": {
+    "@wrapcraft/cli": "workspace:*",
+    "@wrapcraft/core": "workspace:*",
+    "@wrapcraft/tokens": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0"
   }
 }

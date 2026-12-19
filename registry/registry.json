@@ -135,5 +135,33 @@
       "data-wc-mode"
     ],
     "native": "getNativeTokens(palette, mode) JS values via @wrapcraft/tokens; WrapcraftProvider mode=system follows Appearance"
+  },
+  "tooling": {
+    "cli": {
+      "package": "@wrapcraft/cli",
+      "bin": "wrapcraft",
+      "commands": [
+        "init",
+        "add",
+        "list"
+      ]
+    },
+    "mcp": {
+      "package": "@wrapcraft/mcp",
+      "bin": "wrapcraft-mcp",
+      "transport": "stdio (JSON-RPC)",
+      "tools": [
+        "detect_framework",
+        "list_components",
+        "get_component",
+        "get_tokens",
+        "install_component",
+        "check_accessibility",
+        "migration_plan",
+        "upgrade_diff"
+      ]
+    },
+    "configFile": "wrapcraft.json",
+    "note": "migration_plan and upgrade_diff return structured not-yet results; no migration/upgrade engine yet."
   }
 }

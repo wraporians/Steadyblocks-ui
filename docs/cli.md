@@ -1,0 +1,145 @@
+# CLI — `@wrapcraft/cli`
+
+`wrapcraft` detects your framework, records your theme choices in
+`wrapcraft.json`, and prints the exact install/import/setup steps for each
+component. It never installs packages or edits your source for you — you (or
+your coding agent) run the printed commands. That is deliberate: the same
+plan logic powers the MCP `install_component` tool, so humans and agents get
+identical instructions.
+
+> Pre-release: nothing is published to npm yet, so `npx wrapcraft …` will not
+> resolve until the first publish. Inside this repo, run the built bin:
+> `node packages/cli/dist/index.js <command>` after `pnpm build`.
+
+## Commands
+
+### `wrapcraft init [--palette <name>] [--mode <light|dark|system>] [--framework <react|vue|react-native>] [--force]`
+
+Reads `package.json` in the current directory (or `--cwd <dir>`) and detects
+the framework from dependencies. Detection order matters: `react-native` /
+`expo` wins over `react` (every RN app also depends on React); `next` maps to
+React, `nuxt` to Vue, `@sveltejs/kit` to Svelte. Svelte, Angular and Solid
+are detected but their adapters are not implemented yet — init fails with a
+clear message instead of inventing imports. The package manager is detected
+from the lockfile (`pnpm-lock.yaml`, `yarn.lock`, `bun.lockb`,
+`package-lock.json`, default npm).
+
+Writes `wrapcraft.json` and prints setup steps. Refuses to overwrite an
+existing config unless `--force` is passed (recorded components are kept).
+
+```console
+$ wrapcraft init --palette ocean-depth --mode dark
+Wrapcraft init — framework: react (detected from react, next)
+Note: next is React-based.
+Wrote wrapcraft.json: {"framework":"react","palette":"ocean-depth","mode":"dark","components":[]}
+
+Next steps:
+  1. Install: pnpm add @wrapcraft/react @wrapcraft/tokens
+  2. Import the token CSS once in your app entry: import "@wrapcraft/tokens/tokens.css"; (each component adds its own CSS via `wrapcraft add`).
+  3. Set data-wc-palette="ocean-depth" and data-wc-mode="dark" on <html>.
+  4. Add components: wrapcraft add button   (available: button, input, dialog, card)
+  5. Config written to wrapcraft.json (framework, palette, mode, components).
+
+<!-- Set palette/mode on <html> (or any subtree root): -->
+<html data-wc-palette="ocean-depth" data-wc-mode="dark">
+```
+
+Defaults: palette `comfort-sage`; mode `light` on web, `system` on React
+Native (follows OS Appearance via `WrapcraftProvider`). `mode: "system"` on
+web is rejected — set `data-wc-mode` from your own `prefers-color-scheme`
+listener instead. All 12 palettes are listed in `registry/registry.json`
+under `themes.palettes`.
+
+For React Native, init prints the provider snippet instead of CSS/HTML
+steps, and the install is just the adapter (`@wrapcraft/react-native` brings
+tokens through the provider):
+
+```tsx
+import { WrapcraftProvider } from "@wrapcraft/react-native";
+
+// Wrap your app root once. mode="system" follows OS Appearance.
+<WrapcraftProvider palette="comfort-sage" mode="system">
+  {/* your app */}
+</WrapcraftProvider>
+```
+
+### `wrapcraft add <component...>`
+
+Validates each component against the registry and the project's framework
+(from `wrapcraft.json`, or detected from `package.json` if there is no config
+yet — one is then created with defaults). Prints the exact install command,
+package-root import line, and required CSS imports (web) or provider setup
+(React Native), then records the components in `wrapcraft.json`. All names
+are validated before anything is written, so a typo in a multi-add records
+nothing. Adding an already-recorded component is a no-op that still prints
+the import lines.
+
+```console
+$ wrapcraft add button
+Button (react)
+  Install:  pnpm add @wrapcraft/react @wrapcraft/tokens
+  Import:   import { Button } from "@wrapcraft/react";
+  CSS:      import "@wrapcraft/tokens/tokens.css";
+  CSS:      import "@wrapcraft/tokens/button.css";
+  Note:     Import from the package root; never copy component source into components/ui/.
+  Note:     Style only through semantic tokens (--wc-surface, --wc-text, --wc-accent, --wc-focus); never hard-code colours.
+
+Recorded in wrapcraft.json: button
+```
+
+Unavailable combinations fail clearly and write nothing — for example
+`wrapcraft add dialog` in a React Native project:
+
+```console
+$ wrapcraft add dialog
+wrapcraft: error: Dialog is not available in @wrapcraft/react-native yet. The React Native Dialog (native Modal) is planned but not in the adapter yet. Available in: react, vue. Components in react-native: button, input, card.
+```
+
+(exit code 1; all user errors go to stderr prefixed `wrapcraft: error:`)
+
+### `wrapcraft list [--json]`
+
+```console
+$ wrapcraft list
+Wrapcraft components (registry v0.0.0, status: implemented unless noted):
+  button   react yes  vue yes  react-native yes  (variants: primary/secondary/ghost/danger; sizes: sm/md/lg)
+  input    react yes  vue yes  react-native yes  (sizes: sm/md/lg)
+  dialog   react yes  vue yes  react-native —  (sizes: sm/md/lg)
+  card     react yes  vue yes  react-native yes  (variants: elevated/outlined/flat)
+```
+
+`--json` prints the same data machine-readably (for agents/scripts).
+
+### `wrapcraft migrate`
+
+Not implemented. There is no migration engine in this release; the command
+exits 1 and points at the MCP `migration_plan` tool, which returns what
+exists today and the planned phases. See docs/mcp.md.
+
+## `wrapcraft.json`
+
+```json
+{
+  "framework": "react",
+  "palette": "ocean-depth",
+  "mode": "dark",
+  "components": ["button"]
+}
+```
+
+`framework` is one of `react` / `vue` / `react-native`; `palette` is one of
+the 12 registry palettes; `mode` is `light` / `dark` (`system` React Native
+only); `components` is the sorted list recorded by `add`.
+
+## Implementation notes
+
+- Zero runtime dependencies (Node stdlib only). Pure logic lives in
+  `packages/cli/src/lib.ts` (exported as `@wrapcraft/cli/lib`) and is shared
+  with `@wrapcraft/mcp`; `src/index.ts` is the thin bin shell.
+- Registry data is embedded from `registry/registry.json` — the single
+  source of truth — by `scripts/sync-registry.mjs` at build time into
+  `src/registry.generated.ts` (committed so typecheck works pre-build; a
+  test asserts the two stay identical). Edit `registry/registry.json`, never
+  the generated file.
+- The `WRAPCRAFT_REGISTRY` remote-registry override in `.env.example` is not
+  implemented; the CLI always uses the embedded registry.
