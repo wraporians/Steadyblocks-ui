@@ -419,6 +419,16 @@ export function planInstall(input: {
       "Card is never a click target; whole-card navigation is one real link (wc-card__link).",
     );
   }
+
+  const displayNotes: Record<string, string> = {
+    badge: "Badge is plain text, never clickable; status meaning must be in the text, not colour alone.",
+    avatar: "Always pass name: image alt, initials fallback and accessible label come from it.",
+    separator: "Decorative by default (hidden from assistive tech); decorative={false} for a semantic divider.",
+    skeleton: "Skeletons are aria-hidden; announce loading on the region (aria-busy + status text).",
+    spinner: 'Spinner is role="status"; label the actual task, e.g. label="Saving".',
+    progress: 'Progress requires label="…" naming what is progressing; omit value for indeterminate.',
+  };
+  if (displayNotes[component.name]) notes.push(displayNotes[component.name]);
   if (isNative) {
     notes.push(
       "No CSS imports on React Native — tokens are JS values via WrapcraftProvider / getNativeTokens.",

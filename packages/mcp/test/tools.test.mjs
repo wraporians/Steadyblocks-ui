@@ -163,7 +163,7 @@ test("migration_plan and upgrade_diff are honest not-yet results", () => {
   const migration = callTool("migration_plan", { from: "shadcn" });
   assert.equal(migration.status, "not_yet_implemented");
   assert.match(migration.message, /no migration engine yet/);
-  assert.deepEqual(migration.existsToday.components, ["button", "input", "dialog", "card"]);
+  assert.deepEqual(migration.existsToday.components, ["button", "input", "dialog", "card", "badge", "avatar", "separator", "skeleton", "spinner", "progress"]);
   assert.ok(migration.plannedPhases.length >= 3);
 
   const upgrade = callTool("upgrade_diff", { fromVersion: "0.0.0", toVersion: "0.1.0" });
@@ -196,8 +196,8 @@ test("JSON-RPC: initialize, tools/list, tools/call, errors, notifications", () =
     params: { name: "list_components", arguments: {} },
   });
   assert.equal(call.result.isError, false);
-  assert.equal(call.result.structuredContent.components.length, 4);
-  assert.equal(JSON.parse(call.result.content[0].text).components.length, 4);
+  assert.equal(call.result.structuredContent.components.length, 10);
+  assert.equal(JSON.parse(call.result.content[0].text).components.length, 10);
 
   const badCall = handleJsonRpc({
     jsonrpc: "2.0",
@@ -229,4 +229,26 @@ test("stdio server end-to-end over a pipe", () => {
   const lines = proc.stdout.trim().split("\n").map((l) => JSON.parse(l));
   assert.equal(lines.length, 2); // notification gets no response
   assert.equal(lines[1].result.structuredContent.framework, "react-native");
+});
+
+test("display primitives: get_component spec and accessibility checks", () => {
+  const progress = callTool("get_component", { name: "progress", framework: "react-native" });
+  assert.equal(progress.spec.name, "progress");
+  assert.ok(progress.spec.agentRules.some((r) => r.includes("@wrapcraft/react")));
+  const unlabelled = callTool("check_accessibility", {
+    component: "progress",
+    snippet: "<Progress value={40} />",
+  });
+  assert.equal(unlabelled.ok, false);
+  assert.ok(unlabelled.findings.some((f) => f.rule === "progress-label"));
+  const labelled = callTool("check_accessibility", {
+    component: "progress",
+    snippet: '<Progress label="Upload progress" value={40} />',
+  });
+  assert.equal(labelled.ok, true);
+  const clickableBadge = callTool("check_accessibility", {
+    component: "badge",
+    snippet: "<Badge onClick={go}>New</Badge>",
+  });
+  assert.ok(clickableBadge.findings.some((f) => f.rule === "badge-not-clickable"));
 });

@@ -29,7 +29,7 @@ import {
   type PackageManager,
   type ThemeMode,
 } from "@wrapcraft/cli/lib";
-import { buttonSpec, cardSpec, dialogSpec, inputSpec, type ComponentSpec } from "@wrapcraft/core";
+import { avatarSpec, badgeSpec, buttonSpec, cardSpec, dialogSpec, inputSpec, progressSpec, separatorSpec, skeletonSpec, spinnerSpec, type ComponentSpec } from "@wrapcraft/core";
 import {
   defaultPalette,
   fontSize,
@@ -60,6 +60,12 @@ const specs: Record<string, ComponentSpec> = {
   input: inputSpec,
   dialog: dialogSpec,
   card: cardSpec,
+  badge: badgeSpec,
+  avatar: avatarSpec,
+  separator: separatorSpec,
+  skeleton: skeletonSpec,
+  spinner: spinnerSpec,
+  progress: progressSpec,
 };
 
 type Args = Record<string, unknown>;
@@ -399,6 +405,31 @@ export function checkAccessibilityTool(args: Args = {}) {
         message: "No CardTitle found. Card titles render a heading that must fit the page outline.",
         fix: "Add <CardTitle> with the heading level that fits the surrounding outline.",
       });
+    }
+  }
+
+  if (component.name === "progress") {
+    checked.push("progress-label");
+    if (!anyProp("label") && !has(snippet, /aria-label|aria-labelledby|accessibilityLabel/)) {
+      findings.push({ severity: "error", rule: "progress-label",
+        message: "Progress has no accessible label.",
+        fix: 'Pass label="Upload progress" (or aria-labelledby) naming what is progressing.' });
+    }
+  }
+  if (component.name === "avatar") {
+    checked.push("avatar-name");
+    if (!anyProp("name") && !has(snippet, /\bname\s*=/)) {
+      findings.push({ severity: "warning", rule: "avatar-name",
+        message: "Avatar has no name; initials fallback and accessible label will be empty.",
+        fix: 'Pass name="Person Name" so fallback initials and the label work if the image fails.' });
+    }
+  }
+  if (component.name === "badge") {
+    checked.push("badge-not-clickable");
+    if (has(snippet, /<Badge[^>]*\bon(Click|Press)\s*=/) || prop("onClick") || prop("onPress")) {
+      findings.push({ severity: "error", rule: "badge-not-clickable",
+        message: "Badge has a click/press handler. A badge is plain text.",
+        fix: "Use Button for actions or a link for navigation; keep status meaning in the badge text." });
     }
   }
 

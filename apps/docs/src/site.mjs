@@ -1,0 +1,984 @@
+// Wrapcraft docs site generator — Node standard library only, zero dependencies.
+//
+// Single source of truth: registry/registry.json (components, availability,
+// variants/sizes/states, palettes, CLI/MCP tooling) and the real CSS in
+// packages/tokens/src/. Per-component prose (accessibility contract, agent
+// rules, examples) mirrors docs/components/*.md and packages/core specs.
+// Output: static HTML in apps/docs/dist/ that works without JavaScript;
+// site.js only enhances (palette/mode switcher, Dialog demo).
+
+import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const here = dirname(fileURLToPath(import.meta.url));
+export const docsDir = join(here, "..");
+export const repoRoot = join(docsDir, "..", "..");
+
+export function loadRegistry(root = repoRoot) {
+  return JSON.parse(readFileSync(join(root, "registry", "registry.json"), "utf8"));
+}
+
+const esc = (s) =>
+  String(s).replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;");
+const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+const titleCase = (s) => s.split("-").map(cap).join(" ");
+
+// Per-component prose. Availability/variants/sizes/states/styles come from the
+// registry; this map only carries what the registry does not: summary,
+// accessibility contract, agent rules and usage examples.
+const DETAILS = {
+  button: {
+    summary:
+      "A native <button>, styled only by semantic tokens. Enter and Space activate it, Tab order is natural, and focus is never trapped.",
+    a11y: [
+      "Native button element; never a clickable div.",
+      'type="button" by default; type="submit" only for form submission.',
+      "Icon-only buttons require an aria-label.",
+      "Loading keeps the label visible, sets aria-busy, disables activation, and hides the spinner from assistive tech.",
+      "Focus ring: 2px --wc-focus outline with 2px offset on :focus-visible; forced-colours mode uses Highlight.",
+      "Minimum target height 44px at md/lg (36px at sm for dense toolbars); reduced motion is respected.",
+    ],
+    agentRules: [
+      'Import from the package root: import { Button } from "@wrapcraft/react" (or "@wrapcraft/vue", "@wrapcraft/react-native").',
+      "Use a native button element; never a clickable div.",
+      'Default type is "button"; set type="submit" only inside a form that should submit.',
+      "Icon-only buttons must have an aria-label.",
+      "While loading, keep the label visible, set aria-busy, and disable activation.",
+      "Style only through semantic tokens; never hard-code colours or remove the focus outline.",
+    ],
+    react: `import { Button } from "@wrapcraft/react";
+import "@wrapcraft/tokens/tokens.css";
+import "@wrapcraft/tokens/button.css";
+
+<Button onClick={save}>Save changes</Button>
+<Button variant="secondary">Cancel</Button>
+<Button loading>Saving</Button>
+<Button aria-label="Close">×</Button>`,
+    vue: `<script setup>
+import { Button } from "@wrapcraft/vue";
+import "@wrapcraft/tokens/tokens.css";
+import "@wrapcraft/tokens/button.css";
+</script>
+<template><Button variant="secondary">Cancel</Button></template>`,
+    rn: `import { WrapcraftProvider, Button } from "@wrapcraft/react-native";
+
+<WrapcraftProvider palette="ocean-depth" mode="system">
+  <Button onPress={save}>Save changes</Button>
+  <Button variant="danger" loading={deleting}>Delete</Button>
+</WrapcraftProvider>`,
+    rnNote:
+      'Pressable with accessibilityRole="button"; string children become the accessibilityLabel (icon-only must pass it explicitly); loading sets accessibilityState={{ disabled: true, busy: true }} and shows an ActivityIndicator; touch target ≥44dp (sm via hitSlop).',
+  },
+  input: {
+    summary:
+      "A native <input> with a visible label, styled only by semantic tokens. Description and error text are wired for assistive tech, and invalid never relies on colour alone.",
+    a11y: [
+      "Visible <label> always, associated via htmlFor/for. Placeholder is never the label.",
+      'description and error are wired through aria-describedby; error also sets aria-invalid="true" and role="alert".',
+      "Required shows a visual * (hidden from assistive tech; the native required attribute carries the meaning).",
+      "Invalid state never relies on colour alone — error text is always shown.",
+      "Set type, autoComplete, inputMode and name for the data being collected.",
+      "Focus ring: 2px --wc-focus outline with 2px offset on :focus-visible; minimum target height 44px at md/lg.",
+    ],
+    agentRules: [
+      'Import from the package root: import { Input } from "@wrapcraft/react" (or "@wrapcraft/vue", "@wrapcraft/react-native").',
+      "Always pass a visible label; never use placeholder as the only label.",
+      "Pass description for format hints and error for validation messages; both are wired via aria-describedby.",
+      "Set type, autoComplete, inputMode and name for the data being collected.",
+      "Keep the visible focus ring; invalid state must not rely on colour alone.",
+      "Style only through semantic tokens; never hard-code colours.",
+    ],
+    react: `import { Input } from "@wrapcraft/react";
+import "@wrapcraft/tokens/tokens.css";
+import "@wrapcraft/tokens/input.css";
+
+<Input label="Email" type="email" autoComplete="email" required
+  description="Work email only." error={error} />`,
+    vue: `<script setup>
+import { ref } from "vue";
+import { Input } from "@wrapcraft/vue";
+import "@wrapcraft/tokens/tokens.css";
+import "@wrapcraft/tokens/input.css";
+const email = ref("");
+</script>
+<template>
+  <Input v-model="email" label="Email" type="email" autocomplete="email" required />
+</template>`,
+    rn: `import { Input } from "@wrapcraft/react-native";
+
+<Input label="Email" keyboardType="email-address" autoComplete="email" required
+  description="Work email only." error={error} />`,
+    rnNote:
+      "Visible label Text + TextInput; description/error feed accessibilityHint, error renders alert text and aria-invalid; disabled/readOnly map to editable={false}.",
+  },
+  dialog: {
+    summary:
+      "A modal dialog on the native <dialog> element (showModal), styled only by semantic tokens. Controlled in both web adapters: you own the open state.",
+    a11y: [
+      "title is required and becomes the accessible name via aria-labelledby; description via aria-describedby. aria-modal while open.",
+      "Focus moves into the dialog on open; Tab / Shift+Tab cycle inside (focus trap).",
+      "Escape closes; backdrop click closes; the close button is labelled (closeLabel, default “Close dialog”).",
+      "Focus returns to the element that opened the dialog on close.",
+      "Use a modal only for tasks that must interrupt. Destructive confirmations name the action (“Delete project”, not “OK”).",
+    ],
+    agentRules: [
+      'Import from the package root: import { Dialog } from "@wrapcraft/react" (or "@wrapcraft/vue").',
+      "Always pass a title; it becomes the accessible name via aria-labelledby.",
+      "Dialog is controlled: pass open and handle onClose / update:open; never render a second modal over it.",
+      "Use a modal only for tasks that must interrupt; prefer inline UI for non-blocking content.",
+      "Destructive confirmations must name the action in the confirm button.",
+      "Style only through semantic tokens; never hard-code colours.",
+    ],
+    react: `import { Button, Dialog } from "@wrapcraft/react";
+import "@wrapcraft/tokens/tokens.css";
+import "@wrapcraft/tokens/dialog.css";
+import "@wrapcraft/tokens/button.css";
+
+<Dialog open={open} onClose={() => setOpen(false)}
+  title="Delete project?" description="This cannot be undone."
+  footer={<>
+    <Button variant="secondary" onClick={() => setOpen(false)}>Cancel</Button>
+    <Button variant="danger" onClick={remove}>Delete project</Button>
+  </>}>
+  <p>Body content.</p>
+</Dialog>`,
+    vue: `<script setup>
+import { ref } from "vue";
+import { Button, Dialog } from "@wrapcraft/vue";
+import "@wrapcraft/tokens/tokens.css";
+import "@wrapcraft/tokens/dialog.css";
+import "@wrapcraft/tokens/button.css";
+const open = ref(false);
+</script>
+<template>
+  <Dialog v-model:open="open" title="Delete project?" description="This cannot be undone.">
+    <p>Body content.</p>
+    <template #footer>
+      <Button variant="danger" @click="open = false">Delete project</Button>
+    </template>
+  </Dialog>
+</template>`,
+    rn: null,
+    rnNote:
+      "Dialog is not in the React Native adapter yet. The native Modal version will follow the same core spec; until then the CLI and MCP report dialog + react-native as unavailable instead of inventing an import.",
+  },
+  card: {
+    summary:
+      "A container with header, title, description, content and footer parts, styled only by semantic tokens. The card itself is never a click target.",
+    a11y: [
+      "The card is not focusable and never a click target. Whole-card navigation uses one real link with class wc-card__link (stretched-link pattern); the focus ring wraps the card.",
+      "CardTitle renders a heading — pick the level (as=\"h2\"…\"h6\") that fits the page outline.",
+      "Do not nest interactive elements inside a stretched link; other controls stay above it.",
+    ],
+    agentRules: [
+      'Import from the package root: import { Card, CardHeader, CardTitle, CardContent } from "@wrapcraft/react" (or "@wrapcraft/vue", "@wrapcraft/react-native").',
+      "Never make the whole card a click target; put one real link or button inside.",
+      "CardTitle must use the heading level that fits the surrounding page outline.",
+      "Do not nest interactive elements inside a stretched link.",
+      "Style only through semantic tokens; never hard-code colours.",
+    ],
+    react: `import { Button, Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from "@wrapcraft/react";
+import "@wrapcraft/tokens/tokens.css";
+import "@wrapcraft/tokens/card.css";
+import "@wrapcraft/tokens/button.css";
+
+<Card as="article">
+  <CardHeader>
+    <CardTitle as="h2">Comfort Sage</CardTitle>
+    <CardDescription>Softened dark theme.</CardDescription>
+  </CardHeader>
+  <CardContent>12 palettes × light/dark.</CardContent>
+  <CardFooter><Button>Use theme</Button></CardFooter>
+</Card>`,
+    vue: `<script setup>
+import { Card, CardHeader, CardTitle, CardContent } from "@wrapcraft/vue";
+import "@wrapcraft/tokens/tokens.css";
+import "@wrapcraft/tokens/card.css";
+</script>
+<template>
+  <Card as="article">
+    <CardHeader><CardTitle as="h2">Comfort Sage</CardTitle></CardHeader>
+    <CardContent>12 palettes × light/dark.</CardContent>
+  </Card>
+</template>`,
+    rn: `import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter, Button } from "@wrapcraft/react-native";
+
+<Card>
+  <CardHeader><CardTitle>Comfort Sage</CardTitle><CardDescription>Softened dark theme.</CardDescription></CardHeader>
+  <CardContent><CardDescription>12 palettes × light/dark.</CardDescription></CardContent>
+  <CardFooter><Button>Use theme</Button></CardFooter>
+</Card>`,
+    rnNote:
+      'View/Text parts; CardTitle is accessibilityRole="header"; never a press target — put a real Button/Pressable inside.',
+  },
+  badge: {
+    summary: "Plain-text status label — never clickable, and status meaning reads in the text, never colour alone.",
+    a11y: [
+      "Not focusable, no role; it is plain text.",
+      "Status must be in the text itself (Passed/Failed), never colour alone.",
+    ],
+    agentRules: [
+      "Import from the package root: import { Badge } from \"@wrapcraft/react\" (or \"@wrapcraft/vue\", \"@wrapcraft/react-native\").",
+      "Never make a badge clickable; Button for actions, link for navigation.",
+      "Style only through semantic tokens; never hard-code colours.",
+    ],
+    react: `import { Badge } from \"@wrapcraft/react\";
+import \"@wrapcraft/tokens/tokens.css\";
+import \"@wrapcraft/tokens/display.css\";
+
+<Badge variant=\"success\">Passed</Badge>`,
+    vue: `<script setup>
+import { Badge } from \"@wrapcraft/vue\";
+import \"@wrapcraft/tokens/tokens.css\";
+import \"@wrapcraft/tokens/display.css\";
+</script>
+<template><Badge variant=\"success\">Passed</Badge></template>`,
+    rn: `import { Badge } from \"@wrapcraft/react-native\";
+
+<Badge variant=\"success\">Passed</Badge>`,
+    rnNote: "View+Text, never a press target; status colours are native status tokens.",
+  },
+  avatar: {
+    summary: "Image with initials fallback. Always pass name — it drives alt text, initials and the accessible label.",
+    a11y: [
+      "Image alt is the person's name; empty alt only when the name is adjacent text.",
+      "Fallback initials are decorative; the full name is the accessible label.",
+      "Not focusable; wrap in a real link/button to navigate.",
+    ],
+    agentRules: [
+      "Import from the package root: import { Avatar } from \"@wrapcraft/react\" (or \"@wrapcraft/vue\", \"@wrapcraft/react-native\").",
+      "Always pass name so fallback and label work when the image fails.",
+      "Style only through semantic tokens; never hard-code colours.",
+    ],
+    react: `import { Avatar } from \"@wrapcraft/react\";
+import \"@wrapcraft/tokens/tokens.css\";
+import \"@wrapcraft/tokens/display.css\";
+
+<Avatar name=\"Suraj Sanwal\" src=\"/avatar.png\" />`,
+    vue: `<script setup>
+import { Avatar } from \"@wrapcraft/vue\";
+import \"@wrapcraft/tokens/tokens.css\";
+import \"@wrapcraft/tokens/display.css\";
+</script>
+<template><Avatar name=\"Suraj Sanwal\" src=\"/avatar.png\" /></template>`,
+    rn: `import { Avatar } from \"@wrapcraft/react-native\";
+
+<Avatar name=\"Suraj Sanwal\" src=\"https://example.com/avatar.png\" />`,
+    rnNote: "Image over initials; accessibilityRole=\"image\" with the name as label.",
+  },
+  separator: {
+    summary: "Divider, horizontal or vertical. Decorative by default; semantic only when sections need dividing for screen readers.",
+    a11y: [
+      "Decorative separators are aria-hidden.",
+      "Semantic horizontal renders a native hr; vertical uses role separator with aria-orientation.",
+      "Not focusable.",
+    ],
+    agentRules: [
+      "Import from the package root: import { Separator } from \"@wrapcraft/react\" (or \"@wrapcraft/vue\", \"@wrapcraft/react-native\").",
+      "Default to decorative; vertical needs a sized parent.",
+      "Style only through semantic tokens; never hard-code colours.",
+    ],
+    react: `import { Separator } from \"@wrapcraft/react\";
+import \"@wrapcraft/tokens/tokens.css\";
+import \"@wrapcraft/tokens/display.css\";
+
+<Separator />`,
+    vue: `<script setup>
+import { Separator } from \"@wrapcraft/vue\";
+import \"@wrapcraft/tokens/tokens.css\";
+import \"@wrapcraft/tokens/display.css\";
+</script>
+<template><Separator /></template>`,
+    rn: `import { Separator } from \"@wrapcraft/react-native\";
+
+<Separator />`,
+    rnNote: "1dp View in the border token; decorative hidden from VoiceOver/TalkBack.",
+  },
+  skeleton: {
+    summary: "Decorative loading placeholder matching the shape of incoming content, pulse removed under reduced motion.",
+    a11y: [
+      "Always aria-hidden; never announced.",
+      "Announce loading once on the region with aria-busy and status text.",
+    ],
+    agentRules: [
+      "Import from the package root: import { Skeleton } from \"@wrapcraft/react\" (or \"@wrapcraft/vue\", \"@wrapcraft/react-native\").",
+      "Match the shape it replaces to avoid layout shift.",
+      "Style only through semantic tokens; never hard-code colours.",
+    ],
+    react: `import { Skeleton } from \"@wrapcraft/react\";
+import \"@wrapcraft/tokens/tokens.css\";
+import \"@wrapcraft/tokens/display.css\";
+
+<Skeleton variant=\"text\" width=\"70%\" />`,
+    vue: `<script setup>
+import { Skeleton } from \"@wrapcraft/vue\";
+import \"@wrapcraft/tokens/tokens.css\";
+import \"@wrapcraft/tokens/display.css\";
+</script>
+<template><Skeleton variant=\"text\" width=\"70%\" /></template>`,
+    rn: `import { Skeleton } from \"@wrapcraft/react-native\";
+
+<Skeleton variant=\"text\" width={180} />`,
+    rnNote: "Animated-opacity View hidden from accessibility; announce on the region.",
+  },
+  spinner: {
+    summary: "Loading indicator with a status label naming the actual task.",
+    a11y: [
+      "role status with an accessible label, default Loading.",
+      "Hide it when adjacent text already announces loading.",
+      "Not focusable.",
+    ],
+    agentRules: [
+      "Import from the package root: import { Spinner } from \"@wrapcraft/react\" (or \"@wrapcraft/vue\", \"@wrapcraft/react-native\").",
+      "Label the task: label=\"Saving\", not a generic spinner.",
+      "Style only through semantic tokens; never hard-code colours.",
+    ],
+    react: `import { Spinner } from \"@wrapcraft/react\";
+import \"@wrapcraft/tokens/tokens.css\";
+import \"@wrapcraft/tokens/display.css\";
+
+<Spinner label=\"Saving\" />`,
+    vue: `<script setup>
+import { Spinner } from \"@wrapcraft/vue\";
+import \"@wrapcraft/tokens/tokens.css\";
+import \"@wrapcraft/tokens/display.css\";
+</script>
+<template><Spinner label=\"Saving\" /></template>`,
+    rn: `import { Spinner } from \"@wrapcraft/react-native\";
+
+<Spinner label=\"Saving\" />`,
+    rnNote: "ActivityIndicator with accessibilityRole progressbar, busy state and label.",
+  },
+  progress: {
+    summary: "Determinate or indeterminate progress with a required accessible label.",
+    a11y: [
+      "role progressbar with valuemin/max and valuenow when determinate.",
+      "Indeterminate omits valuenow; never fake a percentage.",
+      "Label is required and names what is progressing.",
+    ],
+    agentRules: [
+      "Import from the package root: import { Progress } from \"@wrapcraft/react\" (or \"@wrapcraft/vue\", \"@wrapcraft/react-native\").",
+      "Always label it: label=\"Upload progress\".",
+      "Style only through semantic tokens; never hard-code colours.",
+    ],
+    react: `import { Progress } from \"@wrapcraft/react\";
+import \"@wrapcraft/tokens/tokens.css\";
+import \"@wrapcraft/tokens/display.css\";
+
+<Progress label=\"Upload progress\" value={40} />`,
+    vue: `<script setup>
+import { Progress } from \"@wrapcraft/vue\";
+import \"@wrapcraft/tokens/tokens.css\";
+import \"@wrapcraft/tokens/display.css\";
+</script>
+<template><Progress label=\"Upload progress\" :value=\"40\" /></template>`,
+    rn: `import { Progress } from \"@wrapcraft/react-native\";
+
+<Progress label=\"Upload progress\" value={40} />`,
+    rnNote: "Track/bar Views with accessibilityRole progressbar and accessibilityValue.",
+  },
+};
+
+const MCP_TOOLS = {
+  detect_framework: "Detect the framework from package.json before suggesting any import. react-native/expo wins over react; svelte/angular/solid are detected with no adapter yet.",
+  list_components: "Components with variants, sizes, states and per-framework availability.",
+  get_component: "Core spec (states, ARIA, keyboard, agent rules) plus, per framework, the exact import line, CSS imports and install command.",
+  get_tokens: "Real token values for a palette/mode: semantic tokens, native tokens, CSS variables and scales.",
+  install_component: "Install plan only — exact command, import and setup steps, executes: false. It never runs installs or edits files.",
+  check_accessibility: "Static check of a usage snippet or prop config against the core spec rules. Not a full DOM audit.",
+  migration_plan: "Not implemented yet — returns a structured not_yet_implemented result describing what exists today and the manual adoption path.",
+  upgrade_diff: "Not implemented yet — pre-release, so there are no released versions to diff. Returns a structured not_yet_implemented result.",
+};
+
+const FRAMEWORKS = [
+  ["react", "React"],
+  ["vue", "Vue"],
+  ["react-native", "React Native"],
+];
+
+const NAV = [
+  ["", "Home"],
+  ["getting-started/", "Getting started"],
+  ["theming/", "Theming"],
+  ["components/", "Components"],
+  ["react-native/", "React Native"],
+  ["accessibility/", "Accessibility"],
+  ["agents/", "Agents & MCP"],
+];
+
+const code = (text) => `<pre><code>${esc(text)}</code></pre>`;
+const list = (items) => `<ul>${items.map((i) => `<li>${esc(i)}</li>`).join("")}</ul>`;
+const pills = (items) => items.map((i) => `<span class="pill">${esc(i)}</span>`).join(" ");
+
+function availability(component) {
+  return FRAMEWORKS.map(([key, label]) => {
+    const pkg = component.implementations[key];
+    return pkg
+      ? `<span class="pill">${esc(label)}: <code>${esc(pkg)}</code></span>`
+      : `<span class="pill pill--muted">${esc(label)}: not yet</span>`;
+  }).join(" ");
+}
+
+function availabilityTable(registry, prefix) {
+  const rows = registry.components
+    .map((c) => {
+      const cells = FRAMEWORKS.map(([key]) =>
+        c.implementations[key] ? `<td>Yes — <code>${esc(c.implementations[key])}</code></td>` : "<td>Not yet</td>",
+      ).join("");
+      return `<tr><th scope="row"><a href="${prefix}components/${esc(c.name)}/">${esc(cap(c.name))}</a></th>${cells}<td>${esc(c.status)}</td></tr>`;
+    })
+    .join("");
+  return `<table><thead><tr><th scope="col">Component</th><th scope="col">React</th><th scope="col">Vue</th><th scope="col">React Native</th><th scope="col">Status</th></tr></thead><tbody>${rows}</tbody></table>`;
+}
+
+// --- Live demos: real class contract + real token/component CSS -------------
+
+function buttonDemo() {
+  return `<div class="demo"><p class="demo__label">Live demo — variants</p>
+<div class="demo__row">
+<button type="button" class="wc-button wc-button--primary wc-button--md">Save changes</button>
+<button type="button" class="wc-button wc-button--secondary wc-button--md">Cancel</button>
+<button type="button" class="wc-button wc-button--ghost wc-button--md">Skip</button>
+<button type="button" class="wc-button wc-button--danger wc-button--md">Delete project</button>
+</div>
+<p class="demo__label" style="margin-top:1.25rem">Sizes &amp; states</p>
+<div class="demo__row">
+<button type="button" class="wc-button wc-button--primary wc-button--sm">Small</button>
+<button type="button" class="wc-button wc-button--primary wc-button--md">Medium</button>
+<button type="button" class="wc-button wc-button--primary wc-button--lg">Large</button>
+<button type="button" class="wc-button wc-button--primary wc-button--md" disabled aria-busy="true"><span class="wc-button__spinner" aria-hidden="true"></span>Saving</button>
+<button type="button" class="wc-button wc-button--secondary wc-button--md" disabled>Disabled</button>
+<button type="button" class="wc-button wc-button--ghost wc-button--md" aria-label="Close">×</button>
+</div></div>`;
+}
+
+function inputDemo() {
+  return `<div class="demo"><p class="demo__label">Live demo</p>
+<div class="demo__stack">
+<div class="wc-field">
+<label class="wc-field__label" for="demo-email">Email <span class="wc-field__required" aria-hidden="true">*</span></label>
+<p class="wc-field__description" id="demo-email-description">Work email only.</p>
+<input class="wc-input wc-input--md" id="demo-email" type="email" autocomplete="email" required aria-describedby="demo-email-description">
+</div>
+<div class="wc-field">
+<label class="wc-field__label" for="demo-name">Display name</label>
+<input class="wc-input wc-input--md" id="demo-name" type="text" autocomplete="name" aria-invalid="true" aria-describedby="demo-name-error">
+<p class="wc-field__error" id="demo-name-error" role="alert">Enter a display name.</p>
+</div>
+<div class="wc-field">
+<label class="wc-field__label" for="demo-plan">Plan (read-only)</label>
+<input class="wc-input wc-input--md" id="demo-plan" type="text" value="Comfort Sage" readonly>
+</div>
+<div class="wc-field">
+<label class="wc-field__label" for="demo-coupon">Coupon (disabled)</label>
+<input class="wc-input wc-input--md" id="demo-coupon" type="text" disabled>
+</div>
+</div></div>`;
+}
+
+function dialogDemo() {
+  return `<div class="demo"><p class="demo__label">Live demo</p>
+<p>Open the real native dialog. Escape or the backdrop closes it, Tab cycles inside, and focus returns to the button.</p>
+<div class="demo__row"><button type="button" class="wc-button wc-button--danger wc-button--md" data-open-dialog="demo-dialog">Delete project…</button></div>
+<noscript><p class="notice">The dialog demo needs JavaScript to open; the markup below is exactly what the adapters render.</p></noscript>
+<dialog class="wc-dialog wc-dialog--md" id="demo-dialog" aria-modal="true" aria-labelledby="demo-dialog-title" aria-describedby="demo-dialog-description">
+<div class="wc-dialog__header"><div>
+<h2 class="wc-dialog__title" id="demo-dialog-title">Delete project?</h2>
+<p class="wc-dialog__description" id="demo-dialog-description">This cannot be undone.</p>
+</div><button type="button" class="wc-dialog__close" aria-label="Close dialog" data-close-dialog><span aria-hidden="true">×</span></button></div>
+<div class="wc-dialog__body"><p>Body content goes here.</p></div>
+<div class="wc-dialog__footer">
+<button type="button" class="wc-button wc-button--secondary wc-button--md" data-close-dialog>Cancel</button>
+<button type="button" class="wc-button wc-button--danger wc-button--md" data-close-dialog>Delete project</button>
+</div></dialog></div>`;
+}
+
+function cardDemo(prefix) {
+  const card = (variant, title, body) => `<article class="wc-card wc-card--${variant}">
+<div class="wc-card__header"><h2 class="wc-card__title">${esc(title)}</h2>
+<p class="wc-card__description">Variant: ${esc(variant)}</p></div>
+<div class="wc-card__content">${esc(body)}</div>
+<div class="wc-card__footer"><button type="button" class="wc-button wc-button--secondary wc-button--md">Use theme</button></div></article>`;
+  return `<div class="demo"><p class="demo__label">Live demo — variants</p>
+<div class="demo__grid">
+${card("elevated", "Comfort Sage", "12 palettes × light/dark, comfort-tuned.")}
+${card("outlined", "Ocean Depth", "Softened surfaces, no pure black.")}
+${card("flat", "Indigo Studio", "Semantic tokens only, never hard-coded colours.")}
+</div>
+<p class="demo__label" style="margin-top:1.25rem">Whole-card link (stretched link)</p>
+<article class="wc-card wc-card--outlined">
+<div class="wc-card__header"><h2 class="wc-card__title"><a class="wc-card__link" href="${prefix}theming/">Read the theming guide</a></h2>
+<p class="wc-card__description">One real link covers the card; the card itself is never a click target. Tab to it and the focus ring wraps the card.</p></div>
+<div class="wc-card__content">Other controls inside stay above the link.</div>
+<div class="wc-card__footer"><button type="button" class="wc-button wc-button--ghost wc-button--md">Secondary action</button></div>
+</article></div>`;
+}
+
+
+function badgeDemo() {
+  return `<div class="demo"><p class="demo__label">Live demo — variants</p>
+<div class="demo__row">
+<span class="wc-badge wc-badge--default">Default</span>
+<span class="wc-badge wc-badge--secondary">Secondary</span>
+<span class="wc-badge wc-badge--outline">Outline</span>
+<span class="wc-badge wc-badge--success">Passed</span>
+<span class="wc-badge wc-badge--warning">Pending</span>
+<span class="wc-badge wc-badge--danger">Failed</span>
+</div></div>`;
+}
+function avatarDemo() {
+  return `<div class="demo"><p class="demo__label">Live demo — initials fallback, sizes</p>
+<div class="demo__row">
+<span class="wc-avatar wc-avatar--sm" role="img" aria-label="Suraj Sanwal"><span aria-hidden="true">SS</span></span>
+<span class="wc-avatar wc-avatar--md" role="img" aria-label="Ada Lovelace"><span aria-hidden="true">AL</span></span>
+<span class="wc-avatar wc-avatar--lg" role="img" aria-label="Grace Hopper"><span aria-hidden="true">GH</span></span>
+</div></div>`;
+}
+function separatorDemo() {
+  return `<div class="demo"><p class="demo__label">Live demo</p>
+<p>Above the divider</p>
+<div class="wc-separator wc-separator--horizontal" aria-hidden="true"></div>
+<p>Below the divider</p>
+<div class="demo__row" style="height:2.5rem"><span>Left</span><div class="wc-separator wc-separator--vertical" aria-hidden="true"></div><span>Right</span></div></div>`;
+}
+function skeletonDemo() {
+  return `<div class="demo"><p class="demo__label">Live demo — aria-hidden placeholders</p>
+<div aria-busy="true" style="display:grid;gap:.625rem;max-width:20rem">
+<span class="wc-skeleton wc-skeleton--circular" aria-hidden="true" style="width:2.5rem;height:2.5rem"></span>
+<span class="wc-skeleton wc-skeleton--text" aria-hidden="true" style="width:70%"></span>
+<span class="wc-skeleton wc-skeleton--text" aria-hidden="true" style="width:45%"></span>
+<span class="wc-skeleton wc-skeleton--rectangular" aria-hidden="true" style="height:6rem"></span>
+</div></div>`;
+}
+function spinnerDemo() {
+  return `<div class="demo"><p class="demo__label">Live demo — sizes</p>
+<div class="demo__row">
+<span class="wc-spinner wc-spinner--sm" role="status" aria-label="Loading small"></span>
+<span class="wc-spinner wc-spinner--md" role="status" aria-label="Loading"></span>
+<span class="wc-spinner wc-spinner--lg" role="status" aria-label="Loading large"></span>
+</div></div>`;
+}
+function progressDemo() {
+  return `<div class="demo"><p class="demo__label">Live demo — determinate and indeterminate</p>
+<div style="display:grid;gap:1rem;max-width:22.5rem">
+<div class="wc-progress" role="progressbar" aria-label="Upload progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="40" aria-valuetext="40%"><span class="wc-progress__bar" style="width:40%"></span></div>
+<div class="wc-progress" role="progressbar" aria-label="Almost done" aria-valuemin="0" aria-valuemax="100" aria-valuenow="92" aria-valuetext="92%"><span class="wc-progress__bar" style="width:92%"></span></div>
+<div class="wc-progress wc-progress--indeterminate" role="progressbar" aria-label="Loading projects" aria-valuemin="0" aria-valuemax="100"><span class="wc-progress__bar"></span></div>
+</div></div>`;
+}
+
+const DEMOS = { button: buttonDemo, input: inputDemo, dialog: dialogDemo, card: cardDemo, badge: badgeDemo, avatar: avatarDemo, separator: separatorDemo, skeleton: skeletonDemo, spinner: spinnerDemo, progress: progressDemo };
+
+// --- Pages -------------------------------------------------------------------
+
+function homePage(registry, prefix) {
+  const palettes = registry.themes.palettes;
+  return `
+<p class="eyebrow">Wrapcraft</p>
+<h1>Agent-ready UI components you actually own</h1>
+<p class="lede">Framework-agnostic components with comfort-first tokens and accessibility built into the contract — installed correctly by you or by your AI coding agent, the same way every time.</p>
+<div class="notice"><p><strong>Pre-release.</strong> Nothing is published to npm yet, so install commands on this site describe the first release. In the repo today, run the built CLI/MCP bins directly. Button, Input, Dialog and Card are implemented for React and Vue; Button, Input and Card for React Native.</p></div>
+<div class="hero-actions">
+<a class="wc-button wc-button--primary wc-button--md" href="${prefix}getting-started/">Get started</a>
+<a class="wc-button wc-button--secondary wc-button--md" href="${prefix}components/">Browse components</a>
+</div>
+<h2>Why Wrapcraft</h2>
+<div class="demo__grid">
+<article class="wc-card wc-card--elevated"><div class="wc-card__header"><h3 class="wc-card__title">Agent-ready</h3></div>
+<div class="wc-card__content">A registry, <a href="${prefix}llms.txt">llms.txt</a>, a CLI and an MCP server all describe the same contracts, so a coding agent detects your framework first and emits the exact import, CSS and setup steps — no guessed subpaths, no copied source in <code>components/ui/</code>.</div></article>
+<article class="wc-card wc-card--elevated"><div class="wc-card__header"><h3 class="wc-card__title">Comfort tokens</h3></div>
+<div class="wc-card__content">${palettes.length} palettes × light/dark semantic tokens (<code>--wc-surface</code>, <code>--wc-text</code>, <code>--wc-accent</code>, <code>--wc-focus</code>…), comfort-tuned with softened surfaces and test-enforced WCAG AA contrast. Switch the palette at the top of this page — every demo re-themes live.</div></article>
+<article class="wc-card wc-card--elevated"><div class="wc-card__header"><h3 class="wc-card__title">Own your code</h3></div>
+<div class="wc-card__content">Components install as plain packages from the package root; tokens are plain CSS variables on web and plain JS values on React Native. The CLI prints steps and never installs packages or edits your source behind your back — your app, your choices, no lock-in.</div></article>
+</div>
+<h2>Try it</h2>
+${buttonDemo()}
+${code(`import { Button } from "@wrapcraft/react";
+import "@wrapcraft/tokens/tokens.css";
+import "@wrapcraft/tokens/button.css";
+
+<html data-wc-palette="ocean-depth" data-wc-mode="dark">`)}
+<h2>Availability</h2>
+${availabilityTable(registry, prefix)}
+<p>Dialog is React/Vue only so far — it is not in the React Native adapter yet, and the tooling says so instead of inventing an import. Svelte, Angular and Solid are detected by the CLI/MCP but have no adapter yet.</p>`;
+}
+
+function gettingStartedPage(registry, prefix) {
+  return `
+<p class="eyebrow">Getting started</p>
+<h1>Install Wrapcraft</h1>
+<p class="lede">Detect your framework, record your theme, add components. The CLI prints the exact steps; you (or your agent) run them.</p>
+<div class="notice"><p><strong>Pre-release:</strong> nothing is on npm yet, so <code>npx wrapcraft</code> does not resolve until the first publish. Inside the repo, use the built bin: <code>node packages/cli/dist/index.js</code> after <code>pnpm build</code>. The commands below are the published form.</p></div>
+<h2>1. Initialise</h2>
+${code(`$ wrapcraft init --palette ocean-depth --mode dark
+Wrapcraft init — framework: react (detected from react, next)
+Wrote wrapcraft.json: {"framework":"react","palette":"ocean-depth","mode":"dark","components":[]}`)}
+<p><code>init</code> reads your <code>package.json</code> and detects the framework (<code>react-native</code>/<code>expo</code> wins over <code>react</code>; <code>next</code> maps to React, <code>nuxt</code> to Vue), writes <code>wrapcraft.json</code>, and prints install, import and theme steps. Defaults: palette <code>comfort-sage</code>; mode <code>light</code> on web, <code>system</code> on React Native. It refuses to overwrite an existing config unless you pass <code>--force</code>.</p>
+<h2>2. Add components</h2>
+${code(`$ wrapcraft add button input
+Button (react)
+  Install:  pnpm add @wrapcraft/react @wrapcraft/tokens
+  Import:   import { Button } from "@wrapcraft/react";
+  CSS:      import "@wrapcraft/tokens/tokens.css";
+  CSS:      import "@wrapcraft/tokens/button.css";
+Recorded in wrapcraft.json: button, input`)}
+<p><code>add</code> validates every name against the registry before writing anything, prints the exact install command, package-root import and CSS imports (or the React Native provider setup), then records the components in <code>wrapcraft.json</code>. Unavailable combinations fail clearly and write nothing — for example <code>wrapcraft add dialog</code> in a React Native project, because Dialog is not in that adapter yet.</p>
+<p><strong>The CLI prints steps; it never installs packages or edits your source.</strong> That is deliberate: the same plan logic powers the MCP <code>install_component</code> tool, so humans and agents get identical instructions.</p>
+<h2>3. List what's available</h2>
+${code(`$ wrapcraft list
+Wrapcraft components (registry v${registry.version}):
+  button   react yes  vue yes  react-native yes
+  input    react yes  vue yes  react-native yes
+  dialog   react yes  vue yes  react-native —
+  card     react yes  vue yes  react-native yes
+  badge    react yes  vue yes  react-native yes
+  avatar   react yes  vue yes  react-native yes
+  separator react yes  vue yes  react-native yes
+  skeleton react yes  vue yes  react-native yes
+  spinner  react yes  vue yes  react-native yes
+  progress react yes  vue yes  react-native yes`)}
+<p><code>wrapcraft list --json</code> prints the same data machine-readably, for agents and scripts.</p>
+<h2>Or install manually</h2>
+<h3>React</h3>
+${code(`pnpm add @wrapcraft/react @wrapcraft/tokens
+
+import { Button, Input, Dialog, Card, Badge, Avatar, Separator, Skeleton, Spinner, Progress } from "@wrapcraft/react";
+import "@wrapcraft/tokens/tokens.css";
+import "@wrapcraft/tokens/button.css"; // one CSS file per component you use
+
+<html data-wc-palette="comfort-sage" data-wc-mode="light">`)}
+<h3>Vue</h3>
+${code(`pnpm add @wrapcraft/vue @wrapcraft/tokens
+
+import { Button, Input, Dialog, Card, Badge, Avatar, Separator, Skeleton, Spinner, Progress } from "@wrapcraft/vue";
+// same token + component CSS imports as React`)}
+<h3>React Native</h3>
+${code(`pnpm add @wrapcraft/react-native
+
+import { WrapcraftProvider, Button, Input, Card, Badge, Avatar, Separator, Skeleton, Spinner, Progress } from "@wrapcraft/react-native";
+
+<WrapcraftProvider palette="comfort-sage" mode="system">
+  {/* your app — no CSS imports; mode="system" follows OS Appearance */}
+</WrapcraftProvider>`)}
+<p>Always import from the package root. Per-component subpaths are optional tree-shaking only, and component source is never copied into your project.</p>
+<h2>Give your coding agent the MCP server</h2>
+${code(`{
+  "mcpServers": {
+    "wrapcraft": {
+      "command": "npx",
+      "args": ["-y", "@wrapcraft/mcp"]
+    }
+  }
+}`)}
+<p>Before the first publish, point your MCP client at the built server instead: <code>"command": "node", "args": ["/path/to/wrapcraft/packages/mcp/dist/index.js"]</code>. See <a href="${prefix}agents/">Agents &amp; MCP</a> for the tool list.</p>
+<h2>Not implemented yet</h2>
+<p><code>wrapcraft migrate</code> is <strong>not implemented</strong> — there is no migration engine in this release, and the command exits with a clear message pointing at the MCP <code>migration_plan</code> tool, which likewise returns an honest not-yet result. Adoption today is manual: tokens first, then primitives.</p>`;
+}
+
+function themingPage(registry) {
+  const tiles = registry.themes.palettes
+    .map((palette) =>
+      registry.themes.modes
+        .map(
+          (mode) => `<div class="palette-tile" data-wc-palette="${esc(palette)}" data-wc-mode="${esc(mode)}">
+<h3>${esc(titleCase(palette))} · ${esc(mode)}</h3>
+<div class="swatches" aria-hidden="true"><span class="swatch swatch--surface"></span><span class="swatch swatch--raised"></span><span class="swatch swatch--accent"></span><span class="swatch swatch--text"></span></div>
+<p>Surface, raised, accent and text tokens for <code>${esc(palette)}</code> / <code>${esc(mode)}</code>.</p>
+<button type="button" class="wc-button wc-button--primary wc-button--sm">Primary</button>
+<button type="button" class="wc-button wc-button--secondary wc-button--sm">Secondary</button>
+</div>`,
+        )
+        .join(""),
+    )
+    .join("");
+  return `
+<p class="eyebrow">Theming</p>
+<h1>${registry.themes.palettes.length} palettes × light/dark</h1>
+<p class="lede">Comfort-first semantic tokens: softened surfaces (no pure black), softened text, and WCAG AA contrast enforced by tests for every palette and mode.</p>
+<h2>Set palette and mode</h2>
+${code(`import "@wrapcraft/tokens/tokens.css";
+
+<html data-wc-palette="ocean-depth" data-wc-mode="dark">`)}
+<p>Set <code>data-wc-palette</code> and <code>data-wc-mode</code> on <code>&lt;html&gt;</code> or any subtree root — a subtree can carry its own theme, as the tiles below do. The default is <code>${esc(registry.themes.default)}</code>. Use the switcher at the top of this page to re-theme the whole site, demos included.</p>
+<h2>Semantic tokens</h2>
+<p>Style only through semantic tokens, never hard-coded colours:</p>
+<ul class="token-list">
+<li><code>--wc-surface</code> — page background</li>
+<li><code>--wc-surface-raised</code> — cards, dialogs, inputs</li>
+<li><code>--wc-text</code> — primary text</li>
+<li><code>--wc-muted</code> — secondary text</li>
+<li><code>--wc-border</code> — borders and dividers</li>
+<li><code>--wc-accent</code> — primary actions and links</li>
+<li><code>--wc-on-accent</code> — text on accent</li>
+<li><code>--wc-focus</code> — focus ring</li>
+</ul>
+<p>Every palette/mode pair passes WCAG AA (≥4.5:1) for text, muted, accent and on-accent combinations — enforced by the token package tests, not by eye. On React Native the same palettes are plain JS values via <code>getNativeTokens(palette, mode)</code>; see the <a href="../react-native/">React Native page</a>.</p>
+<h2>All palettes</h2>
+<p>${pills(registry.themes.palettes)}</p>
+<div class="palette-grid">${tiles}</div>`;
+}
+
+function componentsIndexPage(registry, prefix) {
+  const cards = registry.components
+    .map(
+      (c) => `<article class="wc-card wc-card--outlined">
+<div class="wc-card__header"><h2 class="wc-card__title"><a class="wc-card__link" href="${prefix}components/${esc(c.name)}/">${esc(cap(c.name))}</a></h2>
+<p class="wc-card__description">${esc(DETAILS[c.name].summary)}</p></div>
+<div class="wc-card__content">${availability(c)}</div></article>`,
+    )
+    .join("");
+  return `
+<p class="eyebrow">Components</p>
+<h1>Components</h1>
+<p class="lede">Ten primitives, one neutral spec each — states, ARIA, keyboard behaviour and agent rules — with thin adapters per framework.</p>
+${availabilityTable(registry, prefix)}
+<div class="demo__grid">${cards}</div>
+<p>Import every component from its framework package root (<code>@wrapcraft/react</code>, <code>@wrapcraft/vue</code>, <code>@wrapcraft/react-native</code>). Dialog is not in the React Native adapter yet.</p>`;
+}
+
+function componentPage(component, prefix) {
+  const d = DETAILS[component.name];
+  const meta = [
+    component.variants ? `<p><strong>Variants:</strong> ${pills(component.variants)}</p>` : "",
+    component.sizes ? `<p><strong>Sizes:</strong> ${pills(component.sizes)}</p>` : "",
+    `<p><strong>States:</strong> ${pills(component.states)}</p>`,
+    `<p><strong>Availability:</strong> ${availability(component)}</p>`,
+    `<p><strong>Styles:</strong> ${component.styles.map((s) => `<code>${esc(s)}</code>`).join(" ")}</p>`,
+  ].join("\n");
+  return `
+<p class="eyebrow"><a href="${prefix}components/">Components</a></p>
+<h1>${esc(cap(component.name))}</h1>
+<p class="lede">${esc(d.summary)}</p>
+${meta}
+${DEMOS[component.name](prefix)}
+<h2>React</h2>
+${code(d.react)}
+<h2>Vue</h2>
+${code(d.vue)}
+<h2>React Native</h2>
+${d.rn ? code(d.rn) : ""}
+<p>${esc(d.rnNote)}</p>
+<h2>Accessibility contract</h2>
+${list(d.a11y)}
+<h2>Rules for agents</h2>
+${list(d.agentRules)}
+<p>Detect the framework first (MCP <code>detect_framework</code> or <code>wrapcraft init</code>), import from the package root, use semantic tokens, and keep the ARIA, keyboard and focus contracts above.</p>`;
+}
+
+function reactNativePage(registry, prefix) {
+  const rn = registry.components.filter((c) => c.implementations["react-native"]);
+  const missing = registry.components.filter((c) => !c.implementations["react-native"]);
+  return `
+<p class="eyebrow">React Native</p>
+<h1>Wrapcraft on React Native</h1>
+<p class="lede">The same core specs and ${registry.themes.palettes.length} comfort palettes, mapped to native primitives. No DOM, no CSS: tokens are plain JS values and accessibility uses React Native props instead of ARIA.</p>
+${code(`import { WrapcraftProvider, Button, Input, Card, CardHeader, CardTitle, CardContent, CardFooter } from "@wrapcraft/react-native";
+
+export default function App() {
+  return (
+    <WrapcraftProvider palette="ocean-depth" mode="system">
+      <Card>
+        <CardHeader><CardTitle>Sign in</CardTitle></CardHeader>
+        <CardContent>
+          <Input label="Email" keyboardType="email-address" autoComplete="email" required
+            description="Work email only." error={error} />
+        </CardContent>
+        <CardFooter><Button loading={saving} onPress={save}>Save changes</Button></CardFooter>
+      </Card>
+    </WrapcraftProvider>
+  );
+}`)}
+<h2>Theming</h2>
+<ul>
+<li><code>WrapcraftProvider</code> takes <code>palette</code> (${registry.themes.palettes.length} palettes, default <code>comfort-sage</code>) and <code>mode</code>: <code>"system"</code> (default, follows OS Appearance), <code>"light"</code> or <code>"dark"</code>.</li>
+<li>Components also work without a provider: Comfort Sage following the OS colour scheme.</li>
+<li><code>useWrapcraftTheme()</code> returns <code>{ palette, mode, tokens }</code>. Tokens are JS values from <code>@wrapcraft/tokens</code> (<code>getNativeTokens(palette, mode)</code>, plus <code>spacing</code>, <code>radius</code>, <code>fontSize</code>) — never hard-code colours, and never import CSS.</li>
+</ul>
+<h2>Components in this adapter</h2>
+<ul>
+${rn.map((c) => `<li><a href="${prefix}components/${esc(c.name)}/">${esc(cap(c.name))}</a> — ${esc(DETAILS[c.name].rnNote)}</li>`).join("\n")}
+</ul>
+${missing.map((c) => `<div class="notice"><p><strong>${esc(cap(c.name))} is not in the React Native adapter yet.</strong> ${esc(DETAILS[c.name].rnNote)}</p></div>`).join("")}
+<h2>Accessibility on native</h2>
+<p>Button is a <code>Pressable</code> with <code>accessibilityRole="button"</code> and a ≥44dp touch target; Input pairs a visible label with <code>accessibilityHint</code> for description/error; CardTitle is <code>accessibilityRole="header"</code> and the card is never a press target. Loading and disabled states are exposed through <code>accessibilityState</code>, not just visuals.</p>`;
+}
+
+function accessibilityPage(registry, prefix) {
+  const sections = registry.components
+    .map(
+      (c) => `<h3><a href="${prefix}components/${esc(c.name)}/">${esc(cap(c.name))}</a></h3>${list(DETAILS[c.name].a11y)}`,
+    )
+    .join("\n");
+  return `
+<p class="eyebrow">Accessibility</p>
+<h1>Accessible by contract</h1>
+<p class="lede">Accessibility is part of each component's neutral spec — states, ARIA, keyboard behaviour and agent rules — so every adapter inherits the same contract, and agents are told not to break it.</p>
+<h2>Principles</h2>
+<ul>
+<li><strong>Native elements first.</strong> Button is a real <code>&lt;button&gt;</code>, Input a real <code>&lt;input&gt;</code> with a visible label, Dialog the native <code>&lt;dialog&gt;</code> with <code>showModal</code>. Keyboard behaviour comes from the platform, not from reimplementation.</li>
+<li><strong>Visible focus, always.</strong> A 2px <code>--wc-focus</code> outline with 2px offset on <code>:focus-visible</code>; forced-colours mode switches to <code>Highlight</code>. Outlines are never removed — the MCP accessibility check flags it.</li>
+<li><strong>Contrast is test-enforced.</strong> Every one of the ${registry.themes.palettes.length} palettes × light/dark passes WCAG AA (≥4.5:1) for text, muted, accent and on-accent pairs, checked in the token package tests.</li>
+<li><strong>Never colour alone.</strong> Invalid inputs show error text with <code>role="alert"</code>; loading keeps its label and sets <code>aria-busy</code>; required is a native attribute, not just an asterisk.</li>
+<li><strong>Touch targets.</strong> 44px minimum height at md/lg on web (36px at sm for dense toolbars); ≥44dp on React Native, with <code>hitSlop</code> for sm.</li>
+<li><strong>Reduced motion and forced colours</strong> are respected in the component CSS.</li>
+<li><strong>Every state exists.</strong> Interactive elements ship loading, disabled, error and empty states where applicable — agents are instructed to include them, not strip them.</li>
+</ul>
+<h2>Per-component contracts</h2>
+${sections}
+<h2>Checking your usage</h2>
+<p>The MCP <code>check_accessibility</code> tool statically checks a usage snippet or prop config against these rules — accessible name/label, placeholder-as-label, dialog title and controlled state, card click targets, focus-outline removal, hard-coded colours — and returns findings with fixes.</p>
+<div class="notice"><p>Honest limit: that check is textual, not a DOM audit. It does not replace keyboard testing, axe, or VoiceOver/TalkBack on device.</p></div>
+<p>This site follows the same rules: skip link, semantic landmarks, visible focus, labelled theme switcher, and full content without JavaScript. Try the palette switcher above, then Tab through a page.</p>`;
+}
+
+function agentsPage(registry, prefix) {
+  const tools = registry.tooling.mcp.tools
+    .map((t) => `<tr><th scope="row"><code>${esc(t)}</code></th><td>${esc(MCP_TOOLS[t] ?? "")}</td></tr>`)
+    .join("");
+  return `
+<p class="eyebrow">Agents &amp; MCP</p>
+<h1>Built for coding agents</h1>
+<p class="lede">One registry feeds the CLI, the MCP server, <a href="${prefix}llms.txt">llms.txt</a> and this site — so an agent and a human always read the same contract.</p>
+<h2>Machine-readable entry points</h2>
+<ul>
+<li><a href="${prefix}llms.txt"><code>llms.txt</code></a> — compact install, component, theme, CLI and MCP reference for LLMs.</li>
+<li><a href="${prefix}registry.json"><code>registry.json</code></a> — components, availability, variants/sizes/states, palettes and tooling, exactly as the CLI embeds it.</li>
+<li><code>wrapcraft list --json</code> — the same availability data from the CLI.</li>
+</ul>
+<h2>MCP server</h2>
+<p><code>@wrapcraft/mcp</code> speaks MCP over stdio (newline-delimited JSON-RPC), implemented with the Node standard library only. It is read-only: no tool writes files, installs packages, or reaches the network.</p>
+${code(`{
+  "mcpServers": {
+    "wrapcraft": {
+      "command": "npx",
+      "args": ["-y", "@wrapcraft/mcp"]
+    }
+  }
+}`)}
+<div class="notice"><p>Pre-release: nothing is on npm yet. Point your MCP client at the built server instead — <code>"command": "node", "args": ["/path/to/wrapcraft/packages/mcp/dist/index.js"]</code> — until the first publish.</p></div>
+<table><thead><tr><th scope="col">Tool</th><th scope="col">What it does</th></tr></thead><tbody>${tools}</tbody></table>
+<h2>Honest limits</h2>
+<ul>
+<li><code>migration_plan</code> and <code>upgrade_diff</code> are <strong>not implemented yet</strong>. They return structured <code>not_yet_implemented</code> results — never present them as working migration or version diffing. <code>wrapcraft migrate</code> says the same.</li>
+<li><code>install_component</code> returns a plan with <code>executes: false</code>. It never runs installs or edits files; the CLI prints the identical steps for humans.</li>
+<li><code>check_accessibility</code> is a static snippet/config check, not a full audit.</li>
+<li>Svelte, Angular and Solid are detected, but their adapters are not implemented — agents must not invent <code>@wrapcraft/svelte</code> (etc.) imports. Dialog + React Native is likewise reported unavailable.</li>
+</ul>
+<h2>Rules for agents</h2>
+<ul>
+<li>Detect the framework first (MCP <code>detect_framework</code> or <code>wrapcraft init</code>) before suggesting imports.</li>
+<li>Import from the framework package root; never copy component source into <code>components/ui/</code>.</li>
+<li>Use semantic tokens (<code>--wc-surface</code>, <code>--wc-text</code>, <code>--wc-accent</code>, <code>--wc-focus</code>), never hard-coded colours.</li>
+<li>Preserve ARIA roles, labels, keyboard behaviour and the focus ring from the core spec. Do not remove outlines.</li>
+<li>Include loading, disabled, error and empty states where applicable.</li>
+</ul>
+<p>Each <a href="${prefix}components/">component page</a> lists its own agent rules next to its accessibility contract.</p>`;
+}
+
+// --- Layout + build ----------------------------------------------------------
+
+function layout({ registry, title, description, path, body }) {
+  const depth = path === "" ? 0 : path.split("/").filter(Boolean).length;
+  const prefix = "../".repeat(depth);
+  const nav = NAV.map(([href, label]) => {
+    const current = href === path ? ' aria-current="page"' : "";
+    return `<li><a href="${prefix}${href || (prefix ? "" : "./")}"${current}>${esc(label)}</a></li>`;
+  }).join("");
+  const componentNav = registry.components
+    .map((c) => {
+      const href = `components/${c.name}/`;
+      const current = href === path ? ' aria-current="page"' : "";
+      return `<li><a href="${prefix}${href}"${current}>${esc(cap(c.name))}</a></li>`;
+    })
+    .join("");
+  const paletteOptions = registry.themes.palettes
+    .map((p) => `<option value="${esc(p)}">${esc(titleCase(p))}</option>`)
+    .join("");
+  return `<!doctype html>
+<html lang="en" data-wc-palette="comfort-sage" data-wc-mode="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${esc(title)} · Wrapcraft</title>
+<meta name="description" content="${esc(description)}">
+<link rel="stylesheet" href="${prefix}assets/tokens.css">
+<link rel="stylesheet" href="${prefix}assets/button.css">
+<link rel="stylesheet" href="${prefix}assets/input.css">
+<link rel="stylesheet" href="${prefix}assets/dialog.css">
+<link rel="stylesheet" href="${prefix}assets/card.css">
+<link rel="stylesheet" href="${prefix}assets/display.css">
+<link rel="stylesheet" href="${prefix}assets/site.css">
+<script>(function(){try{var p=localStorage.getItem("wc-palette"),m=localStorage.getItem("wc-mode");if(p)document.documentElement.setAttribute("data-wc-palette",p);if(m==="light"||m==="dark")document.documentElement.setAttribute("data-wc-mode",m);}catch(e){}})();</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header"><div class="site-header__inner">
+<a class="brand" href="${prefix || "./"}">Wrap<span>craft</span></a>
+<form class="theme-switcher" aria-label="Theme">
+<label>Palette <select id="wc-palette" name="palette">${paletteOptions}</select></label>
+<label>Mode <select id="wc-mode" name="mode"><option value="light">Light</option><option value="dark">Dark</option></select></label>
+</form>
+</div></header>
+<div class="layout">
+<nav class="site-nav" aria-label="Documentation">
+<ul>${nav}<li class="nav-heading" aria-hidden="true">Components</li>${componentNav}</ul>
+<noscript><p>Theme switching needs JavaScript; all content and demos work without it in Comfort Sage light.</p></noscript>
+</nav>
+<main id="main">
+${body}
+</main>
+</div>
+<footer class="site-footer"><div class="site-footer__inner">
+<p>Wrapcraft — agent-ready, framework-agnostic UI components. Pre-release: nothing on npm yet.</p>
+<p><a href="${prefix}llms.txt">llms.txt</a> · <a href="${prefix}registry.json">registry.json</a> · <a href="${prefix}agents/">Agents &amp; MCP</a></p>
+</div></footer>
+<script src="${prefix}assets/site.js" defer></script>
+</body>
+</html>
+`;
+}
+
+export function renderPages(registry = loadRegistry()) {
+  const pages = new Map();
+  const add = (path, title, description, body) =>
+    pages.set(path, layout({ registry, title, description, path, body }));
+  const prefixFor = (path) => "../".repeat(path.split("/").filter(Boolean).length);
+
+  add("", "Agent-ready UI components", "Framework-agnostic UI components with comfort tokens, accessible by contract, installed correctly by AI coding agents.", homePage(registry, ""));
+  add("getting-started/", "Getting started", "Install Wrapcraft with the CLI or manually for React, Vue and React Native, and connect the MCP server.", gettingStartedPage(registry, prefixFor("getting-started/")));
+  add("theming/", "Theming", "12 comfort palettes × light/dark semantic tokens via data-wc-palette and data-wc-mode.", themingPage(registry));
+  add("components/", "Components", "Button, Input, Dialog, Card and display primitives for React, Vue and React Native.", componentsIndexPage(registry, prefixFor("components/")));
+  for (const component of registry.components) {
+    const path = `components/${component.name}/`;
+    add(path, cap(component.name), DETAILS[component.name].summary.replace(/<[^>]+>/g, ""), componentPage(component, prefixFor(path)));
+  }
+  add("react-native/", "React Native", "WrapcraftProvider, native tokens and components on React Native. Dialog not yet in the adapter.", reactNativePage(registry, prefixFor("react-native/")));
+  add("accessibility/", "Accessibility", "Accessibility contracts for every Wrapcraft component: native elements, visible focus, WCAG AA tokens.", accessibilityPage(registry, prefixFor("accessibility/")));
+  add("agents/", "Agents & MCP", "llms.txt, registry.json and the Wrapcraft MCP server tools for AI coding agents.", agentsPage(registry, prefixFor("agents/")));
+  return pages;
+}
+
+export function buildSite({ outDir = join(docsDir, "dist"), root = repoRoot } = {}) {
+  const registry = loadRegistry(root);
+  const pages = renderPages(registry);
+  rmSync(outDir, { recursive: true, force: true });
+  mkdirSync(join(outDir, "assets"), { recursive: true });
+
+  // Real token/component CSS from packages/tokens — demos use production styles.
+  for (const name of ["tokens.css", "button.css", "input.css", "dialog.css", "card.css", "display.css"]) {
+    cpSync(join(root, "packages", "tokens", "src", name), join(outDir, "assets", name));
+  }
+  cpSync(join(here, "site.css"), join(outDir, "assets", "site.css"));
+  cpSync(join(here, "site.js"), join(outDir, "assets", "site.js"));
+  // Machine-readable entry points, copied verbatim from their single sources.
+  cpSync(join(root, "llms.txt"), join(outDir, "llms.txt"));
+  cpSync(join(root, "registry", "registry.json"), join(outDir, "registry.json"));
+
+  for (const [path, html] of pages) {
+    const file = join(outDir, path, "index.html");
+    mkdirSync(dirname(file), { recursive: true });
+    writeFileSync(file, html);
+  }
+  return { outDir, pages: [...pages.keys()] };
+}

@@ -1,0 +1,47 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { createElement as h } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+import { Badge, Avatar, Separator, Skeleton, Spinner, Progress } from "../dist/index.js";
+
+test("badge renders variant text, not interactive", () => {
+  const out = renderToStaticMarkup(h(Badge, { variant: "success" }, "Passed"));
+  assert.match(out, /class="wc-badge wc-badge--success"/);
+  assert.match(out, />Passed</);
+  assert.doesNotMatch(out, /tabindex|role=/);
+});
+
+test("avatar fallback initials with accessible name; image alt from name", () => {
+  const fallback = renderToStaticMarkup(h(Avatar, { name: "Suraj Sanwal", size: "lg" }));
+  assert.match(fallback, /wc-avatar wc-avatar--lg/);
+  assert.match(fallback, /role="img" aria-label="Suraj Sanwal"/);
+  assert.match(fallback, /aria-hidden="true">SS</);
+  const img = renderToStaticMarkup(h(Avatar, { name: "Suraj Sanwal", src: "/a.png" }));
+  assert.match(img, /<img[^>]*alt="Suraj Sanwal"/);
+});
+
+test("separator decorative hidden, semantic horizontal is hr, vertical role", () => {
+  assert.match(renderToStaticMarkup(h(Separator)), /aria-hidden="true"/);
+  assert.match(renderToStaticMarkup(h(Separator, { decorative: false })), /^<hr/);
+  const v = renderToStaticMarkup(h(Separator, { orientation: "vertical", decorative: false }));
+  assert.match(v, /role="separator" aria-orientation="vertical"/);
+});
+
+test("skeleton aria-hidden, spinner status label, decorative spinner hidden", () => {
+  assert.match(renderToStaticMarkup(h(Skeleton, { variant: "text", width: "60%" })), /aria-hidden="true" class="wc-skeleton wc-skeleton--text"/);
+  const spin = renderToStaticMarkup(h(Spinner, { label: "Saving" }));
+  assert.match(spin, /role="status" aria-label="Saving"/);
+  assert.match(spin, /wc-spinner--md/);
+  const deco = renderToStaticMarkup(h(Spinner, { "aria-hidden": true }));
+  assert.doesNotMatch(deco, /role="status"/);
+});
+
+test("progress determinate values and indeterminate omits valuenow", () => {
+  const out = renderToStaticMarkup(h(Progress, { label: "Upload progress", value: 40 }));
+  assert.match(out, /role="progressbar" aria-label="Upload progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="40" aria-valuetext="40%"/);
+  assert.match(out, /wc-progress__bar" style="width:40%"/);
+  const ind = renderToStaticMarkup(h(Progress, { label: "Loading" }));
+  assert.match(ind, /wc-progress--indeterminate/);
+  assert.doesNotMatch(ind, /aria-valuenow/);
+  assert.match(renderToStaticMarkup(h(Progress, { label: "X", value: 150 })), /aria-valuenow="100"/);
+});
