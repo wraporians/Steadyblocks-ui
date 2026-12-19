@@ -1,0 +1,21 @@
+{
+  "name": "@wrapcraft/tokens",
+  "version": "0.0.0",
+  "description": "Wrapcraft theme tokens",
+  "license": "MIT",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "lint": "echo ok",
+    "test": "node --test"
+  }
+}

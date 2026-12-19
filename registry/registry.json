@@ -1,0 +1,15 @@
+{
+  "name": "wrapcraft",
+  "version": "0.0.0",
+  "components": [
+    {
+      "name": "button",
+      "spec": "@wrapcraft/core/button",
+      "implementations": {
+        "react": "@wrapcraft/react",
+        "vue": "@wrapcraft/vue"
+      },
+      "status": "scaffold"
+    }
+  ]
+}
