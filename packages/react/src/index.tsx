@@ -8,3 +8,5 @@ export { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter }
 export type { CardProps, CardTitleProps } from "./card.js";
 export { Badge, Avatar, Separator, Skeleton, Spinner, Progress } from "./display.js";
 export type { BadgeProps, AvatarProps, SeparatorProps, SkeletonProps, SpinnerProps, ProgressProps } from "./display.js";
+export { Label, Textarea, Checkbox, Switch, RadioGroup, RadioGroupItem } from "./form.js";
+export type { LabelProps, TextareaProps, CheckboxProps, SwitchProps, RadioGroupProps, RadioGroupItemProps } from "./form.js";

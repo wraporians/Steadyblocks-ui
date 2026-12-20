@@ -16,7 +16,8 @@
     "./input.css": "./src/input.css",
     "./dialog.css": "./src/dialog.css",
     "./card.css": "./src/card.css",
-    "./display.css": "./src/display.css"
+    "./display.css": "./src/display.css",
+    "./form.css": "./src/form.css"
   },
   "scripts": {
     "build": "tsc -p tsconfig.json",

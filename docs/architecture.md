@@ -20,6 +20,10 @@ Storybook is wired per adapter because a Storybook instance has one renderer: `a
 
 Badge, Avatar, Separator, Skeleton, Spinner and Progress follow the same pattern: neutral core specs (states, ARIA/accessibility contract, agent rules, class names, plus pure helpers `avatarInitials` and `progressPercent`), shared web CSS in `@wrapcraft/tokens/display.css`, and thin React/Vue/React Native adapters. Status colours are semantic tokens (`--wc-danger/success/warning` + on-* pairs, AA-tested; native equivalents in `getNativeTokens`). Display components are never interactive: badge status reads in text, skeletons stay hidden from assistive tech, spinner/progress carry explicit labels.
 
+## Form primitives
+
+Label, Textarea, Checkbox, Switch and Radio Group follow the same pattern: neutral core specs in `@wrapcraft/core` (one file per component, `radio-group.ts` for the group + item), shared web CSS in `@wrapcraft/tokens/form.css` (field label/description/error rules mirror `input.css` so the file works standalone), and thin React/Vue/React Native adapters. Web adapters render native elements (`<label>`, `<textarea>`, `<input type="checkbox">`, checkbox with `role="switch"`, `<fieldset>`/`<legend>` + radios sharing one name) so Space toggling and arrow-key radio navigation come from the platform; indeterminate sets the DOM property plus `aria-checked="mixed"`. React Native maps Checkbox/RadioGroupItem to `Pressable` with `accessibilityRole="checkbox"`/`"radio"` and `accessibilityState`, Switch to the platform `Switch` with token colours, Textarea to multiline `TextInput`, and Label to `Text` (the control still needs `accessibilityLabel` — RN has no label element). Pure colour/metric/state logic lives in the RN adapter's `src/logic.ts` and unit-tests in plain Node; on-device VoiceOver/TalkBack checks are preview-gated. Registry names are kebab-case (`radio-group`); CLI/MCP `exportName` maps them to PascalCase (`RadioGroup`) for package-root import lines.
+
 ## CLI + MCP
 
 `@wrapcraft/cli` is the shared engine: pure logic in `src/lib.ts`

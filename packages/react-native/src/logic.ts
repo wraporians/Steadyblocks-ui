@@ -87,3 +87,45 @@ export function progressAccessibilityValue(value: number | null | undefined, max
   if (value === null || value === undefined || Number.isNaN(value)) return { min: 0, max };
   return { min: 0, max, now: Math.min(max, Math.max(0, value)) };
 }
+
+import type { CheckboxSize, SwitchSize, TextareaSize } from "@wrapcraft/core";
+
+/** Box/track colours for Checkbox, Switch and Radio from native tokens. */
+export function checkColors(checked: boolean, t: NativeTokens): { backgroundColor: string; borderColor: string; color: string } {
+  return checked
+    ? { backgroundColor: t.accent, borderColor: t.accent, color: t.onAccent }
+    : { backgroundColor: t.surfaceRaised, borderColor: t.muted, color: t.onAccent };
+}
+
+export function radioColors(checked: boolean, t: NativeTokens): { borderColor: string; dotColor: string } {
+  return { borderColor: checked ? t.accent : t.muted, dotColor: t.accent };
+}
+
+/** Native Switch colours from tokens (track false/true, thumb, iOS background). */
+export function switchColors(t: NativeTokens): { trackFalse: string; trackTrue: string; thumb: string; iosBackground: string } {
+  return { trackFalse: t.border, trackTrue: t.accent, thumb: t.surfaceRaised, iosBackground: t.border };
+}
+
+export const checkboxMetrics: Record<CheckboxSize, { box: number; fontSize: number }> = {
+  sm: { box: 18, fontSize: 12 },
+  md: { box: 22, fontSize: 14 },
+  lg: { box: 26, fontSize: 16 },
+};
+
+export const switchMetrics: Record<SwitchSize, { scale: number }> = {
+  // Native Switch has a fixed platform size; scale is the honest size knob.
+  sm: { scale: 0.85 },
+  md: { scale: 1 },
+  lg: { scale: 1.15 },
+};
+
+export const textareaMetrics: Record<TextareaSize, { paddingVertical: number; paddingHorizontal: number; fontSize: number; lineHeight: number }> = {
+  sm: { paddingVertical: 6, paddingHorizontal: 10, fontSize: 14, lineHeight: 20 },
+  md: { paddingVertical: 10, paddingHorizontal: 12, fontSize: 16, lineHeight: 22 },
+  lg: { paddingVertical: 12, paddingHorizontal: 16, fontSize: 17, lineHeight: 24 },
+};
+
+/** RN accessibilityState for Checkbox; indeterminate is "mixed", never a third value. */
+export function checkboxAccessibilityState(checked?: boolean, indeterminate?: boolean, disabled?: boolean): { checked: boolean | "mixed"; disabled: boolean } {
+  return { checked: indeterminate ? "mixed" : Boolean(checked), disabled: Boolean(disabled) };
+}

@@ -3,9 +3,9 @@
 > Agent-ready, framework-agnostic UI components with comfort-first tokens.
 
 ## Install
-- React: `import { Button, Input, Dialog, Card, Badge, Avatar, Separator, Skeleton, Spinner, Progress } from "@wrapcraft/react"` plus `import "@wrapcraft/tokens/tokens.css"` and the component CSS (`button.css`, `input.css`, `dialog.css`, `card.css`, `display.css` for badge/avatar/separator/skeleton/spinner/progress)
-- Vue: `import { Button, Input, Dialog, Card, Badge, Avatar, Separator, Skeleton, Spinner, Progress } from "@wrapcraft/vue"` plus the same CSS imports
-- React Native: `import { WrapcraftProvider, Button, Input, Card, Badge, Avatar, Separator, Skeleton, Spinner, Progress } from "@wrapcraft/react-native"` — no CSS; WrapcraftProvider palette/mode, mode="system" follows OS Appearance. Dialog not yet in RN adapter.
+- React: `import { Button, Input, Dialog, Card, Badge, Avatar, Separator, Skeleton, Spinner, Progress, Label, Textarea, Checkbox, Switch, RadioGroup, RadioGroupItem } from "@wrapcraft/react"` plus `import "@wrapcraft/tokens/tokens.css"` and the component CSS (`button.css`, `input.css`, `dialog.css`, `card.css`, `display.css` for badge/avatar/separator/skeleton/spinner/progress, `form.css` for label/textarea/checkbox/switch/radio-group)
+- Vue: `import { Button, Input, Dialog, Card, Badge, Avatar, Separator, Skeleton, Spinner, Progress, Label, Textarea, Checkbox, Switch, RadioGroup, RadioGroupItem } from "@wrapcraft/vue"` plus the same CSS imports
+- React Native: `import { WrapcraftProvider, Button, Input, Card, Badge, Avatar, Separator, Skeleton, Spinner, Progress, Label, Textarea, Checkbox, Switch, RadioGroup, RadioGroupItem } from "@wrapcraft/react-native"` — no CSS; WrapcraftProvider palette/mode, mode="system" follows OS Appearance. Dialog not yet in RN adapter.
 
 ## Button
 - Variants: primary, secondary, ghost, danger. Sizes: sm, md, lg. Props: loading, disabled, type (default "button").
@@ -31,6 +31,13 @@
 - Skeleton: text/circular/rectangular, always aria-hidden; announce loading on the region (aria-busy + status).
 - Spinner: sm/md/lg, role="status" with label naming the task; hide when adjacent text already announces loading.
 - Progress: label required; value/max determinate (clamped), omit value for indeterminate (no aria-valuenow).
+
+## Form primitives
+- Label: visible label for every control; htmlFor (React) / for (Vue) matching the control id, or wrap the control. RN Label is Text — the control still needs accessibilityLabel.
+- Textarea: sizes sm/md/lg, rows default 4. Visible label always; description/error wire aria-describedby, error sets aria-invalid + role="alert". Enter inserts a newline, never submits.
+- Checkbox: native checkbox, sizes sm/md/lg, label + optional description/error. Space toggles; indeterminate = aria-checked="mixed" for a partially-checked parent, not a third value.
+- Switch: role="switch" (native Switch on RN), sizes sm/md/lg. For settings that apply immediately — Checkbox when submitted with a form. Label the setting, never only On/Off; Space toggles, announced on/off.
+- Radio Group: RadioGroup + RadioGroupItem from the package root. Group label is the legend; value/onValueChange (React/RN) or v-model (Vue); orientation vertical/horizontal. Tab reaches the checked option, arrows move and select (native radios). 2-7 visible options; Select for longer lists.
 
 ## Themes
 - React Native: getNativeTokens(palette, mode) from @wrapcraft/tokens returns plain JS token values (incl. danger/onDanger, success/onSuccess, warning/onWarning); spacing/radius/fontSize scales exported too.

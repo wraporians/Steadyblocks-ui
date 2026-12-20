@@ -183,7 +183,8 @@ export function getComponent(name: string): RegistryComponent {
 }
 
 export function exportName(componentName: string): string {
-  return componentName.charAt(0).toUpperCase() + componentName.slice(1);
+  // Registry names are kebab-case; exports are PascalCase (radio-group -> RadioGroup).
+  return componentName.split("-").map((part) => part.charAt(0).toUpperCase() + part.slice(1)).join("");
 }
 
 export interface ComponentAvailability {
@@ -234,7 +235,7 @@ export function formatList(): string {
     `Wrapcraft components (registry v${version}, status: implemented unless noted):`,
     ...rows,
     "",
-    "Dialog is React/Vue only — the React Native adapter has Button, Input and Card so far.",
+    "Dialog is React/Vue only — every other component is in React, Vue and React Native.",
     "Add one with: wrapcraft add <component>   (run `wrapcraft init` first in your project)",
   ].join("\n");
 }
@@ -429,6 +430,14 @@ export function planInstall(input: {
     progress: 'Progress requires label="…" naming what is progressing; omit value for indeterminate.',
   };
   if (displayNotes[component.name]) notes.push(displayNotes[component.name]);
+  const formNotes: Record<string, string> = {
+    label: "Every control needs a visible label; associate with htmlFor/for (web) and accessibilityLabel (React Native).",
+    textarea: "Textarea needs a visible label; description/error wire aria-describedby, error sets aria-invalid.",
+    checkbox: "Checkbox needs a visible label; Space toggles; indeterminate is the mixed parent state, not a third value.",
+    switch: "Switch is for settings that apply immediately (Checkbox when submitted with a form); label the setting, never only On/Off.",
+    "radio-group": `RadioGroupItem imports from the same root: import { RadioGroup, RadioGroupItem } from "${adapterPackage}"; group label is the legend, arrows move and select.`,
+  };
+  if (formNotes[component.name]) notes.push(formNotes[component.name]);
   if (isNative) {
     notes.push(
       "No CSS imports on React Native — tokens are JS values via WrapcraftProvider / getNativeTokens.",
