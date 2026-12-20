@@ -378,6 +378,174 @@ import \"@wrapcraft/tokens/display.css\";
 <Progress label=\"Upload progress\" value={40} />`,
     rnNote: "Track/bar Views with accessibilityRole progressbar and accessibilityValue.",
   },
+  label: {
+    summary: "Visible label for a form control, associated by htmlFor/for or by wrapping. Placeholder is never the label.",
+    a11y: [
+      "Native label element; clicking it focuses or activates the associated control.",
+      "Required shows a visual * hidden from assistive tech; the control's native required attribute carries the meaning.",
+      "Not focusable itself; it enlarges the control's click/tap target.",
+    ],
+    agentRules: [
+      "Import from the package root: import { Label } from \"@wrapcraft/react\" (or \"@wrapcraft/vue\", \"@wrapcraft/react-native\").",
+      "Every form control needs a visible label; placeholder is never the label.",
+      "Pass htmlFor (React) / for (Vue) matching the control id, or wrap the control.",
+      "Style only through semantic tokens; never hard-code colours.",
+    ],
+    react: `import { Label, Input } from "@wrapcraft/react";
+import "@wrapcraft/tokens/tokens.css";
+import "@wrapcraft/tokens/form.css";
+import "@wrapcraft/tokens/input.css";
+
+<Label htmlFor="email" required>Email</Label>`,
+    vue: `<script setup>
+import { Label } from "@wrapcraft/vue";
+import "@wrapcraft/tokens/tokens.css";
+import "@wrapcraft/tokens/form.css";
+</script>
+<template><Label for="email" required>Email</Label></template>`,
+    rn: `import { Label } from "@wrapcraft/react-native";
+
+<Label required>Feedback</Label>`,
+    rnNote: "Text only — React Native has no label element, so the control still needs accessibilityLabel.",
+  },
+  textarea: {
+    summary: "Native multiline textarea with a visible label. Description and error are wired for assistive tech; Enter inserts a newline, never submits.",
+    a11y: [
+      "Visible label always, associated via htmlFor/for. Placeholder is never the label.",
+      "description and error wire aria-describedby; error sets aria-invalid and role alert — never colour alone.",
+      "Native editing keys preserved; focus is never trapped. Focus ring 2px --wc-focus on focus-visible.",
+    ],
+    agentRules: [
+      "Import from the package root: import { Textarea } from \"@wrapcraft/react\" (or \"@wrapcraft/vue\", \"@wrapcraft/react-native\").",
+      "Always pass a visible label; set rows for the expected answer length.",
+      "Pass description/error so aria-describedby wiring is automatic.",
+      "Style only through semantic tokens; never hard-code colours.",
+    ],
+    react: `import { Textarea } from "@wrapcraft/react";
+import "@wrapcraft/tokens/tokens.css";
+import "@wrapcraft/tokens/form.css";
+
+<Textarea label="Feedback" description="What worked, what did not?" rows={4} />`,
+    vue: `<script setup>
+import { ref } from "vue";
+import { Textarea } from "@wrapcraft/vue";
+import "@wrapcraft/tokens/tokens.css";
+import "@wrapcraft/tokens/form.css";
+const feedback = ref("");
+</script>
+<template><Textarea v-model="feedback" label="Feedback" :rows="4" /></template>`,
+    rn: `import { Textarea } from "@wrapcraft/react-native";
+
+<Textarea label="Feedback" description="What worked, what did not?" rows={4} />`,
+    rnNote: "Multiline TextInput; description/error feed accessibilityHint, error renders alert text; disabled/readOnly map to editable false.",
+  },
+  checkbox: {
+    summary: "Native checkbox with a visible label; the whole row is the target. Indeterminate is the mixed parent state, not a third value.",
+    a11y: [
+      "Space toggles (native behaviour); Enter does not. Tab order is natural.",
+      "Checked state is implicit; indeterminate sets aria-checked mixed.",
+      "description/error wire aria-describedby; error sets aria-invalid and role alert.",
+      "State reads from check mark/dash plus label, never colour alone; row target at least 44px.",
+    ],
+    agentRules: [
+      "Import from the package root: import { Checkbox } from \"@wrapcraft/react\" (or \"@wrapcraft/vue\", \"@wrapcraft/react-native\").",
+      "Always pass a visible label naming what is selected.",
+      "Use indeterminate only for a parent with some children checked.",
+      "Style only through semantic tokens; never hard-code colours or remove the focus outline.",
+    ],
+    react: `import { Checkbox } from "@wrapcraft/react";
+import "@wrapcraft/tokens/tokens.css";
+import "@wrapcraft/tokens/form.css";
+
+<Checkbox label="Email me product updates" description="One email a month." />
+<Checkbox label="Select all components" indeterminate />`,
+    vue: `<script setup>
+import { ref } from "vue";
+import { Checkbox } from "@wrapcraft/vue";
+import "@wrapcraft/tokens/tokens.css";
+import "@wrapcraft/tokens/form.css";
+const updates = ref(false);
+</script>
+<template><Checkbox v-model="updates" label="Email me product updates" /></template>`,
+    rn: `import { Checkbox } from "@wrapcraft/react-native";
+
+<Checkbox label="Email me product updates" checked={updates} onCheckedChange={setUpdates} />`,
+    rnNote: "Pressable row with accessibilityRole checkbox and accessibilityState checked true/false/mixed; at least 44dp target.",
+  },
+  switch: {
+    summary: "A setting that takes effect immediately, announced as on/off. Use Checkbox when the choice is submitted with a form.",
+    a11y: [
+      "Native checkbox with role switch on web; Space toggles, announced via aria-checked as on/off.",
+      "Label names the setting, never only On/Off.",
+      "Thumb position plus track colour show state; transition removed under reduced motion.",
+    ],
+    agentRules: [
+      "Import from the package root: import { Switch } from \"@wrapcraft/react\" (or \"@wrapcraft/vue\", \"@wrapcraft/react-native\").",
+      "Switch applies immediately; Checkbox is submitted with a form — pick accordingly.",
+      "Always pass a visible label naming the setting.",
+      "Style only through semantic tokens; never hard-code colours or remove the focus outline.",
+    ],
+    react: `import { Switch } from "@wrapcraft/react";
+import "@wrapcraft/tokens/tokens.css";
+import "@wrapcraft/tokens/form.css";
+
+<Switch label="Email notifications" description="Applies immediately." />`,
+    vue: `<script setup>
+import { ref } from "vue";
+import { Switch } from "@wrapcraft/vue";
+import "@wrapcraft/tokens/tokens.css";
+import "@wrapcraft/tokens/form.css";
+const notifications = ref(true);
+</script>
+<template><Switch v-model="notifications" label="Email notifications" /></template>`,
+    rn: `import { Switch } from "@wrapcraft/react-native";
+
+<Switch label="Email notifications" checked={on} onCheckedChange={setOn} />`,
+    rnNote: "Platform Switch with token track/thumb colours; sizes scale the native control; label text also toggles.",
+  },
+  "radio-group": {
+    summary: "Mutually exclusive options, all visible. Native fieldset/legend and radios sharing one name, so arrow keys move and select.",
+    a11y: [
+      "Group label is the legend; every option has its own visible label.",
+      "Tab reaches the checked option (or first); arrow keys move and select; Space selects. Disabled options are skipped by arrows.",
+      "Group description/error wire aria-describedby; error sets aria-invalid and role alert.",
+      "Exactly one option checked at a time; row targets at least 44px.",
+    ],
+    agentRules: [
+      "Import from the package root: import { RadioGroup, RadioGroupItem } from \"@wrapcraft/react\" (or \"@wrapcraft/vue\", \"@wrapcraft/react-native\").",
+      "Always pass a group label plus a visible label per option with a stable value.",
+      "Control with value/onValueChange (React, React Native) or v-model (Vue).",
+      "Use for 2-7 visible options; Select for longer lists. Style only through semantic tokens.",
+    ],
+    react: `import { RadioGroup, RadioGroupItem } from "@wrapcraft/react";
+import "@wrapcraft/tokens/tokens.css";
+import "@wrapcraft/tokens/form.css";
+
+<RadioGroup label="Theme" value={theme} onValueChange={setTheme} required>
+  <RadioGroupItem value="comfort-sage" label="Comfort Sage" />
+  <RadioGroupItem value="ocean-depth" label="Ocean Depth" />
+</RadioGroup>`,
+    vue: `<script setup>
+import { ref } from "vue";
+import { RadioGroup, RadioGroupItem } from "@wrapcraft/vue";
+import "@wrapcraft/tokens/tokens.css";
+import "@wrapcraft/tokens/form.css";
+const theme = ref("comfort-sage");
+</script>
+<template>
+  <RadioGroup v-model="theme" label="Theme" required>
+    <RadioGroupItem value="comfort-sage" label="Comfort Sage" />
+    <RadioGroupItem value="ocean-depth" label="Ocean Depth" />
+  </RadioGroup>
+</template>`,
+    rn: `import { RadioGroup, RadioGroupItem } from "@wrapcraft/react-native";
+
+<RadioGroup label="Theme" value={theme} onValueChange={setTheme}>
+  <RadioGroupItem value="comfort-sage" label="Comfort Sage" />
+  <RadioGroupItem value="ocean-depth" label="Ocean Depth" />
+</RadioGroup>`,
+    rnNote: "radiogroup/radio roles on Pressable rows, accessibilityState checked/selected/disabled, at least 44dp rows.",
+  },
 };
 
 const MCP_TOOLS = {
@@ -426,7 +594,7 @@ function availabilityTable(registry, prefix) {
       const cells = FRAMEWORKS.map(([key]) =>
         c.implementations[key] ? `<td>Yes — <code>${esc(c.implementations[key])}</code></td>` : "<td>Not yet</td>",
       ).join("");
-      return `<tr><th scope="row"><a href="${prefix}components/${esc(c.name)}/">${esc(cap(c.name))}</a></th>${cells}<td>${esc(c.status)}</td></tr>`;
+      return `<tr><th scope="row"><a href="${prefix}components/${esc(c.name)}/">${esc(titleCase(c.name))}</a></th>${cells}<td>${esc(c.status)}</td></tr>`;
     })
     .join("");
   return `<table><thead><tr><th scope="col">Component</th><th scope="col">React</th><th scope="col">Vue</th><th scope="col">React Native</th><th scope="col">Status</th></tr></thead><tbody>${rows}</tbody></table>`;
@@ -568,7 +736,61 @@ function progressDemo() {
 </div></div>`;
 }
 
-const DEMOS = { button: buttonDemo, input: inputDemo, dialog: dialogDemo, card: cardDemo, badge: badgeDemo, avatar: avatarDemo, separator: separatorDemo, skeleton: skeletonDemo, spinner: spinnerDemo, progress: progressDemo };
+function labelDemo() {
+  return `<div class="demo"><p class="demo__label">Live demo</p>
+<div class="demo__stack">
+<div class="wc-field">
+<label class="wc-label" for="demo-label-email">Email <span class="wc-label__required" aria-hidden="true">*</span></label>
+<input class="wc-input wc-input--md" id="demo-label-email" type="email" autocomplete="email" required>
+</div>
+<label class="wc-label" for="demo-label-coupon" data-disabled="true">Coupon (disabled)</label>
+</div></div>`;
+}
+function textareaDemo() {
+  return `<div class="demo"><p class="demo__label">Live demo</p>
+<div class="demo__stack">
+<div class="wc-field">
+<label class="wc-field__label" for="demo-feedback">Feedback <span class="wc-field__required" aria-hidden="true">*</span></label>
+<p class="wc-field__description" id="demo-feedback-description">What worked, what did not?</p>
+<textarea class="wc-textarea wc-textarea--md" id="demo-feedback" rows="4" required aria-describedby="demo-feedback-description"></textarea>
+</div>
+<div class="wc-field">
+<label class="wc-field__label" for="demo-feedback-error">Feedback (error)</label>
+<textarea class="wc-textarea wc-textarea--md" id="demo-feedback-error" rows="2" aria-invalid="true" aria-describedby="demo-feedback-error-text">Too short</textarea>
+<p class="wc-field__error" id="demo-feedback-error-text" role="alert">Tell us a little more (20+ characters).</p>
+</div>
+</div></div>`;
+}
+function checkboxDemo() {
+  return `<div class="demo"><p class="demo__label">Live demo — Space toggles</p>
+<div class="demo__stack">
+<label class="wc-check" for="demo-check-updates"><input class="wc-checkbox wc-checkbox--md" type="checkbox" id="demo-check-updates" checked aria-describedby="demo-check-updates-description"><span class="wc-check__text"><span class="wc-check__label">Email me product updates</span><span class="wc-check__description" id="demo-check-updates-description">One email a month, no spam.</span></span></label>
+<label class="wc-check" for="demo-check-remember"><input class="wc-checkbox wc-checkbox--md" type="checkbox" id="demo-check-remember"><span class="wc-check__text"><span class="wc-check__label">Remember this device</span></span></label>
+<label class="wc-check" for="demo-check-disabled" data-disabled="true"><input class="wc-checkbox wc-checkbox--md" type="checkbox" id="demo-check-disabled" disabled checked><span class="wc-check__text"><span class="wc-check__label">Disabled checked</span></span></label>
+</div></div>`;
+}
+function switchDemo() {
+  return `<div class="demo"><p class="demo__label">Live demo — Space toggles, applies immediately</p>
+<div class="demo__stack">
+<label class="wc-check" for="demo-switch-notifications"><input class="wc-switch wc-switch--md" type="checkbox" role="switch" id="demo-switch-notifications" checked aria-checked="true"><span class="wc-check__text"><span class="wc-check__label">Email notifications</span></span></label>
+<label class="wc-check" for="demo-switch-dark"><input class="wc-switch wc-switch--md" type="checkbox" role="switch" id="demo-switch-dark" aria-checked="false"><span class="wc-check__text"><span class="wc-check__label">Dark mode</span></span></label>
+<label class="wc-check" for="demo-switch-disabled" data-disabled="true"><input class="wc-switch wc-switch--md" type="checkbox" role="switch" id="demo-switch-disabled" disabled checked aria-checked="true"><span class="wc-check__text"><span class="wc-check__label">Disabled on</span></span></label>
+</div></div>`;
+}
+function radioGroupDemo() {
+  return `<div class="demo"><p class="demo__label">Live demo — arrow keys move and select</p>
+<fieldset class="wc-radio-group wc-radio-group--vertical" aria-describedby="demo-theme-description">
+<legend class="wc-radio-group__legend">Theme <span class="wc-field__required" aria-hidden="true">*</span></legend>
+<p class="wc-field__description" id="demo-theme-description">Comfort palettes, light and dark.</p>
+<div class="wc-radio-group__options">
+<label class="wc-radio-option" for="demo-theme-sage"><input class="wc-radio" type="radio" id="demo-theme-sage" name="demo-theme" value="comfort-sage" checked required><span class="wc-check__text"><span class="wc-check__label">Comfort Sage</span></span></label>
+<label class="wc-radio-option" for="demo-theme-ocean"><input class="wc-radio" type="radio" id="demo-theme-ocean" name="demo-theme" value="ocean-depth" required><span class="wc-check__text"><span class="wc-check__label">Ocean Depth</span></span></label>
+<label class="wc-radio-option" for="demo-theme-espresso" data-disabled="true"><input class="wc-radio" type="radio" id="demo-theme-espresso" name="demo-theme" value="espresso" disabled required><span class="wc-check__text"><span class="wc-check__label">Espresso (disabled)</span></span></label>
+</div>
+</fieldset></div>`;
+}
+
+const DEMOS = { button: buttonDemo, input: inputDemo, dialog: dialogDemo, card: cardDemo, badge: badgeDemo, avatar: avatarDemo, separator: separatorDemo, skeleton: skeletonDemo, spinner: spinnerDemo, progress: progressDemo, label: labelDemo, textarea: textareaDemo, checkbox: checkboxDemo, switch: switchDemo, "radio-group": radioGroupDemo };
 
 // --- Pages -------------------------------------------------------------------
 
@@ -578,7 +800,7 @@ function homePage(registry, prefix) {
 <p class="eyebrow">Wrapcraft</p>
 <h1>Agent-ready UI components you actually own</h1>
 <p class="lede">Framework-agnostic components with comfort-first tokens and accessibility built into the contract — installed correctly by you or by your AI coding agent, the same way every time.</p>
-<div class="notice"><p><strong>Pre-release.</strong> Nothing is published to npm yet, so install commands on this site describe the first release. In the repo today, run the built CLI/MCP bins directly. Button, Input, Dialog and Card are implemented for React and Vue; Button, Input and Card for React Native.</p></div>
+<div class="notice"><p><strong>Pre-release.</strong> Nothing is published to npm yet, so install commands on this site describe the first release. In the repo today, run the built CLI/MCP bins directly. Fifteen components are implemented for React and Vue; all except Dialog for React Native.</p></div>
 <div class="hero-actions">
 <a class="wc-button wc-button--primary wc-button--md" href="${prefix}getting-started/">Get started</a>
 <a class="wc-button wc-button--secondary wc-button--md" href="${prefix}components/">Browse components</a>
@@ -637,13 +859,18 @@ Wrapcraft components (registry v${registry.version}):
   separator react yes  vue yes  react-native yes
   skeleton react yes  vue yes  react-native yes
   spinner  react yes  vue yes  react-native yes
-  progress react yes  vue yes  react-native yes`)}
+  progress react yes  vue yes  react-native yes
+  label    react yes  vue yes  react-native yes
+  textarea react yes  vue yes  react-native yes
+  checkbox react yes  vue yes  react-native yes
+  switch   react yes  vue yes  react-native yes
+  radio-group react yes  vue yes  react-native yes`)}
 <p><code>wrapcraft list --json</code> prints the same data machine-readably, for agents and scripts.</p>
 <h2>Or install manually</h2>
 <h3>React</h3>
 ${code(`pnpm add @wrapcraft/react @wrapcraft/tokens
 
-import { Button, Input, Dialog, Card, Badge, Avatar, Separator, Skeleton, Spinner, Progress } from "@wrapcraft/react";
+import { Button, Input, Dialog, Card, Badge, Avatar, Separator, Skeleton, Spinner, Progress, Label, Textarea, Checkbox, Switch, RadioGroup, RadioGroupItem } from "@wrapcraft/react";
 import "@wrapcraft/tokens/tokens.css";
 import "@wrapcraft/tokens/button.css"; // one CSS file per component you use
 
@@ -651,12 +878,12 @@ import "@wrapcraft/tokens/button.css"; // one CSS file per component you use
 <h3>Vue</h3>
 ${code(`pnpm add @wrapcraft/vue @wrapcraft/tokens
 
-import { Button, Input, Dialog, Card, Badge, Avatar, Separator, Skeleton, Spinner, Progress } from "@wrapcraft/vue";
+import { Button, Input, Dialog, Card, Badge, Avatar, Separator, Skeleton, Spinner, Progress, Label, Textarea, Checkbox, Switch, RadioGroup, RadioGroupItem } from "@wrapcraft/vue";
 // same token + component CSS imports as React`)}
 <h3>React Native</h3>
 ${code(`pnpm add @wrapcraft/react-native
 
-import { WrapcraftProvider, Button, Input, Card, Badge, Avatar, Separator, Skeleton, Spinner, Progress } from "@wrapcraft/react-native";
+import { WrapcraftProvider, Button, Input, Card, Badge, Avatar, Separator, Skeleton, Spinner, Progress, Label, Textarea, Checkbox, Switch, RadioGroup, RadioGroupItem } from "@wrapcraft/react-native";
 
 <WrapcraftProvider palette="comfort-sage" mode="system">
   {/* your app — no CSS imports; mode="system" follows OS Appearance */}
@@ -723,7 +950,7 @@ function componentsIndexPage(registry, prefix) {
   const cards = registry.components
     .map(
       (c) => `<article class="wc-card wc-card--outlined">
-<div class="wc-card__header"><h2 class="wc-card__title"><a class="wc-card__link" href="${prefix}components/${esc(c.name)}/">${esc(cap(c.name))}</a></h2>
+<div class="wc-card__header"><h2 class="wc-card__title"><a class="wc-card__link" href="${prefix}components/${esc(c.name)}/">${esc(titleCase(c.name))}</a></h2>
 <p class="wc-card__description">${esc(DETAILS[c.name].summary)}</p></div>
 <div class="wc-card__content">${availability(c)}</div></article>`,
     )
@@ -731,7 +958,7 @@ function componentsIndexPage(registry, prefix) {
   return `
 <p class="eyebrow">Components</p>
 <h1>Components</h1>
-<p class="lede">Ten primitives, one neutral spec each — states, ARIA, keyboard behaviour and agent rules — with thin adapters per framework.</p>
+<p class="lede">Fifteen primitives, one neutral spec each — states, ARIA, keyboard behaviour and agent rules — with thin adapters per framework.</p>
 ${availabilityTable(registry, prefix)}
 <div class="demo__grid">${cards}</div>
 <p>Import every component from its framework package root (<code>@wrapcraft/react</code>, <code>@wrapcraft/vue</code>, <code>@wrapcraft/react-native</code>). Dialog is not in the React Native adapter yet.</p>`;
@@ -748,7 +975,7 @@ function componentPage(component, prefix) {
   ].join("\n");
   return `
 <p class="eyebrow"><a href="${prefix}components/">Components</a></p>
-<h1>${esc(cap(component.name))}</h1>
+<h1>${esc(titleCase(component.name))}</h1>
 <p class="lede">${esc(d.summary)}</p>
 ${meta}
 ${DEMOS[component.name](prefix)}
@@ -797,9 +1024,9 @@ export default function App() {
 </ul>
 <h2>Components in this adapter</h2>
 <ul>
-${rn.map((c) => `<li><a href="${prefix}components/${esc(c.name)}/">${esc(cap(c.name))}</a> — ${esc(DETAILS[c.name].rnNote)}</li>`).join("\n")}
+${rn.map((c) => `<li><a href="${prefix}components/${esc(c.name)}/">${esc(titleCase(c.name))}</a> — ${esc(DETAILS[c.name].rnNote)}</li>`).join("\n")}
 </ul>
-${missing.map((c) => `<div class="notice"><p><strong>${esc(cap(c.name))} is not in the React Native adapter yet.</strong> ${esc(DETAILS[c.name].rnNote)}</p></div>`).join("")}
+${missing.map((c) => `<div class="notice"><p><strong>${esc(titleCase(c.name))} is not in the React Native adapter yet.</strong> ${esc(DETAILS[c.name].rnNote)}</p></div>`).join("")}
 <h2>Accessibility on native</h2>
 <p>Button is a <code>Pressable</code> with <code>accessibilityRole="button"</code> and a ≥44dp touch target; Input pairs a visible label with <code>accessibilityHint</code> for description/error; CardTitle is <code>accessibilityRole="header"</code> and the card is never a press target. Loading and disabled states are exposed through <code>accessibilityState</code>, not just visuals.</p>`;
 }
@@ -807,7 +1034,7 @@ ${missing.map((c) => `<div class="notice"><p><strong>${esc(cap(c.name))} is not 
 function accessibilityPage(registry, prefix) {
   const sections = registry.components
     .map(
-      (c) => `<h3><a href="${prefix}components/${esc(c.name)}/">${esc(cap(c.name))}</a></h3>${list(DETAILS[c.name].a11y)}`,
+      (c) => `<h3><a href="${prefix}components/${esc(c.name)}/">${esc(titleCase(c.name))}</a></h3>${list(DETAILS[c.name].a11y)}`,
     )
     .join("\n");
   return `
@@ -889,7 +1116,7 @@ function layout({ registry, title, description, path, body }) {
     .map((c) => {
       const href = `components/${c.name}/`;
       const current = href === path ? ' aria-current="page"' : "";
-      return `<li><a href="${prefix}${href}"${current}>${esc(cap(c.name))}</a></li>`;
+      return `<li><a href="${prefix}${href}"${current}>${esc(titleCase(c.name))}</a></li>`;
     })
     .join("");
   const paletteOptions = registry.themes.palettes
@@ -908,6 +1135,7 @@ function layout({ registry, title, description, path, body }) {
 <link rel="stylesheet" href="${prefix}assets/dialog.css">
 <link rel="stylesheet" href="${prefix}assets/card.css">
 <link rel="stylesheet" href="${prefix}assets/display.css">
+<link rel="stylesheet" href="${prefix}assets/form.css">
 <link rel="stylesheet" href="${prefix}assets/site.css">
 <script>(function(){try{var p=localStorage.getItem("wc-palette"),m=localStorage.getItem("wc-mode");if(p)document.documentElement.setAttribute("data-wc-palette",p);if(m==="light"||m==="dark")document.documentElement.setAttribute("data-wc-mode",m);}catch(e){}})();</script>
 </head>
@@ -951,7 +1179,7 @@ export function renderPages(registry = loadRegistry()) {
   add("components/", "Components", "Button, Input, Dialog, Card and display primitives for React, Vue and React Native.", componentsIndexPage(registry, prefixFor("components/")));
   for (const component of registry.components) {
     const path = `components/${component.name}/`;
-    add(path, cap(component.name), DETAILS[component.name].summary.replace(/<[^>]+>/g, ""), componentPage(component, prefixFor(path)));
+    add(path, titleCase(component.name), DETAILS[component.name].summary.replace(/<[^>]+>/g, ""), componentPage(component, prefixFor(path)));
   }
   add("react-native/", "React Native", "WrapcraftProvider, native tokens and components on React Native. Dialog not yet in the adapter.", reactNativePage(registry, prefixFor("react-native/")));
   add("accessibility/", "Accessibility", "Accessibility contracts for every Wrapcraft component: native elements, visible focus, WCAG AA tokens.", accessibilityPage(registry, prefixFor("accessibility/")));
@@ -966,7 +1194,7 @@ export function buildSite({ outDir = join(docsDir, "dist"), root = repoRoot } = 
   mkdirSync(join(outDir, "assets"), { recursive: true });
 
   // Real token/component CSS from packages/tokens — demos use production styles.
-  for (const name of ["tokens.css", "button.css", "input.css", "dialog.css", "card.css", "display.css"]) {
+  for (const name of ["tokens.css", "button.css", "input.css", "dialog.css", "card.css", "display.css", "form.css"]) {
     cpSync(join(root, "packages", "tokens", "src", name), join(outDir, "assets", name));
   }
   cpSync(join(here, "site.css"), join(outDir, "assets", "site.css"));

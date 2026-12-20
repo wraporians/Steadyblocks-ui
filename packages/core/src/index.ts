@@ -9,3 +9,8 @@ export * from "./separator.js";
 export * from "./skeleton.js";
 export * from "./spinner.js";
 export * from "./progress.js";
+export * from "./label.js";
+export * from "./textarea.js";
+export * from "./checkbox.js";
+export * from "./switch.js";
+export * from "./radio-group.js";
