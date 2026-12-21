@@ -54,3 +54,8 @@ export * from "./item.js";
 export * from "./marker.js";
 export * from "./direction.js";
 export * from "./toast.js";
+export * from "./calendar.js";
+export * from "./carousel.js";
+export * from "./combobox.js";
+export * from "./command.js";
+export * from "./resizable.js";

@@ -504,6 +504,14 @@ export function planInstall(input: {
     toast: `Toast parts import from the same root: import { ToastProvider, useToast, Toast, ToastViewport } from "${adapterPackage}"; mount one provider (position top/bottom-start/end, maxToasts default 3) and call toast({ title, description, variant, duration, actionLabel, onAction }); info/success polite status, warning/danger assertive alert, dismiss labelled "Dismiss notification: <title>", timer pauses on hover/focus, duration 0 is persistent, extras queue FIFO.`,
   };
   if (feedbackNotes[component.name]) notes.push(feedbackNotes[component.name]);
+  const advancedInputNotes: Record<string, string> = {
+    calendar: "Calendar is a month grid (role=grid, roving tabindex, arrows/Home/End/PageUp/PageDown, Enter selects) over ISO yyyy-mm-dd dates: value/onValueChange or v-model, month/onMonthChange or v-model:month, min/max/disabledDates, weekStartsOn 0/1, locale. React Native: >=44dp day Pressables with selected/disabled state and full-date labels.",
+    carousel: "Carousel needs label naming the set and items=[{ id, title, description }] (renderItem/item slot for richer slides); index/onIndexChange or v-model:index, loop wraps, autoPlay ms is opt-in with a Pause button and pauses on hover/focus. Previous/next disable at the ends without loop; dots are roving-tabindex buttons. React Native: >=44dp controls, no swipe yet.",
+    combobox: "Combobox is a filterable single-select (combobox input + listbox, aria-activedescendant, result-count live region): visible label required, options with value/label (+description/group/keywords), value/onValueChange or v-model; typed text matching no option never becomes a value. React Native: TextInput filter over radio Pressables.",
+    command: `Command parts import from the same root: import { Command } from "${adapterPackage}"; title + items=[{ id, label, description, group, keywords, shortcut, disabled }] + onSelect/@select, triggerLabel for a built-in trigger or open/onOpenChange (v-model:open), shortcut enables Cmd/Ctrl+K on web. Modal dialog + combobox/listbox; every command must also be reachable outside the palette. React Native: Modal palette, Android back closes.`,
+    resizable: `ResizablePanelGroup alias imports from the same root: import { Resizable } from "${adapterPackage}"; label + direction horizontal/vertical + panels=[{ id, label, description, defaultSize, minSize, maxSize }] in percent, sizes/onSizesChange or v-model:sizes. Handles are focusable separators (aria-valuenow percent, arrows/PageUp/PageDown/Home/End, pointer drag). React Native: adjustable Pressable handles with increment/decrement actions plus drag.`,
+  };
+  if (advancedInputNotes[component.name]) notes.push(advancedInputNotes[component.name]);
   if (isNative) {
     notes.push(
       "No CSS imports on React Native — tokens are JS values via WrapcraftProvider / getNativeTokens.",

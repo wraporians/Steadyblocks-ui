@@ -66,6 +66,10 @@
     "./feedback": {
       "types": "./dist/feedback.d.ts",
       "import": "./dist/feedback.js"
+    },
+    "./advanced-inputs": {
+      "types": "./dist/advanced-inputs.d.ts",
+      "import": "./dist/advanced-inputs.js"
     }
   },
   "scripts": {

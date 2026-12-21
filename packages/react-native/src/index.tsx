@@ -26,3 +26,5 @@ export { Attachment, AttachmentList, Bubble, Message, MessageScroller, Trace } f
 export type { AttachmentProps, AttachmentListProps, BubbleProps, MessageProps, MessageScrollerProps, TraceProps } from "./agent-chat.js";
 export { Empty, EmptyAction, Item, ItemGroup, ItemMedia, ItemContent, ItemTitle, ItemDescription, ItemActions, Marker, Direction, DirectionProvider, useDirection, Toast, ToastViewport, ToastProvider, useToast } from "./feedback.js";
 export type { EmptyProps, EmptyActionProps, ItemProps, ItemGroupProps, MarkerProps, DirectionProviderProps, DirectionContextValue, ToastProps, ToastViewportProps, ToastProviderProps, ToastInput, ToastContextValue } from "./feedback.js";
+export { Calendar, Carousel, Combobox, Command, Resizable, ResizablePanelGroup } from "./advanced-inputs.js";
+export type { CalendarProps, CarouselProps, ComboboxProps, CommandProps, ResizableProps } from "./advanced-inputs.js";

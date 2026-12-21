@@ -737,3 +737,36 @@ export function toastViewportAnchor(
   const side = directionSide(dir, position.endsWith("start") ? "start" : "end");
   return side === "left" ? { ...vertical, left: 16 } : { ...vertical, right: 16 };
 }
+
+/** Advanced-input touch targets: days, dots, options, handles >=44dp. */
+export const advancedInputMetrics = {
+  dayMinHeight: 44,
+  dayMinWidth: 44,
+  controlMinHeight: 44,
+  optionMinHeight: 44,
+  handleMinWidth: 44,
+  handleMinHeight: 44,
+  radius: 12,
+} as const;
+
+/** RN accessibilityState for calendar days / carousel dots / combobox options. */
+export function advancedInputAccessibilityState(
+  selected?: boolean, disabled?: boolean,
+): { selected: boolean; disabled: boolean } {
+  return { selected: Boolean(selected), disabled: Boolean(disabled) };
+}
+
+/** Day colours; selected is accent fill plus the Selected state, today a ring. */
+export function calendarDayColors(
+  state: { selected?: boolean; today?: boolean; outsideMonth?: boolean },
+  t: NativeTokens,
+): { backgroundColor: string; borderColor: string; color: string } {
+  if (state.selected) {
+    return { backgroundColor: t.accent, borderColor: t.accent, color: t.onAccent };
+  }
+  return {
+    backgroundColor: "transparent",
+    borderColor: state.today ? t.accent : "transparent",
+    color: state.outsideMonth ? t.muted : t.text,
+  };
+}

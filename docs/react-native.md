@@ -82,6 +82,11 @@ export default function App() {
 - **Item / ItemGroup** — labelled group `View`; static rows are plain Views, `href`/`onPress` rows are ≥44dp Pressables (link/button role, selected/disabled state, "✓ Selected" text cue), secondary actions outside the main pressable. Variants default/outline/muted, sizes sm/md/lg (sm via hitSlop).
 - **Marker** — inline `View` + `Text`; label is the `accessibilityLabel`, glyph hidden; variant default/info/success/warning/danger, sizes sm/md.
 - **Direction / DirectionProvider** — context + Yoga `direction` on the wrapper, `useDirection()` returns `{ dir, isRTL }`, defaulting from `I18nManager.isRTL`. It never calls `I18nManager.forceRTL`/`allowRTL`: flipping a running app needs a reload and is the app's startup decision.
+- **Calendar** — ≥44dp day Pressables with selected/disabled state and full-date labels (today/selected named in the label), previous/next month Pressables, polite selected-date text; ISO `yyyy-mm-dd` values. No grid keyboard model on native.
+- **Carousel** — current slide View labelled "Slide n of m: <title>", ≥44dp previous/next/dot Pressables with selected state, polite status text; opt-in autoplay with Pause. Swipe is not implemented — controls are the contract.
+- **Combobox** — TextInput filter over radio-role option Pressables (≥44dp, selected/disabled state), result-count polite live region, Clear button; each option is its own focus target (no `aria-activedescendant`).
+- **Command** — Modal palette (`accessibilityViewIsModal`) with TextInput filter and ≥44dp command Pressables (button role, disabled state, group in text); Android back closes without selecting; no global Cmd/Ctrl+K.
+- **Resizable** — flex-proportioned Views; handle is an adjustable ≥44dp Pressable with increment/decrement accessibility actions, `accessibilityValue` percentage text, plus PanResponder drag.
 - **Toast / ToastProvider** — polite/assertive live-region Views in an anchored viewport (logical start/end resolve through direction), ≥44dp dismiss/action Pressables, timer pauses while a control is focused/pressed; `useToast().toast(...)` queue with `maxToasts` visible cap and FIFO promotion.
 - **Dialog** — not in this adapter yet; native `Modal` version follows the same core spec in a later PR.
 
