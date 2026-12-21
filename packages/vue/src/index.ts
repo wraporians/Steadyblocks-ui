@@ -4,3 +4,4 @@ export { Dialog } from "./dialog.js";
 export { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from "./card.js";
 export { Badge, Avatar, Separator, Skeleton, Spinner, Progress } from "./display.js";
 export { Label, Textarea, Checkbox, Switch, RadioGroup, RadioGroupItem } from "./form.js";
+export { Alert, AlertTitle, AlertDescription, Accordion, AccordionItem, AccordionTrigger, AccordionContent, Collapsible, CollapsibleTrigger, CollapsibleContent, Tabs, TabsList, TabsTrigger, TabsContent, Toggle } from "./disclosure.js";

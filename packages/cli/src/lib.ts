@@ -438,6 +438,14 @@ export function planInstall(input: {
     "radio-group": `RadioGroupItem imports from the same root: import { RadioGroup, RadioGroupItem } from "${adapterPackage}"; group label is the legend, arrows move and select.`,
   };
   if (formNotes[component.name]) notes.push(formNotes[component.name]);
+  const disclosureNotes: Record<string, string> = {
+    alert: `Alert parts import from the same root: import { Alert, AlertTitle, AlertDescription } from "${adapterPackage}"; title + description in text, never colour alone; warning/danger announce assertively, info/success politely.`,
+    accordion: `Accordion parts import from the same root: import { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from "${adapterPackage}"; type single/multiple, trigger aria-expanded/controls, panel region labelled by the trigger.`,
+    collapsible: `Collapsible parts import from the same root: import { Collapsible, CollapsibleTrigger, CollapsibleContent } from "${adapterPackage}"; trigger label describes what expands.`,
+    tabs: `Tabs parts import from the same root: import { Tabs, TabsList, TabsTrigger, TabsContent } from "${adapterPackage}"; label the tablist, arrows/Home/End move between tabs.`,
+    toggle: "Toggle is a pressed/unpressed command (aria-pressed); Switch for settings that apply immediately, Checkbox when submitted with a form.",
+  };
+  if (disclosureNotes[component.name]) notes.push(disclosureNotes[component.name]);
   if (isNative) {
     notes.push(
       "No CSS imports on React Native — tokens are JS values via WrapcraftProvider / getNativeTokens.",

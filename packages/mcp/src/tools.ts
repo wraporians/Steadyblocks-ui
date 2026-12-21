@@ -29,7 +29,7 @@ import {
   type PackageManager,
   type ThemeMode,
 } from "@wrapcraft/cli/lib";
-import { avatarSpec, badgeSpec, buttonSpec, cardSpec, checkboxSpec, dialogSpec, inputSpec, labelSpec, progressSpec, radioGroupSpec, separatorSpec, skeletonSpec, spinnerSpec, switchSpec, textareaSpec, type ComponentSpec } from "@wrapcraft/core";
+import { accordionSpec, alertSpec, avatarSpec, badgeSpec, buttonSpec, cardSpec, checkboxSpec, collapsibleSpec, dialogSpec, inputSpec, labelSpec, progressSpec, radioGroupSpec, separatorSpec, skeletonSpec, spinnerSpec, switchSpec, tabsSpec, textareaSpec, toggleSpec, type ComponentSpec } from "@wrapcraft/core";
 import {
   defaultPalette,
   fontSize,
@@ -71,6 +71,11 @@ const specs: Record<string, ComponentSpec> = {
   checkbox: checkboxSpec,
   switch: switchSpec,
   "radio-group": radioGroupSpec,
+  alert: alertSpec,
+  accordion: accordionSpec,
+  collapsible: collapsibleSpec,
+  tabs: tabsSpec,
+  toggle: toggleSpec,
 };
 
 type Args = Record<string, unknown>;
@@ -466,6 +471,67 @@ export function checkAccessibilityTool(args: Args = {}) {
       findings.push({ severity: "warning", rule: "radio-group-items",
         message: "No RadioGroupItem options found in the snippet.",
         fix: 'Add <RadioGroupItem value="…" label="…" /> options inside <RadioGroup>.' });
+    }
+  }
+
+  if (component.name === "alert") {
+    checked.push("alert-title", "alert-not-colour-alone");
+    if (!anyProp("title") && !has(snippet, /AlertTitle/)) {
+      findings.push({ severity: "error", rule: "alert-title",
+        message: "Alert has no title. The title names what happened; colour/icon alone never carries the meaning.",
+        fix: 'Pass title="…" (and description="…"), or render <AlertTitle> inside <Alert>.' });
+    }
+    if (has(snippet, /role\s*=\s*["'](alert|status)["']/) && anyProp("variant")) {
+      findings.push({ severity: "warning", rule: "alert-not-colour-alone",
+        message: "Alert role is overridden; the variant already picks alert (warning/danger) vs status (info/success).",
+        fix: "Remove the role override and pick the variant that matches the urgency." });
+    }
+  }
+  if (component.name === "accordion") {
+    checked.push("accordion-items", "accordion-trigger-labels");
+    if (!has(snippet, /AccordionItem/) && !anyProp("items", "children")) {
+      findings.push({ severity: "warning", rule: "accordion-items",
+        message: "No AccordionItem found in the snippet.",
+        fix: 'Add <AccordionItem value="…"><AccordionTrigger>…</AccordionTrigger><AccordionContent>…</AccordionContent></AccordionItem>.' });
+    }
+    if (has(snippet, /AccordionTrigger[^>]*>\s*(Click here|More|Details)\s*</i)) {
+      findings.push({ severity: "warning", rule: "accordion-trigger-labels",
+        message: "Accordion trigger label does not describe its panel.",
+        fix: "Label each trigger with the section it expands, e.g. \"Shipping and returns\"." });
+    }
+  }
+  if (component.name === "collapsible") {
+    checked.push("collapsible-trigger-label");
+    if (!has(snippet, /CollapsibleTrigger/) && !anyProp("children", "label")) {
+      findings.push({ severity: "warning", rule: "collapsible-trigger-label",
+        message: "No CollapsibleTrigger found; the trigger label must describe what expands.",
+        fix: 'Add <CollapsibleTrigger>Show advanced options</CollapsibleTrigger>.' });
+    }
+  }
+  if (component.name === "tabs") {
+    checked.push("tabs-list-label", "tabs-items");
+    if (!has(snippet, /TabsList/) || (!has(snippet, /<TabsList[^>]*\b(label|aria-label|accessibilityLabel)\s*=/) && !anyProp("label"))) {
+      findings.push({ severity: "warning", rule: "tabs-list-label",
+        message: "TabsList has no accessible label naming the tab set.",
+        fix: 'Pass label="…" to <TabsList> (accessibilityLabel on React Native).' });
+    }
+    if (!has(snippet, /TabsTrigger/) || !has(snippet, /TabsContent/)) {
+      findings.push({ severity: "warning", rule: "tabs-items",
+        message: "Tabs need TabsTrigger + TabsContent pairs sharing a value.",
+        fix: 'Add <TabsTrigger value="…">…</TabsTrigger> and matching <TabsContent value="…">…</TabsContent>.' });
+    }
+  }
+  if (component.name === "toggle") {
+    checked.push("toggle-accessible-name");
+    const textChildren =
+      has(snippet, />\s*[A-Za-z][^<{]*</) ||
+      (typeof props.children === "string" && /[A-Za-z]/.test(props.children));
+    if (!textChildren && !anyProp("aria-label", "accessibilityLabel", "label")) {
+      findings.push({ severity: "error", rule: "toggle-accessible-name",
+        message: "Toggle has no visible label and no accessible label (icon-only toggles require one).",
+        fix: isNative
+          ? 'Pass accessibilityLabel="…" (string children become the label automatically).'
+          : 'Pass aria-label="…" for icon-only toggles, or give the toggle visible text.' });
     }
   }
 
