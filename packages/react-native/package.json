@@ -61,6 +61,10 @@
     "./navigation": {
       "types": "./dist/navigation.d.ts",
       "import": "./dist/navigation.js"
+    },
+    "./agent-chat": {
+      "types": "./dist/agent-chat.d.ts",
+      "import": "./dist/agent-chat.js"
     }
   },
   "license": "MIT",

@@ -2,7 +2,8 @@
 
 ## Unreleased
 
-- Pre-release: nothing is published to npm yet. Registry is 45 of 66 components implemented (React/Vue; React Native all except Dialog).
+- Pre-release: nothing is published to npm yet. Registry is 50 of 66 components implemented (React/Vue; React Native all except Dialog).
+- Agent/chat primitives: Attachment, Bubble, Message, MessageScroller, Trace across React, Vue and React Native, with `agent-chat.css`, CLI/MCP notes and accessibility rules, docs and stories. Registry 45 → 50 of 66. MessageScroller is a role=log live region with scroll-to-latest; Trace is data-driven with expandable step detail.
 - Navigation primitives: AlertDialog, ContextMenu, Menubar, NavigationMenu, ToggleGroup across React, Vue and React Native, with `navigation.css`, CLI/MCP notes and accessibility rules, docs and stories. Registry 40 → 45 of 66. AlertDialog renders a native Modal on React Native (plain Dialog is still not in RN).
 - Data/navigation primitives: DropdownMenu, Select, Table, Pagination, ScrollArea across React, Vue and React Native, with `data.css`, CLI/MCP notes and accessibility rules, docs and stories. Registry 35 → 40 of 66.
 - Real ESLint wired (flat config, typescript-eslint, react-hooks) replacing the placeholder `echo ok` lint in every workspace package; the pre-publish audit now expects it.

@@ -271,6 +271,42 @@
     });
   });
 
+  // Agent/chat demos: attachment remove, trace detail toggle, scroller latest.
+  document.querySelectorAll("[data-wc-remove-attachment]").forEach(function (button) {
+    button.addEventListener("click", function () {
+      const chip = button.closest(".wc-attachment");
+      if (chip) chip.remove();
+    });
+  });
+  document.querySelectorAll("[data-wc-trace-toggle]").forEach(function (button) {
+    button.addEventListener("click", function () {
+      const detail = document.getElementById(button.getAttribute("aria-controls"));
+      if (!detail) return;
+      const expanded = button.getAttribute("aria-expanded") === "true";
+      detail.hidden = expanded;
+      button.setAttribute("aria-expanded", String(!expanded));
+      button.textContent = expanded ? "Show details" : "Hide details";
+      button.setAttribute("aria-label",
+        (expanded ? "Show" : "Hide") + " details for Write fix");
+    });
+  });
+  document.querySelectorAll("[data-wc-message-scroller]").forEach(function (root) {
+    const viewport = root.querySelector(".wc-message-scroller__viewport");
+    const latest = root.querySelector("[data-wc-scroll-latest]");
+    if (!viewport || !latest) return;
+    function syncLatest() {
+      const atBottom = viewport.scrollHeight - viewport.scrollTop
+        - viewport.clientHeight <= 48;
+      latest.hidden = atBottom;
+      root.setAttribute("data-at-bottom", String(atBottom));
+    }
+    viewport.addEventListener("scroll", syncLatest);
+    latest.addEventListener("click", function () {
+      viewport.scrollTo({ top: viewport.scrollHeight, behavior: "smooth" });
+    });
+    syncLatest();
+  });
+
   document.querySelectorAll("dialog.wc-dialog, dialog[data-wc-modal]").forEach(function (dialog) {
     dialog.querySelectorAll("[data-close-dialog]").forEach(function (button) {
       button.addEventListener("click", function () { dialog.close(); });
