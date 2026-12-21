@@ -29,7 +29,7 @@ import {
   type PackageManager,
   type ThemeMode,
 } from "@wrapcraft/cli/lib";
-import { accordionSpec, alertSpec, avatarSpec, badgeSpec, buttonSpec, cardSpec, checkboxSpec, collapsibleSpec, dialogSpec, inputSpec, labelSpec, progressSpec, radioGroupSpec, separatorSpec, skeletonSpec, spinnerSpec, switchSpec, tabsSpec, textareaSpec, toggleSpec, aspectRatioSpec, breadcrumbSpec, buttonGroupSpec, kbdSpec, typographySpec, popoverSpec, tooltipSpec, hoverCardSpec, sheetSpec, drawerSpec, fieldSpec, inputGroupSpec, inputOTPSpec, nativeSelectSpec, sliderSpec, type ComponentSpec } from "@wrapcraft/core";
+import { accordionSpec, alertSpec, avatarSpec, badgeSpec, buttonSpec, cardSpec, checkboxSpec, collapsibleSpec, dialogSpec, inputSpec, labelSpec, progressSpec, radioGroupSpec, separatorSpec, skeletonSpec, spinnerSpec, switchSpec, tabsSpec, textareaSpec, toggleSpec, aspectRatioSpec, breadcrumbSpec, buttonGroupSpec, kbdSpec, typographySpec, popoverSpec, tooltipSpec, hoverCardSpec, sheetSpec, drawerSpec, fieldSpec, inputGroupSpec, inputOTPSpec, nativeSelectSpec, sliderSpec, dropdownMenuSpec, selectSpec, tableSpec, paginationSpec, scrollAreaSpec, type ComponentSpec } from "@wrapcraft/core";
 import {
   defaultPalette,
   fontSize,
@@ -91,6 +91,11 @@ const specs: Record<string, ComponentSpec> = {
   "input-otp": inputOTPSpec,
   "native-select": nativeSelectSpec,
   slider: sliderSpec,
+  "dropdown-menu": dropdownMenuSpec,
+  select: selectSpec,
+  table: tableSpec,
+  pagination: paginationSpec,
+  "scroll-area": scrollAreaSpec,
 };
 
 type Args = Record<string, unknown>;
@@ -798,6 +803,97 @@ export function checkAccessibilityTool(args: Args = {}) {
       findings.push({ severity: "error", rule: "slider-range",
         message: "Slider range is invalid (max must be above min, step must be positive); adapters sanitise it, but the intent is unclear.",
         fix: "Pass a real range, e.g. min={0} max={100} step={5}." });
+    }
+  }
+
+  if (component.name === "dropdown-menu") {
+    checked.push("dropdown-menu-trigger", "dropdown-menu-items", "dropdown-menu-destructive");
+    if (!has(snippet, /DropdownMenuTrigger/) && !anyProp("trigger", "label", "aria-label", "accessibilityLabel")) {
+      findings.push({ severity: "error", rule: "dropdown-menu-trigger",
+        message: "DropdownMenu has no trigger naming the actions it opens.",
+        fix: 'Render <DropdownMenuTrigger>Actions</DropdownMenuTrigger> inside <DropdownMenu>.' });
+    }
+    if (!has(snippet, /DropdownMenuItem/) && !anyProp("items", "children")) {
+      findings.push({ severity: "warning", rule: "dropdown-menu-items",
+        message: "No DropdownMenuItem found; menu items are actions with text labels.",
+        fix: "Add items with onSelect handlers; use Select for choosing a value, links for navigation." });
+    }
+    if (has(snippet, /variant\s*=\s*["']destructive["']/) && !has(snippet, /delete|remove|revoke|discard/i)) {
+      findings.push({ severity: "warning", rule: "dropdown-menu-destructive",
+        message: "Destructive menu item label does not say the destructive action; colour alone is not enough.",
+        fix: 'Name it explicitly, e.g. "Delete project", with variant="destructive".' });
+    }
+  }
+  if (component.name === "select") {
+    checked.push("select-label", "select-options", "select-placeholder");
+    if (!anyProp("label", "aria-label", "accessibilityLabel") && !has(snippet, /<label[\s>]/)) {
+      findings.push({ severity: "error", rule: "select-label",
+        message: "Select has no visible label; the placeholder is never the label.",
+        fix: 'Pass label="Country" and placeholder="Choose a country" as the prompt only.' });
+    }
+    if (!anyProp("options", "children")) {
+      findings.push({ severity: "warning", rule: "select-options",
+        message: "No options found; Select needs options with stable values and text labels.",
+        fix: 'Pass options={[{ value: "in", label: "India" }]}; group with the group field.' });
+    }
+    if (anyProp("placeholder") && !anyProp("label")) {
+      findings.push({ severity: "error", rule: "select-placeholder",
+        message: "Placeholder is being used as the only label.",
+        fix: "Add a visible label; keep placeholder as the empty-state prompt only." });
+    }
+  }
+  if (component.name === "table") {
+    checked.push("table-caption", "table-headers", "table-empty");
+    if (!anyProp("caption", "aria-label", "accessibilityLabel") && !has(snippet, /TableCaption|<caption[\s>]/)) {
+      findings.push({ severity: "error", rule: "table-caption",
+        message: "Table has no caption naming the data.",
+        fix: 'Pass caption="Projects" (or render TableCaption) so the table is named.' });
+    }
+    if (!has(snippet, /TableHead|<th[\s>]/) && !anyProp("columns", "headers")) {
+      findings.push({ severity: "warning", rule: "table-headers",
+        message: "No column headers found; tabular data needs scope=col headers.",
+        fix: "Render TableHeader/TableHead cells naming each column; sortable headers expose aria-sort." });
+    }
+    if (has(snippet, /empty|no results|loading/i) && !has(snippet, /role\s*=\s*["']status["']|aria-busy/)) {
+      findings.push({ severity: "warning", rule: "table-empty",
+        message: "Empty/loading table state may not be announced.",
+        fix: 'Put the empty/loading text in a row and announce loading with aria-busy or role="status".' });
+    }
+  }
+  if (component.name === "pagination") {
+    checked.push("pagination-label", "pagination-current", "pagination-range");
+    if (has(snippet, /<Pagination[\s>]/) && !has(snippet, /aria-label/) && !anyProp("aria-label", "accessibilityLabel")) {
+      findings.push({ severity: "warning", rule: "pagination-label",
+        message: "Pagination nav uses the default label; multiple paginations on one page need distinct labels.",
+        fix: 'Pass aria-label="Search results pages" when the page has more than one pagination.' });
+    }
+    if (!has(snippet, /current|aria-current/) && !anyProp("current", "page")) {
+      findings.push({ severity: "error", rule: "pagination-current",
+        message: "No current page marked; exactly one item must carry aria-current=\"page\".",
+        fix: "Mark the current PaginationLink with current; build items from paginationRange(page, totalPages)." });
+    }
+    if (!has(snippet, /PaginationPrevious/) || !has(snippet, /PaginationNext/)) {
+      findings.push({ severity: "warning", rule: "pagination-range",
+        message: "Previous/next controls not found; they should disable at the ends instead of disappearing.",
+        fix: "Render PaginationPrevious and PaginationNext with page/totalPages so ends disable honestly." });
+    }
+  }
+  if (component.name === "scroll-area") {
+    checked.push("scroll-area-label", "scroll-area-bounds", "scroll-area-nesting");
+    if (!anyProp("label", "aria-label", "accessibilityLabel")) {
+      findings.push({ severity: "error", rule: "scroll-area-label",
+        message: "ScrollArea has no label; an unlabelled scroll region is a keyboard trap with no name.",
+        fix: 'Pass label="Release notes" naming the scrollable content.' });
+    }
+    if (!anyProp("maxHeight", "maxWidth", "style", "className")) {
+      findings.push({ severity: "warning", rule: "scroll-area-bounds",
+        message: "ScrollArea has no height/width bound; unbounded content belongs in page flow.",
+        fix: "Set maxHeight (or maxWidth for horizontal) so the region actually scrolls." });
+    }
+    if ((snippet.match(/<ScrollArea/g) ?? []).length > 1) {
+      findings.push({ severity: "warning", rule: "scroll-area-nesting",
+        message: "Multiple ScrollAreas in one snippet; nested scroll regions trap wheel and keyboard scrolling.",
+        fix: "Keep one scroll area per region; let the page scroll the rest." });
     }
   }
 

@@ -4,7 +4,7 @@
   "scripts": {
     "build": "node src/build.mjs",
     "dev": "node src/dev.mjs",
-    "lint": "echo ok",
+    "lint": "eslint src test --config ../../eslint.config.mjs",
     "test": "node --test \"test/*.test.mjs\"",
     "typecheck": "node --check src/site.mjs && node --check src/build.mjs && node --check src/dev.mjs"
   },

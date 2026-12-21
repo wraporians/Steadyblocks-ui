@@ -35,12 +35,12 @@ server returns the same plans to coding agents (`detect_framework`,
 `wrapcraft migrate`) are not implemented yet and say so. See `docs/cli.md`
 and `docs/mcp.md`.
 
-## Components (implemented): 35 of 66 — Button, Input, Dialog, Card, Badge, Avatar, Separator, Skeleton, Spinner, Progress, Label, Textarea, Checkbox, Switch, Radio Group, Alert, Accordion, Collapsible, Tabs, Toggle, Aspect Ratio, Breadcrumb, Button Group, Kbd, Typography, Popover, Tooltip, Hover Card, Sheet, Drawer, Field, Input Group, Input OTP, Native Select, Slider (React Native: all except Dialog)
+## Components (implemented): 40 of 66 — Button, Input, Dialog, Card, Badge, Avatar, Separator, Skeleton, Spinner, Progress, Label, Textarea, Checkbox, Switch, Radio Group, Alert, Accordion, Collapsible, Tabs, Toggle, Aspect Ratio, Breadcrumb, Button Group, Kbd, Typography, Popover, Tooltip, Hover Card, Sheet, Drawer, Field, Input Group, Input OTP, Native Select, Slider, Dropdown Menu, Select, Table, Pagination, Scroll Area (React Native: all except Dialog)
 
-Button, Input, Dialog, Card, the display primitives (Badge, Avatar, Separator, Skeleton, Spinner, Progress), the form primitives (Label, Textarea, Checkbox, Switch, Radio Group), the disclosure primitives (Alert, Accordion, Collapsible, Tabs, Toggle) the layout primitives (Aspect Ratio, Breadcrumb, Button Group, Kbd, Typography), the overlay primitives (Popover, Tooltip, Hover Card, Sheet, Drawer) and the advanced form primitives (Field, Input Group, Input OTP, Native Select, Slider) ship in React and Vue from the package root, driven by 12 comfort palettes × light/dark semantic tokens:
+Button, Input, Dialog, Card, the display primitives (Badge, Avatar, Separator, Skeleton, Spinner, Progress), the form primitives (Label, Textarea, Checkbox, Switch, Radio Group), the disclosure primitives (Alert, Accordion, Collapsible, Tabs, Toggle) the layout primitives (Aspect Ratio, Breadcrumb, Button Group, Kbd, Typography), the overlay primitives (Popover, Tooltip, Hover Card, Sheet, Drawer) the advanced form primitives (Field, Input Group, Input OTP, Native Select, Slider) and the data/navigation primitives (Dropdown Menu, Select, Table, Pagination, Scroll Area) ship in React and Vue from the package root, driven by 12 comfort palettes × light/dark semantic tokens:
 
 ```tsx
-import { Button, Input, Dialog, Card, Badge, Avatar, Separator, Skeleton, Spinner, Progress, Label, Textarea, Checkbox, Switch, RadioGroup, RadioGroupItem, Alert, AlertTitle, AlertDescription, Accordion, AccordionItem, AccordionTrigger, AccordionContent, Collapsible, CollapsibleTrigger, CollapsibleContent, Tabs, TabsList, TabsTrigger, TabsContent, Toggle, AspectRatio, Breadcrumb, BreadcrumbList, BreadcrumbItem, BreadcrumbLink, BreadcrumbPage, BreadcrumbSeparator, BreadcrumbEllipsis, ButtonGroup, ButtonGroupSeparator, Kbd, KbdGroup, Typography, Popover, PopoverTrigger, PopoverContent, PopoverClose, Tooltip, TooltipTrigger, TooltipContent, HoverCard, HoverCardTrigger, HoverCardContent, Sheet, SheetTrigger, SheetContent, SheetClose, Drawer, DrawerTrigger, DrawerContent, DrawerClose, Field, InputGroup, InputOTP, NativeSelect, Slider } from "@wrapcraft/react";
+import { Button, Input, Dialog, Card, Badge, Avatar, Separator, Skeleton, Spinner, Progress, Label, Textarea, Checkbox, Switch, RadioGroup, RadioGroupItem, Alert, AlertTitle, AlertDescription, Accordion, AccordionItem, AccordionTrigger, AccordionContent, Collapsible, CollapsibleTrigger, CollapsibleContent, Tabs, TabsList, TabsTrigger, TabsContent, Toggle, AspectRatio, Breadcrumb, BreadcrumbList, BreadcrumbItem, BreadcrumbLink, BreadcrumbPage, BreadcrumbSeparator, BreadcrumbEllipsis, ButtonGroup, ButtonGroupSeparator, Kbd, KbdGroup, Typography, Popover, PopoverTrigger, PopoverContent, PopoverClose, Tooltip, TooltipTrigger, TooltipContent, HoverCard, HoverCardTrigger, HoverCardContent, Sheet, SheetTrigger, SheetContent, SheetClose, Drawer, DrawerTrigger, DrawerContent, DrawerClose, Field, InputGroup, InputOTP, NativeSelect, Slider, DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuShortcut, Select, Table, TableCaption, TableHeader, TableBody, TableFooter, TableRow, TableHead, TableCell, Pagination, PaginationContent, PaginationItem, PaginationLink, PaginationPrevious, PaginationNext, PaginationEllipsis, ScrollArea } from "@wrapcraft/react";
 import "@wrapcraft/tokens/tokens.css";
 import "@wrapcraft/tokens/button.css";
 import "@wrapcraft/tokens/input.css";
@@ -52,13 +52,14 @@ import "@wrapcraft/tokens/disclosure.css";
 import "@wrapcraft/tokens/layout.css";
 import "@wrapcraft/tokens/overlay.css";
 import "@wrapcraft/tokens/form-advanced.css";
+import "@wrapcraft/tokens/data.css";
 ```
 
-Set `data-wc-palette` / `data-wc-mode` on `<html>` to theme. See `docs/components/` (button, input, dialog, card, badge, avatar, separator, skeleton, spinner, progress, label, textarea, checkbox, switch, radio-group, alert, accordion, collapsible, tabs, toggle, aspect-ratio, breadcrumb, button-group, kbd, typography, popover, tooltip, hover-card, sheet, drawer, field, input-group, input-otp, native-select, slider). Display primitives share `display.css`, form primitives share `form.css`, disclosure primitives share `disclosure.css`, layout primitives share `layout.css`, overlay primitives share `overlay.css` and advanced form primitives share `form-advanced.css` on web.
+Set `data-wc-palette` / `data-wc-mode` on `<html>` to theme. See `docs/components/` (button, input, dialog, card, badge, avatar, separator, skeleton, spinner, progress, label, textarea, checkbox, switch, radio-group, alert, accordion, collapsible, tabs, toggle, aspect-ratio, breadcrumb, button-group, kbd, typography, popover, tooltip, hover-card, sheet, drawer, field, input-group, input-otp, native-select, slider, dropdown-menu, select, table, pagination, scroll-area). Display primitives share `display.css`, form primitives share `form.css`, disclosure primitives share `disclosure.css`, layout primitives share `layout.css`, overlay primitives share `overlay.css`, advanced form primitives share `form-advanced.css` and data/navigation primitives share `data.css` on web.
 
 Storybook: `pnpm storybook:react` (6006) / `pnpm storybook:vue` (6007); `pnpm build-storybook` builds both static sites.
 
-React Native: `import { WrapcraftProvider, Button, Input, Card, Badge, Avatar, Separator, Skeleton, Spinner, Progress, Label, Textarea, Checkbox, Switch, RadioGroup, RadioGroupItem, Alert, AlertTitle, AlertDescription, Accordion, AccordionItem, AccordionTrigger, AccordionContent, Collapsible, CollapsibleTrigger, CollapsibleContent, Tabs, TabsList, TabsTrigger, TabsContent, Toggle, AspectRatio, Breadcrumb, BreadcrumbList, BreadcrumbItem, BreadcrumbLink, BreadcrumbPage, BreadcrumbSeparator, BreadcrumbEllipsis, ButtonGroup, ButtonGroupSeparator, Kbd, KbdGroup, Typography, Popover, PopoverTrigger, PopoverContent, PopoverClose, Tooltip, TooltipTrigger, TooltipContent, HoverCard, HoverCardTrigger, HoverCardContent, Sheet, SheetTrigger, SheetContent, SheetClose, Drawer, DrawerTrigger, DrawerContent, DrawerClose, Field, InputGroup, InputOTP, NativeSelect, Slider } from "@wrapcraft/react-native"` — no CSS imports; `mode="system"` follows OS Appearance. See `docs/react-native.md`.
+React Native: `import { WrapcraftProvider, Button, Input, Card, Badge, Avatar, Separator, Skeleton, Spinner, Progress, Label, Textarea, Checkbox, Switch, RadioGroup, RadioGroupItem, Alert, AlertTitle, AlertDescription, Accordion, AccordionItem, AccordionTrigger, AccordionContent, Collapsible, CollapsibleTrigger, CollapsibleContent, Tabs, TabsList, TabsTrigger, TabsContent, Toggle, AspectRatio, Breadcrumb, BreadcrumbList, BreadcrumbItem, BreadcrumbLink, BreadcrumbPage, BreadcrumbSeparator, BreadcrumbEllipsis, ButtonGroup, ButtonGroupSeparator, Kbd, KbdGroup, Typography, Popover, PopoverTrigger, PopoverContent, PopoverClose, Tooltip, TooltipTrigger, TooltipContent, HoverCard, HoverCardTrigger, HoverCardContent, Sheet, SheetTrigger, SheetContent, SheetClose, Drawer, DrawerTrigger, DrawerContent, DrawerClose, Field, InputGroup, InputOTP, NativeSelect, Slider, DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuShortcut, Select, Table, TableCaption, TableHeader, TableBody, TableFooter, TableRow, TableHead, TableCell, Pagination, PaginationContent, PaginationItem, PaginationLink, PaginationPrevious, PaginationNext, PaginationEllipsis, ScrollArea } from "@wrapcraft/react-native"` — no CSS imports; `mode="system"` follows OS Appearance. See `docs/react-native.md`.
 
 ## Docs site
 
@@ -74,7 +75,7 @@ http://localhost:4321.
 
 ## Release gate (pre-publish audit + versioning)
 
-Nothing is published yet (registry and packages at `0.0.0`, 35 of 66
+Nothing is published yet (registry and packages at `0.0.0`, 40 of 66
 components). Before any publish, run the multi-phase pre-publish audit —
 TypeScript, security, quality, accessibility, bundle, API, docs, tests and
 cross-framework parity over every registry component:
@@ -84,8 +85,10 @@ $ pnpm audit:prepublish        # exits non-zero on any unwaived FAIL
 $ pnpm release -- --bump minor # dry-run by default: prints the plan, changes nothing
 ```
 
-Lint is currently a placeholder (`echo ok`) and the audit flags it as a
-publish blocker until a real linter is wired or it is explicitly waived.
+Lint is real ESLint (flat config in `eslint.config.mjs`, typescript-eslint
+plus react-hooks for the React adapters): `pnpm lint` runs it per workspace
+package via Turbo, and the audit fails if any package regresses to a
+placeholder or drops the config/dependencies.
 Versioning is one shared semver across the registry and all packages (no
 changesets); a real release (`--execute`) requires the audit to pass, a
 clean tree on `main`, and creates a local annotated tag — it never

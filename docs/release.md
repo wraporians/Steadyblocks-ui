@@ -16,7 +16,7 @@ versioning system alongside this one.
 $ pnpm audit:prepublish                 # all nine phases
 $ pnpm audit:prepublish -- --phase parity
 $ pnpm audit:prepublish -- --json
-$ pnpm audit:prepublish -- --waive lint-placeholder   # explicit, printed waiver
+$ pnpm audit:prepublish -- --waive lint-real          # explicit, printed waiver (example)
 ```
 
 `scripts/audit-prepublish.mjs` (Node standard library only) audits **every
@@ -28,18 +28,18 @@ and visible in the report — never silent.
 | --- | --- | --- | --- |
 | 1 | TypeScript | `strict: true`, no `any`/`@ts-ignore` sweep, typecheck scripts exist | Run `pnpm typecheck` (packages + Storybooks + docs); the audit does not execute it |
 | 2 | Security | Secret patterns, XSS sinks (`dangerouslySetInnerHTML`/`innerHTML`/`v-html`/`eval`), install lifecycle scripts, lockfile present, workspace-only runtime deps | `pnpm audit` needs network/pnpm and is SKIP offline — never invent a result. No `publishConfig`/provenance yet: decide before first publish |
-| 3 | Quality (Sonar-style) | Placeholder lint, to-do markers, oversized files | **Lint is currently a placeholder (`echo ok`) and is a FAIL / publish blocker** until a real linter is wired or it is explicitly waived. SonarQube is an optional phase: no server/token in repo, not run, never claim a Sonar pass without a run |
+| 3 | Quality (Sonar-style) | Real ESLint wired (flat config + typescript-eslint + react-hooks, no placeholder lint scripts), to-do markers, oversized files | Run `pnpm lint` (per package via Turbo) and `pnpm lint:root`; the audit checks the wiring statically and FAILs on placeholder/missing lint. SonarQube is an optional phase: no server/token in repo, not run, never claim a Sonar pass without a run |
 | 4 | Accessibility | Per-component spec contract (states/ARIA/keyboard/agent rules), MCP `check_accessibility` rule, CLI install note, token contrast tests | axe + keyboard + VoiceOver/TalkBack are manual/device gates (SKIP in the static audit): run Storybook with axe and on-device checks before publish |
-| 5 | Bundle | `sideEffects` declarations, dist JS size budgets per package | Run `pnpm build` first so sizes are measured, not guessed |
+| 5 | Bundle | `sideEffects` declarations, dist JS size budgets per package (scaled with the registry; core 100 KB, react 140 KB, vue 150 KB, react-native 170 KB at 40 of 66) | Run `pnpm build` first so sizes are measured, not guessed; budgets are total unminified dist JS, consumer bundles tree-shake via subpaths + `sideEffects: false` |
 | 6 | API consistency | Export naming (kebab → PascalCase, `input-otp` → `InputOTP`), package-root exports, registry sizes/variants mirrored in core, controlled/uncontrolled documented, one shared version | — |
-| 7 | Docs | Every component: `docs/components/<name>.md`, docs-site DETAILS + live demo, `llms.txt` entry, counts consistency (`35 of 66` in README/llms/AGENTS/docs site), no placeholder or to-do text | — |
+| 7 | Docs | Every component: `docs/components/<name>.md`, docs-site DETAILS + live demo, `llms.txt` entry, counts consistency (`40 of 66` in README/llms/AGENTS/docs site), no placeholder or to-do text | — |
 | 8 | Tests | Per-component core/React/Vue test presence, React/Vue stories, React Native story | No coverage tooling/threshold yet (tests import `dist`, so source coverage would mislead) — honest gap, WARN. Run `pnpm test` + `pnpm test:scripts` |
-| 9 | Cross-framework parity | Registry/spec/adapter parity (React/Vue/React Native root exports), styles exist and are exported, CLI registry generated file in sync | Dialog has no React Native implementation yet and Svelte/Angular/Solid have no adapters: documented not-yet WARNs, not silent gaps. Registry is 35 of 66; publish must not claim the full set |
+| 9 | Cross-framework parity | Registry/spec/adapter parity (React/Vue/React Native root exports), styles exist and are exported, CLI registry generated file in sync | Dialog has no React Native implementation yet and Svelte/Angular/Solid have no adapters: documented not-yet WARNs, not silent gaps. Registry is 40 of 66; publish must not claim the full set |
 
 The full publish gate is the audit **plus** the commands it names:
 `pnpm typecheck`, `pnpm test`, `pnpm test:scripts`, `pnpm build-storybook`,
-`pnpm docs:build`, `pnpm audit` (online), axe/keyboard/device checks, and a
-real lint run once lint exists. A green audit alone is not a publish pass
+`pnpm docs:build`, `pnpm lint`, `pnpm audit` (online), and
+axe/keyboard/device checks. A green audit alone is not a publish pass
 while WARN/SKIP items remain.
 
 ## Release script (dry-run first)

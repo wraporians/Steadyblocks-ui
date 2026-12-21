@@ -170,7 +170,7 @@ export const ButtonGroup = forwardRef<HTMLDivElement, ButtonGroupProps>(function
   );
 });
 
-export interface ButtonGroupSeparatorProps extends HTMLAttributes<HTMLDivElement> {}
+export type ButtonGroupSeparatorProps = HTMLAttributes<HTMLDivElement>;
 /** Decorative divider between attached buttons; hidden from assistive tech. */
 export const ButtonGroupSeparator = forwardRef<HTMLDivElement, ButtonGroupSeparatorProps>(function ButtonGroupSeparator(
   { className, ...props }, ref,

@@ -163,7 +163,7 @@ test("migration_plan and upgrade_diff are honest not-yet results", () => {
   const migration = callTool("migration_plan", { from: "shadcn" });
   assert.equal(migration.status, "not_yet_implemented");
   assert.match(migration.message, /no migration engine yet/);
-  assert.deepEqual(migration.existsToday.components, ["button", "input", "dialog", "card", "badge", "avatar", "separator", "skeleton", "spinner", "progress", "label", "textarea", "checkbox", "switch", "radio-group", "alert", "accordion", "collapsible", "tabs", "toggle", "aspect-ratio", "breadcrumb", "button-group", "kbd", "typography", "popover", "tooltip", "hover-card", "sheet", "drawer", "field", "input-group", "input-otp", "native-select", "slider"]);
+  assert.deepEqual(migration.existsToday.components, ["button", "input", "dialog", "card", "badge", "avatar", "separator", "skeleton", "spinner", "progress", "label", "textarea", "checkbox", "switch", "radio-group", "alert", "accordion", "collapsible", "tabs", "toggle", "aspect-ratio", "breadcrumb", "button-group", "kbd", "typography", "popover", "tooltip", "hover-card", "sheet", "drawer", "field", "input-group", "input-otp", "native-select", "slider", "dropdown-menu", "select", "table", "pagination", "scroll-area"]);
   assert.ok(migration.plannedPhases.length >= 3);
 
   const upgrade = callTool("upgrade_diff", { fromVersion: "0.0.0", toVersion: "0.1.0" });
@@ -196,8 +196,8 @@ test("JSON-RPC: initialize, tools/list, tools/call, errors, notifications", () =
     params: { name: "list_components", arguments: {} },
   });
   assert.equal(call.result.isError, false);
-  assert.equal(call.result.structuredContent.components.length, 35);
-  assert.equal(JSON.parse(call.result.content[0].text).components.length, 35);
+  assert.equal(call.result.structuredContent.components.length, 40);
+  assert.equal(JSON.parse(call.result.content[0].text).components.length, 40);
 
   const badCall = handleJsonRpc({
     jsonrpc: "2.0",
@@ -444,4 +444,45 @@ test("advanced form primitives: get_component spec and accessibility checks", ()
     component: "slider", snippet: '<Slider label="Volume" unit="%" defaultValue={40} />',
   });
   assert.equal(goodSlider.ok, true);
+});
+
+test("data primitives: get_component spec and accessibility checks", () => {
+  const menu = callTool("get_component", { name: "dropdown-menu", framework: "react" });
+  assert.equal(menu.spec.name, "dropdown-menu");
+  assert.equal(menu.importLine, 'import { DropdownMenu } from "@wrapcraft/react";');
+  assert.ok(menu.cssImports.includes('import "@wrapcraft/tokens/data.css";'));
+  const tableRn = callTool("get_component", { name: "table", framework: "react-native" });
+  assert.equal(tableRn.importLine, 'import { Table } from "@wrapcraft/react-native";');
+  assert.deepEqual(tableRn.cssImports, []);
+
+  const badMenu = callTool("check_accessibility", {
+    component: "dropdown-menu", snippet: "<DropdownMenu />",
+  });
+  assert.ok(badMenu.findings.some((f) => f.rule === "dropdown-menu-trigger" && f.severity === "error"));
+  const badSelect = callTool("check_accessibility", {
+    component: "select", snippet: '<Select placeholder="Choose a country" />',
+  });
+  assert.ok(badSelect.findings.some((f) => f.rule === "select-label"));
+  assert.ok(badSelect.findings.some((f) => f.rule === "select-placeholder"));
+  const goodSelect = callTool("check_accessibility", {
+    component: "select",
+    config: { props: { label: "Country", placeholder: "Choose", options: [{ value: "in", label: "India" }] } },
+  });
+  assert.equal(goodSelect.ok, true);
+  const badTable = callTool("check_accessibility", {
+    component: "table", snippet: "<Table><TableBody /></Table>",
+  });
+  assert.ok(badTable.findings.some((f) => f.rule === "table-caption" && f.severity === "error"));
+  const badPagination = callTool("check_accessibility", {
+    component: "pagination", snippet: "<Pagination><PaginationContent /></Pagination>",
+  });
+  assert.ok(badPagination.findings.some((f) => f.rule === "pagination-current"));
+  const badScroll = callTool("check_accessibility", {
+    component: "scroll-area", snippet: "<ScrollArea>Notes</ScrollArea>",
+  });
+  assert.ok(badScroll.findings.some((f) => f.rule === "scroll-area-label" && f.severity === "error"));
+  const goodScroll = callTool("check_accessibility", {
+    component: "scroll-area", snippet: '<ScrollArea label="Release notes" maxHeight={240}>Notes</ScrollArea>',
+  });
+  assert.equal(goodScroll.ok, true);
 });

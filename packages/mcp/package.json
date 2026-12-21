@@ -22,7 +22,7 @@
   "scripts": {
     "build": "tsc -p tsconfig.json",
     "typecheck": "tsc -p tsconfig.json --noEmit",
-    "lint": "echo ok",
+    "lint": "eslint src test --config ../../eslint.config.mjs",
     "test": "node --test \"test/*.test.mjs\""
   },
   "dependencies": {

@@ -473,6 +473,11 @@ export function planInstall(input: {
     "input-otp": "InputOTP is ONE input (autocomplete one-time-code, numeric keyboard, paste fills all) over aria-hidden segment boxes; value/onValueChange or v-model, onComplete at full length — never one input per digit.",
     "native-select": "NativeSelect is a real native <select> on web (placeholder is the empty first option, never the label; disabled options stay visible); on React Native it is a combobox trigger opening a Modal radio option list.",
     slider: "Slider is native input[type=range] on web (arrows/Home/End native) and an adjustable Pressable on React Native (increment/decrement actions); always label it and pass unit/valueText so the announced value carries meaning.",
+    "dropdown-menu": "DropdownMenu is an action menu (menu/menuitem, arrows/Home/End/type-ahead, Escape returns focus); items fire onSelect, destructive items say so in text. React Native opens a Modal menu panel.",
+    select: "Select is a custom listbox (combobox + aria-activedescendant, grouped options); prefer NativeSelect for the platform picker. React Native opens a Modal radio option list.",
+    table: "Table is native table semantics on web with a caption, scope=col headers and aria-sort on sortable columns; wide tables scroll in their wrapper. React Native is row/cell Views in a horizontal ScrollView.",
+    pagination: "Pagination is a labelled nav of page controls built from paginationRange(page, totalPages); exactly one current page (aria-current), previous/next disable at the ends.",
+    "scroll-area": "ScrollArea is a labelled, keyboard-focusable native scroll region with a styled scrollbar; set maxHeight/maxWidth and never nest scroll areas. React Native maps to ScrollView.",
   };
   if (formAdvancedNotes[component.name]) notes.push(formAdvancedNotes[component.name]);
   if (isNative) {

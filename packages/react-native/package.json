@@ -53,6 +53,10 @@
     "./form-advanced": {
       "types": "./dist/form-advanced.d.ts",
       "import": "./dist/form-advanced.js"
+    },
+    "./data": {
+      "types": "./dist/data.d.ts",
+      "import": "./dist/data.js"
     }
   },
   "license": "MIT",
@@ -64,7 +68,7 @@
   },
   "scripts": {
     "build": "tsc -p tsconfig.build.json",
-    "lint": "echo ok",
+    "lint": "eslint src stories test --config ../../eslint.config.mjs",
     "test": "node --test \"test/*.test.mjs\"",
     "typecheck": "tsc -p tsconfig.json --noEmit"
   },

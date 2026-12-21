@@ -475,7 +475,6 @@ function ModalContent(
       openerRef.current.focus();
       openerRef.current = null;
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [open]);
 
   const close = () => ctx?.setOpen(false);

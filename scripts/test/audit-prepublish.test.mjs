@@ -16,7 +16,7 @@ test("exportName maps kebab names and keeps the OTP acronym", () => {
 test("audit runs all nine phases over the full registry", () => {
   const report = auditRepo(root);
   assert.deepEqual(report.phases.map((phase) => phase.name), [...PHASES]);
-  assert.equal(report.summary.components, 35);
+  assert.equal(report.summary.components, 40);
   assert.equal(report.summary.target, 66);
   for (const phase of report.phases) {
     assert.ok(["PASS", "FAIL", "WARN", "SKIP"].includes(phase.status), phase.name);
@@ -24,32 +24,25 @@ test("audit runs all nine phases over the full registry", () => {
   }
   // Parity/docs/tests for implemented components must not silently fail:
   // every failure must be a known, documented gate blocker.
-  const knownBlockers = new Set(["lint-placeholder"]);
+  const knownBlockers = new Set([]);
   for (const failure of report.failures) {
     assert.ok(knownBlockers.has(failure.id), `${failure.phase}/${failure.id}: ${failure.message}`);
   }
 });
 
-test("placeholder lint is a FAIL until explicitly waived", () => {
+test("real ESLint wiring passes the quality gate", () => {
   const report = auditRepo(root);
   const lint = report.phases
     .find((phase) => phase.name === "quality")
-    .checks.find((check) => check.id === "lint-placeholder");
-  assert.equal(lint.status, "FAIL");
-  assert.equal(report.ok, false);
-
-  const waived = auditRepo(root, { waivers: ["lint-placeholder"] });
-  const waivedLint = waived.phases
-    .find((phase) => phase.name === "quality")
-    .checks.find((check) => check.id === "lint-placeholder");
-  assert.equal(waivedLint.status, "WARN");
-  assert.match(waivedLint.message, /WAIVED/);
-  assert.equal(waived.ok, true);
+    .checks.find((check) => check.id === "lint-real");
+  assert.equal(lint.status, "PASS");
+  assert.match(lint.message, /Real ESLint wired/);
+  assert.equal(report.ok, true);
 });
 
 test("report names phases, counts and honest skips", () => {
-  const text = formatReport(auditRepo(root, { waivers: ["lint-placeholder"] }));
-  assert.match(text, /35 of 66 components/);
+  const text = formatReport(auditRepo(root));
+  assert.match(text, /40 of 66 components/);
   assert.match(text, /\[WARN\] quality/);
   assert.match(text, /sonarqube/);
   assert.match(text, /AUDIT PASS/);

@@ -409,3 +409,83 @@ export function nativeSelectTriggerAccessibilityState(
 ): { expanded: boolean; disabled: boolean } {
   return { expanded: Boolean(expanded), disabled: Boolean(disabled) };
 }
+
+import type {
+  DropdownMenuItemVariant, PaginationSize, ScrollAreaOrientation, SelectSize, TableSize,
+} from "@wrapcraft/core";
+
+/** Data/navigation metrics: every pressable target is >=44dp (sm via hitSlop). */
+export const dataMetrics = {
+  menuTriggerMinHeight: 44,
+  menuItemMinHeight: 44,
+  selectOptionMinHeight: 44,
+  paginationMinHeight: 44,
+  panelMaxWidth: 384,
+  panelRadius: 12,
+} as const;
+
+export const selectMetrics: Record<SelectSize, { minHeight: number; paddingHorizontal: number; fontSize: number; hitSlop: number }> = {
+  sm: { minHeight: 36, paddingHorizontal: 10, fontSize: 14, hitSlop: 4 },
+  md: { minHeight: 44, paddingHorizontal: 12, fontSize: 16, hitSlop: 0 },
+  lg: { minHeight: 52, paddingHorizontal: 16, fontSize: 17, hitSlop: 0 },
+};
+
+export const paginationMetrics: Record<PaginationSize, { minHeight: number; minWidth: number; fontSize: number; hitSlop: number }> = {
+  sm: { minHeight: 36, minWidth: 36, fontSize: 14, hitSlop: 4 },
+  md: { minHeight: 44, minWidth: 44, fontSize: 16, hitSlop: 0 },
+  lg: { minHeight: 52, minWidth: 52, fontSize: 17, hitSlop: 0 },
+};
+
+export const tableMetrics: Record<TableSize, { paddingVertical: number; paddingHorizontal: number; fontSize: number }> = {
+  sm: { paddingVertical: 7, paddingHorizontal: 10, fontSize: 14 },
+  md: { paddingVertical: 12, paddingHorizontal: 16, fontSize: 16 },
+  lg: { paddingVertical: 16, paddingHorizontal: 20, fontSize: 17 },
+};
+
+/** RN accessibilityState for menu/select triggers: expanded mirrors open. */
+export function dataTriggerAccessibilityState(
+  open?: boolean, disabled?: boolean,
+): { expanded: boolean; disabled: boolean } {
+  return { expanded: Boolean(open), disabled: Boolean(disabled) };
+}
+
+/** RN accessibilityState for a Select option row (radio semantics). */
+export function selectOptionAccessibilityState(
+  selected?: boolean, disabled?: boolean,
+): { checked: boolean; selected: boolean; disabled: boolean } {
+  return { checked: Boolean(selected), selected: Boolean(selected), disabled: Boolean(disabled) };
+}
+
+/** Menu item text colour: destructive is danger plus explicit label wording. */
+export function dropdownMenuItemColor(
+  variant: DropdownMenuItemVariant, t: NativeTokens,
+): string {
+  return variant === "destructive" ? t.danger : t.text;
+}
+
+/** Pagination link colours: current page is accent-filled, never colour alone. */
+export function paginationLinkColors(
+  current: boolean, t: NativeTokens,
+): { backgroundColor: string; borderColor: string; color: string } {
+  return current
+    ? { backgroundColor: t.accent, borderColor: t.accent, color: t.onAccent }
+    : { backgroundColor: t.surfaceRaised, borderColor: t.border, color: t.text };
+}
+
+/** RN accessibilityState for pagination controls. */
+export function paginationAccessibilityState(
+  current?: boolean, disabled?: boolean,
+): { selected: boolean; disabled: boolean } {
+  return { selected: Boolean(current), disabled: Boolean(disabled) };
+}
+
+/** ScrollView direction props for a ScrollArea orientation. */
+export function scrollAreaDirection(orientation: ScrollAreaOrientation = "vertical"): {
+  horizontal: boolean; showsHorizontalScrollIndicator: boolean; showsVerticalScrollIndicator: boolean;
+} {
+  return {
+    horizontal: orientation === "horizontal",
+    showsHorizontalScrollIndicator: orientation === "horizontal" || orientation === "both",
+    showsVerticalScrollIndicator: orientation === "vertical" || orientation === "both",
+  };
+}
