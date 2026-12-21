@@ -94,19 +94,19 @@ function mentions(text, component) {
   return tokens.some((token) => text.includes(token));
 }
 
-// Total unminified dist JS budgets, scaled with the registry: at 45 of 66
-// components core specs alone measure ~110 KB and the Vue adapter ~177 KB
-// (measured after the navigation batch build), so the 40-component budgets
-// (core 100 / vue 150) no longer fit a complete batch; core scales to 120
-// and vue to 190, react (122 KB) and react-native (148 KB) stay inside
-// their 40-component budgets. Per-component subpath imports +
-// sideEffects:false keep consumer bundles tree-shaken; revisit at each
-// batch, never silently.
+// Total unminified dist JS budgets, scaled with the registry: at 50 of 66
+// components core specs alone measure ~127 KB and the Vue adapter ~190 KB
+// (measured after the agent/chat batch build), so the 45-component budgets
+// (core 120 / vue 190) no longer fit a complete batch; core scales to 140
+// and vue to 210 (same increments as the navigation batch), react
+// (~131 KB) and react-native (~164 KB) stay inside their budgets.
+// Per-component subpath imports + sideEffects:false keep consumer bundles
+// tree-shaken; revisit at each batch, never silently.
 const BUNDLE_BUDGETS_KB = {
-  core: 120,
+  core: 140,
   tokens: 40,
   react: 140,
-  vue: 190,
+  vue: 210,
   "react-native": 170,
   cli: 160,
   mcp: 120,
@@ -483,10 +483,10 @@ export function auditRepo(root, options = {}) {
   }
 
   /* --------------------------------- 6 api --------------------------------- */
-  const stateful = ["accordion", "collapsible", "tabs", "toggle", "popover", "tooltip", "hover-card", "sheet", "drawer", "input-otp", "native-select", "slider", "radio-group", "checkbox", "switch", "dropdown-menu", "select", "pagination", "alert-dialog", "context-menu", "navigation-menu", "toggle-group"];
+  const stateful = ["accordion", "collapsible", "tabs", "toggle", "popover", "tooltip", "hover-card", "sheet", "drawer", "input-otp", "native-select", "slider", "radio-group", "checkbox", "switch", "dropdown-menu", "select", "pagination", "alert-dialog", "context-menu", "navigation-menu", "toggle-group", "trace", "message-scroller"];
   for (const name of stateful) {
     const docPage = read(root, `docs/components/${name}.md`) ?? "";
-    if (!/controlled|v-model|defaultValue|defaultOpen|defaultChecked|defaultPressed|onOpenChange|onPageChange/i.test(docPage)) {
+    if (!/controlled|v-model|defaultValue|defaultOpen|defaultChecked|defaultPressed|defaultExpandedIds|onOpenChange|onPageChange/i.test(docPage)) {
       warn("api", `api-controlled-${name}`, `${name}: docs do not mention controlled/uncontrolled usage.`);
     }
   }

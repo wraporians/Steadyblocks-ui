@@ -1148,6 +1148,137 @@ export const registry = {
         "focus-visible",
         "disabled"
       ]
+    },
+    {
+      "name": "attachment",
+      "spec": "@wrapcraft/core/attachment",
+      "implementations": {
+        "react": "@wrapcraft/react",
+        "vue": "@wrapcraft/vue",
+        "react-native": "@wrapcraft/react-native"
+      },
+      "styles": [
+        "@wrapcraft/tokens/tokens.css",
+        "@wrapcraft/tokens/agent-chat.css"
+      ],
+      "status": "implemented",
+      "variants": [
+        "ready",
+        "uploading",
+        "error"
+      ],
+      "states": [
+        "default",
+        "ready",
+        "uploading",
+        "error",
+        "removable",
+        "disabled",
+        "focus-visible"
+      ]
+    },
+    {
+      "name": "bubble",
+      "spec": "@wrapcraft/core/bubble",
+      "implementations": {
+        "react": "@wrapcraft/react",
+        "vue": "@wrapcraft/vue",
+        "react-native": "@wrapcraft/react-native"
+      },
+      "styles": [
+        "@wrapcraft/tokens/tokens.css",
+        "@wrapcraft/tokens/agent-chat.css"
+      ],
+      "status": "implemented",
+      "variants": [
+        "user",
+        "assistant",
+        "system",
+        "tool"
+      ],
+      "states": [
+        "default",
+        "user",
+        "assistant",
+        "system",
+        "tool",
+        "single",
+        "first",
+        "middle",
+        "last"
+      ]
+    },
+    {
+      "name": "message",
+      "spec": "@wrapcraft/core/message",
+      "implementations": {
+        "react": "@wrapcraft/react",
+        "vue": "@wrapcraft/vue",
+        "react-native": "@wrapcraft/react-native"
+      },
+      "styles": [
+        "@wrapcraft/tokens/tokens.css",
+        "@wrapcraft/tokens/agent-chat.css"
+      ],
+      "status": "implemented",
+      "variants": [
+        "user",
+        "assistant",
+        "system",
+        "tool"
+      ],
+      "states": [
+        "default",
+        "sending",
+        "sent",
+        "delivered",
+        "read",
+        "failed",
+        "streaming"
+      ]
+    },
+    {
+      "name": "message-scroller",
+      "spec": "@wrapcraft/core/message-scroller",
+      "implementations": {
+        "react": "@wrapcraft/react",
+        "vue": "@wrapcraft/vue",
+        "react-native": "@wrapcraft/react-native"
+      },
+      "styles": [
+        "@wrapcraft/tokens/tokens.css",
+        "@wrapcraft/tokens/agent-chat.css"
+      ],
+      "status": "implemented",
+      "states": [
+        "default",
+        "at-bottom",
+        "scrolled-up",
+        "focus-visible"
+      ]
+    },
+    {
+      "name": "trace",
+      "spec": "@wrapcraft/core/trace",
+      "implementations": {
+        "react": "@wrapcraft/react",
+        "vue": "@wrapcraft/vue",
+        "react-native": "@wrapcraft/react-native"
+      },
+      "styles": [
+        "@wrapcraft/tokens/tokens.css",
+        "@wrapcraft/tokens/agent-chat.css"
+      ],
+      "status": "implemented",
+      "states": [
+        "pending",
+        "running",
+        "succeeded",
+        "failed",
+        "skipped",
+        "expanded",
+        "collapsed"
+      ]
     }
   ],
   "themes": {

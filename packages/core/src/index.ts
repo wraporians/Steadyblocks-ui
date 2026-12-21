@@ -44,3 +44,8 @@ export * from "./context-menu.js";
 export * from "./menubar.js";
 export * from "./navigation-menu.js";
 export * from "./toggle-group.js";
+export * from "./attachment.js";
+export * from "./bubble.js";
+export * from "./message.js";
+export * from "./message-scroller.js";
+export * from "./trace.js";

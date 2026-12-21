@@ -163,7 +163,7 @@ test("migration_plan and upgrade_diff are honest not-yet results", () => {
   const migration = callTool("migration_plan", { from: "shadcn" });
   assert.equal(migration.status, "not_yet_implemented");
   assert.match(migration.message, /no migration engine yet/);
-  assert.deepEqual(migration.existsToday.components, ["button", "input", "dialog", "card", "badge", "avatar", "separator", "skeleton", "spinner", "progress", "label", "textarea", "checkbox", "switch", "radio-group", "alert", "accordion", "collapsible", "tabs", "toggle", "aspect-ratio", "breadcrumb", "button-group", "kbd", "typography", "popover", "tooltip", "hover-card", "sheet", "drawer", "field", "input-group", "input-otp", "native-select", "slider", "dropdown-menu", "select", "table", "pagination", "scroll-area", "alert-dialog", "context-menu", "menubar", "navigation-menu", "toggle-group"]);
+  assert.deepEqual(migration.existsToday.components, ["button", "input", "dialog", "card", "badge", "avatar", "separator", "skeleton", "spinner", "progress", "label", "textarea", "checkbox", "switch", "radio-group", "alert", "accordion", "collapsible", "tabs", "toggle", "aspect-ratio", "breadcrumb", "button-group", "kbd", "typography", "popover", "tooltip", "hover-card", "sheet", "drawer", "field", "input-group", "input-otp", "native-select", "slider", "dropdown-menu", "select", "table", "pagination", "scroll-area", "alert-dialog", "context-menu", "menubar", "navigation-menu", "toggle-group", "attachment", "bubble", "message", "message-scroller", "trace"]);
   assert.ok(migration.plannedPhases.length >= 3);
 
   const upgrade = callTool("upgrade_diff", { fromVersion: "0.0.0", toVersion: "0.1.0" });
@@ -196,8 +196,8 @@ test("JSON-RPC: initialize, tools/list, tools/call, errors, notifications", () =
     params: { name: "list_components", arguments: {} },
   });
   assert.equal(call.result.isError, false);
-  assert.equal(call.result.structuredContent.components.length, 45);
-  assert.equal(JSON.parse(call.result.content[0].text).components.length, 45);
+  assert.equal(call.result.structuredContent.components.length, 50);
+  assert.equal(JSON.parse(call.result.content[0].text).components.length, 50);
 
   const badCall = handleJsonRpc({
     jsonrpc: "2.0",
@@ -530,4 +530,63 @@ test("navigation primitives: get_component spec and accessibility checks", () =>
     snippet: '<ToggleGroup label="Alignment"><ToggleGroupItem value="left">Left</ToggleGroupItem></ToggleGroup>',
   });
   assert.equal(goodToggle.ok, true);
+});
+
+test("agent/chat primitives: get_component spec and accessibility checks", () => {
+  const trace = callTool("get_component", { name: "trace", framework: "react" });
+  assert.equal(trace.spec.name, "trace");
+  assert.equal(trace.importLine, 'import { Trace } from "@wrapcraft/react";');
+  assert.ok(trace.cssImports.includes('import "@wrapcraft/tokens/agent-chat.css";'));
+  const scrollerRn = callTool("get_component",
+    { name: "message-scroller", framework: "react-native" });
+  assert.equal(scrollerRn.importLine,
+    'import { MessageScroller } from "@wrapcraft/react-native";');
+  assert.deepEqual(scrollerRn.cssImports, []);
+
+  const badAttachment = callTool("check_accessibility", {
+    component: "attachment", snippet: "<Attachment onRemove={remove} />",
+  });
+  assert.ok(badAttachment.findings.some(
+    (f) => f.rule === "attachment-name" && f.severity === "error"));
+  const goodAttachment = callTool("check_accessibility", {
+    component: "attachment",
+    snippet: '<Attachment name="report.pdf" sizeBytes={1536} mimeType="application/pdf" onRemove={remove} />',
+  });
+  assert.equal(goodAttachment.ok, true);
+  const badBubble = callTool("check_accessibility", {
+    component: "bubble", snippet: "<Bubble onClick={open}>Hi</Bubble>",
+  });
+  assert.ok(badBubble.findings.some(
+    (f) => f.rule === "bubble-interactive" && f.severity === "error"));
+  const badMessage = callTool("check_accessibility", {
+    component: "message", snippet: '<Message status="failed"><Bubble>Hi</Bubble></Message>',
+  });
+  assert.ok(badMessage.findings.some(
+    (f) => f.rule === "message-author" && f.severity === "error"));
+  const goodMessage = callTool("check_accessibility", {
+    component: "message",
+    snippet: '<Message author="You" time="10:42" dateTime="2026-12-21T10:42:00+05:30" status="read"><Bubble variant="user">Hi</Bubble></Message>',
+  });
+  assert.equal(goodMessage.ok, true);
+  const badScroller = callTool("check_accessibility", {
+    component: "message-scroller",
+    snippet: "<MessageScroller showScrollButton={false}><Message author=\"Agent\" /></MessageScroller>",
+  });
+  assert.ok(badScroller.findings.some((f) => f.rule === "message-scroller-latest"));
+  const goodScroller = callTool("check_accessibility", {
+    component: "message-scroller",
+    snippet: '<MessageScroller label="Support conversation" maxHeight={320}><Message author="Agent" /></MessageScroller>',
+  });
+  assert.equal(goodScroller.ok, true);
+  const badTrace = callTool("check_accessibility", {
+    component: "trace",
+    config: { props: { label: "Agent trace", steps: [{ id: "a", label: "A", status: "done" }] } },
+  });
+  assert.ok(badTrace.findings.some(
+    (f) => f.rule === "trace-step-status" && f.severity === "error"));
+  const goodTrace = callTool("check_accessibility", {
+    component: "trace",
+    config: { props: { label: "Agent trace", steps: [{ id: "a", label: "A", status: "succeeded" }] } },
+  });
+  assert.equal(goodTrace.ok, true);
 });

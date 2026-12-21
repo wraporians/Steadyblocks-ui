@@ -813,12 +813,57 @@ const theme = ref("comfort-sage");
     summary: "Labelled group of aria-pressed buttons: single or multiple pressed state, roving tabindex and arrows on web.",
     a11y: ["Group label names the set; items are buttons with aria-pressed (selected state on RN).", "Tab in once; arrows move focus without changing value; Enter/Space presses; disabled skipped.", "Pressed is fill + weight + aria-pressed, never colour alone."],
     agentRules: ['Import { ToggleGroup, ToggleGroupItem } from the package root.', "label required; icon-only items need aria-label/accessibilityLabel.", "single = string value, multiple = string[]; v-model in Vue."],
-    react: `import { ToggleGroup, ToggleGroupItem } from "@wrapcraft/react";\nimport "@wrapcraft/tokens/navigation.css";\n\n<ToggleGroup label="Text alignment" value={align} onValueChange={setAlign}><ToggleGroupItem value="left">Left</ToggleGroupItem><ToggleGroupItem value="center">Center</ToggleGroupItem></ToggleGroup>`,
-    vue: `<script setup>\nimport { ToggleGroup, ToggleGroupItem } from "@wrapcraft/vue";\n</script>\n<template><ToggleGroup label="Text alignment" v-model="align"><ToggleGroupItem value="left">Left</ToggleGroupItem><ToggleGroupItem value="center">Center</ToggleGroupItem></ToggleGroup></template>`,
-    rn: `import { ToggleGroup, ToggleGroupItem } from "@wrapcraft/react-native";\n\n<ToggleGroup label="Text alignment" value={align} onValueChange={setAlign}><ToggleGroupItem value="left">Left</ToggleGroupItem><ToggleGroupItem value="center">Center</ToggleGroupItem></ToggleGroup>`,
+    react: `import { ToggleGroup, ToggleGroupItem, Attachment, AttachmentList, Bubble, Message, MessageScroller, Trace } from "@wrapcraft/react";\nimport "@wrapcraft/tokens/navigation.css";\n\n<ToggleGroup label="Text alignment" value={align} onValueChange={setAlign}><ToggleGroupItem value="left">Left</ToggleGroupItem><ToggleGroupItem value="center">Center</ToggleGroupItem></ToggleGroup>`,
+    vue: `<script setup>\nimport { ToggleGroup, ToggleGroupItem, Attachment, AttachmentList, Bubble, Message, MessageScroller, Trace } from "@wrapcraft/vue";\n</script>\n<template><ToggleGroup label="Text alignment" v-model="align"><ToggleGroupItem value="left">Left</ToggleGroupItem><ToggleGroupItem value="center">Center</ToggleGroupItem></ToggleGroup></template>`,
+    rn: `import { ToggleGroup, ToggleGroupItem, Attachment, AttachmentList, Bubble, Message, MessageScroller, Trace } from "@wrapcraft/react-native";\n\n<ToggleGroup label="Text alignment" value={align} onValueChange={setAlign}><ToggleGroupItem value="left">Left</ToggleGroupItem><ToggleGroupItem value="center">Center</ToggleGroupItem></ToggleGroup>`,
     rnNote: "44dp Pressables; pressed maps to accessibilityState selected; group label with toolbar role.",
   },
 
+  attachment: {
+    summary: "File chip with name, type/size/status metadata as text and a remove action that names the file.",
+    a11y: ["Group labelled by file name; metadata (PDF · 1.5 KB · Ready) is text, never icon/colour alone.", "Remove is a real button labelled Remove attachment <file name>; uploading is aria-busy with percentage, error is role=alert text.", "href renders a real link; without it the name is text, never a fake click target."],
+    agentRules: ['Import { Attachment, AttachmentList } from the package root.', "name required; pass sizeBytes/mimeType; status ready/uploading/error.", "onRemove/@remove renders the labelled remove button; omit for read-only."],
+    react: `import { Attachment, AttachmentList } from "@wrapcraft/react";\nimport "@wrapcraft/tokens/agent-chat.css";\n\n<AttachmentList label="Attachments"><Attachment name="report.pdf" sizeBytes={1536} mimeType="application/pdf" href="/files/report.pdf" download onRemove={remove} /></AttachmentList>`,
+    vue: `<script setup>\nimport { Attachment, AttachmentList } from "@wrapcraft/vue";\n</script>\n<template><AttachmentList label="Attachments"><Attachment name="report.pdf" :size-bytes="1536" mime-type="application/pdf" removable @remove="remove" /></AttachmentList></template>`,
+    rn: `import { Attachment, AttachmentList } from "@wrapcraft/react-native";\n\n<AttachmentList label="Attachments"><Attachment name="report.pdf" sizeBytes={1536} mimeType="application/pdf" onRemove={remove} /></AttachmentList>`,
+    rnNote: "Remove is a 44dp Pressable with the same label; opening the file is the app onPress (link role), href is web parity.",
+  },
+  bubble: {
+    summary: "Visual message surface inside Message: variant fill/alignment and grouped corners for consecutive messages.",
+    a11y: ["Plain container by default — the enclosing Message article carries author/time/status semantics.", "position first/middle/last only changes corners/spacing; it never hides the author from assistive tech.", "Never focusable or clickable; label only when standing alone without a Message."],
+    agentRules: ['Import { Bubble } from the package root, inside Message.', "variant user/assistant/system/tool; user aligns end, others start.", "Group consecutive bubbles with position; keep one Message per message."],
+    react: `import { Bubble, Message } from "@wrapcraft/react";\nimport "@wrapcraft/tokens/agent-chat.css";\n\n<Message author="You" kind="user" status="read"><Bubble variant="user" position="first">Ship it</Bubble></Message>`,
+    vue: `<script setup>\nimport { Bubble, Message } from "@wrapcraft/vue";\n</script>\n<template><Message author="You" kind="user" status="read"><Bubble variant="user" position="first">Ship it</Bubble></Message></template>`,
+    rn: `import { Bubble, Message } from "@wrapcraft/react-native";\n\n<Message author="You" kind="user" status="read"><Bubble variant="user" position="first">Ship it</Bubble></Message>`,
+    rnNote: "View with token colours; alignSelf for alignment, corner radii from the same grouping rules.",
+  },
+  message: {
+    summary: "One message as an article: author, time and delivery/streaming status in text around Bubble/Attachment/Trace content.",
+    a11y: ["Article accessible name from author (+ time/status); header shows author text and a time element with dateTime.", "Status sending/sent/delivered/read/failed/streaming is words; failed is role=alert, streaming/sending aria-busy with polite status.", "Not focusable; retry/copy actions are real buttons after the content."],
+    agentRules: ['Import { Message, Bubble } from the package root.', "author required; kind user/assistant/system/tool; time text plus dateTime ISO.", "Failed needs a retry button; streaming sets aria-busy."],
+    react: `import { Bubble, Message } from "@wrapcraft/react";\nimport "@wrapcraft/tokens/agent-chat.css";\n\n<Message author="You" kind="user" time="10:42" dateTime="2026-12-21T10:42:00+05:30" status="read"><Bubble variant="user">Ship it</Bubble></Message>`,
+    vue: `<script setup>\nimport { Bubble, Message } from "@wrapcraft/vue";\n</script>\n<template><Message author="You" kind="user" time="10:42" date-time="2026-12-21T10:42:00+05:30" status="read"><Bubble variant="user">Ship it</Bubble></Message></template>`,
+    rn: `import { Bubble, Message } from "@wrapcraft/react-native";\n\n<Message author="You" kind="user" time="10:42" status="read"><Bubble variant="user">Ship it</Bubble></Message>`,
+    rnNote: "View with the same accessible label/busy state; time/status are Text with live-region announcements; dateTime is web parity.",
+  },
+  "message-scroller": {
+    summary: "Conversation log viewport: role=log live region, keyboard-scrollable history, scroll-to-latest button when scrolled up.",
+    a11y: ["role=log with a label is a polite live region; appended messages announce, history never re-announces.", "Viewport tabIndex 0 for native keyboard scrolling; new messages never steal focus or yank a reader in history.", "Scroll-to-latest is a real labelled button that appears when scrolled up and disappears at the bottom."],
+    agentRules: ['Import { MessageScroller, Message, Bubble } from the package root.', "label the conversation and set maxHeight; Message children in chronological order.", "Stream tokens inside the last Message, never a log entry per token."],
+    react: `import { Bubble, Message, MessageScroller } from "@wrapcraft/react";\nimport "@wrapcraft/tokens/agent-chat.css";\n\n<MessageScroller label="Support conversation" maxHeight={320}>{messages.map((m) => <Message key={m.id} author={m.author}><Bubble>{m.text}</Bubble></Message>)}</MessageScroller>`,
+    vue: `<script setup>\nimport { Bubble, Message, MessageScroller } from "@wrapcraft/vue";\n</script>\n<template><MessageScroller label="Support conversation" :max-height="320"><Message author="Agent"><Bubble>Hello</Bubble></Message></MessageScroller></template>`,
+    rn: `import { Bubble, Message, MessageScroller } from "@wrapcraft/react-native";\n\n<MessageScroller label="Support conversation" maxHeight={320}><Message author="Agent"><Bubble>Hello</Bubble></Message></MessageScroller>`,
+    rnNote: "ScrollView with polite live region, same at-bottom rule from onScroll metrics, 44dp scroll-to-latest Pressable.",
+  },
+  trace: {
+    summary: "Agent run trace from step data: summary, ordered steps with status/duration in words, expandable detail.",
+    a11y: ["Region labelled by label with an ordered step list; summary (x of y succeeded, failures, total) is aria-live polite.", "Status/duration are text, never icon/colour alone; aria-busy while any step runs.", "Detail toggles are buttons with aria-expanded/controls naming the step; detail region labelled by the toggle."],
+    agentRules: ['Import { Trace } from the package root.', "steps data with stable ids; status pending/running/succeeded/failed/skipped.", "expandedIds/onExpandedChange or v-model:expanded-ids; defaultExpandedIds uncontrolled; no secrets in detail."],
+    react: `import { Trace } from "@wrapcraft/react";\nimport "@wrapcraft/tokens/agent-chat.css";\n\n<Trace label="Agent trace — fix run" defaultExpandedIds={["write"]} steps={[{ id: "search", label: "Search docs", status: "succeeded", durationMs: 800 }, { id: "write", label: "Write fix", status: "failed", detail: "AssertionError" }]} />`,
+    vue: `<script setup>\nimport { Trace } from "@wrapcraft/vue";\n</script>\n<template><Trace label="Agent trace" :steps="steps" v-model:expanded-ids="expanded" /></template>`,
+    rn: `import { Trace } from "@wrapcraft/react-native";\n\n<Trace label="Agent trace" steps={steps} expandedIds={expanded} onExpandedChange={setExpanded} />`,
+    rnNote: "Ordered Views; toggles are 44dp Pressables with expanded state; summary is a polite live region; detail selectable.",
+  },
 };
 
 const MCP_TOOLS = {
@@ -1261,7 +1306,7 @@ function paginationDemo(){return `<div class="demo"><p class="demo__label">Live 
 function scrollAreaDemo(){return `<div class="demo"><p class="demo__label">Live demo — Tab to the region, arrow keys scroll</p>
 <div class="wc-scroll-area wc-scroll-area--vertical" style="max-height:220px">
 <div class="wc-scroll-area__viewport" role="region" aria-label="Release notes" tabindex="0" style="max-height:220px">
-<p>Release note 1: data and navigation primitives.</p><p>Release note 2: dropdown menu keyboard model.</p><p>Release note 3: grouped select listbox.</p><p>Release note 4: sortable table headers.</p><p>Release note 5: pagination range helper.</p><p>Release note 6: labelled scroll regions.</p><p>Release note 7: real ESLint gate.</p><p>Release note 8: registry at 45 of 66.</p><p>Release note 9: navigation primitives — alert dialog, context menu, menubar, navigation menu, toggle group.</p>
+<p>Release note 1: data and navigation primitives.</p><p>Release note 2: dropdown menu keyboard model.</p><p>Release note 3: grouped select listbox.</p><p>Release note 4: sortable table headers.</p><p>Release note 5: pagination range helper.</p><p>Release note 6: labelled scroll regions.</p><p>Release note 7: real ESLint gate.</p><p>Release note 8: registry at 50 of 66.</p><p>Release note 9: navigation primitives — alert dialog, context menu, menubar, navigation menu, toggle group.</p><p>Release note 10: agent/chat primitives — attachment, bubble, message, message scroller, trace.</p>
 </div>
 </div></div>`;}
 
@@ -1334,17 +1379,54 @@ function toggleGroupDemo(){return `<div class="demo"><p class="demo__label">Live
 <button type="button" class="wc-toggle-group__item" aria-pressed="false" tabindex="-1">Underline</button>
 </div></div>`;}
 
-const DEMOS = { "alert-dialog": alertDialogDemo, "context-menu": contextMenuDemo, menubar: menubarDemo, "navigation-menu": navigationMenuDemo, "toggle-group": toggleGroupDemo, "dropdown-menu": dropdownMenuDemo, select: selectDemo, table: tableDemo, pagination: paginationDemo, "scroll-area": scrollAreaDemo, field: fieldDemo, "input-group": inputGroupDemo, "input-otp": inputOtpDemo, "native-select": nativeSelectDemo, slider: sliderDemo, popover: popoverDemo, tooltip: tooltipDemo, "hover-card": hoverCardDemo, sheet: sheetDemo, drawer: drawerDemo, "aspect-ratio": aspectRatioDemo, breadcrumb: breadcrumbDemo, "button-group": buttonGroupDemo, kbd: kbdDemo, typography: typographyDemo, alert: alertDemo, accordion: accordionDemo, collapsible: collapsibleDemo, tabs: tabsDemo, toggle: toggleDemo, button: buttonDemo, input: inputDemo, dialog: dialogDemo, card: cardDemo, badge: badgeDemo, avatar: avatarDemo, separator: separatorDemo, skeleton: skeletonDemo, spinner: spinnerDemo, progress: progressDemo, label: labelDemo, textarea: textareaDemo, checkbox: checkboxDemo, switch: switchDemo, "radio-group": radioGroupDemo };
+
+function attachmentDemo(){return `<div class="demo"><p class="demo__label">Live demo — metadata as text, remove names the file</p>
+<div class="wc-attachment-list" role="group" aria-label="Attachments">
+<div class="wc-attachment wc-attachment--ready" role="group" aria-label="Attachment report.pdf" data-status="ready"><span class="wc-attachment__icon" aria-hidden="true">▤</span><span class="wc-attachment__body"><a class="wc-attachment__name wc-attachment__link" href="#report.pdf" download>report.pdf</a><span class="wc-attachment__meta">PDF · 1.5 KB · Ready</span></span><button type="button" class="wc-attachment__remove" aria-label="Remove attachment report.pdf" data-wc-remove-attachment><span aria-hidden="true">×</span></button></div>
+<div class="wc-attachment wc-attachment--uploading" role="group" aria-label="Attachment uploading.zip" aria-busy="true" data-status="uploading"><span class="wc-attachment__icon" aria-hidden="true">▤</span><span class="wc-attachment__body"><span class="wc-attachment__name">uploading.zip</span><span class="wc-attachment__meta">ZIP · 5 MB · Uploading, 42%</span></span></div>
+<div class="wc-attachment wc-attachment--error" role="group" aria-label="Attachment broken.zip" data-status="error"><span class="wc-attachment__icon" aria-hidden="true">▤</span><span class="wc-attachment__body"><span class="wc-attachment__name">broken.zip</span><span class="wc-attachment__meta" role="alert">Upload failed</span></span></div>
+</div></div>`;}
+function bubbleDemo(){return `<div class="demo"><p class="demo__label">Live demo — variants and grouped corners inside Message</p>
+<div style="display:flex;flex-direction:column;gap:.25rem">
+<article class="wc-message wc-message--user" aria-label="Message from You, Read"><header class="wc-message__header"><span class="wc-message__author">You</span><span class="wc-message__status" data-status="read">Read</span></header><div class="wc-message__content"><div class="wc-bubble wc-bubble--user wc-bubble--end wc-bubble--first">First of three</div></div></article>
+<article class="wc-message wc-message--user" aria-label="Message from You"><header class="wc-message__header"><span class="wc-message__author">You</span></header><div class="wc-message__content"><div class="wc-bubble wc-bubble--user wc-bubble--end wc-bubble--middle">Middle keeps tight corners</div></div></article>
+<article class="wc-message wc-message--assistant" aria-label="Message from Wrapcraft agent"><header class="wc-message__header"><span class="wc-message__author">Wrapcraft agent</span></header><div class="wc-message__content"><div class="wc-bubble wc-bubble--assistant wc-bubble--start wc-bubble--single">Assistant aligns start</div><div class="wc-bubble wc-bubble--tool wc-bubble--start wc-bubble--single">Tool output summary</div></div></article>
+</div></div>`;}
+function messageDemo(){return `<div class="demo"><p class="demo__label">Live demo — author, time and status in text</p>
+<div style="display:flex;flex-direction:column;gap:1rem">
+<article class="wc-message wc-message--user" aria-label="Message from You, 10:42, Read"><header class="wc-message__header"><span class="wc-message__author">You</span><time class="wc-message__time" datetime="2026-12-21T10:42:00+05:30">10:42</time><span class="wc-message__status" data-status="read">Read</span></header><div class="wc-message__content"><div class="wc-bubble wc-bubble--user wc-bubble--end wc-bubble--single">Ship it</div></div></article>
+<article class="wc-message wc-message--assistant" aria-label="Message from Wrapcraft agent, Generating response" aria-busy="true"><header class="wc-message__header"><span class="wc-message__author">Wrapcraft agent</span><span class="wc-message__status" data-status="streaming" role="status">Generating response</span></header><div class="wc-message__content"><div class="wc-bubble wc-bubble--assistant wc-bubble--start wc-bubble--single">Working on it</div></div></article>
+<article class="wc-message wc-message--user" aria-label="Message from You, Failed to send"><header class="wc-message__header"><span class="wc-message__author">You</span><span class="wc-message__status" data-status="failed" role="alert">Failed to send</span></header><div class="wc-message__content"><div class="wc-bubble wc-bubble--user wc-bubble--end wc-bubble--single">This one failed</div><button type="button" class="wc-button wc-button--secondary wc-button--sm">Retry sending</button></div></article>
+</div></div>`;}
+function messageScrollerDemo(){const rows=Array.from({length:10},(_,i)=>{const user=i%2===0;return `<article class="wc-message wc-message--${user?"user":"assistant"}" aria-label="Message from ${user?"You":"Wrapcraft agent"}"><header class="wc-message__header"><span class="wc-message__author">${user?"You":"Wrapcraft agent"}</span></header><div class="wc-message__content"><div class="wc-bubble wc-bubble--${user?"user":"assistant"} wc-bubble--${user?"end":"start"} wc-bubble--single">Message ${i+1} of 10 — scroll up into history, then use Latest.</div></div></article>`;}).join("\n");return `<div class="demo"><p class="demo__label">Live demo — Tab to the log, arrows scroll, Latest returns</p>
+<div class="wc-message-scroller" data-at-bottom="false" data-wc-message-scroller style="max-height:320px">
+<div class="wc-message-scroller__viewport" role="log" aria-label="Support conversation" tabindex="0" style="max-height:320px">
+${rows}
+</div>
+<button type="button" class="wc-message-scroller__latest" aria-label="Scroll to latest message" data-wc-scroll-latest><span aria-hidden="true">↓</span> Latest</button>
+</div></div>`;}
+function traceDemo(){return `<div class="demo"><p class="demo__label">Live demo — summary, status/duration text, expandable detail</p>
+<section class="wc-trace" aria-label="Agent trace — fix run" aria-busy="true">
+<p class="wc-trace__summary" aria-live="polite">1 of 4 steps succeeded, 1 failed, 1 running, 1 pending · 2 s total</p>
+<ol class="wc-trace__steps">
+<li class="wc-trace__step wc-trace__step--succeeded" data-status="succeeded"><span class="wc-trace__marker" aria-hidden="true">✓</span><span class="wc-trace__body"><span class="wc-trace__label">Search docs</span><span class="wc-trace__meta">Succeeded · 800 ms</span><span class="wc-trace__description">Found 3 relevant pages</span></span></li>
+<li class="wc-trace__step wc-trace__step--failed" data-status="failed"><span class="wc-trace__marker" aria-hidden="true">!</span><span class="wc-trace__body"><span class="wc-trace__label">Write fix</span><span class="wc-trace__meta">Failed · 1.2 s</span><span class="wc-trace__description">Tests failed</span><button type="button" id="demo-trace-write-toggle" class="wc-trace__toggle" aria-expanded="true" aria-controls="demo-trace-write-detail" aria-label="Hide details for Write fix" data-wc-trace-toggle>Hide details</button><div id="demo-trace-write-detail" role="region" aria-labelledby="demo-trace-write-toggle" class="wc-trace__detail">AssertionError: expected registry 50, got 45</div></span></li>
+<li class="wc-trace__step wc-trace__step--running" data-status="running"><span class="wc-trace__marker" aria-hidden="true">…</span><span class="wc-trace__body"><span class="wc-trace__label">Retry with fix</span><span class="wc-trace__meta">Running</span></span></li>
+<li class="wc-trace__step wc-trace__step--pending" data-status="pending"><span class="wc-trace__marker" aria-hidden="true">·</span><span class="wc-trace__body"><span class="wc-trace__label">Open PR</span><span class="wc-trace__meta">Pending</span></span></li>
+</ol>
+</section></div>`;}
+
+const DEMOS = { attachment: attachmentDemo, bubble: bubbleDemo, message: messageDemo, "message-scroller": messageScrollerDemo, trace: traceDemo, "alert-dialog": alertDialogDemo, "context-menu": contextMenuDemo, menubar: menubarDemo, "navigation-menu": navigationMenuDemo, "toggle-group": toggleGroupDemo, "dropdown-menu": dropdownMenuDemo, select: selectDemo, table: tableDemo, pagination: paginationDemo, "scroll-area": scrollAreaDemo, field: fieldDemo, "input-group": inputGroupDemo, "input-otp": inputOtpDemo, "native-select": nativeSelectDemo, slider: sliderDemo, popover: popoverDemo, tooltip: tooltipDemo, "hover-card": hoverCardDemo, sheet: sheetDemo, drawer: drawerDemo, "aspect-ratio": aspectRatioDemo, breadcrumb: breadcrumbDemo, "button-group": buttonGroupDemo, kbd: kbdDemo, typography: typographyDemo, alert: alertDemo, accordion: accordionDemo, collapsible: collapsibleDemo, tabs: tabsDemo, toggle: toggleDemo, button: buttonDemo, input: inputDemo, dialog: dialogDemo, card: cardDemo, badge: badgeDemo, avatar: avatarDemo, separator: separatorDemo, skeleton: skeletonDemo, spinner: spinnerDemo, progress: progressDemo, label: labelDemo, textarea: textareaDemo, checkbox: checkboxDemo, switch: switchDemo, "radio-group": radioGroupDemo };
 
 // --- Pages -------------------------------------------------------------------
 
 function homePage(registry, prefix) {
   const palettes = registry.themes.palettes;
   return `
-<p class="eyebrow">[ registry · 45 of 66 ]</p>
+<p class="eyebrow">[ registry · 50 of 66 ]</p>
 <h1>Agent-ready UI components you actually own</h1>
 <p class="lede">Framework-agnostic components with comfort-first tokens and accessibility built into the contract — installed correctly by you or by your AI coding agent, the same way every time.</p>
-<div class="notice"><p><strong>Pre-release.</strong> Nothing is published to npm yet, so install commands on this site describe the first release. In the repo today, run the built CLI/MCP bins directly. Forty-five components are implemented for React and Vue; all except Dialog for React Native.</p></div>
+<div class="notice"><p><strong>Pre-release.</strong> Nothing is published to npm yet, so install commands on this site describe the first release. In the repo today, run the built CLI/MCP bins directly. Fifty components are implemented for React and Vue; all except Dialog for React Native.</p></div>
 <div class="hero-actions">
 <a class="wc-button wc-button--primary wc-button--md" href="${prefix}getting-started/">Get started</a>
 <a class="wc-button wc-button--secondary wc-button--md" href="${prefix}components/">Browse components</a>
@@ -1408,13 +1490,13 @@ Wrapcraft components (registry v${registry.version}):
   textarea react yes  vue yes  react-native yes
   checkbox react yes  vue yes  react-native yes
   switch   react yes  vue yes  react-native yes
-  radio-group react yes  vue yes  react-native yes\n  alert    react yes  vue yes  react-native yes\n  accordion react yes  vue yes  react-native yes\n  collapsible react yes  vue yes  react-native yes\n  tabs     react yes  vue yes  react-native yes\n  toggle   react yes  vue yes  react-native yes\n  aspect-ratio react yes  vue yes  react-native yes\n  breadcrumb react yes  vue yes  react-native yes\n  button-group react yes  vue yes  react-native yes\n  kbd      react yes  vue yes  react-native yes\n  typography react yes  vue yes  react-native yes\n  popover  react yes  vue yes  react-native yes\n  tooltip  react yes  vue yes  react-native yes\n  hover-card react yes  vue yes  react-native yes\n  sheet    react yes  vue yes  react-native yes\n  drawer   react yes  vue yes  react-native yes\n  field    react yes  vue yes  react-native yes\n  input-group react yes  vue yes  react-native yes\n  input-otp react yes  vue yes  react-native yes\n  native-select react yes  vue yes  react-native yes\n  slider   react yes  vue yes  react-native yes\n  dropdown-menu react yes  vue yes  react-native yes\n  select   react yes  vue yes  react-native yes\n  table    react yes  vue yes  react-native yes\n  pagination react yes  vue yes  react-native yes\n  scroll-area react yes  vue yes  react-native yes\n  alert-dialog react yes  vue yes  react-native yes\n  context-menu react yes  vue yes  react-native yes\n  menubar  react yes  vue yes  react-native yes\n  navigation-menu react yes  vue yes  react-native yes\n  toggle-group react yes  vue yes  react-native yes`)}
+  radio-group react yes  vue yes  react-native yes\n  alert    react yes  vue yes  react-native yes\n  accordion react yes  vue yes  react-native yes\n  collapsible react yes  vue yes  react-native yes\n  tabs     react yes  vue yes  react-native yes\n  toggle   react yes  vue yes  react-native yes\n  aspect-ratio react yes  vue yes  react-native yes\n  breadcrumb react yes  vue yes  react-native yes\n  button-group react yes  vue yes  react-native yes\n  kbd      react yes  vue yes  react-native yes\n  typography react yes  vue yes  react-native yes\n  popover  react yes  vue yes  react-native yes\n  tooltip  react yes  vue yes  react-native yes\n  hover-card react yes  vue yes  react-native yes\n  sheet    react yes  vue yes  react-native yes\n  drawer   react yes  vue yes  react-native yes\n  field    react yes  vue yes  react-native yes\n  input-group react yes  vue yes  react-native yes\n  input-otp react yes  vue yes  react-native yes\n  native-select react yes  vue yes  react-native yes\n  slider   react yes  vue yes  react-native yes\n  dropdown-menu react yes  vue yes  react-native yes\n  select   react yes  vue yes  react-native yes\n  table    react yes  vue yes  react-native yes\n  pagination react yes  vue yes  react-native yes\n  scroll-area react yes  vue yes  react-native yes\n  alert-dialog react yes  vue yes  react-native yes\n  context-menu react yes  vue yes  react-native yes\n  menubar  react yes  vue yes  react-native yes\n  navigation-menu react yes  vue yes  react-native yes\n  toggle-group react yes  vue yes  react-native yes\n  attachment react yes  vue yes  react-native yes\n  bubble   react yes  vue yes  react-native yes\n  message  react yes  vue yes  react-native yes\n  message-scroller react yes  vue yes  react-native yes\n  trace    react yes  vue yes  react-native yes`)}
 <p><code>wrapcraft list --json</code> prints the same data machine-readably, for agents and scripts.</p>
 <h2>Or install manually</h2>
 <h3>React</h3>
 ${code(`pnpm add @wrapcraft/react @wrapcraft/tokens
 
-import { Button, Input, Dialog, Card, Badge, Avatar, Separator, Skeleton, Spinner, Progress, Label, Textarea, Checkbox, Switch, RadioGroup, RadioGroupItem, Alert, Accordion, Collapsible, Tabs, Toggle, AspectRatio, Breadcrumb, ButtonGroup, Kbd, Typography, Popover, Tooltip, HoverCard, Sheet, Drawer, Field, InputGroup, InputOTP, NativeSelect, Slider, DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuItem, Select, Table, TableHeader, TableBody, TableRow, TableHead, TableCell, Pagination, PaginationContent, PaginationItem, PaginationLink, PaginationPrevious, PaginationNext, PaginationEllipsis, ScrollArea, AlertDialog, AlertDialogTrigger, AlertDialogContent, ContextMenu, ContextMenuTrigger, ContextMenuContent, ContextMenuItem, Menubar, MenubarMenu, MenubarTrigger, MenubarContent, MenubarItem, NavigationMenu, NavigationMenuList, NavigationMenuItem, NavigationMenuTrigger, NavigationMenuContent, NavigationMenuLink, ToggleGroup, ToggleGroupItem } from "@wrapcraft/react";
+import { Button, Input, Dialog, Card, Badge, Avatar, Separator, Skeleton, Spinner, Progress, Label, Textarea, Checkbox, Switch, RadioGroup, RadioGroupItem, Alert, Accordion, Collapsible, Tabs, Toggle, AspectRatio, Breadcrumb, ButtonGroup, Kbd, Typography, Popover, Tooltip, HoverCard, Sheet, Drawer, Field, InputGroup, InputOTP, NativeSelect, Slider, DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuItem, Select, Table, TableHeader, TableBody, TableRow, TableHead, TableCell, Pagination, PaginationContent, PaginationItem, PaginationLink, PaginationPrevious, PaginationNext, PaginationEllipsis, ScrollArea, AlertDialog, AlertDialogTrigger, AlertDialogContent, ContextMenu, ContextMenuTrigger, ContextMenuContent, ContextMenuItem, Menubar, MenubarMenu, MenubarTrigger, MenubarContent, MenubarItem, NavigationMenu, NavigationMenuList, NavigationMenuItem, NavigationMenuTrigger, NavigationMenuContent, NavigationMenuLink, ToggleGroup, ToggleGroupItem, Attachment, AttachmentList, Bubble, Message, MessageScroller, Trace } from "@wrapcraft/react";
 import "@wrapcraft/tokens/tokens.css";
 import "@wrapcraft/tokens/button.css"; // one CSS file per component you use
 
@@ -1422,12 +1504,12 @@ import "@wrapcraft/tokens/button.css"; // one CSS file per component you use
 <h3>Vue</h3>
 ${code(`pnpm add @wrapcraft/vue @wrapcraft/tokens
 
-import { Button, Input, Dialog, Card, Badge, Avatar, Separator, Skeleton, Spinner, Progress, Label, Textarea, Checkbox, Switch, RadioGroup, RadioGroupItem, Alert, Accordion, Collapsible, Tabs, Toggle, AspectRatio, Breadcrumb, ButtonGroup, Kbd, Typography, Popover, Tooltip, HoverCard, Sheet, Drawer, Field, InputGroup, InputOTP, NativeSelect, Slider, DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuItem, Select, Table, TableHeader, TableBody, TableRow, TableHead, TableCell, Pagination, PaginationContent, PaginationItem, PaginationLink, PaginationPrevious, PaginationNext, PaginationEllipsis, ScrollArea, AlertDialog, AlertDialogTrigger, AlertDialogContent, ContextMenu, ContextMenuTrigger, ContextMenuContent, ContextMenuItem, Menubar, MenubarMenu, MenubarTrigger, MenubarContent, MenubarItem, NavigationMenu, NavigationMenuList, NavigationMenuItem, NavigationMenuTrigger, NavigationMenuContent, NavigationMenuLink, ToggleGroup, ToggleGroupItem } from "@wrapcraft/vue";
+import { Button, Input, Dialog, Card, Badge, Avatar, Separator, Skeleton, Spinner, Progress, Label, Textarea, Checkbox, Switch, RadioGroup, RadioGroupItem, Alert, Accordion, Collapsible, Tabs, Toggle, AspectRatio, Breadcrumb, ButtonGroup, Kbd, Typography, Popover, Tooltip, HoverCard, Sheet, Drawer, Field, InputGroup, InputOTP, NativeSelect, Slider, DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuItem, Select, Table, TableHeader, TableBody, TableRow, TableHead, TableCell, Pagination, PaginationContent, PaginationItem, PaginationLink, PaginationPrevious, PaginationNext, PaginationEllipsis, ScrollArea, AlertDialog, AlertDialogTrigger, AlertDialogContent, ContextMenu, ContextMenuTrigger, ContextMenuContent, ContextMenuItem, Menubar, MenubarMenu, MenubarTrigger, MenubarContent, MenubarItem, NavigationMenu, NavigationMenuList, NavigationMenuItem, NavigationMenuTrigger, NavigationMenuContent, NavigationMenuLink, ToggleGroup, ToggleGroupItem, Attachment, AttachmentList, Bubble, Message, MessageScroller, Trace } from "@wrapcraft/vue";
 // same token + component CSS imports as React`)}
 <h3>React Native</h3>
 ${code(`pnpm add @wrapcraft/react-native
 
-import { WrapcraftProvider, Button, Input, Card, Badge, Avatar, Separator, Skeleton, Spinner, Progress, Label, Textarea, Checkbox, Switch, RadioGroup, RadioGroupItem, Alert, Accordion, Collapsible, Tabs, Toggle, AspectRatio, Breadcrumb, ButtonGroup, Kbd, Typography, Popover, Tooltip, HoverCard, Sheet, Drawer, Field, InputGroup, InputOTP, NativeSelect, Slider, DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuItem, Select, Table, TableHeader, TableBody, TableRow, TableHead, TableCell, Pagination, PaginationContent, PaginationItem, PaginationLink, PaginationPrevious, PaginationNext, PaginationEllipsis, ScrollArea, AlertDialog, AlertDialogTrigger, AlertDialogContent, ContextMenu, ContextMenuTrigger, ContextMenuContent, ContextMenuItem, Menubar, MenubarMenu, MenubarTrigger, MenubarContent, MenubarItem, NavigationMenu, NavigationMenuList, NavigationMenuItem, NavigationMenuTrigger, NavigationMenuContent, NavigationMenuLink, ToggleGroup, ToggleGroupItem } from "@wrapcraft/react-native";
+import { WrapcraftProvider, Button, Input, Card, Badge, Avatar, Separator, Skeleton, Spinner, Progress, Label, Textarea, Checkbox, Switch, RadioGroup, RadioGroupItem, Alert, Accordion, Collapsible, Tabs, Toggle, AspectRatio, Breadcrumb, ButtonGroup, Kbd, Typography, Popover, Tooltip, HoverCard, Sheet, Drawer, Field, InputGroup, InputOTP, NativeSelect, Slider, DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuItem, Select, Table, TableHeader, TableBody, TableRow, TableHead, TableCell, Pagination, PaginationContent, PaginationItem, PaginationLink, PaginationPrevious, PaginationNext, PaginationEllipsis, ScrollArea, AlertDialog, AlertDialogTrigger, AlertDialogContent, ContextMenu, ContextMenuTrigger, ContextMenuContent, ContextMenuItem, Menubar, MenubarMenu, MenubarTrigger, MenubarContent, MenubarItem, NavigationMenu, NavigationMenuList, NavigationMenuItem, NavigationMenuTrigger, NavigationMenuContent, NavigationMenuLink, ToggleGroup, ToggleGroupItem, Attachment, AttachmentList, Bubble, Message, MessageScroller, Trace } from "@wrapcraft/react-native";
 
 <WrapcraftProvider palette="comfort-sage" mode="system">
   {/* your app — no CSS imports; mode="system" follows OS Appearance */}
@@ -1502,7 +1584,7 @@ function componentsIndexPage(registry, prefix) {
   return `
 <p class="eyebrow">Components</p>
 <h1>Components</h1>
-<p class="lede">Forty-five primitives, one neutral spec each — states, ARIA, keyboard behaviour and agent rules — with thin adapters per framework.</p>
+<p class="lede">Fifty primitives, one neutral spec each — states, ARIA, keyboard behaviour and agent rules — with thin adapters per framework.</p>
 ${availabilityTable(registry, prefix)}
 <div class="demo__grid">${cards}</div>
 <p>Import every component from its framework package root (<code>@wrapcraft/react</code>, <code>@wrapcraft/vue</code>, <code>@wrapcraft/react-native</code>). Dialog is not in the React Native adapter yet.</p>`;
@@ -1598,7 +1680,7 @@ function accessibilityPage(registry, prefix) {
 <h2>Per-component contracts</h2>
 ${sections}
 <h2>Checking your usage</h2>
-<p>The MCP <code>check_accessibility</code> tool statically checks a usage snippet or prop config against these rules — accessible name/label, placeholder-as-label, dialog title and controlled state, card click targets, breadcrumb current page, button-group label, kbd interactivity, typography heading order, popover/tooltip/hover-card trigger+content, sheet/drawer title+side, drawer handle honesty, field/input-group/input-otp/native-select/slider label and value rules, dropdown-menu/select/table/pagination/scroll-area rules, alert-dialog/context-menu/menubar/navigation-menu/toggle-group rules, separator/skeleton/spinner rules, focus-outline removal, hard-coded colours — and returns findings with fixes.</p>
+<p>The MCP <code>check_accessibility</code> tool statically checks a usage snippet or prop config against these rules — accessible name/label, placeholder-as-label, dialog title and controlled state, card click targets, breadcrumb current page, button-group label, kbd interactivity, typography heading order, popover/tooltip/hover-card trigger+content, sheet/drawer title+side, drawer handle honesty, field/input-group/input-otp/native-select/slider label and value rules, dropdown-menu/select/table/pagination/scroll-area rules, alert-dialog/context-menu/menubar/navigation-menu/toggle-group rules, attachment/bubble/message/message-scroller/trace rules, separator/skeleton/spinner rules, focus-outline removal, hard-coded colours — and returns findings with fixes.</p>
 <div class="notice"><p>Honest limit: that check is textual, not a DOM audit. It does not replace keyboard testing, axe, or VoiceOver/TalkBack on device.</p></div>
 <p>This site follows the same rules: skip link, semantic landmarks, visible focus, labelled theme switcher, and full content without JavaScript. Try the palette switcher above, then Tab through a page.</p>`;
 }
@@ -1686,6 +1768,7 @@ function layout({ registry, title, description, path, body }) {
 <link rel="stylesheet" href="${prefix}assets/form-advanced.css">
 <link rel="stylesheet" href="${prefix}assets/data.css">
 <link rel="stylesheet" href="${prefix}assets/navigation.css">
+<link rel="stylesheet" href="${prefix}assets/agent-chat.css">
 <link rel="stylesheet" href="${prefix}assets/site.css">
 <script>(function(){try{var p=localStorage.getItem("wc-palette"),m=localStorage.getItem("wc-mode");if(p)document.documentElement.setAttribute("data-wc-palette",p);if(m==="light"||m==="dark")document.documentElement.setAttribute("data-wc-mode",m);}catch(e){}})();</script>
 </head>
@@ -1744,7 +1827,7 @@ export function buildSite({ outDir = join(docsDir, "dist"), root = repoRoot } = 
   mkdirSync(join(outDir, "assets"), { recursive: true });
 
   // Real token/component CSS from packages/tokens — demos use production styles.
-  for (const name of ["tokens.css", "button.css", "input.css", "dialog.css", "card.css", "display.css", "form.css", "disclosure.css", "layout.css", "overlay.css", "form-advanced.css", "data.css", "navigation.css"]) {
+  for (const name of ["tokens.css", "button.css", "input.css", "dialog.css", "card.css", "display.css", "form.css", "disclosure.css", "layout.css", "overlay.css", "form-advanced.css", "data.css", "navigation.css", "agent-chat.css"]) {
     cpSync(join(root, "packages", "tokens", "src", name), join(outDir, "assets", name));
   }
   cpSync(join(here, "site.css"), join(outDir, "assets", "site.css"));

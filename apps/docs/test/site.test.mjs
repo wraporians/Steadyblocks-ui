@@ -111,7 +111,7 @@ test("palette switcher lists every registry palette; skip link and landmarks pre
   assert.match(read("components/tabs/index.html"), /role="tablist"/);
   assert.match(read("components/tabs/index.html"), /aria-selected="true"/);
   assert.match(read("components/toggle/index.html"), /aria-pressed="true"/);
-  assert.match(read("index.html"), /45 of 66/);
+  assert.match(read("index.html"), /50 of 66/);
   assert.match(read("components/aspect-ratio/index.html"), /wc-aspect-ratio" style="aspect-ratio:16 \/ 9"/);
   assert.match(read("components/breadcrumb/index.html"), /aria-label="Breadcrumb"/);
   assert.match(read("components/breadcrumb/index.html"), /aria-current="page"/);
@@ -149,4 +149,13 @@ test("palette switcher lists every registry palette; skip link and landmarks pre
   assert.match(read("components/navigation-menu/index.html"), /aria-current="page"/);
   assert.match(read("components/toggle-group/index.html"), /role="group" aria-label="Text alignment"/);
   assert.match(read("components/toggle-group/index.html"), /aria-pressed="true"/);
+  assert.match(read("components/attachment/index.html"), /aria-label="Remove attachment report\.pdf"/);
+  assert.match(read("components/attachment/index.html"), /PDF · 1\.5 KB · Ready/);
+  assert.match(read("components/bubble/index.html"), /wc-bubble--user wc-bubble--end wc-bubble--first/);
+  assert.match(read("components/message/index.html"), /aria-label="Message from You, 10:42, Read"/);
+  assert.match(read("components/message/index.html"), /role="alert">Failed to send/);
+  assert.match(read("components/message-scroller/index.html"), /role="log" aria-label="Support conversation" tabindex="0"/);
+  assert.match(read("components/message-scroller/index.html"), /aria-label="Scroll to latest message"/);
+  assert.match(read("components/trace/index.html"), /1 of 4 steps succeeded, 1 failed/);
+  assert.match(read("components/trace/index.html"), /aria-expanded="true" aria-controls="demo-trace-write-detail"/);
 });
