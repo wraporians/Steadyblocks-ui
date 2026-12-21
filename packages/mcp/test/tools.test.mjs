@@ -66,7 +66,7 @@ test("list_components + get_component with spec and framework lines", () => {
     () => callTool("get_component", { name: "dialog", framework: "react-native" }),
     /Dialog is not available in @wrapcraft\/react-native/,
   );
-  assert.throws(() => callTool("get_component", { name: "command" }), /Unknown component/);
+  assert.throws(() => callTool("get_component", { name: "chart" }), /Unknown component/);
 });
 
 test("get_tokens returns real values, css vars, system pair", () => {
@@ -163,7 +163,7 @@ test("migration_plan and upgrade_diff are honest not-yet results", () => {
   const migration = callTool("migration_plan", { from: "shadcn" });
   assert.equal(migration.status, "not_yet_implemented");
   assert.match(migration.message, /no migration engine yet/);
-  assert.deepEqual(migration.existsToday.components, ["button", "input", "dialog", "card", "badge", "avatar", "separator", "skeleton", "spinner", "progress", "label", "textarea", "checkbox", "switch", "radio-group", "alert", "accordion", "collapsible", "tabs", "toggle", "aspect-ratio", "breadcrumb", "button-group", "kbd", "typography", "popover", "tooltip", "hover-card", "sheet", "drawer", "field", "input-group", "input-otp", "native-select", "slider", "dropdown-menu", "select", "table", "pagination", "scroll-area", "alert-dialog", "context-menu", "menubar", "navigation-menu", "toggle-group", "attachment", "bubble", "message", "message-scroller", "trace", "empty", "item", "marker", "direction", "toast"]);
+  assert.deepEqual(migration.existsToday.components, ["button", "input", "dialog", "card", "badge", "avatar", "separator", "skeleton", "spinner", "progress", "label", "textarea", "checkbox", "switch", "radio-group", "alert", "accordion", "collapsible", "tabs", "toggle", "aspect-ratio", "breadcrumb", "button-group", "kbd", "typography", "popover", "tooltip", "hover-card", "sheet", "drawer", "field", "input-group", "input-otp", "native-select", "slider", "dropdown-menu", "select", "table", "pagination", "scroll-area", "alert-dialog", "context-menu", "menubar", "navigation-menu", "toggle-group", "attachment", "bubble", "message", "message-scroller", "trace", "empty", "item", "marker", "direction", "toast", "calendar", "carousel", "combobox", "command", "resizable"]);
   assert.ok(migration.plannedPhases.length >= 3);
 
   const upgrade = callTool("upgrade_diff", { fromVersion: "0.0.0", toVersion: "0.1.0" });
@@ -196,8 +196,8 @@ test("JSON-RPC: initialize, tools/list, tools/call, errors, notifications", () =
     params: { name: "list_components", arguments: {} },
   });
   assert.equal(call.result.isError, false);
-  assert.equal(call.result.structuredContent.components.length, 55);
-  assert.equal(JSON.parse(call.result.content[0].text).components.length, 55);
+  assert.equal(call.result.structuredContent.components.length, 60);
+  assert.equal(JSON.parse(call.result.content[0].text).components.length, 60);
 
   const badCall = handleJsonRpc({
     jsonrpc: "2.0",
@@ -653,4 +653,81 @@ test("feedback primitives: get_component spec and accessibility checks", () => {
     config: { props: { title: "Project saved", variant: "success", maxToasts: 3 } },
   });
   assert.equal(goodToast.ok, true);
+});
+
+test("advanced inputs: get_component spec and accessibility checks", () => {
+  const calendar = callTool("get_component", { name: "calendar", framework: "react" });
+  assert.equal(calendar.spec.name, "calendar");
+  assert.equal(calendar.importLine, 'import { Calendar } from "@wrapcraft/react";');
+  assert.ok(calendar.cssImports.includes('import "@wrapcraft/tokens/advanced-inputs.css";'));
+  const resizableRn = callTool("get_component",
+    { name: "resizable", framework: "react-native" });
+  assert.equal(resizableRn.importLine,
+    'import { Resizable } from "@wrapcraft/react-native";');
+  assert.deepEqual(resizableRn.cssImports, []);
+
+  const badCalendar = callTool("check_accessibility", {
+    component: "calendar",
+    config: { props: { label: "Delivery", value: "21/12/2026", weekStartsOn: 3 } },
+  });
+  assert.ok(badCalendar.findings.some(
+    (f) => f.rule === "calendar-value" && f.severity === "error"));
+  assert.ok(badCalendar.findings.some(
+    (f) => f.rule === "calendar-week-start" && f.severity === "error"));
+  const goodCalendar = callTool("check_accessibility", {
+    component: "calendar",
+    config: { props: { label: "Delivery date", value: "2026-12-21", weekStartsOn: 1 } },
+  });
+  assert.equal(goodCalendar.ok, true);
+  const badCarousel = callTool("check_accessibility", {
+    component: "carousel", snippet: "<Carousel />",
+  });
+  assert.ok(badCarousel.findings.some(
+    (f) => f.rule === "carousel-label" && f.severity === "error"));
+  const goodCarousel = callTool("check_accessibility", {
+    component: "carousel",
+    config: { props: { label: "Featured", items: [{ id: "a", title: "Alpha" }] } },
+  });
+  assert.equal(goodCarousel.ok, true);
+  const badCombobox = callTool("check_accessibility", {
+    component: "combobox", snippet: "<Combobox placeholder=\"Search\" />",
+  });
+  assert.ok(badCombobox.findings.some(
+    (f) => f.rule === "combobox-label" && f.severity === "error"));
+  const goodCombobox = callTool("check_accessibility", {
+    component: "combobox",
+    config: { props: {
+      label: "Framework", emptyText: "No frameworks match",
+      options: [{ value: "react", label: "React" }],
+    } },
+  });
+  assert.equal(goodCombobox.ok, true);
+  const badCommand = callTool("check_accessibility", {
+    component: "command", snippet: "<Command />",
+  });
+  assert.ok(badCommand.findings.some(
+    (f) => f.rule === "command-title" && f.severity === "error"));
+  const goodCommand = callTool("check_accessibility", {
+    component: "command",
+    config: { props: {
+      title: "Command palette", triggerLabel: "Open command palette",
+      items: [{ id: "new", label: "Create project" }],
+    } },
+  });
+  assert.equal(goodCommand.ok, true);
+  const badResizable = callTool("check_accessibility", {
+    component: "resizable",
+    config: { props: { label: "Layout", direction: "diagonal", panels: [] } },
+  });
+  assert.ok(badResizable.findings.some(
+    (f) => f.rule === "resizable-direction" && f.severity === "error"));
+  const goodResizable = callTool("check_accessibility", {
+    component: "resizable",
+    config: { props: {
+      label: "Editor layout", direction: "horizontal",
+      panels: [{ id: "side", label: "Sidebar", minSize: 15 },
+        { id: "main", label: "Editor" }],
+    } },
+  });
+  assert.equal(goodResizable.ok, true);
 });

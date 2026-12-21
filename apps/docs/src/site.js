@@ -365,6 +365,182 @@
     });
   });
 
+
+  // Advanced-input demos: calendar select, carousel controls, combobox/command
+  // filtering, resizable keyboard + drag. Adapters carry the full models.
+  document.querySelectorAll("[data-wc-calendar]").forEach(function (root) {
+    const selected = root.querySelector("[data-wc-calendar-selected]");
+    root.querySelectorAll("[data-wc-calendar-day]").forEach(function (day) {
+      day.addEventListener("click", function () {
+        root.querySelectorAll("[data-wc-calendar-day]").forEach(function (other) {
+          other.setAttribute("aria-pressed", "false");
+          other.tabIndex = -1;
+          other.closest('[role="gridcell"]')?.setAttribute("aria-selected", "false");
+        });
+        day.setAttribute("aria-pressed", "true");
+        day.tabIndex = 0;
+        day.closest('[role="gridcell"]')?.setAttribute("aria-selected", "true");
+        if (selected) selected.textContent = "Selected: " + day.getAttribute("aria-label");
+      });
+    });
+  });
+  document.querySelectorAll("[data-wc-carousel]").forEach(function (root) {
+    const slides = [...root.querySelectorAll("[data-wc-carousel-slide]")];
+    const dots = [...root.querySelectorAll("[data-wc-carousel-dot]")];
+    const status = root.querySelector("[data-wc-carousel-status]");
+    let index = 0;
+    function show(next) {
+      index = Math.min(slides.length - 1, Math.max(0, next));
+      slides.forEach(function (slide, i) { slide.hidden = i !== index; });
+      dots.forEach(function (dot, i) {
+        if (i === index) dot.setAttribute("aria-current", "true");
+        else dot.removeAttribute("aria-current");
+        dot.tabIndex = i === index ? 0 : -1;
+      });
+      root.querySelector("[data-wc-carousel-prev]").disabled = index === 0;
+      root.querySelector("[data-wc-carousel-next]").disabled = index === slides.length - 1;
+      if (status) status.textContent = slides[index].getAttribute("aria-label");
+      root.setAttribute("data-index", String(index));
+    }
+    root.querySelector("[data-wc-carousel-prev]")?.addEventListener("click", () => show(index - 1));
+    root.querySelector("[data-wc-carousel-next]")?.addEventListener("click", () => show(index + 1));
+    dots.forEach(function (dot, i) {
+      dot.addEventListener("click", () => show(i));
+      dot.addEventListener("keydown", function (event) {
+        let target = null;
+        if (event.key === "ArrowRight") target = (i + 1) % dots.length;
+        if (event.key === "ArrowLeft") target = (i - 1 + dots.length) % dots.length;
+        if (event.key === "Home") target = 0;
+        if (event.key === "End") target = dots.length - 1;
+        if (target === null) return;
+        event.preventDefault(); show(target); dots[target].focus();
+      });
+    });
+  });
+  document.querySelectorAll("[data-wc-combobox]").forEach(function (root) {
+    const input = root.querySelector("[data-wc-combobox-input]");
+    const listbox = root.querySelector("[data-wc-combobox-listbox]");
+    const options = [...root.querySelectorAll("[data-wc-combobox-option]")];
+    const empty = root.querySelector("[data-wc-combobox-empty]");
+    const status = root.querySelector("[data-wc-combobox-status]");
+    function filter() {
+      const query = input.value.trim().toLowerCase();
+      let visible = 0;
+      options.forEach(function (option) {
+        const match = option.getAttribute("data-label").toLowerCase().includes(query);
+        option.closest("li").hidden = !match;
+        if (match) visible += 1;
+      });
+      if (empty) empty.hidden = visible !== 0;
+      listbox.hidden = false;
+      input.setAttribute("aria-expanded", "true");
+      if (status) status.textContent = visible === 0
+        ? "No options match" : visible + (visible === 1 ? " option available" : " options available");
+    }
+    function close() {
+      listbox.hidden = true;
+      input.setAttribute("aria-expanded", "false");
+      if (status) status.textContent = "";
+    }
+    input.addEventListener("input", filter);
+    input.addEventListener("focus", filter);
+    input.addEventListener("keydown", function (event) {
+      if (event.key === "Escape") close();
+      if (event.key === "Enter") {
+        const first = options.find((o) => !o.closest("li").hidden);
+        if (first) { event.preventDefault(); choose(first); }
+      }
+    });
+    function choose(option) {
+      options.forEach((o) => o.setAttribute("aria-selected", String(o === option)));
+      input.value = option.getAttribute("data-label");
+      close();
+    }
+    options.forEach(function (option) {
+      option.addEventListener("mousedown", function (event) {
+        event.preventDefault(); choose(option);
+      });
+    });
+    document.addEventListener("pointerdown", function (event) {
+      if (!root.contains(event.target)) close();
+    });
+  });
+  document.querySelectorAll("[data-wc-command]").forEach(function (root) {
+    const trigger = root.querySelector("[data-wc-command-trigger]");
+    const dialog = root.querySelector("[data-wc-command-dialog]");
+    const input = root.querySelector("[data-wc-command-input]");
+    const items = [...root.querySelectorAll("[data-wc-command-item]")];
+    const empty = root.querySelector("[data-wc-command-empty]");
+    const result = root.querySelector("[data-wc-command-result]");
+    function close() {
+      if (dialog.open) dialog.close();
+      trigger?.setAttribute("aria-expanded", "false");
+      trigger?.focus();
+    }
+    trigger?.addEventListener("click", function () {
+      if (typeof dialog.showModal === "function") dialog.showModal();
+      trigger.setAttribute("aria-expanded", "true");
+      input.focus();
+    });
+    root.querySelector("[data-wc-command-close]")?.addEventListener("click", close);
+    dialog.addEventListener("click", function (event) {
+      if (event.target === dialog) close();
+    });
+    input.addEventListener("input", function () {
+      const query = input.value.trim().toLowerCase();
+      let visible = 0;
+      items.forEach(function (item) {
+        const match = item.getAttribute("data-label").toLowerCase().includes(query);
+        item.hidden = !match;
+        if (match) visible += 1;
+      });
+      if (empty) empty.hidden = visible !== 0;
+    });
+    items.forEach(function (item) {
+      item.addEventListener("mousedown", function (event) {
+        event.preventDefault();
+        if (result) result.textContent = "Ran: " + item.getAttribute("data-label");
+        close();
+      });
+    });
+  });
+  document.querySelectorAll("[data-wc-resizable]").forEach(function (root) {
+    const handle = root.querySelector("[data-wc-resizable-handle]");
+    const panels = root.querySelectorAll("[data-wc-resizable-panel]");
+    let size = 30;
+    function apply(next) {
+      size = Math.min(60, Math.max(15, next));
+      panels[0].style.flexBasis = size + "%";
+      panels[1].style.flexBasis = (100 - size) + "%";
+      handle.setAttribute("aria-valuenow", String(Math.round(size)));
+      handle.setAttribute("aria-valuetext", "Sidebar size " + Math.round(size) + " percent");
+    }
+    handle.addEventListener("keydown", function (event) {
+      const deltas = { ArrowLeft: -2, ArrowRight: 2, PageUp: -10, PageDown: 10 };
+      if (event.key === "Home") { event.preventDefault(); apply(15); return; }
+      if (event.key === "End") { event.preventDefault(); apply(60); return; }
+      if (!(event.key in deltas)) return;
+      event.preventDefault(); apply(size + deltas[event.key]);
+    });
+    handle.addEventListener("pointerdown", function (event) {
+      event.preventDefault();
+      const rect = root.getBoundingClientRect();
+      const startX = event.clientX;
+      const startSize = size;
+      function move(moveEvent) {
+        apply(startSize + ((moveEvent.clientX - startX) / rect.width) * 100);
+      }
+      function up() {
+        document.removeEventListener("pointermove", move);
+        document.removeEventListener("pointerup", up);
+        handle.removeAttribute("data-dragging");
+      }
+      handle.setAttribute("data-dragging", "true");
+      document.addEventListener("pointermove", move);
+      document.addEventListener("pointerup", up);
+    });
+  });
+
   document.querySelectorAll("dialog.wc-dialog, dialog[data-wc-modal]").forEach(function (dialog) {
     dialog.querySelectorAll("[data-close-dialog]").forEach(function (button) {
       button.addEventListener("click", function () { dialog.close(); });

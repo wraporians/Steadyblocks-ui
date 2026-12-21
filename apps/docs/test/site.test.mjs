@@ -111,7 +111,7 @@ test("palette switcher lists every registry palette; skip link and landmarks pre
   assert.match(read("components/tabs/index.html"), /role="tablist"/);
   assert.match(read("components/tabs/index.html"), /aria-selected="true"/);
   assert.match(read("components/toggle/index.html"), /aria-pressed="true"/);
-  assert.match(read("index.html"), /55 of 66/);
+  assert.match(read("index.html"), /60 of 66/);
   assert.match(read("components/aspect-ratio/index.html"), /wc-aspect-ratio" style="aspect-ratio:16 \/ 9"/);
   assert.match(read("components/breadcrumb/index.html"), /aria-label="Breadcrumb"/);
   assert.match(read("components/breadcrumb/index.html"), /aria-current="page"/);
@@ -170,4 +170,14 @@ test("palette switcher lists every registry palette; skip link and landmarks pre
   assert.match(read("components/toast/index.html"), /role="alert" aria-live="assertive" aria-atomic="true"/);
   assert.match(read("components/toast/index.html"), /aria-label="Dismiss notification: Project saved"/);
   assert.match(read("components/toast/index.html"), /assets\/feedback\.css/);
+  assert.match(read("components/calendar/index.html"), /role="grid" aria-label="Choose a delivery date, December 2026"/);
+  assert.match(read("components/calendar/index.html"), /aria-label="Monday, December 21, 2026" aria-pressed="true"/);
+  assert.match(read("components/carousel/index.html"), /aria-roledescription="carousel" aria-label="Featured projects"/);
+  assert.match(read("components/carousel/index.html"), /Slide 1 of 3: Alpha/);
+  assert.match(read("components/combobox/index.html"), /role="combobox" aria-expanded="false"/);
+  assert.match(read("components/combobox/index.html"), /role="listbox" aria-label="Framework"/);
+  assert.match(read("components/command/index.html"), /aria-haspopup="dialog" aria-expanded="false"/);
+  assert.match(read("components/command/index.html"), /role="group" aria-label="Actions"/);
+  assert.match(read("components/resizable/index.html"), /role="separator" tabindex="0" aria-orientation="vertical" aria-label="Resize Sidebar" aria-valuenow="30"/);
+  assert.match(read("components/resizable/index.html"), /assets\/advanced-inputs\.css/);
 });

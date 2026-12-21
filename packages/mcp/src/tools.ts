@@ -29,7 +29,7 @@ import {
   type PackageManager,
   type ThemeMode,
 } from "@wrapcraft/cli/lib";
-import { accordionSpec, alertSpec, avatarSpec, badgeSpec, buttonSpec, cardSpec, checkboxSpec, collapsibleSpec, dialogSpec, inputSpec, labelSpec, progressSpec, radioGroupSpec, separatorSpec, skeletonSpec, spinnerSpec, switchSpec, tabsSpec, textareaSpec, toggleSpec, aspectRatioSpec, breadcrumbSpec, buttonGroupSpec, kbdSpec, typographySpec, popoverSpec, tooltipSpec, hoverCardSpec, sheetSpec, drawerSpec, fieldSpec, inputGroupSpec, inputOTPSpec, nativeSelectSpec, sliderSpec, dropdownMenuSpec, selectSpec, tableSpec, paginationSpec, scrollAreaSpec, alertDialogSpec, contextMenuSpec, menubarSpec, navigationMenuSpec, toggleGroupSpec, attachmentSpec, bubbleSpec, messageSpec, messageScrollerSpec, traceSpec, emptySpec, itemSpec, markerSpec, directionSpec, toastSpec, type ComponentSpec } from "@wrapcraft/core";
+import { accordionSpec, alertSpec, avatarSpec, badgeSpec, buttonSpec, cardSpec, checkboxSpec, collapsibleSpec, dialogSpec, inputSpec, labelSpec, progressSpec, radioGroupSpec, separatorSpec, skeletonSpec, spinnerSpec, switchSpec, tabsSpec, textareaSpec, toggleSpec, aspectRatioSpec, breadcrumbSpec, buttonGroupSpec, kbdSpec, typographySpec, popoverSpec, tooltipSpec, hoverCardSpec, sheetSpec, drawerSpec, fieldSpec, inputGroupSpec, inputOTPSpec, nativeSelectSpec, sliderSpec, dropdownMenuSpec, selectSpec, tableSpec, paginationSpec, scrollAreaSpec, alertDialogSpec, contextMenuSpec, menubarSpec, navigationMenuSpec, toggleGroupSpec, attachmentSpec, bubbleSpec, messageSpec, messageScrollerSpec, traceSpec, emptySpec, itemSpec, markerSpec, directionSpec, toastSpec, calendarSpec, carouselSpec, comboboxSpec, commandSpec, resizableSpec, type ComponentSpec } from "@wrapcraft/core";
 import {
   defaultPalette,
   fontSize,
@@ -111,6 +111,11 @@ const specs: Record<string, ComponentSpec> = {
   marker: markerSpec,
   direction: directionSpec,
   toast: toastSpec,
+  calendar: calendarSpec,
+  carousel: carouselSpec,
+  combobox: comboboxSpec,
+  command: commandSpec,
+  resizable: resizableSpec,
 };
 
 type Args = Record<string, unknown>;
@@ -1235,6 +1240,138 @@ export function checkAccessibilityTool(args: Args = {}) {
       findings.push({ severity: "warning", rule: "toast-queue",
         message: "maxToasts above 5 is clamped; more visible toasts flood the live region and the screen.",
         fix: "Keep maxToasts at 3 (default) and coalesce bursts into one summary toast; extras queue FIFO." });
+    }
+  }
+
+  if (component.name === "calendar") {
+    checked.push("calendar-label", "calendar-value", "calendar-range", "calendar-week-start");
+    if (!anyProp("label", "aria-label", "accessibilityLabel")) {
+      findings.push({ severity: "warning", rule: "calendar-label",
+        message: "Calendar uses the default label; several pickers on one page need distinct labels.",
+        fix: 'Pass label="Choose a delivery date" naming what is being picked.' });
+    }
+    const value = typeof props.value === "string" ? props.value
+      : typeof props.modelValue === "string" ? props.modelValue : undefined;
+    if (value && !/^\d{4}-\d{2}-\d{2}$/.test(value)) {
+      findings.push({ severity: "error", rule: "calendar-value",
+        message: "Calendar value must be an ISO yyyy-mm-dd date string, not a timestamp or locale format.",
+        fix: 'Use value="2026-12-21" (a calendar day, no timezone).' });
+    }
+    if (typeof props.min === "string" && typeof props.max === "string" && props.min > props.max) {
+      findings.push({ severity: "error", rule: "calendar-range",
+        message: "Calendar min is after max; every date would be disabled.",
+        fix: "Swap min/max so min <= max (ISO strings compare in date order)." });
+    }
+    if (typeof props.weekStartsOn === "number" && ![0, 1].includes(props.weekStartsOn)) {
+      findings.push({ severity: "error", rule: "calendar-week-start",
+        message: "weekStartsOn must be 0 (Sunday) or 1 (Monday).",
+        fix: "Use weekStartsOn={1} (default) or {0} to match the locale." });
+    }
+  }
+  if (component.name === "carousel") {
+    checked.push("carousel-label", "carousel-items", "carousel-autoplay", "carousel-essential");
+    if (!anyProp("label", "aria-label", "accessibilityLabel")) {
+      findings.push({ severity: "error", rule: "carousel-label",
+        message: "Carousel has no label; the region needs a name for the slide set.",
+        fix: 'Pass label="Featured projects" naming the set.' });
+    }
+    if (!anyProp("items")) {
+      findings.push({ severity: "error", rule: "carousel-items",
+        message: "Carousel has no items; slides render from item data.",
+        fix: 'Pass items={[{ id: "a", title: "Alpha", description: "..." }]}.' });
+    }
+    if (typeof props.autoPlay === "number" && props.autoPlay > 0 && props.autoPlay < 3000) {
+      findings.push({ severity: "warning", rule: "carousel-autoplay",
+        message: "autoPlay under 3000ms is clamped; fast rotation cannot be read and fights the pause contract.",
+        fix: "Use autoPlay={5000} or leave autoplay off (default)." });
+    }
+    if (Array.isArray(props.items) && props.items.length > 8) {
+      findings.push({ severity: "warning", rule: "carousel-essential",
+        message: "More than 8 slides; hidden slides are not read until shown, so long sets hide content.",
+        fix: "Trim the set or use Item/Table for the full list; keep essential content outside the carousel." });
+    }
+  }
+  if (component.name === "combobox") {
+    checked.push("combobox-label", "combobox-options", "combobox-placeholder", "combobox-empty");
+    if (!anyProp("label", "aria-label", "accessibilityLabel")) {
+      findings.push({ severity: "error", rule: "combobox-label",
+        message: "Combobox has no visible label; the placeholder is not a label.",
+        fix: 'Pass label="Framework" naming what is being chosen.' });
+    }
+    if (!anyProp("options")) {
+      findings.push({ severity: "error", rule: "combobox-options",
+        message: "Combobox has no options to filter.",
+        fix: 'Pass options={[{ value: "react", label: "React" }]} with stable values.' });
+    }
+    if (typeof props.placeholder === "string" && typeof props.label === "string"
+      && props.placeholder === props.label) {
+      findings.push({ severity: "warning", rule: "combobox-placeholder",
+        message: "Placeholder repeats the label; it should prompt the search instead.",
+        fix: 'Keep label="Framework" and placeholder="Type to search".' });
+    }
+    if (!anyProp("emptyText")) {
+      findings.push({ severity: "warning", rule: "combobox-empty",
+        message: "Combobox uses the default no-match text; name the empty state for this list.",
+        fix: 'Pass emptyText="No frameworks match" so the empty listbox speaks clearly.' });
+    }
+  }
+  if (component.name === "command") {
+    checked.push("command-title", "command-items", "command-trigger", "command-destructive");
+    if (!anyProp("title", "label", "aria-label")) {
+      findings.push({ severity: "error", rule: "command-title",
+        message: "Command palette has no title; the dialog needs a name.",
+        fix: 'Pass title="Command palette" (or the app-specific name).' });
+    }
+    if (!anyProp("items")) {
+      findings.push({ severity: "error", rule: "command-items",
+        message: "Command palette has no items.",
+        fix: 'Pass items={[{ id: "new", label: "Create project", group: "Actions" }]}.' });
+    }
+    if (!anyProp("triggerLabel", "open", "defaultOpen") && !has(snippet, /triggerLabel|v-model:open|open\s*=/)) {
+      findings.push({ severity: "warning", rule: "command-trigger",
+        message: "No triggerLabel and no controlled open state; the palette can never be opened.",
+        fix: 'Pass triggerLabel="Open command palette" or control open/onOpenChange (v-model:open).' });
+    }
+    if (Array.isArray(props.items)) {
+      const vague = props.items.filter((item) => {
+        const label = (item as Record<string, unknown>)?.label;
+        return typeof label === "string" && /^(delete|remove|ok|yes)$/i.test(label.trim());
+      });
+      if (vague.length) {
+        findings.push({ severity: "warning", rule: "command-destructive",
+          message: "A command label is a bare destructive verb; it does not name what will be affected.",
+          fix: 'Name the outcome: "Delete project" / "Remove member", not "Delete".' });
+      }
+    }
+  }
+  if (component.name === "resizable") {
+    checked.push("resizable-label", "resizable-panels", "resizable-direction", "resizable-min");
+    if (!anyProp("label", "aria-label", "accessibilityLabel")) {
+      findings.push({ severity: "error", rule: "resizable-label",
+        message: "Resizable group has no label; the group and its separators need names.",
+        fix: 'Pass label="Editor layout" and a label per panel.' });
+    }
+    if (!anyProp("panels")) {
+      findings.push({ severity: "error", rule: "resizable-panels",
+        message: "Resizable has no panels data.",
+        fix: 'Pass panels={[{ id: "side", label: "Sidebar", defaultSize: 30, minSize: 15 }, { id: "main", label: "Editor" }]}.' });
+    }
+    if (typeof props.direction === "string"
+      && !["horizontal", "vertical"].includes(props.direction)) {
+      findings.push({ severity: "error", rule: "resizable-direction",
+        message: "Resizable direction must be horizontal or vertical.",
+        fix: 'Use direction="horizontal" (side-by-side) or "vertical" (stacked).' });
+    }
+    if (Array.isArray(props.panels)) {
+      const cramped = props.panels.filter((panel) => {
+        const min = (panel as Record<string, unknown>)?.minSize;
+        return typeof min === "number" && min < 10;
+      });
+      if (cramped.length) {
+        findings.push({ severity: "warning", rule: "resizable-min",
+          message: "A panel minSize under 10 percent can crush its content out of reach.",
+          fix: "Raise minSize so panel content stays usable at the smallest size." });
+      }
     }
   }
 
