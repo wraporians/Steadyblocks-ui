@@ -446,6 +446,14 @@ export function planInstall(input: {
     toggle: "Toggle is a pressed/unpressed command (aria-pressed); Switch for settings that apply immediately, Checkbox when submitted with a form.",
   };
   if (disclosureNotes[component.name]) notes.push(disclosureNotes[component.name]);
+  const layoutNotes: Record<string, string> = {
+    "aspect-ratio": "AspectRatio reserves the box before media loads (ratio=16/9 default); the child fills it and still needs its own alt/label.",
+    breadcrumb: `Breadcrumb parts import from the same root: import { Breadcrumb, BreadcrumbList, BreadcrumbItem, BreadcrumbLink, BreadcrumbPage, BreadcrumbSeparator, BreadcrumbEllipsis } from "${adapterPackage}"; or pass items + maxItems; current page is text with aria-current="page", never a link.`,
+    "button-group": `ButtonGroupSeparator imports from the same root: import { ButtonGroup, ButtonGroupSeparator } from "${adapterPackage}"; always pass label naming the set; children keep their own semantics and Tab order.`,
+    kbd: `KbdGroup imports from the same root: import { Kbd, KbdGroup } from "${adapterPackage}"; Kbd is plain text for keyboard keys, never clickable; spell out symbol keys (⌘) for screen readers.`,
+    typography: "Typography variants h1-h4/lead/body/small/muted/code pick the semantic element; use as to keep heading level in outline order without changing visual size.",
+  };
+  if (layoutNotes[component.name]) notes.push(layoutNotes[component.name]);
   if (isNative) {
     notes.push(
       "No CSS imports on React Native — tokens are JS values via WrapcraftProvider / getNativeTokens.",
