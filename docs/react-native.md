@@ -3,7 +3,7 @@
 `@wrapcraft/react-native` — same core specs and 12 comfort palettes as web, mapped to native primitives. No DOM, no CSS: tokens are plain JS values, styling is `StyleSheet`, accessibility uses RN props (`accessibilityRole`, `accessibilityLabel`, `accessibilityState`, `accessibilityHint`) instead of ARIA.
 
 ```tsx
-import { WrapcraftProvider, Button, Input, Card, CardHeader, CardTitle, CardContent, CardFooter, Badge, Avatar, Separator, Skeleton, Spinner, Progress, Label, Textarea, Checkbox, Switch, RadioGroup, RadioGroupItem, Alert, AlertTitle, AlertDescription, Accordion, AccordionItem, AccordionTrigger, AccordionContent, Collapsible, CollapsibleTrigger, CollapsibleContent, Tabs, TabsList, TabsTrigger, TabsContent, Toggle, AspectRatio, Breadcrumb, BreadcrumbList, BreadcrumbItem, BreadcrumbLink, BreadcrumbPage, BreadcrumbSeparator, BreadcrumbEllipsis, ButtonGroup, ButtonGroupSeparator, Kbd, KbdGroup, Typography, Popover, PopoverTrigger, PopoverContent, PopoverClose, Tooltip, TooltipTrigger, TooltipContent, HoverCard, HoverCardTrigger, HoverCardContent, Sheet, SheetTrigger, SheetContent, SheetClose, Drawer, DrawerTrigger, DrawerContent, DrawerClose } from "@wrapcraft/react-native";
+import { WrapcraftProvider, Button, Input, Card, CardHeader, CardTitle, CardContent, CardFooter, Badge, Avatar, Separator, Skeleton, Spinner, Progress, Label, Textarea, Checkbox, Switch, RadioGroup, RadioGroupItem, Alert, AlertTitle, AlertDescription, Accordion, AccordionItem, AccordionTrigger, AccordionContent, Collapsible, CollapsibleTrigger, CollapsibleContent, Tabs, TabsList, TabsTrigger, TabsContent, Toggle, AspectRatio, Breadcrumb, BreadcrumbList, BreadcrumbItem, BreadcrumbLink, BreadcrumbPage, BreadcrumbSeparator, BreadcrumbEllipsis, ButtonGroup, ButtonGroupSeparator, Kbd, KbdGroup, Typography, Popover, PopoverTrigger, PopoverContent, PopoverClose, Tooltip, TooltipTrigger, TooltipContent, HoverCard, HoverCardTrigger, HoverCardContent, Sheet, SheetTrigger, SheetContent, SheetClose, Drawer, DrawerTrigger, DrawerContent, DrawerClose, Field, InputGroup, InputOTP, NativeSelect, Slider } from "@wrapcraft/react-native";
 
 export default function App() {
   return (
@@ -58,6 +58,11 @@ export default function App() {
 - **HoverCard** — press toggles the preview `Modal` (no hover); the trigger action/navigation stays the app's job and must work without the card.
 - **Sheet** — native `Modal` anchored to `side` (default right), title required as a header, backdrop/Android-back close, ≥44dp trigger/close `Pressable`s with expanded state.
 - **Drawer** — native `Modal` anchored to `side` (default bottom), title required; the handle is visual only and hidden from assistive tech — no swipe-to-dismiss yet.
+- **Field** — label/description/error `Text` chrome; clones its single control with `accessibilityLabel`/`accessibilityHint`/`aria-invalid`/`aria-required` (or render-prop). Orientation vertical/horizontal.
+- **InputGroup** — `TextInput` in a bordered row with prefix/suffix addons; decorative addons hidden from assistive tech, `prefixLabel`/`suffixLabel` feed `accessibilityHint`; ≥44dp at md/lg.
+- **InputOTP** — one `TextInput` (`keyboardType="number-pad"`, `textContentType="oneTimeCode"`, `autoComplete="sms-otp"`, paste/autofill fill all) over accessibility-hidden 44×52dp segments; `value`/`onValueChange` or `defaultValue`, `onComplete` at full length.
+- **NativeSelect** — no native select element on RN: combobox trigger (≥44dp, expanded/disabled state, selected value text) opens a Modal radio option list (≥44dp rows, disabled options inert, backdrop/Android-back close).
+- **Slider** — `accessibilityRole="adjustable"` Pressable (≥44dp) with `accessibilityValue` (min/max/now/text), increment/decrement accessibility actions and tap-on-track; `value`/`onValueChange` or `defaultValue`, `unit`/`valueText` for the announced value.
 - **Dialog** — not in this adapter yet; native `Modal` version follows the same core spec in a later PR.
 
 ## Stories and tests

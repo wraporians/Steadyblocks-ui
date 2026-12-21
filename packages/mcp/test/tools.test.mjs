@@ -163,7 +163,7 @@ test("migration_plan and upgrade_diff are honest not-yet results", () => {
   const migration = callTool("migration_plan", { from: "shadcn" });
   assert.equal(migration.status, "not_yet_implemented");
   assert.match(migration.message, /no migration engine yet/);
-  assert.deepEqual(migration.existsToday.components, ["button", "input", "dialog", "card", "badge", "avatar", "separator", "skeleton", "spinner", "progress", "label", "textarea", "checkbox", "switch", "radio-group", "alert", "accordion", "collapsible", "tabs", "toggle", "aspect-ratio", "breadcrumb", "button-group", "kbd", "typography", "popover", "tooltip", "hover-card", "sheet", "drawer"]);
+  assert.deepEqual(migration.existsToday.components, ["button", "input", "dialog", "card", "badge", "avatar", "separator", "skeleton", "spinner", "progress", "label", "textarea", "checkbox", "switch", "radio-group", "alert", "accordion", "collapsible", "tabs", "toggle", "aspect-ratio", "breadcrumb", "button-group", "kbd", "typography", "popover", "tooltip", "hover-card", "sheet", "drawer", "field", "input-group", "input-otp", "native-select", "slider"]);
   assert.ok(migration.plannedPhases.length >= 3);
 
   const upgrade = callTool("upgrade_diff", { fromVersion: "0.0.0", toVersion: "0.1.0" });
@@ -196,8 +196,8 @@ test("JSON-RPC: initialize, tools/list, tools/call, errors, notifications", () =
     params: { name: "list_components", arguments: {} },
   });
   assert.equal(call.result.isError, false);
-  assert.equal(call.result.structuredContent.components.length, 30);
-  assert.equal(JSON.parse(call.result.content[0].text).components.length, 30);
+  assert.equal(call.result.structuredContent.components.length, 35);
+  assert.equal(JSON.parse(call.result.content[0].text).components.length, 35);
 
   const badCall = handleJsonRpc({
     jsonrpc: "2.0",
@@ -397,4 +397,51 @@ test("overlay primitives: get_component spec and accessibility checks", () => {
     snippet: '<Sheet side="left"><SheetTrigger>Filters</SheetTrigger><SheetContent title="Filters">Body</SheetContent></Sheet>',
   });
   assert.equal(goodSheet.ok, true);
+});
+
+test("advanced form primitives: get_component spec and accessibility checks", () => {
+  const otp = callTool("get_component", { name: "input-otp", framework: "react" });
+  assert.equal(otp.spec.name, "input-otp");
+  assert.equal(otp.importLine, 'import { InputOTP } from "@wrapcraft/react";');
+  assert.ok(otp.cssImports.includes('import "@wrapcraft/tokens/form-advanced.css";'));
+  assert.ok(otp.notes.some((n) => n.includes("one-time-code")));
+  const sliderRn = callTool("get_component", { name: "slider", framework: "react-native" });
+  assert.equal(sliderRn.importLine, 'import { Slider } from "@wrapcraft/react-native";');
+  assert.deepEqual(sliderRn.cssImports, []);
+
+  const badField = callTool("check_accessibility", {
+    component: "field", snippet: "<Field><input type=\"email\" /></Field>",
+  });
+  assert.ok(badField.findings.some((f) => f.rule === "field-label" && f.severity === "error"));
+  const badGroup = callTool("check_accessibility", {
+    component: "input-group", snippet: '<InputGroup prefix="$" />',
+  });
+  assert.ok(badGroup.findings.some((f) => f.rule === "input-group-label"));
+  const badOtp = callTool("check_accessibility", {
+    component: "input-otp", snippet: '<InputOTP label="Code" autoComplete="off" />',
+  });
+  assert.ok(badOtp.findings.some((f) => f.rule === "input-otp-autocomplete" && f.severity === "error"));
+  const goodOtp = callTool("check_accessibility", {
+    component: "input-otp", snippet: '<InputOTP label="Verification code" length={6} />',
+  });
+  assert.equal(goodOtp.ok, true);
+  const badSelect = callTool("check_accessibility", {
+    component: "native-select", snippet: '<NativeSelect placeholder="Choose a country" />',
+  });
+  assert.ok(badSelect.findings.some((f) => f.rule === "native-select-label"));
+  assert.ok(badSelect.findings.some((f) => f.rule === "native-select-placeholder"));
+  const goodSelect = callTool("check_accessibility", {
+    component: "native-select",
+    config: { props: { label: "Country", placeholder: "Choose a country", options: [{ value: "in", label: "India" }] } },
+  });
+  assert.equal(goodSelect.ok, true);
+  const badSlider = callTool("check_accessibility", {
+    component: "slider", config: { props: { min: 100, max: 0, step: 0 } },
+  });
+  assert.ok(badSlider.findings.some((f) => f.rule === "slider-label"));
+  assert.ok(badSlider.findings.some((f) => f.rule === "slider-range" && f.severity === "error"));
+  const goodSlider = callTool("check_accessibility", {
+    component: "slider", snippet: '<Slider label="Volume" unit="%" defaultValue={40} />',
+  });
+  assert.equal(goodSlider.ok, true);
 });

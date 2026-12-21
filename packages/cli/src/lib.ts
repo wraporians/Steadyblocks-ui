@@ -184,6 +184,8 @@ export function getComponent(name: string): RegistryComponent {
 
 export function exportName(componentName: string): string {
   // Registry names are kebab-case; exports are PascalCase (radio-group -> RadioGroup).
+  // Acronyms keep their casing: input-otp -> InputOTP.
+  if (componentName === "input-otp") return "InputOTP";
   return componentName.split("-").map((part) => part.charAt(0).toUpperCase() + part.slice(1)).join("");
 }
 
@@ -414,6 +416,9 @@ export function planInstall(input: {
     "Import from the package root; never copy component source into components/ui/.",
     "Style only through semantic tokens (--wc-surface, --wc-text, --wc-accent, --wc-focus); never hard-code colours.",
   ];
+  if (component.name === "button") {
+    notes.push("Button is a native button: visible text label always (aria-label/accessibilityLabel for icon-only), type=submit only for form submission, loading keeps the label with aria-busy.");
+  }
   if (component.name === "card") {
     notes.push(
       `Card parts import from the same root: import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from "${adapterPackage}";`,
@@ -462,6 +467,14 @@ export function planInstall(input: {
     drawer: `Drawer parts import from the same root: import { Drawer, DrawerTrigger, DrawerContent, DrawerClose } from "${adapterPackage}"; modal bottom-first panel (side bottom/top/left/right), title required, focus trap/return; the drag handle is visual only, no swipe-to-dismiss yet.`,
   };
   if (overlayNotes[component.name]) notes.push(overlayNotes[component.name]);
+  const formAdvancedNotes: Record<string, string> = {
+    field: "Field wraps exactly one control and wires label/description/error (aria-describedby, aria-invalid, required, disabled) onto it; do not repeat the label inside the control.",
+    "input-group": "InputGroup is a labelled group around one input; addons are aria-hidden unless labelled with prefixLabel/suffixLabel, and the input keeps its own accessible name from the visible label.",
+    "input-otp": "InputOTP is ONE input (autocomplete one-time-code, numeric keyboard, paste fills all) over aria-hidden segment boxes; value/onValueChange or v-model, onComplete at full length — never one input per digit.",
+    "native-select": "NativeSelect is a real native <select> on web (placeholder is the empty first option, never the label; disabled options stay visible); on React Native it is a combobox trigger opening a Modal radio option list.",
+    slider: "Slider is native input[type=range] on web (arrows/Home/End native) and an adjustable Pressable on React Native (increment/decrement actions); always label it and pass unit/valueText so the announced value carries meaning.",
+  };
+  if (formAdvancedNotes[component.name]) notes.push(formAdvancedNotes[component.name]);
   if (isNative) {
     notes.push(
       "No CSS imports on React Native — tokens are JS values via WrapcraftProvider / getNativeTokens.",

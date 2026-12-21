@@ -1,0 +1,82 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { execFileSync } from "node:child_process";
+import { mkdtempSync, mkdirSync, readFileSync, writeFileSync, existsSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+import {
+  PACKAGE_DIRS, buildReleasePlan, bumpVersion, changelogEntry, formatPlan, parseArgs,
+} from "../release.mjs";
+
+const root = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
+
+test("bumpVersion does plain semver math and refuses junk", () => {
+  assert.equal(bumpVersion("0.0.0", "patch"), "0.0.1");
+  assert.equal(bumpVersion("0.0.0", "minor"), "0.1.0");
+  assert.equal(bumpVersion("0.0.0", "major"), "1.0.0");
+  assert.equal(bumpVersion("1.2.3", "patch"), "1.2.4");
+  assert.equal(bumpVersion("1.2.3", "minor"), "1.3.0");
+  assert.equal(bumpVersion("1.2.3", "major"), "2.0.0");
+  assert.throws(() => bumpVersion("1.2", "minor"), /not plain semver/);
+  assert.throws(() => bumpVersion("1.2.3", "huge"), /Unknown bump/);
+});
+
+test("changelogEntry carries version, registry count and commits", () => {
+  const entry = changelogEntry({
+    version: "0.1.0", date: "2026-12-21", components: 35, target: 66,
+    commits: ["feat: advanced form primitives"],
+  });
+  assert.match(entry, /## v0\.1\.0 — 2026-12-21/);
+  assert.match(entry, /35 of 66/);
+  assert.match(entry, /feat: advanced form primitives/);
+  assert.match(entry, /does not claim a publish/);
+});
+
+test("parseArgs defaults to dry-run and requires explicit bump to execute", () => {
+  assert.deepEqual(parseArgs([]), { bump: undefined, dryRun: true, execute: false, waivers: [], root: undefined, help: false });
+  assert.equal(parseArgs(["--bump", "minor"]).dryRun, true);
+  assert.equal(parseArgs(["--bump=patch", "--dry-run"]).bump, "patch");
+  assert.throws(() => parseArgs(["--execute"]), /explicit --bump/);
+  assert.throws(() => parseArgs(["--bump", "huge"]), /Unknown bump/);
+});
+
+test("release plan covers every package, registry, changelog and tag", () => {
+  const plan = buildReleasePlan(root, { bump: "minor", date: "2026-12-21" });
+  assert.equal(plan.currentVersion, "0.0.0");
+  assert.equal(plan.nextVersion, "0.1.0");
+  assert.equal(plan.tag, "v0.1.0");
+  assert.equal(plan.components, 35);
+  for (const name of PACKAGE_DIRS) {
+    assert.ok(plan.files.includes(`packages/${name}/package.json`), name);
+  }
+  assert.ok(plan.files.includes("registry/registry.json"));
+  assert.ok(plan.files.includes("CHANGELOG.md"));
+  assert.ok(plan.files.includes("docs/releases/0.1.0.md"));
+  const text = formatPlan(plan, { dryRun: true });
+  assert.match(text, /DRY-RUN — nothing will change/);
+  assert.match(text, /0\.0\.0 -> 0\.1\.0/);
+  assert.match(text, /never publishes|no publish/i);
+});
+
+test("dry-run CLI leaves the tree unchanged", () => {
+  const dir = mkdtempSync(join(tmpdir(), "wrapcraft-release-"));
+  mkdirSync(join(dir, "registry"), { recursive: true });
+  writeFileSync(join(dir, "registry/registry.json"), JSON.stringify({ version: "0.0.0", components: [] }));
+  for (const name of PACKAGE_DIRS) {
+    mkdirSync(join(dir, "packages", name), { recursive: true });
+    writeFileSync(join(dir, "packages", name, "package.json"), JSON.stringify({ name: `@wrapcraft/${name}`, version: "0.0.0" }));
+  }
+  const before = PACKAGE_DIRS.map((name) => readFileSync(join(dir, "packages", name, "package.json"), "utf8"));
+  const out = execFileSync(
+    process.execPath,
+    [join(root, "scripts/release.mjs"), "--bump", "minor", "--root", dir],
+    { encoding: "utf8" },
+  );
+  assert.match(out, /DRY-RUN/);
+  assert.match(out, /v0\.1\.0/);
+  const after = PACKAGE_DIRS.map((name) => readFileSync(join(dir, "packages", name, "package.json"), "utf8"));
+  assert.deepEqual(after, before);
+  assert.equal(existsSync(join(dir, "CHANGELOG.md")), false);
+  assert.equal(existsSync(join(dir, "docs/releases/0.1.0.md")), false);
+});
