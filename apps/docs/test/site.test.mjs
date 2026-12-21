@@ -77,7 +77,7 @@ test("internal links resolve to emitted files", () => {
 });
 
 test("real token/component CSS and machine-readable files are emitted", () => {
-  for (const name of ["tokens.css", "button.css", "input.css", "dialog.css", "card.css", "display.css", "form.css", "site.css", "site.js"]) {
+  for (const name of ["tokens.css", "button.css", "input.css", "dialog.css", "card.css", "display.css", "form.css", "disclosure.css", "site.css", "site.js"]) {
     assert.ok(existsSync(join(outDir, "assets", name)), name);
   }
   const tokens = read("assets/tokens.css");
@@ -107,4 +107,10 @@ test("palette switcher lists every registry palette; skip link and landmarks pre
   assert.match(read("components/radio-group/index.html"), /<fieldset class="wc-radio-group/);
   assert.match(read("components/radio-group/index.html"), /<h1>Radio Group<\/h1>/);
   assert.match(read("components/textarea/index.html"), /wc-textarea wc-textarea--md/);
+  assert.match(read("components/alert/index.html"), /role="alert" class="wc-alert wc-alert--danger"/);
+  assert.match(read("components/accordion/index.html"), /aria-expanded="true" aria-controls="[^"]+-content"/);
+  assert.match(read("components/collapsible/index.html"), /wc-collapsible__trigger/);
+  assert.match(read("components/tabs/index.html"), /role="tablist"/);
+  assert.match(read("components/tabs/index.html"), /aria-selected="true"/);
+  assert.match(read("components/toggle/index.html"), /aria-pressed="true"/);
 });

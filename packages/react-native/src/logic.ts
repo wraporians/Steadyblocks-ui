@@ -129,3 +129,48 @@ export const textareaMetrics: Record<TextareaSize, { paddingVertical: number; pa
 export function checkboxAccessibilityState(checked?: boolean, indeterminate?: boolean, disabled?: boolean): { checked: boolean | "mixed"; disabled: boolean } {
   return { checked: indeterminate ? "mixed" : Boolean(checked), disabled: Boolean(disabled) };
 }
+
+import type { AlertVariant, ToggleSize, ToggleVariant } from "@wrapcraft/core";
+
+/** Alert accent/icon colours per variant from native tokens. */
+export function alertColors(variant: AlertVariant, t: NativeTokens): { borderColor: string; iconBackgroundColor: string; iconColor: string } {
+  switch (variant) {
+    case "success": return { borderColor: t.success, iconBackgroundColor: t.success, iconColor: t.onSuccess };
+    case "warning": return { borderColor: t.warning, iconBackgroundColor: t.warning, iconColor: t.onWarning };
+    case "danger": return { borderColor: t.danger, iconBackgroundColor: t.danger, iconColor: t.onDanger };
+    default: return { borderColor: t.accent, iconBackgroundColor: t.accent, iconColor: t.onAccent };
+  }
+}
+
+/** Live region politeness mirroring the web role: urgent variants assert. */
+export function alertLiveRegion(variant: AlertVariant): "assertive" | "polite" {
+  return variant === "warning" || variant === "danger" ? "assertive" : "polite";
+}
+
+export function toggleColors(variant: ToggleVariant, pressed: boolean, t: NativeTokens): { backgroundColor: string; borderColor: string; color: string } {
+  if (pressed) return { backgroundColor: t.accent, borderColor: t.accent, color: t.onAccent };
+  if (variant === "ghost") return { backgroundColor: "transparent", borderColor: "transparent", color: t.accent };
+  if (variant === "outline") return { backgroundColor: t.surfaceRaised, borderColor: t.border, color: t.text };
+  return { backgroundColor: t.surfaceRaised, borderColor: "transparent", color: t.text };
+}
+
+export const toggleMetrics: Record<ToggleSize, { minHeight: number; paddingVertical: number; paddingHorizontal: number; fontSize: number; hitSlop: number }> = {
+  sm: { minHeight: 36, paddingVertical: 6, paddingHorizontal: 12, fontSize: 14, hitSlop: 4 },
+  md: { minHeight: 44, paddingVertical: 10, paddingHorizontal: 16, fontSize: 16, hitSlop: 0 },
+  lg: { minHeight: 52, paddingVertical: 12, paddingHorizontal: 22, fontSize: 17, hitSlop: 0 },
+};
+
+/** RN accessibilityState for Toggle: pressed maps to selected. */
+export function toggleAccessibilityState(pressed?: boolean, disabled?: boolean): { selected: boolean; disabled: boolean } {
+  return { selected: Boolean(pressed), disabled: Boolean(disabled) };
+}
+
+/** RN accessibilityState for disclosure triggers (Accordion/Collapsible). */
+export function expandedAccessibilityState(expanded?: boolean, disabled?: boolean): { expanded: boolean; disabled: boolean } {
+  return { expanded: Boolean(expanded), disabled: Boolean(disabled) };
+}
+
+/** RN accessibilityState for TabsTrigger. */
+export function tabAccessibilityState(selected?: boolean, disabled?: boolean): { selected: boolean; disabled: boolean } {
+  return { selected: Boolean(selected), disabled: Boolean(disabled) };
+}

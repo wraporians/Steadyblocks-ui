@@ -163,7 +163,7 @@ test("migration_plan and upgrade_diff are honest not-yet results", () => {
   const migration = callTool("migration_plan", { from: "shadcn" });
   assert.equal(migration.status, "not_yet_implemented");
   assert.match(migration.message, /no migration engine yet/);
-  assert.deepEqual(migration.existsToday.components, ["button", "input", "dialog", "card", "badge", "avatar", "separator", "skeleton", "spinner", "progress", "label", "textarea", "checkbox", "switch", "radio-group"]);
+  assert.deepEqual(migration.existsToday.components, ["button", "input", "dialog", "card", "badge", "avatar", "separator", "skeleton", "spinner", "progress", "label", "textarea", "checkbox", "switch", "radio-group", "alert", "accordion", "collapsible", "tabs", "toggle"]);
   assert.ok(migration.plannedPhases.length >= 3);
 
   const upgrade = callTool("upgrade_diff", { fromVersion: "0.0.0", toVersion: "0.1.0" });
@@ -196,8 +196,8 @@ test("JSON-RPC: initialize, tools/list, tools/call, errors, notifications", () =
     params: { name: "list_components", arguments: {} },
   });
   assert.equal(call.result.isError, false);
-  assert.equal(call.result.structuredContent.components.length, 15);
-  assert.equal(JSON.parse(call.result.content[0].text).components.length, 15);
+  assert.equal(call.result.structuredContent.components.length, 20);
+  assert.equal(JSON.parse(call.result.content[0].text).components.length, 20);
 
   const badCall = handleJsonRpc({
     jsonrpc: "2.0",
@@ -251,4 +251,41 @@ test("display primitives: get_component spec and accessibility checks", () => {
     snippet: "<Badge onClick={go}>New</Badge>",
   });
   assert.ok(clickableBadge.findings.some((f) => f.rule === "badge-not-clickable"));
+});
+
+test("disclosure primitives: get_component spec and accessibility checks", () => {
+  const tabs = callTool("get_component", { name: "tabs", framework: "react" });
+  assert.equal(tabs.spec.name, "tabs");
+  assert.deepEqual(tabs.cssImports, [
+    'import "@wrapcraft/tokens/tokens.css";',
+    'import "@wrapcraft/tokens/disclosure.css";',
+  ]);
+  assert.ok(tabs.notes.some((n) => n.includes("TabsList")));
+  const untitled = callTool("check_accessibility", {
+    component: "alert",
+    snippet: '<Alert variant="danger" description="Card declined." />',
+  });
+  assert.equal(untitled.ok, false);
+  assert.ok(untitled.findings.some((f) => f.rule === "alert-title"));
+  const goodAlert = callTool("check_accessibility", {
+    component: "alert",
+    snippet: '<Alert variant="danger" title="Payment failed" description="Card declined." />',
+  });
+  assert.equal(goodAlert.ok, true);
+  const unlabelledTabs = callTool("check_accessibility", {
+    component: "tabs",
+    snippet: "<Tabs><TabsList><TabsTrigger value=\"a\">A</TabsTrigger></TabsList><TabsContent value=\"a\">a</TabsContent></Tabs>",
+  });
+  assert.ok(unlabelledTabs.findings.some((f) => f.rule === "tabs-list-label"));
+  const iconToggle = callTool("check_accessibility", {
+    component: "toggle",
+    snippet: "<Toggle>×</Toggle>",
+  });
+  assert.equal(iconToggle.ok, false);
+  assert.ok(iconToggle.findings.some((f) => f.rule === "toggle-accessible-name"));
+  const goodToggle = callTool("check_accessibility", {
+    component: "toggle",
+    snippet: '<Toggle aria-label="Bold">×</Toggle>',
+  });
+  assert.equal(goodToggle.ok, true);
 });
