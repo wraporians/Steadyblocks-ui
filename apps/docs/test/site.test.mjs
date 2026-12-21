@@ -111,7 +111,7 @@ test("palette switcher lists every registry palette; skip link and landmarks pre
   assert.match(read("components/tabs/index.html"), /role="tablist"/);
   assert.match(read("components/tabs/index.html"), /aria-selected="true"/);
   assert.match(read("components/toggle/index.html"), /aria-pressed="true"/);
-  assert.match(read("index.html"), /50 of 66/);
+  assert.match(read("index.html"), /55 of 66/);
   assert.match(read("components/aspect-ratio/index.html"), /wc-aspect-ratio" style="aspect-ratio:16 \/ 9"/);
   assert.match(read("components/breadcrumb/index.html"), /aria-label="Breadcrumb"/);
   assert.match(read("components/breadcrumb/index.html"), /aria-current="page"/);
@@ -158,4 +158,16 @@ test("palette switcher lists every registry palette; skip link and landmarks pre
   assert.match(read("components/message-scroller/index.html"), /aria-label="Scroll to latest message"/);
   assert.match(read("components/trace/index.html"), /1 of 4 steps succeeded, 1 failed/);
   assert.match(read("components/trace/index.html"), /aria-expanded="true" aria-controls="demo-trace-write-detail"/);
+  assert.match(read("components/empty/index.html"), /role="status" aria-labelledby="demo-empty-title"/);
+  assert.match(read("components/empty/index.html"), /<h2 id="demo-empty-title" class="wc-empty__title">No projects yet<\/h2>/);
+  assert.match(read("components/item/index.html"), /<ul aria-label="Projects" class="wc-item-group">/);
+  assert.match(read("components/item/index.html"), /aria-current="true"/);
+  assert.match(read("components/item/index.html"), /✓ Selected/);
+  assert.match(read("components/marker/index.html"), /wc-marker--warning/);
+  assert.match(read("components/marker/index.html"), /wc-marker__label">Overdue<\/span>/);
+  assert.match(read("components/direction/index.html"), /dir="rtl" lang="ar" data-direction="rtl"/);
+  assert.match(read("components/toast/index.html"), /role="status" aria-live="polite" aria-atomic="true"/);
+  assert.match(read("components/toast/index.html"), /role="alert" aria-live="assertive" aria-atomic="true"/);
+  assert.match(read("components/toast/index.html"), /aria-label="Dismiss notification: Project saved"/);
+  assert.match(read("components/toast/index.html"), /assets\/feedback\.css/);
 });

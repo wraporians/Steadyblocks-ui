@@ -307,6 +307,64 @@
     syncLatest();
   });
 
+  // Feedback demos: empty action result, item button press, toast dismiss/add.
+  document.querySelectorAll("[data-wc-empty-action]").forEach(function (button) {
+    let created = 0;
+    button.addEventListener("click", function () {
+      created += 1;
+      const result = button.closest(".wc-empty")
+        ?.querySelector("[data-wc-empty-result]");
+      if (result) result.textContent = "Created: " + created;
+    });
+  });
+  document.querySelectorAll("[data-wc-item-button]").forEach(function (button) {
+    button.addEventListener("click", function () {
+      const pressed = button.getAttribute("aria-pressed") === "true";
+      button.setAttribute("aria-pressed", String(!pressed));
+    });
+  });
+  document.querySelectorAll("[data-wc-toast-viewport]").forEach(function (viewport) {
+    let added = 0;
+    function wireDismiss(button) {
+      button.addEventListener("click", function () {
+        button.closest(".wc-toast")?.remove();
+      });
+    }
+    viewport.querySelectorAll("[data-wc-toast-dismiss]").forEach(wireDismiss);
+    const demo = viewport.closest(".demo");
+    demo?.querySelector("[data-wc-toast-add]")?.addEventListener("click", function () {
+      added += 1;
+      const title = "Queued demo toast " + added;
+      const toast = document.createElement("div");
+      toast.className = "wc-toast wc-toast--info";
+      toast.setAttribute("role", "status");
+      toast.setAttribute("aria-live", "polite");
+      toast.setAttribute("aria-atomic", "true");
+      const icon = document.createElement("span");
+      icon.className = "wc-toast__icon";
+      icon.setAttribute("aria-hidden", "true");
+      icon.textContent = "i";
+      const body = document.createElement("span");
+      body.className = "wc-toast__body";
+      const titleEl = document.createElement("span");
+      titleEl.className = "wc-toast__title";
+      titleEl.textContent = title;
+      body.append(titleEl);
+      const dismiss = document.createElement("button");
+      dismiss.type = "button";
+      dismiss.className = "wc-toast__dismiss";
+      dismiss.setAttribute("aria-label", "Dismiss notification: " + title);
+      dismiss.textContent = "×";
+      wireDismiss(dismiss);
+      toast.append(icon, body, dismiss);
+      // Queue limit demo: keep at most 3 visible, extras wait (removed oldest demo toast).
+      while (viewport.querySelectorAll(".wc-toast").length >= 3) {
+        viewport.querySelector(".wc-toast")?.remove();
+      }
+      viewport.append(toast);
+    });
+  });
+
   document.querySelectorAll("dialog.wc-dialog, dialog[data-wc-modal]").forEach(function (dialog) {
     dialog.querySelectorAll("[data-close-dialog]").forEach(function (button) {
       button.addEventListener("click", function () { dialog.close(); });

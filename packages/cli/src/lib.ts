@@ -496,6 +496,14 @@ export function planInstall(input: {
     trace: "Trace is data-driven: steps=[{ id, label, status: pending/running/succeeded/failed/skipped, durationMs, description, detail }] with a summary line (x of y succeeded, failures, total duration) and expandable detail per step; expandedIds/onExpandedChange or v-model:expanded-ids, defaultExpandedIds uncontrolled. Never put secrets or full prompts in detail.",
   };
   if (agentChatNotes[component.name]) notes.push(agentChatNotes[component.name]);
+  const feedbackNotes: Record<string, string> = {
+    empty: `EmptyAction imports from the same root: import { Empty, EmptyAction } from "${adapterPackage}"; title is a real heading (headingLevel 2/3/4), description says why and what next, actionLabel + onAction/href (or action children) is the recovery button/link, role=status announces the empty result; variant default/outline, icon decorative.`,
+    item: `Item parts import from the same root: import { Item, ItemGroup, ItemMedia, ItemContent, ItemTitle, ItemDescription, ItemActions } from "${adapterPackage}"; ItemGroup is a real list, static items are plain content, href = real link and onClick/@click/onPress = real button (never both, secondary actions outside the main control), selected carries a Selected text cue, variants default/outline/muted, sizes sm/md/lg.`,
+    marker: "Marker is inline state text: label always visible (never a colour-only dot), variant default/info/success/warning/danger only tints it, sizes sm/md, glyph decorative; use Badge for a standalone pill, Alert/Toast for messages.",
+    direction: `DirectionProvider + useDirection import from the same root: import { DirectionProvider, useDirection } from "${adapterPackage}"; dir ltr/rtl sets the subtree direction (pair with lang), nested providers override locally, prefer logical inline-start/end styling. React Native: context + Yoga direction reflecting I18nManager.isRTL — it never calls I18nManager.forceRTL (app startup + reload decision).`,
+    toast: `Toast parts import from the same root: import { ToastProvider, useToast, Toast, ToastViewport } from "${adapterPackage}"; mount one provider (position top/bottom-start/end, maxToasts default 3) and call toast({ title, description, variant, duration, actionLabel, onAction }); info/success polite status, warning/danger assertive alert, dismiss labelled "Dismiss notification: <title>", timer pauses on hover/focus, duration 0 is persistent, extras queue FIFO.`,
+  };
+  if (feedbackNotes[component.name]) notes.push(feedbackNotes[component.name]);
   if (isNative) {
     notes.push(
       "No CSS imports on React Native — tokens are JS values via WrapcraftProvider / getNativeTokens.",

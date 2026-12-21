@@ -37,7 +37,7 @@ Next steps:
   1. Install: pnpm add @wrapcraft/react @wrapcraft/tokens
   2. Import the token CSS once in your app entry: import "@wrapcraft/tokens/tokens.css"; (each component adds its own CSS via `wrapcraft add`).
   3. Set data-wc-palette="ocean-depth" and data-wc-mode="dark" on <html>.
-  4. Add components: wrapcraft add button   (available: button, input, dialog, card, badge, avatar, separator, skeleton, spinner, progress, label, textarea, checkbox, switch, radio-group, alert, accordion, collapsible, tabs, toggle, aspect-ratio, breadcrumb, button-group, kbd, typography, popover, tooltip, hover-card, sheet, drawer, field, input-group, input-otp, native-select, slider, dropdown-menu, select, table, pagination, scroll-area, alert-dialog, context-menu, menubar, navigation-menu, toggle-group, attachment, bubble, message, message-scroller, trace)
+  4. Add components: wrapcraft add button   (available: button, input, dialog, card, badge, avatar, separator, skeleton, spinner, progress, label, textarea, checkbox, switch, radio-group, alert, accordion, collapsible, tabs, toggle, aspect-ratio, breadcrumb, button-group, kbd, typography, popover, tooltip, hover-card, sheet, drawer, field, input-group, input-otp, native-select, slider, dropdown-menu, select, table, pagination, scroll-area, alert-dialog, context-menu, menubar, navigation-menu, toggle-group, attachment, bubble, message, message-scroller, trace, empty, item, marker, direction, toast)
   5. Config written to wrapcraft.json (framework, palette, mode, components).
 
 <!-- Set palette/mode on <html> (or any subtree root): -->
