@@ -94,16 +94,19 @@ function mentions(text, component) {
   return tokens.some((token) => text.includes(token));
 }
 
-// Total unminified dist JS budgets, scaled with the registry: at 40 of 66
-// components core specs alone are ~91 KB and the Vue adapter ~132 KB, so the
-// 35-component budgets (core 80 / react+vue 120 / react-native 140) no longer
-// fit a complete batch. Per-component subpath imports + sideEffects:false
-// keep consumer bundles tree-shaken; revisit at each batch, never silently.
+// Total unminified dist JS budgets, scaled with the registry: at 45 of 66
+// components core specs alone measure ~110 KB and the Vue adapter ~177 KB
+// (measured after the navigation batch build), so the 40-component budgets
+// (core 100 / vue 150) no longer fit a complete batch; core scales to 120
+// and vue to 190, react (122 KB) and react-native (148 KB) stay inside
+// their 40-component budgets. Per-component subpath imports +
+// sideEffects:false keep consumer bundles tree-shaken; revisit at each
+// batch, never silently.
 const BUNDLE_BUDGETS_KB = {
-  core: 100,
+  core: 120,
   tokens: 40,
   react: 140,
-  vue: 150,
+  vue: 190,
   "react-native": 170,
   cli: 160,
   mcp: 120,
@@ -480,7 +483,7 @@ export function auditRepo(root, options = {}) {
   }
 
   /* --------------------------------- 6 api --------------------------------- */
-  const stateful = ["accordion", "collapsible", "tabs", "toggle", "popover", "tooltip", "hover-card", "sheet", "drawer", "input-otp", "native-select", "slider", "radio-group", "checkbox", "switch", "dropdown-menu", "select", "pagination"];
+  const stateful = ["accordion", "collapsible", "tabs", "toggle", "popover", "tooltip", "hover-card", "sheet", "drawer", "input-otp", "native-select", "slider", "radio-group", "checkbox", "switch", "dropdown-menu", "select", "pagination", "alert-dialog", "context-menu", "navigation-menu", "toggle-group"];
   for (const name of stateful) {
     const docPage = read(root, `docs/components/${name}.md`) ?? "";
     if (!/controlled|v-model|defaultValue|defaultOpen|defaultChecked|defaultPressed|onOpenChange|onPageChange/i.test(docPage)) {

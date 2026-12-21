@@ -66,7 +66,7 @@ test("list_components + get_component with spec and framework lines", () => {
     () => callTool("get_component", { name: "dialog", framework: "react-native" }),
     /Dialog is not available in @wrapcraft\/react-native/,
   );
-  assert.throws(() => callTool("get_component", { name: "menubar" }), /Unknown component/);
+  assert.throws(() => callTool("get_component", { name: "command" }), /Unknown component/);
 });
 
 test("get_tokens returns real values, css vars, system pair", () => {
@@ -163,7 +163,7 @@ test("migration_plan and upgrade_diff are honest not-yet results", () => {
   const migration = callTool("migration_plan", { from: "shadcn" });
   assert.equal(migration.status, "not_yet_implemented");
   assert.match(migration.message, /no migration engine yet/);
-  assert.deepEqual(migration.existsToday.components, ["button", "input", "dialog", "card", "badge", "avatar", "separator", "skeleton", "spinner", "progress", "label", "textarea", "checkbox", "switch", "radio-group", "alert", "accordion", "collapsible", "tabs", "toggle", "aspect-ratio", "breadcrumb", "button-group", "kbd", "typography", "popover", "tooltip", "hover-card", "sheet", "drawer", "field", "input-group", "input-otp", "native-select", "slider", "dropdown-menu", "select", "table", "pagination", "scroll-area"]);
+  assert.deepEqual(migration.existsToday.components, ["button", "input", "dialog", "card", "badge", "avatar", "separator", "skeleton", "spinner", "progress", "label", "textarea", "checkbox", "switch", "radio-group", "alert", "accordion", "collapsible", "tabs", "toggle", "aspect-ratio", "breadcrumb", "button-group", "kbd", "typography", "popover", "tooltip", "hover-card", "sheet", "drawer", "field", "input-group", "input-otp", "native-select", "slider", "dropdown-menu", "select", "table", "pagination", "scroll-area", "alert-dialog", "context-menu", "menubar", "navigation-menu", "toggle-group"]);
   assert.ok(migration.plannedPhases.length >= 3);
 
   const upgrade = callTool("upgrade_diff", { fromVersion: "0.0.0", toVersion: "0.1.0" });
@@ -196,8 +196,8 @@ test("JSON-RPC: initialize, tools/list, tools/call, errors, notifications", () =
     params: { name: "list_components", arguments: {} },
   });
   assert.equal(call.result.isError, false);
-  assert.equal(call.result.structuredContent.components.length, 40);
-  assert.equal(JSON.parse(call.result.content[0].text).components.length, 40);
+  assert.equal(call.result.structuredContent.components.length, 45);
+  assert.equal(JSON.parse(call.result.content[0].text).components.length, 45);
 
   const badCall = handleJsonRpc({
     jsonrpc: "2.0",
@@ -485,4 +485,49 @@ test("data primitives: get_component spec and accessibility checks", () => {
     component: "scroll-area", snippet: '<ScrollArea label="Release notes" maxHeight={240}>Notes</ScrollArea>',
   });
   assert.equal(goodScroll.ok, true);
+});
+
+test("navigation primitives: get_component spec and accessibility checks", () => {
+  const alert = callTool("get_component", { name: "alert-dialog", framework: "react" });
+  assert.equal(alert.spec.name, "alert-dialog");
+  assert.equal(alert.importLine, 'import { AlertDialog } from "@wrapcraft/react";');
+  assert.ok(alert.cssImports.includes('import "@wrapcraft/tokens/navigation.css";'));
+  const alertRn = callTool("get_component", { name: "alert-dialog", framework: "react-native" });
+  assert.equal(alertRn.importLine, 'import { AlertDialog } from "@wrapcraft/react-native";');
+  assert.deepEqual(alertRn.cssImports, []);
+
+  const badAlert = callTool("check_accessibility", {
+    component: "alert-dialog",
+    snippet: '<AlertDialogContent title="Sure?" confirmLabel="OK" />',
+  });
+  assert.ok(badAlert.findings.some((f) => f.rule === "alert-dialog-description" && f.severity === "error"));
+  assert.ok(badAlert.findings.some((f) => f.rule === "alert-dialog-confirm-label" && f.severity === "error"));
+  const goodAlert = callTool("check_accessibility", {
+    component: "alert-dialog",
+    config: { props: { title: "Delete?", description: "Cannot be undone.", confirmLabel: "Delete project" } },
+  });
+  assert.equal(goodAlert.ok, true);
+
+  const badContext = callTool("check_accessibility", {
+    component: "context-menu", snippet: "<ContextMenu><ContextMenuContent /></ContextMenu>",
+  });
+  assert.ok(badContext.findings.some((f) => f.rule === "context-menu-label" && f.severity === "error"));
+  const badMenubar = callTool("check_accessibility", {
+    component: "menubar", snippet: "<Menubar />",
+  });
+  assert.ok(badMenubar.findings.some((f) => f.rule === "menubar-menus" && f.severity === "error"));
+  const goodNav = callTool("check_accessibility", {
+    component: "navigation-menu",
+    snippet: '<NavigationMenu label="Main"><NavigationMenuLink href="/" active>Home</NavigationMenuLink></NavigationMenu>',
+  });
+  assert.equal(goodNav.ok, true);
+  const badToggle = callTool("check_accessibility", {
+    component: "toggle-group", snippet: "<ToggleGroup><ToggleGroupItem value=\"left\">Left</ToggleGroupItem></ToggleGroup>",
+  });
+  assert.ok(badToggle.findings.some((f) => f.rule === "toggle-group-label" && f.severity === "error"));
+  const goodToggle = callTool("check_accessibility", {
+    component: "toggle-group",
+    snippet: '<ToggleGroup label="Alignment"><ToggleGroupItem value="left">Left</ToggleGroupItem></ToggleGroup>',
+  });
+  assert.equal(goodToggle.ok, true);
 });
