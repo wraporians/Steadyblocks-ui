@@ -29,7 +29,7 @@ import {
   type PackageManager,
   type ThemeMode,
 } from "@wrapcraft/cli/lib";
-import { accordionSpec, alertSpec, avatarSpec, badgeSpec, buttonSpec, cardSpec, checkboxSpec, collapsibleSpec, dialogSpec, inputSpec, labelSpec, progressSpec, radioGroupSpec, separatorSpec, skeletonSpec, spinnerSpec, switchSpec, tabsSpec, textareaSpec, toggleSpec, aspectRatioSpec, breadcrumbSpec, buttonGroupSpec, kbdSpec, typographySpec, popoverSpec, tooltipSpec, hoverCardSpec, sheetSpec, drawerSpec, fieldSpec, inputGroupSpec, inputOTPSpec, nativeSelectSpec, sliderSpec, dropdownMenuSpec, selectSpec, tableSpec, paginationSpec, scrollAreaSpec, type ComponentSpec } from "@wrapcraft/core";
+import { accordionSpec, alertSpec, avatarSpec, badgeSpec, buttonSpec, cardSpec, checkboxSpec, collapsibleSpec, dialogSpec, inputSpec, labelSpec, progressSpec, radioGroupSpec, separatorSpec, skeletonSpec, spinnerSpec, switchSpec, tabsSpec, textareaSpec, toggleSpec, aspectRatioSpec, breadcrumbSpec, buttonGroupSpec, kbdSpec, typographySpec, popoverSpec, tooltipSpec, hoverCardSpec, sheetSpec, drawerSpec, fieldSpec, inputGroupSpec, inputOTPSpec, nativeSelectSpec, sliderSpec, dropdownMenuSpec, selectSpec, tableSpec, paginationSpec, scrollAreaSpec, alertDialogSpec, contextMenuSpec, menubarSpec, navigationMenuSpec, toggleGroupSpec, type ComponentSpec } from "@wrapcraft/core";
 import {
   defaultPalette,
   fontSize,
@@ -96,6 +96,11 @@ const specs: Record<string, ComponentSpec> = {
   table: tableSpec,
   pagination: paginationSpec,
   "scroll-area": scrollAreaSpec,
+  "alert-dialog": alertDialogSpec,
+  "context-menu": contextMenuSpec,
+  menubar: menubarSpec,
+  "navigation-menu": navigationMenuSpec,
+  "toggle-group": toggleGroupSpec,
 };
 
 type Args = Record<string, unknown>;
@@ -894,6 +899,103 @@ export function checkAccessibilityTool(args: Args = {}) {
       findings.push({ severity: "warning", rule: "scroll-area-nesting",
         message: "Multiple ScrollAreas in one snippet; nested scroll regions trap wheel and keyboard scrolling.",
         fix: "Keep one scroll area per region; let the page scroll the rest." });
+    }
+  }
+
+  if (component.name === "alert-dialog") {
+    checked.push("alert-dialog-title", "alert-dialog-description", "alert-dialog-confirm-label");
+    if (!anyProp("title")) {
+      findings.push({ severity: "error", rule: "alert-dialog-title",
+        message: "AlertDialog has no title naming the decision.",
+        fix: 'Pass title="Delete this project?" to AlertDialogContent.' });
+    }
+    if (!anyProp("description")) {
+      findings.push({ severity: "error", rule: "alert-dialog-description",
+        message: "AlertDialog has no description stating the consequence.",
+        fix: 'Pass description="This permanently deletes the project and cannot be undone."' });
+    }
+    if (!anyProp("confirmLabel")) {
+      findings.push({ severity: "error", rule: "alert-dialog-confirm-label",
+        message: "AlertDialog has no confirmLabel naming the action.",
+        fix: 'Pass confirmLabel="Delete project" — never a generic "OK"/"Yes".' });
+    } else if (has(snippet, /confirmLabel\s*=\s*["'](ok|yes|confirm)["']/i)
+      || (typeof props.confirmLabel === "string"
+        && /^(ok|yes|confirm)$/i.test(props.confirmLabel.trim()))) {
+      findings.push({ severity: "error", rule: "alert-dialog-confirm-label",
+        message: "Confirm label is generic; it must name the destructive action in text.",
+        fix: 'Use confirmLabel="Delete project" with variant="destructive".' });
+    }
+  }
+  if (component.name === "context-menu") {
+    checked.push("context-menu-label", "context-menu-items", "context-menu-destructive");
+    if (!anyProp("label", "aria-label", "accessibilityLabel")) {
+      findings.push({ severity: "error", rule: "context-menu-label",
+        message: "ContextMenu has no label naming what the actions apply to.",
+        fix: 'Pass label="Project actions" to <ContextMenu>; the menu takes that name.' });
+    }
+    if (!has(snippet, /ContextMenuItem/) && !anyProp("items", "children")) {
+      findings.push({ severity: "warning", rule: "context-menu-items",
+        message: "No ContextMenuItem found; items are actions with text labels.",
+        fix: "Add items with onSelect handlers, and keep the same actions reachable without right-click/long-press." });
+    }
+    if (has(snippet, /variant\s*=\s*["']destructive["']/) && !has(snippet, /delete|remove|revoke|discard/i)) {
+      findings.push({ severity: "warning", rule: "context-menu-destructive",
+        message: "Destructive context-menu item label does not say the destructive action; colour alone is not enough.",
+        fix: 'Name it explicitly, e.g. "Delete project", with variant="destructive".' });
+    }
+  }
+  if (component.name === "menubar") {
+    checked.push("menubar-label", "menubar-menus", "menubar-items");
+    if (has(snippet, /<Menubar[\s>]/) && !anyProp("label", "aria-label", "accessibilityLabel")) {
+      findings.push({ severity: "warning", rule: "menubar-label",
+        message: "Menubar uses the default label; name the command set it belongs to.",
+        fix: 'Pass label="Project commands" to <Menubar>.' });
+    }
+    if (!has(snippet, /MenubarMenu/) && !anyProp("menus", "children")) {
+      findings.push({ severity: "error", rule: "menubar-menus",
+        message: "No MenubarMenu found; a menubar is a row of menus (File/Edit/View).",
+        fix: 'Render <MenubarMenu value="file"><MenubarTrigger>File</MenubarTrigger>…</MenubarMenu>.' });
+    }
+    if (!has(snippet, /MenubarItem/) && !anyProp("items", "children")) {
+      findings.push({ severity: "warning", rule: "menubar-items",
+        message: "No MenubarItem found; menu items are actions with text labels.",
+        fix: "Add items with onSelect handlers; use NavigationMenu for site links." });
+    }
+  }
+  if (component.name === "navigation-menu") {
+    checked.push("navigation-menu-label", "navigation-menu-links", "navigation-menu-current");
+    if (has(snippet, /<NavigationMenu[\s>]/) && !anyProp("label", "aria-label", "accessibilityLabel")) {
+      findings.push({ severity: "warning", rule: "navigation-menu-label",
+        message: "NavigationMenu uses the default landmark label; multiple navs need distinct labels.",
+        fix: 'Pass label="Main" (or "Footer") so each nav landmark is distinguishable.' });
+    }
+    if (!has(snippet, /NavigationMenuLink/) && !anyProp("links", "children")) {
+      findings.push({ severity: "warning", rule: "navigation-menu-links",
+        message: "No NavigationMenuLink found; navigation entries must remain real links.",
+        fix: 'Render <NavigationMenuLink href="/docs">Docs</NavigationMenuLink>; never menuitems for navigation.' });
+    }
+    if (has(snippet, /NavigationMenuLink/) && !has(snippet, /active|aria-current/)) {
+      findings.push({ severity: "warning", rule: "navigation-menu-current",
+        message: "No current-page link marked; the active page needs aria-current=\"page\".",
+        fix: "Mark the current page link with active." });
+    }
+  }
+  if (component.name === "toggle-group") {
+    checked.push("toggle-group-label", "toggle-group-items", "toggle-group-type");
+    if (!anyProp("label", "aria-label", "accessibilityLabel")) {
+      findings.push({ severity: "error", rule: "toggle-group-label",
+        message: "ToggleGroup has no label naming the set.",
+        fix: 'Pass label="Text alignment" to <ToggleGroup>.' });
+    }
+    if (!has(snippet, /ToggleGroupItem/) && !anyProp("items", "children")) {
+      findings.push({ severity: "warning", rule: "toggle-group-items",
+        message: "No ToggleGroupItem found; items are aria-pressed buttons with values.",
+        fix: 'Add <ToggleGroupItem value="left">Left</ToggleGroupItem> entries.' });
+    }
+    if (typeof props.type === "string" && !["single", "multiple"].includes(props.type)) {
+      findings.push({ severity: "error", rule: "toggle-group-type",
+        message: "ToggleGroup type must be \"single\" or \"multiple\".",
+        fix: 'Use type="single" (string value) or type="multiple" (string[] value).' });
     }
   }
 

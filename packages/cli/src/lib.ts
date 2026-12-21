@@ -480,6 +480,14 @@ export function planInstall(input: {
     "scroll-area": "ScrollArea is a labelled, keyboard-focusable native scroll region with a styled scrollbar; set maxHeight/maxWidth and never nest scroll areas. React Native maps to ScrollView.",
   };
   if (formAdvancedNotes[component.name]) notes.push(formAdvancedNotes[component.name]);
+  const navigationNotes: Record<string, string> = {
+    "alert-dialog": `AlertDialog parts import from the same root: import { AlertDialog, AlertDialogTrigger, AlertDialogContent } from "${adapterPackage}"; title + description required, confirmLabel names the action (never "OK"), destructive variant plus explicit wording, cancel focused first, Escape cancels, backdrop does not dismiss. React Native renders a native Modal (plain Dialog is not in RN yet).`,
+    "context-menu": `ContextMenu parts import from the same root: import { ContextMenu, ContextMenuTrigger, ContextMenuContent, ContextMenuItem } from "${adapterPackage}"; label the trigger region with what the actions apply to, right-click/long-press/Shift+F10 opens, arrows/Home/End/type-ahead, Escape returns focus; actions must also be reachable without the context menu.`,
+    menubar: `Menubar parts import from the same root: import { Menubar, MenubarMenu, MenubarTrigger, MenubarContent, MenubarItem } from "${adapterPackage}"; menubar/menu roles, roving tabindex, ArrowLeft/ArrowRight move between menus, items fire onSelect. For site links use NavigationMenu instead.`,
+    "navigation-menu": `NavigationMenu parts import from the same root: import { NavigationMenu, NavigationMenuList, NavigationMenuItem, NavigationMenuTrigger, NavigationMenuContent, NavigationMenuLink } from "${adapterPackage}"; labelled nav landmark, disclosure triggers aria-expanded, Escape closes, links remain real links (active = aria-current="page").`,
+    "toggle-group": `ToggleGroupItem imports from the same root: import { ToggleGroup, ToggleGroupItem } from "${adapterPackage}"; label names the set, type single (string value) or multiple (string[]), aria-pressed items with roving tabindex/arrows on web, accessibilityState selected on React Native.`,
+  };
+  if (navigationNotes[component.name]) notes.push(navigationNotes[component.name]);
   if (isNative) {
     notes.push(
       "No CSS imports on React Native — tokens are JS values via WrapcraftProvider / getNativeTokens.",

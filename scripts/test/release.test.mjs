@@ -46,7 +46,7 @@ test("release plan covers every package, registry, changelog and tag", () => {
   assert.equal(plan.currentVersion, "0.0.0");
   assert.equal(plan.nextVersion, "0.1.0");
   assert.equal(plan.tag, "v0.1.0");
-  assert.equal(plan.components, 40);
+  assert.equal(plan.components, 45);
   for (const name of PACKAGE_DIRS) {
     assert.ok(plan.files.includes(`packages/${name}/package.json`), name);
   }

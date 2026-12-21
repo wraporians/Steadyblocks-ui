@@ -132,6 +132,145 @@
     });
   });
 
+
+  // Navigation demos: context menu (right-click/long-press/Shift+F10),
+  // menubar + navigation-menu disclosures, toggle-group pressed state.
+  function menuKeydown(root, content, trigger, event) {
+    const items = [...content.querySelectorAll('[role="menuitem"]:not([disabled])')];
+    const current = items.indexOf(document.activeElement);
+    if (event.key === "Escape") {
+      content.hidden = true;
+      if (trigger) { trigger.setAttribute("aria-expanded", "false"); trigger.focus(); }
+    } else if (["ArrowDown", "ArrowUp", "Home", "End"].includes(event.key)) {
+      event.preventDefault();
+      const next = event.key === "Home" ? 0
+        : event.key === "End" ? items.length - 1
+        : (current + (event.key === "ArrowDown" ? 1 : -1) + items.length) % items.length;
+      if (items[next]) items[next].focus();
+    }
+  }
+  document.querySelectorAll("[data-wc-context-menu]").forEach(function (root) {
+    const trigger = root.querySelector(".wc-context-menu__trigger");
+    const content = root.querySelector(".wc-context-menu__content");
+    if (!trigger || !content) return;
+    function setOpen(open) {
+      content.hidden = !open;
+      trigger.setAttribute("aria-expanded", String(open));
+      if (open) {
+        const first = content.querySelector('[role="menuitem"]:not([disabled])');
+        if (first) first.focus();
+      }
+    }
+    trigger.addEventListener("contextmenu", function (event) {
+      event.preventDefault(); setOpen(true);
+    });
+    trigger.addEventListener("keydown", function (event) {
+      if (event.key === "ContextMenu" || (event.shiftKey && event.key === "F10")) {
+        event.preventDefault(); setOpen(true);
+      }
+    });
+    content.addEventListener("keydown", function (event) {
+      menuKeydown(root, content, trigger, event);
+    });
+    content.querySelectorAll('[role="menuitem"]').forEach(function (item) {
+      item.addEventListener("click", function () { setOpen(false); trigger.focus(); });
+    });
+    document.addEventListener("pointerdown", function (event) {
+      if (!content.hidden && !root.contains(event.target)) setOpen(false);
+    });
+  });
+  document.querySelectorAll("[data-wc-menubar]").forEach(function (root) {
+    const triggers = [...root.querySelectorAll(".wc-menubar__trigger")];
+    function closeAll(except) {
+      triggers.forEach(function (trigger) {
+        const content = document.getElementById(trigger.getAttribute("aria-controls"));
+        const open = trigger === except;
+        if (content) content.hidden = !open;
+        trigger.setAttribute("aria-expanded", String(open));
+      });
+    }
+    triggers.forEach(function (trigger, index) {
+      const content = document.getElementById(trigger.getAttribute("aria-controls"));
+      trigger.addEventListener("click", function () {
+        closeAll(content && content.hidden ? trigger : null);
+      });
+      trigger.addEventListener("keydown", function (event) {
+        if (["ArrowRight", "ArrowLeft", "Home", "End"].includes(event.key)) {
+          event.preventDefault();
+          const next = event.key === "Home" ? 0
+            : event.key === "End" ? triggers.length - 1
+            : (index + (event.key === "ArrowRight" ? 1 : -1) + triggers.length) % triggers.length;
+          triggers.forEach(function (t, i) { t.tabIndex = i === next ? 0 : -1; });
+          const wasOpen = triggers.some(function (t) {
+            return t.getAttribute("aria-expanded") === "true";
+          });
+          if (wasOpen) closeAll(triggers[next]);
+          triggers[next].focus();
+        } else if (event.key === "ArrowDown" && content) {
+          event.preventDefault(); closeAll(trigger);
+          const first = content.querySelector('[role="menuitem"]:not([disabled])');
+          if (first) first.focus();
+        } else if (event.key === "Escape") {
+          closeAll(null);
+        }
+      });
+      if (content) {
+        content.addEventListener("keydown", function (event) {
+          menuKeydown(root, content, trigger, event);
+        });
+        content.querySelectorAll('[role="menuitem"]').forEach(function (item) {
+          item.addEventListener("click", function () { closeAll(null); trigger.focus(); });
+        });
+      }
+    });
+    document.addEventListener("pointerdown", function (event) {
+      if (!root.contains(event.target)) closeAll(null);
+    });
+  });
+  document.querySelectorAll("[data-wc-navigation-menu]").forEach(function (root) {
+    const triggers = [...root.querySelectorAll(".wc-navigation-menu__trigger")];
+    triggers.forEach(function (trigger) {
+      const content = document.getElementById(trigger.getAttribute("aria-controls"));
+      if (!content) return;
+      function setOpen(open) {
+        content.hidden = !open;
+        trigger.setAttribute("aria-expanded", String(open));
+      }
+      trigger.addEventListener("click", function () { setOpen(content.hidden); });
+      root.addEventListener("keydown", function (event) {
+        if (event.key === "Escape" && !content.hidden) { setOpen(false); trigger.focus(); }
+      });
+      document.addEventListener("pointerdown", function (event) {
+        if (!content.hidden && !root.contains(event.target)) setOpen(false);
+      });
+    });
+  });
+  document.querySelectorAll("[data-wc-toggle-group]").forEach(function (root) {
+    const items = [...root.querySelectorAll(".wc-toggle-group__item:not([disabled])")];
+    const single = root.getAttribute("data-wc-toggle-group") === "single";
+    items.forEach(function (item, index) {
+      item.addEventListener("click", function () {
+        const pressed = item.getAttribute("aria-pressed") === "true";
+        if (single) {
+          items.forEach(function (other) {
+            other.setAttribute("aria-pressed", String(other === item && !pressed));
+          });
+        } else {
+          item.setAttribute("aria-pressed", String(!pressed));
+        }
+      });
+      item.addEventListener("keydown", function (event) {
+        if (!["ArrowRight", "ArrowLeft", "Home", "End"].includes(event.key)) return;
+        event.preventDefault();
+        const next = event.key === "Home" ? 0
+          : event.key === "End" ? items.length - 1
+          : (index + (event.key === "ArrowRight" ? 1 : -1) + items.length) % items.length;
+        items.forEach(function (other, i) { other.tabIndex = i === next ? 0 : -1; });
+        items[next].focus();
+      });
+    });
+  });
+
   document.querySelectorAll("dialog.wc-dialog, dialog[data-wc-modal]").forEach(function (dialog) {
     dialog.querySelectorAll("[data-close-dialog]").forEach(function (button) {
       button.addEventListener("click", function () { dialog.close(); });

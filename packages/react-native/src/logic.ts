@@ -489,3 +489,70 @@ export function scrollAreaDirection(orientation: ScrollAreaOrientation = "vertic
     showsVerticalScrollIndicator: orientation === "vertical" || orientation === "both",
   };
 }
+
+import type {
+  AlertDialogVariant, ContextMenuItemVariant, MenubarItemVariant, MenubarSize,
+  ToggleGroupSize, ToggleGroupVariant,
+} from "@wrapcraft/core";
+
+/** Navigation primitive touch targets: every pressable row/trigger is >=44dp. */
+export const navigationMetrics = {
+  triggerMinHeight: 44,
+  menuItemMinHeight: 44,
+  linkMinHeight: 44,
+  panelMaxWidth: 384,
+  panelRadius: 12,
+} as const;
+
+export const menubarMetrics: Record<MenubarSize, { minHeight: number; paddingHorizontal: number; fontSize: number; hitSlop: number }> = {
+  sm: { minHeight: 36, paddingHorizontal: 10, fontSize: 14, hitSlop: 4 },
+  md: { minHeight: 44, paddingHorizontal: 12, fontSize: 16, hitSlop: 0 },
+  lg: { minHeight: 52, paddingHorizontal: 16, fontSize: 17, hitSlop: 0 },
+};
+
+export const toggleGroupMetrics: Record<ToggleGroupSize, { minHeight: number; paddingHorizontal: number; fontSize: number; hitSlop: number }> = {
+  sm: { minHeight: 36, paddingHorizontal: 12, fontSize: 14, hitSlop: 4 },
+  md: { minHeight: 44, paddingHorizontal: 16, fontSize: 16, hitSlop: 0 },
+  lg: { minHeight: 52, paddingHorizontal: 22, fontSize: 17, hitSlop: 0 },
+};
+
+/** AlertDialog confirm colours: destructive is danger fill plus explicit wording. */
+export function alertDialogActionColors(
+  variant: AlertDialogVariant, t: NativeTokens,
+): { backgroundColor: string; borderColor: string; color: string } {
+  return variant === "destructive"
+    ? { backgroundColor: t.danger, borderColor: t.danger, color: t.onDanger }
+    : { backgroundColor: t.accent, borderColor: t.accent, color: t.onAccent };
+}
+
+/** ContextMenu/Menubar item text colour: destructive never colour alone. */
+export function navigationMenuItemColor(
+  variant: ContextMenuItemVariant | MenubarItemVariant, t: NativeTokens,
+): string {
+  return variant === "destructive" ? t.danger : t.text;
+}
+
+/** ToggleGroup item colours: pressed is accent-filled (selected state carries it). */
+export function toggleGroupItemColors(
+  variant: ToggleGroupVariant, pressed: boolean, t: NativeTokens,
+): { backgroundColor: string; borderColor: string; color: string } {
+  if (pressed) return { backgroundColor: t.accent, borderColor: t.accent, color: t.onAccent };
+  if (variant === "outline") {
+    return { backgroundColor: t.surfaceRaised, borderColor: t.border, color: t.text };
+  }
+  return { backgroundColor: "transparent", borderColor: "transparent", color: t.text };
+}
+
+/** RN accessibilityState for ToggleGroup items: pressed maps to selected. */
+export function toggleGroupAccessibilityState(
+  pressed?: boolean, disabled?: boolean,
+): { selected: boolean; disabled: boolean } {
+  return { selected: Boolean(pressed), disabled: Boolean(disabled) };
+}
+
+/** RN accessibilityState for menubar/navigation disclosure triggers. */
+export function navigationTriggerAccessibilityState(
+  open?: boolean, disabled?: boolean,
+): { expanded: boolean; disabled: boolean } {
+  return { expanded: Boolean(open), disabled: Boolean(disabled) };
+}
