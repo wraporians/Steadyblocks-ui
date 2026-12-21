@@ -3,7 +3,7 @@
 `@wrapcraft/react-native` — same core specs and 12 comfort palettes as web, mapped to native primitives. No DOM, no CSS: tokens are plain JS values, styling is `StyleSheet`, accessibility uses RN props (`accessibilityRole`, `accessibilityLabel`, `accessibilityState`, `accessibilityHint`) instead of ARIA.
 
 ```tsx
-import { WrapcraftProvider, Button, Input, Card, CardHeader, CardTitle, CardContent, CardFooter, Badge, Avatar, Separator, Skeleton, Spinner, Progress, Label, Textarea, Checkbox, Switch, RadioGroup, RadioGroupItem, Alert, AlertTitle, AlertDescription, Accordion, AccordionItem, AccordionTrigger, AccordionContent, Collapsible, CollapsibleTrigger, CollapsibleContent, Tabs, TabsList, TabsTrigger, TabsContent, Toggle } from "@wrapcraft/react-native";
+import { WrapcraftProvider, Button, Input, Card, CardHeader, CardTitle, CardContent, CardFooter, Badge, Avatar, Separator, Skeleton, Spinner, Progress, Label, Textarea, Checkbox, Switch, RadioGroup, RadioGroupItem, Alert, AlertTitle, AlertDescription, Accordion, AccordionItem, AccordionTrigger, AccordionContent, Collapsible, CollapsibleTrigger, CollapsibleContent, Tabs, TabsList, TabsTrigger, TabsContent, Toggle, AspectRatio, Breadcrumb, BreadcrumbList, BreadcrumbItem, BreadcrumbLink, BreadcrumbPage, BreadcrumbSeparator, BreadcrumbEllipsis, ButtonGroup, ButtonGroupSeparator, Kbd, KbdGroup, Typography } from "@wrapcraft/react-native";
 
 export default function App() {
   return (
@@ -48,6 +48,11 @@ export default function App() {
 - **Collapsible** — `Pressable` trigger with `accessibilityState={{ expanded, disabled }}`; `open`/`onOpenChange` or `defaultOpen`; trigger label describes what expands.
 - **Tabs** — `tablist`/`tab` roles on `Pressable` tabs (≥44dp) with `accessibilityState={{ selected, disabled }}`; `value`/`onValueChange` or `defaultValue`, orientation horizontal (scrolling list) or vertical; only the selected panel renders. Label the list (`label`).
 - **Toggle** — `Pressable` with `accessibilityState={{ selected, disabled }}` (pressed state); variants default/outline/ghost, sizes sm/md/lg (sm hitSlop to 44dp); `pressed`/`onPressedChange` or `defaultPressed`.
+- **AspectRatio** — ratio `View` (default 16/9, invalid falls back); children fill the box and keep their own `accessibilityLabel`.
+- **Breadcrumb** — parts or `items` + `maxItems` (collapsed trail keeps the current page); links are `Pressable` with `accessibilityRole="link"` and ≥44dp targets, navigation via `onNavigate(item)`; current page is text with selected state and a "Current page" hint; separators hidden from VoiceOver/TalkBack, ellipsis announces "More pages".
+- **ButtonGroup / ButtonGroupSeparator** — labelled `accessibilityRole="toolbar"` container, orientation horizontal/vertical; outer corners rounded, inner corners square, borders overlap 1dp (children must accept a `style` prop) and keep ≥44dp targets and their own semantics.
+- **Kbd / KbdGroup** — key-cap `View` + `Text`, sizes sm/md/lg; never a press target; spell out symbol keys with `accessibilityLabel`.
+- **Typography** — `Text` scale for variants h1-h4/lead/body/small/muted/code; heading variants (or heading `as`) get `accessibilityRole="header"`; muted/lead use the muted token, code is monospace on the surface token.
 - **Dialog** — not in this adapter yet; native `Modal` version follows the same core spec in a later PR.
 
 ## Stories and tests

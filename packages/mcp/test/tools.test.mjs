@@ -163,7 +163,7 @@ test("migration_plan and upgrade_diff are honest not-yet results", () => {
   const migration = callTool("migration_plan", { from: "shadcn" });
   assert.equal(migration.status, "not_yet_implemented");
   assert.match(migration.message, /no migration engine yet/);
-  assert.deepEqual(migration.existsToday.components, ["button", "input", "dialog", "card", "badge", "avatar", "separator", "skeleton", "spinner", "progress", "label", "textarea", "checkbox", "switch", "radio-group", "alert", "accordion", "collapsible", "tabs", "toggle"]);
+  assert.deepEqual(migration.existsToday.components, ["button", "input", "dialog", "card", "badge", "avatar", "separator", "skeleton", "spinner", "progress", "label", "textarea", "checkbox", "switch", "radio-group", "alert", "accordion", "collapsible", "tabs", "toggle", "aspect-ratio", "breadcrumb", "button-group", "kbd", "typography"]);
   assert.ok(migration.plannedPhases.length >= 3);
 
   const upgrade = callTool("upgrade_diff", { fromVersion: "0.0.0", toVersion: "0.1.0" });
@@ -196,8 +196,8 @@ test("JSON-RPC: initialize, tools/list, tools/call, errors, notifications", () =
     params: { name: "list_components", arguments: {} },
   });
   assert.equal(call.result.isError, false);
-  assert.equal(call.result.structuredContent.components.length, 20);
-  assert.equal(JSON.parse(call.result.content[0].text).components.length, 20);
+  assert.equal(call.result.structuredContent.components.length, 25);
+  assert.equal(JSON.parse(call.result.content[0].text).components.length, 25);
 
   const badCall = handleJsonRpc({
     jsonrpc: "2.0",
@@ -288,4 +288,64 @@ test("disclosure primitives: get_component spec and accessibility checks", () =>
     snippet: '<Toggle aria-label="Bold">×</Toggle>',
   });
   assert.equal(goodToggle.ok, true);
+});
+
+test("layout primitives: get_component spec and accessibility checks", () => {
+  const breadcrumb = callTool("get_component", { name: "breadcrumb", framework: "react" });
+  assert.equal(breadcrumb.spec.name, "breadcrumb");
+  assert.deepEqual(breadcrumb.cssImports, [
+    'import "@wrapcraft/tokens/tokens.css";',
+    'import "@wrapcraft/tokens/layout.css";',
+  ]);
+  assert.ok(breadcrumb.notes.some((n) => n.includes("BreadcrumbList")));
+  const goodBreadcrumb = callTool("check_accessibility", {
+    component: "breadcrumb",
+    snippet: '<Breadcrumb items={[{ label: "Home", href: "/" }, { label: "Billing", current: true }]} />',
+  });
+  assert.equal(goodBreadcrumb.ok, true);
+  const linkedCurrent = callTool("check_accessibility", {
+    component: "breadcrumb",
+    snippet: '<Breadcrumb><BreadcrumbLink href="/billing" aria-current="page">Billing</BreadcrumbLink></Breadcrumb>',
+  });
+  assert.ok(linkedCurrent.findings.some((f) => f.rule === "breadcrumb-current-page" && f.severity === "error"));
+  const unlabelledGroup = callTool("check_accessibility", {
+    component: "button-group",
+    snippet: "<ButtonGroup><Button>Left</Button><Button>Right</Button></ButtonGroup>",
+  });
+  assert.equal(unlabelledGroup.ok, false);
+  assert.ok(unlabelledGroup.findings.some((f) => f.rule === "button-group-label"));
+  const goodGroup = callTool("check_accessibility", {
+    component: "button-group",
+    snippet: '<ButtonGroup label="Text alignment"><Button>Left</Button></ButtonGroup>',
+  });
+  assert.equal(goodGroup.ok, true);
+  const clickableKbd = callTool("check_accessibility", {
+    component: "kbd",
+    snippet: "<Kbd onClick={open}>K</Kbd>",
+  });
+  assert.ok(clickableKbd.findings.some((f) => f.rule === "kbd-not-interactive"));
+  const symbolKbd = callTool("check_accessibility", { component: "kbd", snippet: "<Kbd>⌘</Kbd>" });
+  assert.ok(symbolKbd.findings.some((f) => f.rule === "kbd-symbol-name"));
+  const goodKbd = callTool("check_accessibility", { component: "kbd", snippet: '<Kbd aria-label="Command">⌘</Kbd>' });
+  assert.equal(goodKbd.ok, true);
+  const badRatio = callTool("check_accessibility", {
+    component: "aspect-ratio",
+    snippet: '<AspectRatio ratio={0}><img src="/x.jpg" alt="Team" /></AspectRatio>',
+  });
+  assert.ok(badRatio.findings.some((f) => f.rule === "aspect-ratio-value"));
+  const goodRatio = callTool("check_accessibility", {
+    component: "aspect-ratio",
+    snippet: '<AspectRatio ratio={16 / 9}><img src="/x.jpg" alt="Team" /></AspectRatio>',
+  });
+  assert.equal(goodRatio.ok, true);
+  const h1 = callTool("check_accessibility", {
+    component: "typography",
+    snippet: '<Typography variant="h1">Title</Typography>',
+  });
+  assert.ok(h1.findings.some((f) => f.rule === "typography-heading-order"));
+  const decoupled = callTool("check_accessibility", {
+    component: "typography",
+    config: { props: { variant: "h2", as: "h3" } },
+  });
+  assert.equal(decoupled.ok, true);
 });

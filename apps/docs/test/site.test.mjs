@@ -77,7 +77,7 @@ test("internal links resolve to emitted files", () => {
 });
 
 test("real token/component CSS and machine-readable files are emitted", () => {
-  for (const name of ["tokens.css", "button.css", "input.css", "dialog.css", "card.css", "display.css", "form.css", "disclosure.css", "site.css", "site.js"]) {
+  for (const name of ["tokens.css", "button.css", "input.css", "dialog.css", "card.css", "display.css", "form.css", "disclosure.css", "layout.css", "site.css", "site.js"]) {
     assert.ok(existsSync(join(outDir, "assets", name)), name);
   }
   const tokens = read("assets/tokens.css");
@@ -113,4 +113,12 @@ test("palette switcher lists every registry palette; skip link and landmarks pre
   assert.match(read("components/tabs/index.html"), /role="tablist"/);
   assert.match(read("components/tabs/index.html"), /aria-selected="true"/);
   assert.match(read("components/toggle/index.html"), /aria-pressed="true"/);
+  assert.match(read("index.html"), /25 of 66/);
+  assert.match(read("components/aspect-ratio/index.html"), /wc-aspect-ratio" style="aspect-ratio:16 \/ 9"/);
+  assert.match(read("components/breadcrumb/index.html"), /aria-label="Breadcrumb"/);
+  assert.match(read("components/breadcrumb/index.html"), /aria-current="page"/);
+  assert.match(read("components/button-group/index.html"), /role="group" aria-label="Text alignment"/);
+  assert.match(read("components/kbd/index.html"), /<kbd class="wc-kbd wc-kbd--md" aria-label="Command">/);
+  assert.match(read("components/typography/index.html"), /wc-typography--lead/);
+  assert.match(read("components/typography/index.html"), /<h1>Typography<\/h1>/);
 });
