@@ -3,7 +3,7 @@
 `@wrapcraft/react-native` — same core specs and 12 comfort palettes as web, mapped to native primitives. No DOM, no CSS: tokens are plain JS values, styling is `StyleSheet`, accessibility uses RN props (`accessibilityRole`, `accessibilityLabel`, `accessibilityState`, `accessibilityHint`) instead of ARIA.
 
 ```tsx
-import { WrapcraftProvider, Button, Input, Card, CardHeader, CardTitle, CardContent, CardFooter, Badge, Avatar, Separator, Skeleton, Spinner, Progress, Label, Textarea, Checkbox, Switch, RadioGroup, RadioGroupItem } from "@wrapcraft/react-native";
+import { WrapcraftProvider, Button, Input, Card, CardHeader, CardTitle, CardContent, CardFooter, Badge, Avatar, Separator, Skeleton, Spinner, Progress, Label, Textarea, Checkbox, Switch, RadioGroup, RadioGroupItem, Alert, AlertTitle, AlertDescription, Accordion, AccordionItem, AccordionTrigger, AccordionContent, Collapsible, CollapsibleTrigger, CollapsibleContent, Tabs, TabsList, TabsTrigger, TabsContent, Toggle } from "@wrapcraft/react-native";
 
 export default function App() {
   return (
@@ -43,6 +43,11 @@ export default function App() {
 - **Checkbox** — `Pressable` row (≥44dp) with `accessibilityRole="checkbox"` and `accessibilityState={{ checked: true | false | "mixed", disabled }}`; `checked`/`onCheckedChange` or `defaultChecked`; `indeterminate` is the mixed parent state.
 - **Switch** — platform `Switch` with token track/thumb colours; `checked`/`onCheckedChange` or `defaultChecked`; sizes scale the native control; label text also toggles.
 - **RadioGroup / RadioGroupItem** — `accessibilityRole="radiogroup"`/`"radio"`, `accessibilityState={{ checked, selected, disabled }}`; `value`/`onValueChange` or `defaultValue`, orientation vertical/horizontal, ≥44dp rows.
+- **Alert** — live-region `View`, variants info/success/warning/danger; `accessibilityRole="alert"`, assertive live region for warning/danger, polite for info/success; title + description in text, never colour alone. Parts `AlertTitle`/`AlertDescription`.
+- **Accordion** — `Pressable` triggers (≥44dp) with `accessibilityState={{ expanded, disabled }}`; `type` single/multiple, `value`/`onValueChange` or `defaultValue`, `collapsible` for single; collapsed content is not rendered.
+- **Collapsible** — `Pressable` trigger with `accessibilityState={{ expanded, disabled }}`; `open`/`onOpenChange` or `defaultOpen`; trigger label describes what expands.
+- **Tabs** — `tablist`/`tab` roles on `Pressable` tabs (≥44dp) with `accessibilityState={{ selected, disabled }}`; `value`/`onValueChange` or `defaultValue`, orientation horizontal (scrolling list) or vertical; only the selected panel renders. Label the list (`label`).
+- **Toggle** — `Pressable` with `accessibilityState={{ selected, disabled }}` (pressed state); variants default/outline/ghost, sizes sm/md/lg (sm hitSlop to 44dp); `pressed`/`onPressedChange` or `defaultPressed`.
 - **Dialog** — not in this adapter yet; native `Modal` version follows the same core spec in a later PR.
 
 ## Stories and tests

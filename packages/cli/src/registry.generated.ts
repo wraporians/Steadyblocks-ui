@@ -371,6 +371,134 @@ export const registry = {
         "invalid",
         "required"
       ]
+    },
+    {
+      "name": "alert",
+      "spec": "@wrapcraft/core/alert",
+      "implementations": {
+        "react": "@wrapcraft/react",
+        "vue": "@wrapcraft/vue",
+        "react-native": "@wrapcraft/react-native"
+      },
+      "styles": [
+        "@wrapcraft/tokens/tokens.css",
+        "@wrapcraft/tokens/disclosure.css"
+      ],
+      "status": "implemented",
+      "variants": [
+        "info",
+        "success",
+        "warning",
+        "danger"
+      ],
+      "states": [
+        "info",
+        "success",
+        "warning",
+        "danger"
+      ]
+    },
+    {
+      "name": "accordion",
+      "spec": "@wrapcraft/core/accordion",
+      "implementations": {
+        "react": "@wrapcraft/react",
+        "vue": "@wrapcraft/vue",
+        "react-native": "@wrapcraft/react-native"
+      },
+      "styles": [
+        "@wrapcraft/tokens/tokens.css",
+        "@wrapcraft/tokens/disclosure.css"
+      ],
+      "status": "implemented",
+      "variants": [
+        "single",
+        "multiple"
+      ],
+      "states": [
+        "collapsed",
+        "expanded",
+        "hover",
+        "focus-visible",
+        "disabled"
+      ]
+    },
+    {
+      "name": "collapsible",
+      "spec": "@wrapcraft/core/collapsible",
+      "implementations": {
+        "react": "@wrapcraft/react",
+        "vue": "@wrapcraft/vue",
+        "react-native": "@wrapcraft/react-native"
+      },
+      "styles": [
+        "@wrapcraft/tokens/tokens.css",
+        "@wrapcraft/tokens/disclosure.css"
+      ],
+      "status": "implemented",
+      "states": [
+        "collapsed",
+        "expanded",
+        "hover",
+        "focus-visible",
+        "disabled"
+      ]
+    },
+    {
+      "name": "tabs",
+      "spec": "@wrapcraft/core/tabs",
+      "implementations": {
+        "react": "@wrapcraft/react",
+        "vue": "@wrapcraft/vue",
+        "react-native": "@wrapcraft/react-native"
+      },
+      "styles": [
+        "@wrapcraft/tokens/tokens.css",
+        "@wrapcraft/tokens/disclosure.css"
+      ],
+      "status": "implemented",
+      "variants": [
+        "horizontal",
+        "vertical"
+      ],
+      "states": [
+        "selected",
+        "unselected",
+        "hover",
+        "focus-visible",
+        "disabled"
+      ]
+    },
+    {
+      "name": "toggle",
+      "spec": "@wrapcraft/core/toggle",
+      "implementations": {
+        "react": "@wrapcraft/react",
+        "vue": "@wrapcraft/vue",
+        "react-native": "@wrapcraft/react-native"
+      },
+      "styles": [
+        "@wrapcraft/tokens/tokens.css",
+        "@wrapcraft/tokens/disclosure.css"
+      ],
+      "status": "implemented",
+      "variants": [
+        "default",
+        "outline",
+        "ghost"
+      ],
+      "sizes": [
+        "sm",
+        "md",
+        "lg"
+      ],
+      "states": [
+        "pressed",
+        "unpressed",
+        "hover",
+        "focus-visible",
+        "disabled"
+      ]
     }
   ],
   "themes": {

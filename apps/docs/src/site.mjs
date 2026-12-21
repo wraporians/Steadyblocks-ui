@@ -517,7 +517,7 @@ const notifications = ref(true);
       "Control with value/onValueChange (React, React Native) or v-model (Vue).",
       "Use for 2-7 visible options; Select for longer lists. Style only through semantic tokens.",
     ],
-    react: `import { RadioGroup, RadioGroupItem } from "@wrapcraft/react";
+    react: `import { RadioGroup, RadioGroupItem, Alert, Accordion, Collapsible, Tabs, Toggle } from "@wrapcraft/react";
 import "@wrapcraft/tokens/tokens.css";
 import "@wrapcraft/tokens/form.css";
 
@@ -527,7 +527,7 @@ import "@wrapcraft/tokens/form.css";
 </RadioGroup>`,
     vue: `<script setup>
 import { ref } from "vue";
-import { RadioGroup, RadioGroupItem } from "@wrapcraft/vue";
+import { RadioGroup, RadioGroupItem, Alert, Accordion, Collapsible, Tabs, Toggle } from "@wrapcraft/vue";
 import "@wrapcraft/tokens/tokens.css";
 import "@wrapcraft/tokens/form.css";
 const theme = ref("comfort-sage");
@@ -538,13 +538,58 @@ const theme = ref("comfort-sage");
     <RadioGroupItem value="ocean-depth" label="Ocean Depth" />
   </RadioGroup>
 </template>`,
-    rn: `import { RadioGroup, RadioGroupItem } from "@wrapcraft/react-native";
+    rn: `import { RadioGroup, RadioGroupItem, Alert, Accordion, Collapsible, Tabs, Toggle } from "@wrapcraft/react-native";
 
 <RadioGroup label="Theme" value={theme} onValueChange={setTheme}>
   <RadioGroupItem value="comfort-sage" label="Comfort Sage" />
   <RadioGroupItem value="ocean-depth" label="Ocean Depth" />
 </RadioGroup>`,
     rnNote: "radiogroup/radio roles on Pressable rows, accessibilityState checked/selected/disabled, at least 44dp rows.",
+  },
+  alert: {
+    summary: "Inline message with title and description. Warning and danger announce assertively; info and success politely. Meaning is in the text, never colour alone.",
+    a11y: ["warning/danger use role=\"alert\"; info/success role=\"status\".", "Title states what happened; description says what to do next.", "Icon is aria-hidden decoration; variant colour is never the only signal."],
+    agentRules: ['Import from the package root: import { Alert } from "@wrapcraft/react".', "Use danger/warning only for problems needing attention; info/success for outcomes.", "Always pass a title; add description for the next step."],
+    react: `import { Alert } from "@wrapcraft/react";\nimport "@wrapcraft/tokens/disclosure.css";\n\n<Alert variant="danger" title="Payment failed" description="Check the card details and try again." />`,
+    vue: `<script setup>\nimport { Alert } from "@wrapcraft/vue";\n</script>\n<template><Alert variant="success" title="Saved" /></template>`,
+    rn: `import { Alert } from "@wrapcraft/react-native";\n\n<Alert variant="warning" title="Offline" description="Changes sync when you reconnect." />`,
+    rnNote: "accessibilityRole alert with assertive/polite live region by variant; title and description combine into one label.",
+  },
+  accordion: {
+    summary: "Stacked sections, one or many open. Native buttons in headings; panels are labelled regions.",
+    a11y: ["Trigger is a button in a heading with aria-expanded and aria-controls.", "Panel is role=\"region\" labelled by its trigger; collapsed panels are hidden.", "ArrowUp/ArrowDown/Home/End move between triggers; disabled items are skipped."],
+    agentRules: ['Import parts from the package root: Accordion, AccordionItem, AccordionTrigger, AccordionContent.', "Give every item a stable value and a trigger label naming its content.", "type=\"single\" for one open section, \"multiple\" when comparing sections matters."],
+    react: `import { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from "@wrapcraft/react";\nimport "@wrapcraft/tokens/disclosure.css";\n\n<Accordion type="single" defaultValue="shipping">\n  <AccordionItem value="shipping">\n    <AccordionTrigger>Shipping</AccordionTrigger>\n    <AccordionContent>Ships in 2-3 days.</AccordionContent>\n  </AccordionItem>\n</Accordion>`,
+    vue: `<script setup>\nimport { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from "@wrapcraft/vue";\n</script>\n<template><Accordion type="multiple"><AccordionItem value="a"><AccordionTrigger>A</AccordionTrigger><AccordionContent>…</AccordionContent></AccordionItem></Accordion></template>`,
+    rn: `import { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from "@wrapcraft/react-native";`,
+    rnNote: "Pressable triggers with expanded accessibilityState; only open panels render.",
+  },
+  collapsible: {
+    summary: "One show/hide region with a labelled trigger button.",
+    a11y: ["Trigger button carries aria-expanded and aria-controls.", "Content region is labelled by the trigger and hidden while closed.", "Use Accordion when several related sections stack."],
+    agentRules: ['Import Collapsible, CollapsibleTrigger, CollapsibleContent from the package root.', "Trigger text names what opens, e.g. \"Show advanced options\"."],
+    react: `import { Collapsible, CollapsibleTrigger, CollapsibleContent } from "@wrapcraft/react";\nimport "@wrapcraft/tokens/disclosure.css";\n\n<Collapsible><CollapsibleTrigger>Advanced options</CollapsibleTrigger><CollapsibleContent>…</CollapsibleContent></Collapsible>`,
+    vue: `<script setup>\nimport { Collapsible, CollapsibleTrigger, CollapsibleContent } from "@wrapcraft/vue";\n</script>\n<template><Collapsible><CollapsibleTrigger>Advanced</CollapsibleTrigger><CollapsibleContent>…</CollapsibleContent></Collapsible></template>`,
+    rn: `import { Collapsible, CollapsibleTrigger, CollapsibleContent } from "@wrapcraft/react-native";`,
+    rnNote: "Pressable trigger with expanded state; content renders only while open.",
+  },
+  tabs: {
+    summary: "Views switched in place with full tab keyboard behaviour: arrows, Home/End, automatic or manual activation.",
+    a11y: ["tablist/tab/tabpanel roles with aria-selected and controls/labelledby pairing.", "Roving tabindex: selected tab is the only tab stop; arrows wrap and skip disabled.", "Selected is weight plus underline, never colour alone."],
+    agentRules: ['Import Tabs, TabsList, TabsTrigger, TabsContent from the package root.', "Label the tablist; every tab gets a stable value and short label.", "Tabs switch views in place — use links for navigation."],
+    react: `import { Tabs, TabsList, TabsTrigger, TabsContent } from "@wrapcraft/react";\nimport "@wrapcraft/tokens/disclosure.css";\n\n<Tabs defaultValue="general"><TabsList label="Settings"><TabsTrigger value="general">General</TabsTrigger><TabsTrigger value="billing">Billing</TabsTrigger></TabsList><TabsContent value="general">…</TabsContent><TabsContent value="billing">…</TabsContent></Tabs>`,
+    vue: `<script setup>\nimport { Tabs, TabsList, TabsTrigger, TabsContent } from "@wrapcraft/vue";\n</script>\n<template><Tabs default-value="general"><TabsList label="Settings"><TabsTrigger value="general">General</TabsTrigger></TabsList><TabsContent value="general">…</TabsContent></Tabs></template>`,
+    rn: `import { Tabs, TabsList, TabsTrigger, TabsContent } from "@wrapcraft/react-native";`,
+    rnNote: "tablist/tab roles, selected/disabled accessibilityState, horizontal list scrolls, only selected panel renders.",
+  },
+  toggle: {
+    summary: "A button that stays pressed: bold, favourite, filter on/off. Pressed state is announced, not just coloured.",
+    a11y: ["aria-pressed carries the state; label names what toggles.", "Pressed shows fill plus weight, never colour alone.", "Space and Enter toggle natively; disabled toggles are inert."],
+    agentRules: ['Import { Toggle } from the package root.', "Use Toggle for on/off actions, Checkbox for form values, Switch for settings taking effect immediately.", "Icon-only toggles require an aria-label."],
+    react: `import { Toggle } from "@wrapcraft/react";\nimport "@wrapcraft/tokens/disclosure.css";\n\n<Toggle aria-label="Bold" defaultPressed>B</Toggle>`,
+    vue: `<script setup>\nimport { Toggle } from "@wrapcraft/vue";\n</script>\n<template><Toggle aria-label="Bold">B</Toggle></template>`,
+    rn: `import { Toggle } from "@wrapcraft/react-native";\n\n<Toggle accessibilityLabel="Bold">B</Toggle>`,
+    rnNote: "Pressable with selected accessibilityState and aria-pressed; small size keeps a 44dp target via hitSlop.",
   },
 };
 
@@ -790,17 +835,30 @@ function radioGroupDemo() {
 </fieldset></div>`;
 }
 
-const DEMOS = { button: buttonDemo, input: inputDemo, dialog: dialogDemo, card: cardDemo, badge: badgeDemo, avatar: avatarDemo, separator: separatorDemo, skeleton: skeletonDemo, spinner: spinnerDemo, progress: progressDemo, label: labelDemo, textarea: textareaDemo, checkbox: checkboxDemo, switch: switchDemo, "radio-group": radioGroupDemo };
+
+function alertDemo(){return `<div class="demo"><p class="demo__label">Live demo</p><div class="demo__stack">
+<div role="alert" class="wc-alert wc-alert--danger"><span class="wc-alert__icon" aria-hidden="true">!</span><div class="wc-alert__body"><p class="wc-alert__title">Payment failed</p><p class="wc-alert__description">Check the card details and try again.</p></div></div>
+<div role="status" class="wc-alert wc-alert--success"><span class="wc-alert__icon" aria-hidden="true">✓</span><div class="wc-alert__body"><p class="wc-alert__title">Saved</p><p class="wc-alert__description">Your changes are live.</p></div></div>
+</div></div>`;}
+function accordionDemo(){return `<div class="demo"><p class="demo__label">Live demo</p><div class="wc-accordion">
+<div class="wc-accordion__item"><h3 class="wc-accordion__heading"><button type="button" class="wc-accordion__trigger" aria-expanded="true" aria-controls="demo-acc-shipping-content" id="demo-acc-shipping">Shipping<span class="wc-accordion__chevron" aria-hidden="true">▾</span></button></h3><div class="wc-accordion__content" role="region" aria-labelledby="demo-acc-shipping" id="demo-acc-shipping-content">Ships in 2–3 working days.</div></div>
+<div class="wc-accordion__item"><h3 class="wc-accordion__heading"><button type="button" class="wc-accordion__trigger" aria-expanded="false" aria-controls="demo-acc-returns-content" id="demo-acc-returns">Returns<span class="wc-accordion__chevron" aria-hidden="true">▸</span></button></h3><div class="wc-accordion__content" role="region" aria-labelledby="demo-acc-returns" id="demo-acc-returns-content" hidden>30-day returns.</div></div>
+</div></div>`;}
+function collapsibleDemo(){return `<div class="demo"><p class="demo__label">Live demo</p><div class="wc-collapsible"><button type="button" class="wc-collapsible__trigger wc-accordion__trigger" aria-expanded="true" aria-controls="demo-col-content" id="demo-col">Advanced options<span class="wc-accordion__chevron" aria-hidden="true">▾</span></button><div class="wc-collapsible__content wc-accordion__content" role="region" aria-labelledby="demo-col" id="demo-col-content">Retry count, timeout and region overrides live here.</div></div></div>`;}
+function tabsDemo(){return `<div class="demo"><p class="demo__label">Live demo</p><div class="wc-tabs"><div class="wc-tabs__list" role="tablist" aria-label="Settings"><button type="button" role="tab" class="wc-tabs__trigger" aria-selected="true" aria-controls="demo-tab-general" id="demo-tab-general-trigger">General</button><button type="button" role="tab" class="wc-tabs__trigger" aria-selected="false" aria-controls="demo-tab-billing" id="demo-tab-billing-trigger" tabindex="-1">Billing</button></div><div class="wc-tabs__content" role="tabpanel" aria-labelledby="demo-tab-general-trigger" id="demo-tab-general" tabindex="0">Workspace name and timezone.</div><div class="wc-tabs__content" role="tabpanel" aria-labelledby="demo-tab-billing-trigger" id="demo-tab-billing" tabindex="0" hidden>Plan and invoices.</div></div></div>`;}
+function toggleDemo(){return `<div class="demo"><p class="demo__label">Live demo</p><div class="demo__row"><button type="button" class="wc-toggle wc-toggle--default wc-toggle--md" aria-pressed="true" aria-label="Bold">B</button><button type="button" class="wc-toggle wc-toggle--outline wc-toggle--md" aria-pressed="false" aria-label="Italic">I</button><button type="button" class="wc-toggle wc-toggle--ghost wc-toggle--md" aria-pressed="false" disabled aria-label="Underline">U</button></div></div>`;}
+
+const DEMOS = { alert: alertDemo, accordion: accordionDemo, collapsible: collapsibleDemo, tabs: tabsDemo, toggle: toggleDemo, button: buttonDemo, input: inputDemo, dialog: dialogDemo, card: cardDemo, badge: badgeDemo, avatar: avatarDemo, separator: separatorDemo, skeleton: skeletonDemo, spinner: spinnerDemo, progress: progressDemo, label: labelDemo, textarea: textareaDemo, checkbox: checkboxDemo, switch: switchDemo, "radio-group": radioGroupDemo };
 
 // --- Pages -------------------------------------------------------------------
 
 function homePage(registry, prefix) {
   const palettes = registry.themes.palettes;
   return `
-<p class="eyebrow">Wrapcraft</p>
+<p class="eyebrow">[ registry · 20 of 66 ]</p>
 <h1>Agent-ready UI components you actually own</h1>
 <p class="lede">Framework-agnostic components with comfort-first tokens and accessibility built into the contract — installed correctly by you or by your AI coding agent, the same way every time.</p>
-<div class="notice"><p><strong>Pre-release.</strong> Nothing is published to npm yet, so install commands on this site describe the first release. In the repo today, run the built CLI/MCP bins directly. Fifteen components are implemented for React and Vue; all except Dialog for React Native.</p></div>
+<div class="notice"><p><strong>Pre-release.</strong> Nothing is published to npm yet, so install commands on this site describe the first release. In the repo today, run the built CLI/MCP bins directly. Twenty components are implemented for React and Vue; all except Dialog for React Native.</p></div>
 <div class="hero-actions">
 <a class="wc-button wc-button--primary wc-button--md" href="${prefix}getting-started/">Get started</a>
 <a class="wc-button wc-button--secondary wc-button--md" href="${prefix}components/">Browse components</a>
@@ -864,13 +922,13 @@ Wrapcraft components (registry v${registry.version}):
   textarea react yes  vue yes  react-native yes
   checkbox react yes  vue yes  react-native yes
   switch   react yes  vue yes  react-native yes
-  radio-group react yes  vue yes  react-native yes`)}
+  radio-group react yes  vue yes  react-native yes\n  alert    react yes  vue yes  react-native yes\n  accordion react yes  vue yes  react-native yes\n  collapsible react yes  vue yes  react-native yes\n  tabs     react yes  vue yes  react-native yes\n  toggle   react yes  vue yes  react-native yes`)}
 <p><code>wrapcraft list --json</code> prints the same data machine-readably, for agents and scripts.</p>
 <h2>Or install manually</h2>
 <h3>React</h3>
 ${code(`pnpm add @wrapcraft/react @wrapcraft/tokens
 
-import { Button, Input, Dialog, Card, Badge, Avatar, Separator, Skeleton, Spinner, Progress, Label, Textarea, Checkbox, Switch, RadioGroup, RadioGroupItem } from "@wrapcraft/react";
+import { Button, Input, Dialog, Card, Badge, Avatar, Separator, Skeleton, Spinner, Progress, Label, Textarea, Checkbox, Switch, RadioGroup, RadioGroupItem, Alert, Accordion, Collapsible, Tabs, Toggle } from "@wrapcraft/react";
 import "@wrapcraft/tokens/tokens.css";
 import "@wrapcraft/tokens/button.css"; // one CSS file per component you use
 
@@ -878,12 +936,12 @@ import "@wrapcraft/tokens/button.css"; // one CSS file per component you use
 <h3>Vue</h3>
 ${code(`pnpm add @wrapcraft/vue @wrapcraft/tokens
 
-import { Button, Input, Dialog, Card, Badge, Avatar, Separator, Skeleton, Spinner, Progress, Label, Textarea, Checkbox, Switch, RadioGroup, RadioGroupItem } from "@wrapcraft/vue";
+import { Button, Input, Dialog, Card, Badge, Avatar, Separator, Skeleton, Spinner, Progress, Label, Textarea, Checkbox, Switch, RadioGroup, RadioGroupItem, Alert, Accordion, Collapsible, Tabs, Toggle } from "@wrapcraft/vue";
 // same token + component CSS imports as React`)}
 <h3>React Native</h3>
 ${code(`pnpm add @wrapcraft/react-native
 
-import { WrapcraftProvider, Button, Input, Card, Badge, Avatar, Separator, Skeleton, Spinner, Progress, Label, Textarea, Checkbox, Switch, RadioGroup, RadioGroupItem } from "@wrapcraft/react-native";
+import { WrapcraftProvider, Button, Input, Card, Badge, Avatar, Separator, Skeleton, Spinner, Progress, Label, Textarea, Checkbox, Switch, RadioGroup, RadioGroupItem, Alert, Accordion, Collapsible, Tabs, Toggle } from "@wrapcraft/react-native";
 
 <WrapcraftProvider palette="comfort-sage" mode="system">
   {/* your app — no CSS imports; mode="system" follows OS Appearance */}
@@ -958,7 +1016,7 @@ function componentsIndexPage(registry, prefix) {
   return `
 <p class="eyebrow">Components</p>
 <h1>Components</h1>
-<p class="lede">Fifteen primitives, one neutral spec each — states, ARIA, keyboard behaviour and agent rules — with thin adapters per framework.</p>
+<p class="lede">Twenty primitives, one neutral spec each — states, ARIA, keyboard behaviour and agent rules — with thin adapters per framework.</p>
 ${availabilityTable(registry, prefix)}
 <div class="demo__grid">${cards}</div>
 <p>Import every component from its framework package root (<code>@wrapcraft/react</code>, <code>@wrapcraft/vue</code>, <code>@wrapcraft/react-native</code>). Dialog is not in the React Native adapter yet.</p>`;
@@ -1136,13 +1194,14 @@ function layout({ registry, title, description, path, body }) {
 <link rel="stylesheet" href="${prefix}assets/card.css">
 <link rel="stylesheet" href="${prefix}assets/display.css">
 <link rel="stylesheet" href="${prefix}assets/form.css">
+<link rel="stylesheet" href="${prefix}assets/disclosure.css">
 <link rel="stylesheet" href="${prefix}assets/site.css">
 <script>(function(){try{var p=localStorage.getItem("wc-palette"),m=localStorage.getItem("wc-mode");if(p)document.documentElement.setAttribute("data-wc-palette",p);if(m==="light"||m==="dark")document.documentElement.setAttribute("data-wc-mode",m);}catch(e){}})();</script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="site-header"><div class="site-header__inner">
-<a class="brand" href="${prefix || "./"}">Wrap<span>craft</span></a>
+<a class="brand" href="${prefix || "./"}">[W]rap<span>craft</span></a>
 <form class="theme-switcher" aria-label="Theme">
 <label>Palette <select id="wc-palette" name="palette">${paletteOptions}</select></label>
 <label>Mode <select id="wc-mode" name="mode"><option value="light">Light</option><option value="dark">Dark</option></select></label>
@@ -1194,7 +1253,7 @@ export function buildSite({ outDir = join(docsDir, "dist"), root = repoRoot } = 
   mkdirSync(join(outDir, "assets"), { recursive: true });
 
   // Real token/component CSS from packages/tokens — demos use production styles.
-  for (const name of ["tokens.css", "button.css", "input.css", "dialog.css", "card.css", "display.css", "form.css"]) {
+  for (const name of ["tokens.css", "button.css", "input.css", "dialog.css", "card.css", "display.css", "form.css", "disclosure.css"]) {
     cpSync(join(root, "packages", "tokens", "src", name), join(outDir, "assets", name));
   }
   cpSync(join(here, "site.css"), join(outDir, "assets", "site.css"));

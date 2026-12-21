@@ -3,9 +3,9 @@
 > Agent-ready, framework-agnostic UI components with comfort-first tokens.
 
 ## Install
-- React: `import { Button, Input, Dialog, Card, Badge, Avatar, Separator, Skeleton, Spinner, Progress, Label, Textarea, Checkbox, Switch, RadioGroup, RadioGroupItem } from "@wrapcraft/react"` plus `import "@wrapcraft/tokens/tokens.css"` and the component CSS (`button.css`, `input.css`, `dialog.css`, `card.css`, `display.css` for badge/avatar/separator/skeleton/spinner/progress, `form.css` for label/textarea/checkbox/switch/radio-group)
-- Vue: `import { Button, Input, Dialog, Card, Badge, Avatar, Separator, Skeleton, Spinner, Progress, Label, Textarea, Checkbox, Switch, RadioGroup, RadioGroupItem } from "@wrapcraft/vue"` plus the same CSS imports
-- React Native: `import { WrapcraftProvider, Button, Input, Card, Badge, Avatar, Separator, Skeleton, Spinner, Progress, Label, Textarea, Checkbox, Switch, RadioGroup, RadioGroupItem } from "@wrapcraft/react-native"` — no CSS; WrapcraftProvider palette/mode, mode="system" follows OS Appearance. Dialog not yet in RN adapter.
+- React: `import { Button, Input, Dialog, Card, Badge, Avatar, Separator, Skeleton, Spinner, Progress, Label, Textarea, Checkbox, Switch, RadioGroup, RadioGroupItem, Alert, AlertTitle, AlertDescription, Accordion, AccordionItem, AccordionTrigger, AccordionContent, Collapsible, CollapsibleTrigger, CollapsibleContent, Tabs, TabsList, TabsTrigger, TabsContent, Toggle } from "@wrapcraft/react"` plus `import "@wrapcraft/tokens/tokens.css"` and the component CSS (`button.css`, `input.css`, `dialog.css`, `card.css`, `display.css` for badge/avatar/separator/skeleton/spinner/progress, `form.css` for label/textarea/checkbox/switch/radio-group, `disclosure.css` for alert/accordion/collapsible/tabs/toggle)
+- Vue: `import { Button, Input, Dialog, Card, Badge, Avatar, Separator, Skeleton, Spinner, Progress, Label, Textarea, Checkbox, Switch, RadioGroup, RadioGroupItem, Alert, AlertTitle, AlertDescription, Accordion, AccordionItem, AccordionTrigger, AccordionContent, Collapsible, CollapsibleTrigger, CollapsibleContent, Tabs, TabsList, TabsTrigger, TabsContent, Toggle } from "@wrapcraft/vue"` plus the same CSS imports
+- React Native: `import { WrapcraftProvider, Button, Input, Card, Badge, Avatar, Separator, Skeleton, Spinner, Progress, Label, Textarea, Checkbox, Switch, RadioGroup, RadioGroupItem, Alert, AlertTitle, AlertDescription, Accordion, AccordionItem, AccordionTrigger, AccordionContent, Collapsible, CollapsibleTrigger, CollapsibleContent, Tabs, TabsList, TabsTrigger, TabsContent, Toggle } from "@wrapcraft/react-native"` — no CSS; WrapcraftProvider palette/mode, mode="system" follows OS Appearance. Dialog not yet in RN adapter.
 
 ## Button
 - Variants: primary, secondary, ghost, danger. Sizes: sm, md, lg. Props: loading, disabled, type (default "button").
@@ -38,6 +38,13 @@
 - Checkbox: native checkbox, sizes sm/md/lg, label + optional description/error. Space toggles; indeterminate = aria-checked="mixed" for a partially-checked parent, not a third value.
 - Switch: role="switch" (native Switch on RN), sizes sm/md/lg. For settings that apply immediately — Checkbox when submitted with a form. Label the setting, never only On/Off; Space toggles, announced on/off.
 - Radio Group: RadioGroup + RadioGroupItem from the package root. Group label is the legend; value/onValueChange (React/RN) or v-model (Vue); orientation vertical/horizontal. Tab reaches the checked option, arrows move and select (native radios). 2-7 visible options; Select for longer lists.
+
+## Disclosure primitives
+- Alert: variants info/success/warning/danger. Title + description in text, never colour/icon alone. warning/danger role="alert" (assertive), info/success role="status" (polite). Parts AlertTitle/AlertDescription from the package root.
+- Accordion: Accordion + AccordionItem/AccordionTrigger/AccordionContent from the package root. type single (collapsible optional) or multiple; value/onValueChange (React/RN) or v-model (Vue), defaultValue uncontrolled. Trigger button in a heading (headingLevel) with aria-expanded/aria-controls; panel role="region" aria-labelledby, hidden collapsed. Arrows/Home/End move between triggers; disabled items skipped.
+- Collapsible: Collapsible + CollapsibleTrigger/CollapsibleContent. open/onOpenChange (React/RN) or v-model:open (Vue), defaultOpen uncontrolled. Trigger label describes what expands; aria-expanded/aria-controls, content region aria-labelledby.
+- Tabs: Tabs + TabsList/TabsTrigger/TabsContent. value/onValueChange (React/RN) or v-model (Vue), defaultValue uncontrolled (first enabled tab otherwise). Label the tablist. tablist/tab/tabpanel, aria-selected, roving tabindex; arrows (orientation-aware, wrap, skip disabled) + Home/End; activationMode automatic/manual. Never for page navigation.
+- Toggle: variants default/outline/ghost, sizes sm/md/lg. aria-pressed (RN accessibilityState selected); pressed/onPressedChange (React/RN) or v-model (Vue), defaultPressed uncontrolled. Visible label or aria-label/accessibilityLabel for icon-only. Switch for immediate settings, Checkbox for form submission.
 
 ## Themes
 - React Native: getNativeTokens(palette, mode) from @wrapcraft/tokens returns plain JS token values (incl. danger/onDanger, success/onSuccess, warning/onWarning); spacing/radius/fontSize scales exported too.

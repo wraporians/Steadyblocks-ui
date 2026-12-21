@@ -1,7 +1,7 @@
 # Wrapcraft Docs
 
 The client/user-facing documentation website: home, getting started
-(CLI + MCP), theming, components (index + Button/Input/Dialog/Card with live
+(CLI + MCP), theming, components (index + one page per registry component with live
 demos), React Native, accessibility, and agents/MCP.
 
 Zero-dependency static site generator — Node standard library only, no new

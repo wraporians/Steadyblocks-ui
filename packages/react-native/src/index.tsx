@@ -10,3 +10,5 @@ export { Badge, Avatar, Separator, Skeleton, Spinner, Progress } from "./display
 export type { BadgeProps, AvatarProps, SeparatorProps, SkeletonProps, SpinnerProps, ProgressProps } from "./display.js";
 export { Label, Textarea, Checkbox, Switch, RadioGroup, RadioGroupItem } from "./form.js";
 export type { LabelProps, TextareaProps, CheckboxProps, SwitchProps, RadioGroupProps, RadioGroupItemProps } from "./form.js";
+export { Alert, AlertTitle, AlertDescription, Accordion, AccordionItem, AccordionTrigger, AccordionContent, Collapsible, CollapsibleTrigger, CollapsibleContent, Tabs, TabsList, TabsTrigger, TabsContent, Toggle } from "./disclosure.js";
+export type { AlertProps, AlertTitleProps, AlertDescriptionProps, AccordionProps, AccordionItemProps, AccordionTriggerProps, AccordionContentProps, CollapsibleProps, CollapsibleTriggerProps, CollapsibleContentProps, TabsProps, TabsListProps, TabsTriggerProps, TabsContentProps, ToggleProps } from "./disclosure.js";
