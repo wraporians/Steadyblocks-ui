@@ -556,3 +556,102 @@ export function navigationTriggerAccessibilityState(
 ): { expanded: boolean; disabled: boolean } {
   return { expanded: Boolean(open), disabled: Boolean(disabled) };
 }
+
+import type {
+  AttachmentStatus, BubbleAlignment, BubblePosition, BubbleVariant,
+  MessageStatus, TraceStepStatus,
+} from "@wrapcraft/core";
+
+/** Agent/chat touch targets: remove, scroll-to-latest and trace toggles >=44dp. */
+export const agentChatMetrics = {
+  removeMinHeight: 44,
+  removeMinWidth: 44,
+  latestMinHeight: 44,
+  traceToggleMinHeight: 44,
+  bubbleRadius: 16,
+  bubbleGroupedRadius: 4,
+  bubbleTailRadius: 6,
+} as const;
+
+/** Bubble colours: user is accent-filled, system/tool sit on the surface. */
+export function bubbleColors(
+  variant: BubbleVariant, t: NativeTokens,
+): { backgroundColor: string; borderColor: string; color: string } {
+  switch (variant) {
+    case "user": return { backgroundColor: t.accent, borderColor: t.accent, color: t.onAccent };
+    case "system": return { backgroundColor: t.surface, borderColor: t.border, color: t.muted };
+    case "tool": return { backgroundColor: t.surface, borderColor: t.border, color: t.text };
+    default: return { backgroundColor: t.surfaceRaised, borderColor: t.border, color: t.text };
+  }
+}
+
+/** Corner radii for grouped bubbles: the side facing the neighbour tightens. */
+export function bubbleRadii(
+  align: BubbleAlignment, position: BubblePosition = "single",
+): { borderTopLeftRadius: number; borderTopRightRadius: number;
+  borderBottomLeftRadius: number; borderBottomRightRadius: number } {
+  const r = agentChatMetrics.bubbleRadius;
+  const g = agentChatMetrics.bubbleGroupedRadius;
+  const tail = agentChatMetrics.bubbleTailRadius;
+  if (align === "end") {
+    return {
+      borderTopLeftRadius: r,
+      borderTopRightRadius: position === "middle" || position === "last" ? g : r,
+      borderBottomLeftRadius: r,
+      borderBottomRightRadius: position === "first" || position === "middle" ? g : tail,
+    };
+  }
+  return {
+    borderTopLeftRadius: position === "middle" || position === "last" ? g : r,
+    borderTopRightRadius: r,
+    borderBottomLeftRadius: position === "first" || position === "middle" ? g : tail,
+    borderBottomRightRadius: r,
+  };
+}
+
+/** Attachment border/meta colours: error is danger text plus wording. */
+export function attachmentColors(
+  status: AttachmentStatus, t: NativeTokens,
+): { borderColor: string; metaColor: string } {
+  return status === "error"
+    ? { borderColor: t.danger, metaColor: t.danger }
+    : { borderColor: t.border, metaColor: t.muted };
+}
+
+/** Message status text colour; the words carry the meaning. */
+export function messageStatusColor(status: MessageStatus, t: NativeTokens): string {
+  if (status === "failed") return t.danger;
+  if (status === "read") return t.accent;
+  return t.muted;
+}
+
+/** Trace marker colours per step status; status words carry the meaning. */
+export function traceMarkerColors(
+  status: TraceStepStatus, t: NativeTokens,
+): { backgroundColor: string; borderColor: string; color: string } {
+  switch (status) {
+    case "succeeded":
+      return { backgroundColor: t.success, borderColor: t.success, color: t.onSuccess };
+    case "failed":
+      return { backgroundColor: t.danger, borderColor: t.danger, color: t.onDanger };
+    case "running":
+      return { backgroundColor: t.surface, borderColor: t.accent, color: t.accent };
+    default:
+      return { backgroundColor: t.surface, borderColor: t.border, color: t.muted };
+  }
+}
+
+/** RN accessibilityState for trace expand toggles. */
+export function traceToggleAccessibilityState(
+  expanded?: boolean,
+): { expanded: boolean } {
+  return { expanded: Boolean(expanded) };
+}
+
+/** True when RN scroll metrics are within threshold of the latest message. */
+export function messageScrollerAtBottom(
+  metrics: { contentOffsetY: number; layoutHeight: number; contentHeight: number },
+  threshold = 48,
+): boolean {
+  return metrics.contentHeight - metrics.contentOffsetY - metrics.layoutHeight <= threshold;
+}

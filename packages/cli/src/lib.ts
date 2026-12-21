@@ -488,6 +488,14 @@ export function planInstall(input: {
     "toggle-group": `ToggleGroupItem imports from the same root: import { ToggleGroup, ToggleGroupItem } from "${adapterPackage}"; label names the set, type single (string value) or multiple (string[]), aria-pressed items with roving tabindex/arrows on web, accessibilityState selected on React Native.`,
   };
   if (navigationNotes[component.name]) notes.push(navigationNotes[component.name]);
+  const agentChatNotes: Record<string, string> = {
+    attachment: `AttachmentList imports from the same root: import { Attachment, AttachmentList } from "${adapterPackage}"; name is the visible file name, sizeBytes/mimeType render type/size/status metadata as text, status ready/uploading (progress 0-100)/error, and onRemove/@remove renders a remove button labelled "Remove attachment <file name>" — omit it for read-only attachments.`,
+    bubble: "Bubble is the visual surface inside Message: variant user/assistant/system/tool (user aligns end, others start), position single/first/middle/last groups consecutive bubbles; author/time/status belong to Message, and Bubble itself is never clickable.",
+    message: `Message composes with Bubble from the same root: import { Message, Bubble } from "${adapterPackage}"; author is required, kind user/assistant/system/tool, time display text plus dateTime ISO, status sending/sent/delivered/read/failed/streaming as words (failed needs a retry button, streaming is aria-busy).`,
+    "message-scroller": "MessageScroller is a role=log conversation viewport (label, maxHeight bound) — appended Message children announce politely, auto-scroll only while at the bottom, and the scroll-to-latest button returns readers from history; never append a log entry per streamed token. React Native maps to a polite-live-region ScrollView.",
+    trace: "Trace is data-driven: steps=[{ id, label, status: pending/running/succeeded/failed/skipped, durationMs, description, detail }] with a summary line (x of y succeeded, failures, total duration) and expandable detail per step; expandedIds/onExpandedChange or v-model:expanded-ids, defaultExpandedIds uncontrolled. Never put secrets or full prompts in detail.",
+  };
+  if (agentChatNotes[component.name]) notes.push(agentChatNotes[component.name]);
   if (isNative) {
     notes.push(
       "No CSS imports on React Native — tokens are JS values via WrapcraftProvider / getNativeTokens.",

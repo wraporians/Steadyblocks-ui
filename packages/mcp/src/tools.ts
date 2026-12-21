@@ -29,7 +29,7 @@ import {
   type PackageManager,
   type ThemeMode,
 } from "@wrapcraft/cli/lib";
-import { accordionSpec, alertSpec, avatarSpec, badgeSpec, buttonSpec, cardSpec, checkboxSpec, collapsibleSpec, dialogSpec, inputSpec, labelSpec, progressSpec, radioGroupSpec, separatorSpec, skeletonSpec, spinnerSpec, switchSpec, tabsSpec, textareaSpec, toggleSpec, aspectRatioSpec, breadcrumbSpec, buttonGroupSpec, kbdSpec, typographySpec, popoverSpec, tooltipSpec, hoverCardSpec, sheetSpec, drawerSpec, fieldSpec, inputGroupSpec, inputOTPSpec, nativeSelectSpec, sliderSpec, dropdownMenuSpec, selectSpec, tableSpec, paginationSpec, scrollAreaSpec, alertDialogSpec, contextMenuSpec, menubarSpec, navigationMenuSpec, toggleGroupSpec, type ComponentSpec } from "@wrapcraft/core";
+import { accordionSpec, alertSpec, avatarSpec, badgeSpec, buttonSpec, cardSpec, checkboxSpec, collapsibleSpec, dialogSpec, inputSpec, labelSpec, progressSpec, radioGroupSpec, separatorSpec, skeletonSpec, spinnerSpec, switchSpec, tabsSpec, textareaSpec, toggleSpec, aspectRatioSpec, breadcrumbSpec, buttonGroupSpec, kbdSpec, typographySpec, popoverSpec, tooltipSpec, hoverCardSpec, sheetSpec, drawerSpec, fieldSpec, inputGroupSpec, inputOTPSpec, nativeSelectSpec, sliderSpec, dropdownMenuSpec, selectSpec, tableSpec, paginationSpec, scrollAreaSpec, alertDialogSpec, contextMenuSpec, menubarSpec, navigationMenuSpec, toggleGroupSpec, attachmentSpec, bubbleSpec, messageSpec, messageScrollerSpec, traceSpec, type ComponentSpec } from "@wrapcraft/core";
 import {
   defaultPalette,
   fontSize,
@@ -101,6 +101,11 @@ const specs: Record<string, ComponentSpec> = {
   menubar: menubarSpec,
   "navigation-menu": navigationMenuSpec,
   "toggle-group": toggleGroupSpec,
+  attachment: attachmentSpec,
+  bubble: bubbleSpec,
+  message: messageSpec,
+  "message-scroller": messageScrollerSpec,
+  trace: traceSpec,
 };
 
 type Args = Record<string, unknown>;
@@ -996,6 +1001,119 @@ export function checkAccessibilityTool(args: Args = {}) {
       findings.push({ severity: "error", rule: "toggle-group-type",
         message: "ToggleGroup type must be \"single\" or \"multiple\".",
         fix: 'Use type="single" (string value) or type="multiple" (string[] value).' });
+    }
+  }
+
+  if (component.name === "attachment") {
+    checked.push("attachment-name", "attachment-metadata", "attachment-remove-label", "attachment-status");
+    if (!anyProp("name")) {
+      findings.push({ severity: "error", rule: "attachment-name",
+        message: "Attachment has no name; the file name labels the group and the remove action.",
+        fix: 'Pass name="report.pdf" (the visible file name).' });
+    }
+    if (!anyProp("sizeBytes", "mimeType", "size", "type")) {
+      findings.push({ severity: "warning", rule: "attachment-metadata",
+        message: "Attachment has no size/type metadata; users cannot tell files apart or judge download cost.",
+        fix: 'Pass sizeBytes and mimeType so "PDF · 1.5 KB · Ready" renders as text.' });
+    }
+    if (has(snippet, /onRemove|@remove|removable/) && has(snippet, /removeLabel\s*=\s*["'](x|remove|delete)["']/i)) {
+      findings.push({ severity: "error", rule: "attachment-remove-label",
+        message: "Remove label does not name the file; with several attachments it is ambiguous.",
+        fix: 'Drop removeLabel (defaults to "Remove attachment <file name>") or name the file explicitly.' });
+    }
+    if (typeof props.status === "string" && !["ready", "uploading", "error"].includes(props.status)) {
+      findings.push({ severity: "error", rule: "attachment-status",
+        message: "Attachment status must be ready, uploading or error.",
+        fix: 'Use status="uploading" with progress 0-100, status="error" with retry nearby.' });
+    }
+  }
+  if (component.name === "bubble") {
+    checked.push("bubble-variant", "bubble-message", "bubble-interactive");
+    if (typeof props.variant === "string" && !["user", "assistant", "system", "tool"].includes(props.variant)) {
+      findings.push({ severity: "error", rule: "bubble-variant",
+        message: "Bubble variant must be user, assistant, system or tool.",
+        fix: 'Use variant="user" for own messages (aligns end), "assistant" otherwise.' });
+    }
+    if (has(snippet, /<Bubble[\s>]/) && !has(snippet, /<Message[\s>]/) && !anyProp("label", "aria-label", "accessibilityLabel")) {
+      findings.push({ severity: "warning", rule: "bubble-message",
+        message: "Bubble without a Message or label has no author/time/status semantics.",
+        fix: "Wrap it in <Message author=…> or pass label naming the sender." });
+    }
+    if (has(snippet, /<Bubble[^>]*(onClick|@click|onPress)/)) {
+      findings.push({ severity: "error", rule: "bubble-interactive",
+        message: "Bubble is not a click target; actions belong in real buttons.",
+        fix: "Render a labelled button in the Message footer instead of onClick on Bubble." });
+    }
+  }
+  if (component.name === "message") {
+    checked.push("message-author", "message-time", "message-status");
+    if (!anyProp("author")) {
+      findings.push({ severity: "error", rule: "message-author",
+        message: "Message has no author; sender identity must be text, not alignment/colour alone.",
+        fix: 'Pass author="You" / author="Wrapcraft agent" (person, agent or system name).' });
+    }
+    if (anyProp("time") && !anyProp("dateTime", "datetime")) {
+      findings.push({ severity: "warning", rule: "message-time",
+        message: "Message time has no dateTime; the <time> element should be machine-readable.",
+        fix: 'Pass dateTime="2026-12-21T10:42:00+05:30" alongside time="10:42".' });
+    }
+    if (typeof props.status === "string"
+      && !["sending", "sent", "delivered", "read", "failed", "streaming"].includes(props.status)) {
+      findings.push({ severity: "error", rule: "message-status",
+        message: "Message status must be sending, sent, delivered, read, failed or streaming.",
+        fix: 'Use status="failed" with a retry button, status="streaming" while generating.' });
+    } else if (has(snippet, /status\s*=\s*["']failed["']/) && !has(snippet, /retry/i)) {
+      findings.push({ severity: "warning", rule: "message-status",
+        message: "Failed message without a retry action strands the user.",
+        fix: "Add a labelled Retry button next to the failure text." });
+    }
+  }
+  if (component.name === "message-scroller") {
+    checked.push("message-scroller-label", "message-scroller-bounds", "message-scroller-messages", "message-scroller-latest");
+    if (has(snippet, /<MessageScroller[\s>]/) && !anyProp("label", "aria-label", "accessibilityLabel")) {
+      findings.push({ severity: "warning", rule: "message-scroller-label",
+        message: "MessageScroller uses the default log label; multiple conversations need distinct labels.",
+        fix: 'Pass label="Support conversation" naming this log.' });
+    }
+    if (!anyProp("maxHeight", "style", "className")) {
+      findings.push({ severity: "warning", rule: "message-scroller-bounds",
+        message: "MessageScroller has no height bound; the log will grow the page instead of scrolling.",
+        fix: "Set maxHeight so history scrolls inside the log viewport." });
+    }
+    if (!has(snippet, /<Message[\s>]/) && !anyProp("children", "messages")) {
+      findings.push({ severity: "warning", rule: "message-scroller-messages",
+        message: "No Message children found; the log announces appended Message articles.",
+        fix: "Render <Message> children in chronological order, appending new ones at the end." });
+    }
+    if (has(snippet, /showScrollButton\s*=\s*\{?false/) || props.showScrollButton === false) {
+      findings.push({ severity: "warning", rule: "message-scroller-latest",
+        message: "Scroll-to-latest button disabled; readers in history lose the way back.",
+        fix: "Keep showScrollButton so the labelled latest button appears when scrolled up." });
+    }
+  }
+  if (component.name === "trace") {
+    checked.push("trace-steps", "trace-step-status", "trace-label");
+    if (!anyProp("steps")) {
+      findings.push({ severity: "error", rule: "trace-steps",
+        message: "Trace has no steps; it renders the agent run from step data.",
+        fix: 'Pass steps={[{ id, label, status: "succeeded", durationMs }]} with stable ids.' });
+    }
+    if (Array.isArray(props.steps)) {
+      const bad = props.steps.filter((step) => {
+        const status = (step as Record<string, unknown>)?.status;
+        return typeof status !== "string"
+          || !["pending", "running", "succeeded", "failed", "skipped"].includes(status);
+      });
+      if (bad.length) {
+        findings.push({ severity: "error", rule: "trace-step-status",
+          message: "Trace step status must be pending, running, succeeded, failed or skipped.",
+          fix: "Map tool states onto the five trace statuses; status renders as words plus duration." });
+      }
+    }
+    if (has(snippet, /<Trace[\s>]/) && !anyProp("label", "aria-label", "accessibilityLabel")) {
+      findings.push({ severity: "warning", rule: "trace-label",
+        message: "Trace uses the default region label; several runs on one page need distinct labels.",
+        fix: 'Pass label="Agent trace — invoice run" naming this run.' });
     }
   }
 
