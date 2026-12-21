@@ -22,7 +22,8 @@
     "./layout.css": "./src/layout.css",
     "./overlay.css": "./src/overlay.css",
     "./form-advanced.css": "./src/form-advanced.css",
-    "./data.css": "./src/data.css"
+    "./data.css": "./src/data.css",
+    "./navigation.css": "./src/navigation.css"
   },
   "scripts": {
     "build": "tsc -p tsconfig.json",

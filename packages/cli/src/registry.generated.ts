@@ -1004,6 +1004,150 @@ export const registry = {
         "focus-visible",
         "scrolling"
       ]
+    },
+    {
+      "name": "alert-dialog",
+      "spec": "@wrapcraft/core/alert-dialog",
+      "implementations": {
+        "react": "@wrapcraft/react",
+        "vue": "@wrapcraft/vue",
+        "react-native": "@wrapcraft/react-native"
+      },
+      "styles": [
+        "@wrapcraft/tokens/tokens.css",
+        "@wrapcraft/tokens/navigation.css"
+      ],
+      "status": "implemented",
+      "variants": [
+        "default",
+        "destructive"
+      ],
+      "sizes": [
+        "sm",
+        "md",
+        "lg"
+      ],
+      "states": [
+        "closed",
+        "open",
+        "destructive",
+        "focus-visible"
+      ]
+    },
+    {
+      "name": "context-menu",
+      "spec": "@wrapcraft/core/context-menu",
+      "implementations": {
+        "react": "@wrapcraft/react",
+        "vue": "@wrapcraft/vue",
+        "react-native": "@wrapcraft/react-native"
+      },
+      "styles": [
+        "@wrapcraft/tokens/tokens.css",
+        "@wrapcraft/tokens/navigation.css"
+      ],
+      "status": "implemented",
+      "variants": [
+        "default",
+        "destructive"
+      ],
+      "states": [
+        "closed",
+        "open",
+        "hover",
+        "focus-visible",
+        "disabled",
+        "destructive"
+      ]
+    },
+    {
+      "name": "menubar",
+      "spec": "@wrapcraft/core/menubar",
+      "implementations": {
+        "react": "@wrapcraft/react",
+        "vue": "@wrapcraft/vue",
+        "react-native": "@wrapcraft/react-native"
+      },
+      "styles": [
+        "@wrapcraft/tokens/tokens.css",
+        "@wrapcraft/tokens/navigation.css"
+      ],
+      "status": "implemented",
+      "variants": [
+        "default",
+        "destructive"
+      ],
+      "sizes": [
+        "sm",
+        "md",
+        "lg"
+      ],
+      "states": [
+        "closed",
+        "open",
+        "hover",
+        "focus-visible",
+        "disabled",
+        "destructive"
+      ]
+    },
+    {
+      "name": "navigation-menu",
+      "spec": "@wrapcraft/core/navigation-menu",
+      "implementations": {
+        "react": "@wrapcraft/react",
+        "vue": "@wrapcraft/vue",
+        "react-native": "@wrapcraft/react-native"
+      },
+      "styles": [
+        "@wrapcraft/tokens/tokens.css",
+        "@wrapcraft/tokens/navigation.css"
+      ],
+      "status": "implemented",
+      "variants": [
+        "horizontal",
+        "vertical"
+      ],
+      "states": [
+        "closed",
+        "open",
+        "hover",
+        "focus-visible",
+        "current",
+        "disabled"
+      ]
+    },
+    {
+      "name": "toggle-group",
+      "spec": "@wrapcraft/core/toggle-group",
+      "implementations": {
+        "react": "@wrapcraft/react",
+        "vue": "@wrapcraft/vue",
+        "react-native": "@wrapcraft/react-native"
+      },
+      "styles": [
+        "@wrapcraft/tokens/tokens.css",
+        "@wrapcraft/tokens/navigation.css"
+      ],
+      "status": "implemented",
+      "variants": [
+        "single",
+        "multiple",
+        "default",
+        "outline"
+      ],
+      "sizes": [
+        "sm",
+        "md",
+        "lg"
+      ],
+      "states": [
+        "pressed",
+        "unpressed",
+        "hover",
+        "focus-visible",
+        "disabled"
+      ]
     }
   ],
   "themes": {

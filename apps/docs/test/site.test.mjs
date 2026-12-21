@@ -111,7 +111,7 @@ test("palette switcher lists every registry palette; skip link and landmarks pre
   assert.match(read("components/tabs/index.html"), /role="tablist"/);
   assert.match(read("components/tabs/index.html"), /aria-selected="true"/);
   assert.match(read("components/toggle/index.html"), /aria-pressed="true"/);
-  assert.match(read("index.html"), /40 of 66/);
+  assert.match(read("index.html"), /45 of 66/);
   assert.match(read("components/aspect-ratio/index.html"), /wc-aspect-ratio" style="aspect-ratio:16 \/ 9"/);
   assert.match(read("components/breadcrumb/index.html"), /aria-label="Breadcrumb"/);
   assert.match(read("components/breadcrumb/index.html"), /aria-current="page"/);
@@ -141,4 +141,12 @@ test("palette switcher lists every registry palette; skip link and landmarks pre
   assert.match(read("components/table/index.html"), /aria-sort="ascending"/);
   assert.match(read("components/pagination/index.html"), /aria-current="page"/);
   assert.match(read("components/scroll-area/index.html"), /role="region" aria-label="Release notes" tabindex="0"/);
+  assert.match(read("components/alert-dialog/index.html"), /role="alertdialog" aria-modal="true"/);
+  assert.match(read("components/alert-dialog/index.html"), /wc-alert-dialog__action--destructive/);
+  assert.match(read("components/context-menu/index.html"), /aria-label="Project actions" aria-haspopup="menu"/);
+  assert.match(read("components/menubar/index.html"), /role="menubar" aria-label="Project commands"/);
+  assert.match(read("components/navigation-menu/index.html"), /<nav aria-label="Main"/);
+  assert.match(read("components/navigation-menu/index.html"), /aria-current="page"/);
+  assert.match(read("components/toggle-group/index.html"), /role="group" aria-label="Text alignment"/);
+  assert.match(read("components/toggle-group/index.html"), /aria-pressed="true"/);
 });
