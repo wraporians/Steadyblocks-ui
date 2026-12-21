@@ -66,7 +66,7 @@ test("list_components + get_component with spec and framework lines", () => {
     () => callTool("get_component", { name: "dialog", framework: "react-native" }),
     /Dialog is not available in @wrapcraft\/react-native/,
   );
-  assert.throws(() => callTool("get_component", { name: "tooltip" }), /Unknown component/);
+  assert.throws(() => callTool("get_component", { name: "menubar" }), /Unknown component/);
 });
 
 test("get_tokens returns real values, css vars, system pair", () => {
@@ -163,7 +163,7 @@ test("migration_plan and upgrade_diff are honest not-yet results", () => {
   const migration = callTool("migration_plan", { from: "shadcn" });
   assert.equal(migration.status, "not_yet_implemented");
   assert.match(migration.message, /no migration engine yet/);
-  assert.deepEqual(migration.existsToday.components, ["button", "input", "dialog", "card", "badge", "avatar", "separator", "skeleton", "spinner", "progress", "label", "textarea", "checkbox", "switch", "radio-group", "alert", "accordion", "collapsible", "tabs", "toggle", "aspect-ratio", "breadcrumb", "button-group", "kbd", "typography"]);
+  assert.deepEqual(migration.existsToday.components, ["button", "input", "dialog", "card", "badge", "avatar", "separator", "skeleton", "spinner", "progress", "label", "textarea", "checkbox", "switch", "radio-group", "alert", "accordion", "collapsible", "tabs", "toggle", "aspect-ratio", "breadcrumb", "button-group", "kbd", "typography", "popover", "tooltip", "hover-card", "sheet", "drawer"]);
   assert.ok(migration.plannedPhases.length >= 3);
 
   const upgrade = callTool("upgrade_diff", { fromVersion: "0.0.0", toVersion: "0.1.0" });
@@ -196,8 +196,8 @@ test("JSON-RPC: initialize, tools/list, tools/call, errors, notifications", () =
     params: { name: "list_components", arguments: {} },
   });
   assert.equal(call.result.isError, false);
-  assert.equal(call.result.structuredContent.components.length, 25);
-  assert.equal(JSON.parse(call.result.content[0].text).components.length, 25);
+  assert.equal(call.result.structuredContent.components.length, 30);
+  assert.equal(JSON.parse(call.result.content[0].text).components.length, 30);
 
   const badCall = handleJsonRpc({
     jsonrpc: "2.0",
@@ -348,4 +348,53 @@ test("layout primitives: get_component spec and accessibility checks", () => {
     config: { props: { variant: "h2", as: "h3" } },
   });
   assert.equal(decoupled.ok, true);
+});
+
+test("overlay primitives: get_component spec and accessibility checks", () => {
+  const popover = callTool("get_component", { name: "popover", framework: "react" });
+  assert.equal(popover.spec.name, "popover");
+  assert.ok(popover.cssImports.includes('import "@wrapcraft/tokens/overlay.css";'));
+  assert.ok(popover.notes.some((n) => n.includes("PopoverTrigger")));
+  const drawerRn = callTool("get_component", { name: "drawer", framework: "react-native" });
+  assert.equal(drawerRn.importLine, 'import { Drawer } from "@wrapcraft/react-native";');
+  assert.deepEqual(drawerRn.cssImports, []);
+
+  const badPopover = callTool("check_accessibility", {
+    component: "popover",
+    snippet: "<Popover><PopoverTrigger>Click here</PopoverTrigger></Popover>",
+  });
+  assert.ok(badPopover.findings.some((f) => f.rule === "popover-trigger-content"));
+  assert.ok(badPopover.findings.some((f) => f.rule === "popover-trigger-label"));
+
+  const interactiveTooltip = callTool("check_accessibility", {
+    component: "tooltip",
+    snippet: '<Tooltip><TooltipTrigger aria-label="Save">Save</TooltipTrigger><TooltipContent><button>Undo</button></TooltipContent></Tooltip>',
+  });
+  assert.equal(interactiveTooltip.ok, false);
+  assert.ok(interactiveTooltip.findings.some((f) => f.rule === "tooltip-not-interactive"));
+  const goodTooltip = callTool("check_accessibility", {
+    component: "tooltip",
+    snippet: '<Tooltip><TooltipTrigger aria-label="Save">Save</TooltipTrigger><TooltipContent>Save changes</TooltipContent></Tooltip>',
+  });
+  assert.equal(goodTooltip.ok, true);
+
+  const noTitle = callTool("check_accessibility", {
+    component: "sheet",
+    snippet: "<Sheet><SheetTrigger>Filters</SheetTrigger><SheetContent>Body</SheetContent></Sheet>",
+  });
+  assert.ok(noTitle.findings.some((f) => f.rule === "sheet-title" && f.severity === "error"));
+  const badSide = callTool("check_accessibility", {
+    component: "drawer", config: { title: "Actions", side: "diagonal" },
+  });
+  assert.ok(badSide.findings.some((f) => f.rule === "drawer-side"));
+  const drag = callTool("check_accessibility", {
+    component: "drawer",
+    snippet: '<Drawer><DrawerContent title="Actions" onDrag={close}>Body</DrawerContent></Drawer>',
+  });
+  assert.ok(drag.findings.some((f) => f.rule === "drawer-handle-honest"));
+  const goodSheet = callTool("check_accessibility", {
+    component: "sheet",
+    snippet: '<Sheet side="left"><SheetTrigger>Filters</SheetTrigger><SheetContent title="Filters">Body</SheetContent></Sheet>',
+  });
+  assert.equal(goodSheet.ok, true);
 });

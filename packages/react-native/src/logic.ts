@@ -249,3 +249,60 @@ export function typographyAccessibilityRole(
 export function typographyColor(variant: TypographyVariant, t: NativeTokens): string {
   return variant === "muted" || variant === "lead" ? t.muted : t.text;
 }
+
+import type { OverlaySide } from "@wrapcraft/core";
+
+/** Overlay triggers and close buttons are always >=44dp targets. */
+export const overlayMetrics = {
+  triggerMinHeight: 44,
+  triggerPaddingVertical: 10,
+  triggerPaddingHorizontal: 16,
+  closeSize: 44,
+  panelMaxWidth: 384,
+  panelPadding: 16,
+  panelRadius: 12,
+} as const;
+
+/** Drawer handle is a visual affordance only — never a drag/press target. */
+export const drawerHandleMetrics = { width: 44, height: 5, radius: 999 } as const;
+
+/**
+ * Modal container alignment per side: the panel anchors to that edge and
+ * stretches along it (left/right full height, top/bottom full width).
+ */
+export function overlayPanelAlignment(side: OverlaySide): {
+  justifyContent: "flex-start" | "flex-end" | "center";
+  alignItems: "flex-start" | "flex-end" | "stretch";
+  alignSelf: "flex-start" | "flex-end" | "stretch" | "center";
+} {
+  switch (side) {
+    case "left": return { justifyContent: "center", alignItems: "flex-start", alignSelf: "stretch" };
+    case "right": return { justifyContent: "center", alignItems: "flex-end", alignSelf: "stretch" };
+    case "top": return { justifyContent: "flex-start", alignItems: "stretch", alignSelf: "stretch" };
+    default: return { justifyContent: "flex-end", alignItems: "stretch", alignSelf: "stretch" };
+  }
+}
+
+/** Corner radii for an edge-anchored sheet/drawer panel (inner edge rounded). */
+export function overlayPanelRadius(side: OverlaySide, radius = 16): {
+  borderTopLeftRadius: number; borderTopRightRadius: number;
+  borderBottomLeftRadius: number; borderBottomRightRadius: number;
+} {
+  switch (side) {
+    case "left": return { borderTopLeftRadius: 0, borderTopRightRadius: radius, borderBottomLeftRadius: 0, borderBottomRightRadius: radius };
+    case "right": return { borderTopLeftRadius: radius, borderTopRightRadius: 0, borderBottomLeftRadius: radius, borderBottomRightRadius: 0 };
+    case "top": return { borderTopLeftRadius: 0, borderTopRightRadius: 0, borderBottomLeftRadius: radius, borderBottomRightRadius: radius };
+    default: return { borderTopLeftRadius: radius, borderTopRightRadius: radius, borderBottomLeftRadius: 0, borderBottomRightRadius: 0 };
+  }
+}
+
+/** RN accessibilityState for overlay triggers: expanded mirrors open. */
+export function overlayAccessibilityState(open?: boolean, disabled?: boolean): { expanded: boolean; disabled: boolean } {
+  return { expanded: Boolean(open), disabled: Boolean(disabled) };
+}
+
+/** Tooltip hint text for the trigger: the hint itself, never essential info. */
+export function tooltipAccessibilityHint(hint?: string): string | undefined {
+  const text = hint?.trim();
+  return text ? text : undefined;
+}

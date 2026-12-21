@@ -19,7 +19,8 @@
     "./display.css": "./src/display.css",
     "./form.css": "./src/form.css",
     "./disclosure.css": "./src/disclosure.css",
-    "./layout.css": "./src/layout.css"
+    "./layout.css": "./src/layout.css",
+    "./overlay.css": "./src/overlay.css"
   },
   "scripts": {
     "build": "tsc -p tsconfig.json",

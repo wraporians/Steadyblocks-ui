@@ -83,11 +83,11 @@ test("detectPackageManager from lockfiles", () => {
 
 test("list: dialog unavailable in react-native, others everywhere", () => {
   const components = listComponents();
-  assert.deepEqual(components.map((c) => c.name), ["button", "input", "dialog", "card", "badge", "avatar", "separator", "skeleton", "spinner", "progress", "label", "textarea", "checkbox", "switch", "radio-group", "alert", "accordion", "collapsible", "tabs", "toggle", "aspect-ratio", "breadcrumb", "button-group", "kbd", "typography"]);
+  assert.deepEqual(components.map((c) => c.name), ["button", "input", "dialog", "card", "badge", "avatar", "separator", "skeleton", "spinner", "progress", "label", "textarea", "checkbox", "switch", "radio-group", "alert", "accordion", "collapsible", "tabs", "toggle", "aspect-ratio", "breadcrumb", "button-group", "kbd", "typography", "popover", "tooltip", "hover-card", "sheet", "drawer"]);
   const dialog = components.find((c) => c.name === "dialog");
   assert.deepEqual(dialog.availableIn, ["react", "vue"]);
   assert.deepEqual(dialog.unavailableIn, ["react-native"]);
-  for (const name of ["button", "input", "card", "badge", "avatar", "separator", "skeleton", "spinner", "progress", "label", "textarea", "checkbox", "switch", "radio-group", "alert", "accordion", "collapsible", "tabs", "toggle", "aspect-ratio", "breadcrumb", "button-group", "kbd", "typography"]) {
+  for (const name of ["button", "input", "card", "badge", "avatar", "separator", "skeleton", "spinner", "progress", "label", "textarea", "checkbox", "switch", "radio-group", "alert", "accordion", "collapsible", "tabs", "toggle", "aspect-ratio", "breadcrumb", "button-group", "kbd", "typography", "popover", "tooltip", "hover-card", "sheet", "drawer"]) {
     assert.deepEqual(components.find((c) => c.name === name).availableIn, ["react", "vue", "react-native"]);
   }
   assert.match(formatList(), /dialog\s+react yes\s+vue yes\s+react-native —/);
@@ -122,8 +122,8 @@ test("planInstall: dialog to react-native errors clearly", () => {
       /Available in: react, vue/.test(err.message),
   );
   assert.throws(
-    () => planInstall({ component: "tooltip", framework: "react" }),
-    /Unknown component "tooltip"\. Available components: button, input, dialog, card, badge, avatar, separator, skeleton, spinner, progress, label, textarea, checkbox, switch, radio-group, alert, accordion, collapsible, tabs, toggle, aspect-ratio, breadcrumb, button-group, kbd, typography/,
+    () => planInstall({ component: "menubar", framework: "react" }),
+    /Unknown component "menubar"\. Available components: button, input, dialog, card, badge, avatar, separator, skeleton, spinner, progress, label, textarea, checkbox, switch, radio-group, alert, accordion, collapsible, tabs, toggle, aspect-ratio, breadcrumb, button-group, kbd, typography, popover, tooltip, hover-card, sheet, drawer/,
   );
 });
 
@@ -179,7 +179,7 @@ test("CLI init + add + list in a React project (pnpm)", () => {
   assert.equal(list.status, 0);
   assert.match(list.stdout, /react-native —/);
   const listJson = JSON.parse(execFileSync(process.execPath, [bin, "list", "--json"], { cwd: dir, encoding: "utf8" }));
-  assert.equal(listJson.components.length, 25);
+  assert.equal(listJson.components.length, 30);
 });
 
 test("CLI in a React Native project: dialog add fails, config untouched", () => {
@@ -202,7 +202,7 @@ test("CLI in a React Native project: dialog add fails, config untouched", () => 
 
 test("CLI errors: unknown component, no package.json, migrate stub, help/version", () => {
   const dir = tmpProject({ name: "app", dependencies: { vue: "^3" } });
-  const bad = run(["add", "tooltip"], dir);
+  const bad = run(["add", "menubar"], dir);
   assert.equal(bad.status, 1);
   assert.match(bad.stderr, /Unknown component/);
   assert.equal(existsSync(join(dir, "wrapcraft.json")), false);
@@ -268,4 +268,26 @@ test("planInstall layout primitives: web CSS, parts note, RN availability", () =
   assert.equal(rn.importLine, 'import { Typography } from "@wrapcraft/react-native";');
   assert.deepEqual(rn.cssImports, []);
   assert.ok(rn.notes.some((n) => n.includes("heading level")));
+});
+
+test("planInstall overlay primitives: web CSS, parts note, RN availability", () => {
+  const web = planInstall({ component: "popover", framework: "react" });
+  assert.equal(web.importLine, 'import { Popover } from "@wrapcraft/react";');
+  assert.deepEqual(web.cssImports, [
+    'import "@wrapcraft/tokens/tokens.css";',
+    'import "@wrapcraft/tokens/overlay.css";',
+  ]);
+  assert.ok(web.notes.some((n) => n.includes("PopoverTrigger, PopoverContent, PopoverClose")));
+  assert.ok(web.notes.some((n) => n.includes("aria-haspopup")));
+  for (const name of ["tooltip", "hover-card", "sheet", "drawer"]) {
+    const plan = planInstall({ component: name, framework: "vue" });
+    assert.ok(plan.cssImports.includes('import "@wrapcraft/tokens/overlay.css";'), name);
+    assert.ok(plan.notes.length > 2, name);
+  }
+  const hover = planInstall({ component: "hover-card", framework: "react" });
+  assert.equal(hover.importLine, 'import { HoverCard } from "@wrapcraft/react";');
+  const rn = planInstall({ component: "drawer", framework: "react-native" });
+  assert.equal(rn.importLine, 'import { Drawer } from "@wrapcraft/react-native";');
+  assert.deepEqual(rn.cssImports, []);
+  assert.ok(rn.notes.some((n) => n.includes("visual only")));
 });
