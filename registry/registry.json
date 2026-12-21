@@ -609,6 +609,140 @@
       "states": [
         "default"
       ]
+    },
+    {
+      "name": "popover",
+      "spec": "@wrapcraft/core/popover",
+      "implementations": {
+        "react": "@wrapcraft/react",
+        "vue": "@wrapcraft/vue",
+        "react-native": "@wrapcraft/react-native"
+      },
+      "styles": [
+        "@wrapcraft/tokens/tokens.css",
+        "@wrapcraft/tokens/overlay.css"
+      ],
+      "status": "implemented",
+      "variants": [
+        "top",
+        "bottom",
+        "left",
+        "right"
+      ],
+      "states": [
+        "closed",
+        "open",
+        "hover",
+        "focus-visible",
+        "disabled"
+      ]
+    },
+    {
+      "name": "tooltip",
+      "spec": "@wrapcraft/core/tooltip",
+      "implementations": {
+        "react": "@wrapcraft/react",
+        "vue": "@wrapcraft/vue",
+        "react-native": "@wrapcraft/react-native"
+      },
+      "styles": [
+        "@wrapcraft/tokens/tokens.css",
+        "@wrapcraft/tokens/overlay.css"
+      ],
+      "status": "implemented",
+      "variants": [
+        "top",
+        "bottom",
+        "left",
+        "right"
+      ],
+      "states": [
+        "closed",
+        "open",
+        "hover",
+        "focus-visible",
+        "disabled"
+      ]
+    },
+    {
+      "name": "hover-card",
+      "spec": "@wrapcraft/core/hover-card",
+      "implementations": {
+        "react": "@wrapcraft/react",
+        "vue": "@wrapcraft/vue",
+        "react-native": "@wrapcraft/react-native"
+      },
+      "styles": [
+        "@wrapcraft/tokens/tokens.css",
+        "@wrapcraft/tokens/overlay.css"
+      ],
+      "status": "implemented",
+      "variants": [
+        "top",
+        "bottom",
+        "left",
+        "right"
+      ],
+      "states": [
+        "closed",
+        "open",
+        "hover",
+        "focus-visible"
+      ]
+    },
+    {
+      "name": "sheet",
+      "spec": "@wrapcraft/core/sheet",
+      "implementations": {
+        "react": "@wrapcraft/react",
+        "vue": "@wrapcraft/vue",
+        "react-native": "@wrapcraft/react-native"
+      },
+      "styles": [
+        "@wrapcraft/tokens/tokens.css",
+        "@wrapcraft/tokens/overlay.css"
+      ],
+      "status": "implemented",
+      "variants": [
+        "top",
+        "bottom",
+        "left",
+        "right"
+      ],
+      "states": [
+        "closed",
+        "open",
+        "closing",
+        "focus-visible",
+        "disabled"
+      ]
+    },
+    {
+      "name": "drawer",
+      "spec": "@wrapcraft/core/drawer",
+      "implementations": {
+        "react": "@wrapcraft/react",
+        "vue": "@wrapcraft/vue",
+        "react-native": "@wrapcraft/react-native"
+      },
+      "styles": [
+        "@wrapcraft/tokens/tokens.css",
+        "@wrapcraft/tokens/overlay.css"
+      ],
+      "status": "implemented",
+      "variants": [
+        "top",
+        "bottom",
+        "left",
+        "right"
+      ],
+      "states": [
+        "closed",
+        "open",
+        "closing",
+        "focus-visible",
+        "disabled"
+      ]
     }
   ],
   "themes": {

@@ -77,7 +77,7 @@ test("internal links resolve to emitted files", () => {
 });
 
 test("real token/component CSS and machine-readable files are emitted", () => {
-  for (const name of ["tokens.css", "button.css", "input.css", "dialog.css", "card.css", "display.css", "form.css", "disclosure.css", "layout.css", "site.css", "site.js"]) {
+  for (const name of ["tokens.css", "button.css", "input.css", "dialog.css", "card.css", "display.css", "form.css", "disclosure.css", "layout.css", "overlay.css", "site.css", "site.js"]) {
     assert.ok(existsSync(join(outDir, "assets", name)), name);
   }
   const tokens = read("assets/tokens.css");
@@ -113,7 +113,7 @@ test("palette switcher lists every registry palette; skip link and landmarks pre
   assert.match(read("components/tabs/index.html"), /role="tablist"/);
   assert.match(read("components/tabs/index.html"), /aria-selected="true"/);
   assert.match(read("components/toggle/index.html"), /aria-pressed="true"/);
-  assert.match(read("index.html"), /25 of 66/);
+  assert.match(read("index.html"), /30 of 66/);
   assert.match(read("components/aspect-ratio/index.html"), /wc-aspect-ratio" style="aspect-ratio:16 \/ 9"/);
   assert.match(read("components/breadcrumb/index.html"), /aria-label="Breadcrumb"/);
   assert.match(read("components/breadcrumb/index.html"), /aria-current="page"/);
@@ -121,4 +121,10 @@ test("palette switcher lists every registry palette; skip link and landmarks pre
   assert.match(read("components/kbd/index.html"), /<kbd class="wc-kbd wc-kbd--md" aria-label="Command">/);
   assert.match(read("components/typography/index.html"), /wc-typography--lead/);
   assert.match(read("components/typography/index.html"), /<h1>Typography<\/h1>/);
+  assert.match(read("components/popover/index.html"), /aria-haspopup="dialog" aria-expanded="false" aria-controls="demo-popover-content"/);
+  assert.match(read("components/tooltip/index.html"), /role="tooltip"/);
+  assert.match(read("components/hover-card/index.html"), /<h1>Hover Card<\/h1>/);
+  assert.match(read("components/sheet/index.html"), /wc-sheet__content--right/);
+  assert.match(read("components/drawer/index.html"), /wc-drawer__handle" aria-hidden="true"/);
+  assert.match(read("components/drawer/index.html"), /visual only/);
 });

@@ -454,6 +454,14 @@ export function planInstall(input: {
     typography: "Typography variants h1-h4/lead/body/small/muted/code pick the semantic element; use as to keep heading level in outline order without changing visual size.",
   };
   if (layoutNotes[component.name]) notes.push(layoutNotes[component.name]);
+  const overlayNotes: Record<string, string> = {
+    popover: `Popover parts import from the same root: import { Popover, PopoverTrigger, PopoverContent, PopoverClose } from "${adapterPackage}"; non-modal anchored panel, trigger aria-haspopup/expanded/controls, Escape/outside closes and focus returns to the trigger.`,
+    tooltip: `Tooltip parts import from the same root: import { Tooltip, TooltipTrigger, TooltipContent } from "${adapterPackage}"; short plain-text hint on hover/focus (press on React Native), role=tooltip + aria-describedby, never interactive or essential content.`,
+    "hover-card": `HoverCard parts import from the same root: import { HoverCard, HoverCardTrigger, HoverCardContent } from "${adapterPackage}"; hover/focus preview with open/close delays (press on React Native); the trigger link/button must work without the card.`,
+    sheet: `Sheet parts import from the same root: import { Sheet, SheetTrigger, SheetContent, SheetClose } from "${adapterPackage}"; modal edge panel (side top/bottom/left/right), title required, focus trap/return, Escape and overlay click close.`,
+    drawer: `Drawer parts import from the same root: import { Drawer, DrawerTrigger, DrawerContent, DrawerClose } from "${adapterPackage}"; modal bottom-first panel (side bottom/top/left/right), title required, focus trap/return; the drag handle is visual only, no swipe-to-dismiss yet.`,
+  };
+  if (overlayNotes[component.name]) notes.push(overlayNotes[component.name]);
   if (isNative) {
     notes.push(
       "No CSS imports on React Native — tokens are JS values via WrapcraftProvider / getNativeTokens.",

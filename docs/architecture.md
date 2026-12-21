@@ -32,6 +32,10 @@ Alert, Accordion, Collapsible, Tabs and Toggle follow the same pattern: neutral 
 
 Aspect Ratio, Breadcrumb, Button Group, Kbd and Typography follow the same pattern: neutral core specs in `@wrapcraft/core` (one file per component, plus pure helpers `aspectRatioValue`/`aspectRatioStyleValue`/`aspectRatioPaddingPercent`, `collapseBreadcrumbItems` and `typographyElement`/`isTypographyHeading` shared by every adapter and unit-tested without a DOM), shared web CSS in `@wrapcraft/tokens/layout.css`, and thin React/Vue/React Native adapters. Web semantics come from native elements: AspectRatio is a plain ratio box whose child fills it and keeps its own accessible name; Breadcrumb is a labelled `nav` landmark with an ordered list, `aria-current="page"` text for the current page and `aria-hidden` separators (parts or an `items` trail with `maxItems` collapsing); ButtonGroup is `role="group"` with a label and attached borders/radius, children keeping their own semantics and natural Tab order; Kbd is the semantic `<kbd>` element, never interactive; Typography variants pick the element (`h1`–`h4`/`p`/`small`/`code`) with `as` decoupling heading level from visual size so levels never skip for styling. React Native maps AspectRatio to a ratio `View`, Breadcrumb links to ≥44dp `Pressable`s with `accessibilityRole="link"` (current page is selected-state text, separators hidden from assistive tech), ButtonGroup to a labelled toolbar `View` that squares inner corners, Kbd to a key-cap `View`/`Text`, and Typography to `Text` with `accessibilityRole="header"` for heading variants; pure metric/radius/role logic lives in the RN adapter's `src/logic.ts`. On-device VoiceOver/TalkBack checks are preview-gated.
 
+## Overlay primitives
+
+Popover, Tooltip, Hover Card, Sheet and Drawer follow the same pattern: neutral core specs in `@wrapcraft/core` (one file per component, plus pure helpers `overlayDelay`/`isOverlayDismissKey` and shared side/align types from `popover.ts`, unit-tested without a DOM), shared web CSS in `@wrapcraft/tokens/overlay.css`, and thin React/Vue/React Native adapters. Popover is a non-modal anchored `role="dialog"` panel (trigger `aria-haspopup`/`aria-expanded`/`aria-controls`, Escape/outside-pointer close, focus returns, never trapped); Tooltip is `role="tooltip"` plain text on hover/focus with delays, wired by `aria-describedby`, never interactive; HoverCard is a hover/focus preview (700/300ms delays) whose link/button trigger works without the card. Sheet and Drawer are modal: native `<dialog>` with `showModal` on web (title required, `aria-modal`, focus trap via the core `trapTabTarget`, Escape/backdrop close, focus return) anchored to a side (sheet default right, drawer default bottom), and the drawer handle is a visual affordance only — no drag/swipe-to-dismiss in this release. Controlled and uncontrolled forms exist for all five (`open`/`defaultOpen`; Vue `v-model:open`). React Native has no hover or DOM focus trap, so triggers are ≥44dp `Pressable`s with `accessibilityState` expanded and content renders in a native `Modal` (backdrop press and Android back close; Tooltip/HoverCard open on press, honestly); pure alignment/radius/metric logic lives in the RN adapter's `src/logic.ts`. On-device VoiceOver/TalkBack checks are preview-gated.
+
 ## CLI + MCP
 
 `@wrapcraft/cli` is the shared engine: pure logic in `src/lib.ts`
@@ -72,8 +76,8 @@ so the site cannot drift from the packages. Per-component prose (accessibility
 contract, agent rules, examples) mirrors `docs/components/*.md` and the core
 specs. Pages are semantic HTML with skip link, landmarks and visible focus,
 fully readable without JavaScript; `site.js` only enhances (palette/mode
-switcher re-theming demos via `data-wc-palette`/`data-wc-mode`, native Dialog
-demo). `llms.txt` and `registry.json` are copied verbatim into `dist/` as the
+switcher re-theming demos via `data-wc-palette`/`data-wc-mode`, native Dialog/overlay
+demos). `llms.txt` and `registry.json` are copied verbatim into `dist/` as the
 machine-readable entry points. Tests (`apps/docs/test/`, run by turbo `test`)
 assert pages emitted, registry components present with honest availability
 (Dialog not in RN), no placeholder text, and internal links resolving to
