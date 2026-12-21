@@ -22,7 +22,7 @@
   "scripts": {
     "build": "node scripts/sync-registry.mjs && tsc -p tsconfig.json",
     "typecheck": "tsc -p tsconfig.json --noEmit",
-    "lint": "echo ok",
+    "lint": "eslint src scripts test --config ../../eslint.config.mjs",
     "test": "node --test \"test/*.test.mjs\""
   },
   "devDependencies": {

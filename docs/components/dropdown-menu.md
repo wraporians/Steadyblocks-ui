@@ -1,0 +1,26 @@
+# DropdownMenu
+
+Action menu opened from a trigger button: `menu`/`menuitem` roles, arrow/Home/End/type-ahead navigation, Escape returns focus. States: closed, open, hover, focus-visible, disabled, destructive. Align: `start` (default), `center`, `end`.
+
+```tsx
+import { DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator } from "@wrapcraft/react"; // or @wrapcraft/vue (v-model:open, @select), @wrapcraft/react-native
+import "@wrapcraft/tokens/tokens.css";
+import "@wrapcraft/tokens/data.css"; // web only
+
+<DropdownMenu>
+  <DropdownMenuTrigger>Actions</DropdownMenuTrigger>
+  <DropdownMenuContent>
+    <DropdownMenuLabel>Project</DropdownMenuLabel>
+    <DropdownMenuItem onSelect={rename}>Rename</DropdownMenuItem>
+    <DropdownMenuSeparator />
+    <DropdownMenuItem variant="destructive" onSelect={remove}>Delete project</DropdownMenuItem>
+  </DropdownMenuContent>
+</DropdownMenu>
+```
+
+- Menu items are actions, not value choices or navigation: use Select to choose a value and links to navigate.
+- Trigger carries `aria-haspopup="menu"`, `aria-expanded` and `aria-controls`; Enter/Space/ArrowDown/ArrowUp opens, arrows wrap and skip disabled items, type-ahead matches label starts, Escape/Tab closes without activating and Escape returns focus.
+- Controlled (`open`/`onOpenChange`, Vue `v-model:open`) or uncontrolled (`defaultOpen`). Activation fires `onSelect` (Vue `@select`), closes the menu and returns focus to the trigger.
+- Destructive items use `variant="destructive"` plus explicit wording ("Delete project") — never colour alone. `DropdownMenuShortcut` is decorative (`aria-hidden`).
+- React Native: trigger is a ≥44dp Pressable with expanded state; content opens in a native Modal panel (backdrop/Android back close), items are `menuitem` Pressables.
+- Semantic tokens only (`--wc-surface-raised`, `--wc-text`, `--wc-border`, `--wc-focus`); forced colours and reduced motion respected.

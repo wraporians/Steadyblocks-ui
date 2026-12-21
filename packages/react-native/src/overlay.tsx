@@ -109,7 +109,7 @@ function Trigger(
     <Pressable
       {...props}
       ref={ref as never}
-      onPress={() => { if (!triggerDisabled) (mode === "toggle" ? ctx?.toggle() : ctx?.setOpen(true)); }}
+      onPress={() => { if (triggerDisabled) return; if (mode === "toggle") ctx?.toggle(); else ctx?.setOpen(true); }}
       disabled={triggerDisabled}
       accessibilityRole="button"
       accessibilityLabel={label}

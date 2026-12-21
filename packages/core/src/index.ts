@@ -34,3 +34,8 @@ export * from "./input-group.js";
 export * from "./input-otp.js";
 export * from "./native-select.js";
 export * from "./slider.js";
+export * from "./dropdown-menu.js";
+export * from "./select.js";
+export * from "./table.js";
+export * from "./pagination.js";
+export * from "./scroll-area.js";

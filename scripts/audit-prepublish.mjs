@@ -10,7 +10,7 @@
  *
  * Each check is PASS / FAIL / WARN / SKIP with a reason. The process exits
  * non-zero when any unwaived FAIL exists. A FAIL can be waived explicitly
- * and visibly:  --waive lint-placeholder  (repeatable; waivers are printed
+ * and visibly:  --waive lint-real  (repeatable; waivers are printed
  * in the report, never silent).
  *
  * This script is static: it does not run typecheck/tests/axe/Sonar. Those
@@ -94,12 +94,17 @@ function mentions(text, component) {
   return tokens.some((token) => text.includes(token));
 }
 
+// Total unminified dist JS budgets, scaled with the registry: at 40 of 66
+// components core specs alone are ~91 KB and the Vue adapter ~132 KB, so the
+// 35-component budgets (core 80 / react+vue 120 / react-native 140) no longer
+// fit a complete batch. Per-component subpath imports + sideEffects:false
+// keep consumer bundles tree-shaken; revisit at each batch, never silently.
 const BUNDLE_BUDGETS_KB = {
-  core: 80,
+  core: 100,
   tokens: 40,
-  react: 120,
-  vue: 120,
-  "react-native": 140,
+  react: 140,
+  vue: 150,
+  "react-native": 170,
   cli: 160,
   mcp: 120,
 };
@@ -231,21 +236,41 @@ export function auditRepo(root, options = {}) {
   }
 
   /* ------------------------------- 3 quality ------------------------------- */
-  const lintPlaceholders = [
+  const lintPackages = [
     ...packageNames.map((name) => [`packages/${name}`, packages[name]]),
     ["apps/docs", readJson(root, "apps/docs/package.json")],
     ["apps/storybook-react", readJson(root, "apps/storybook-react/package.json")],
     ["apps/storybook-vue", readJson(root, "apps/storybook-vue/package.json")],
-  ].filter(([, pkg]) => pkg?.scripts?.lint === "echo ok").map(([path]) => path);
-  if (lintPlaceholders.length) {
+  ];
+  const lintPlaceholders = lintPackages
+    .filter(([, pkg]) => !pkg?.scripts?.lint?.includes("eslint"))
+    .map(([path]) => path);
+  const rootPackage = readJson(root, "package.json");
+  const lintDeps = ["eslint", "@eslint/js", "typescript-eslint", "eslint-plugin-react-hooks"]
+    .filter((dep) => !rootPackage?.devDependencies?.[dep]);
+  const lintConfig = read(root, "eslint.config.mjs");
+  const lintProblems = [
+    ...(lintPlaceholders.length
+      ? [`placeholder/missing ESLint lint script in: ${lintPlaceholders.join(", ")}`] : []),
+    ...(lintDeps.length ? [`missing root devDependencies: ${lintDeps.join(", ")}`] : []),
+    ...(!lintConfig ? ["eslint.config.mjs is missing"]
+      : !lintConfig.includes("typescript-eslint") ? ["eslint.config.mjs does not use typescript-eslint"]
+      : []),
+  ];
+  if (lintProblems.length) {
     fail(
       "quality",
-      "lint-placeholder",
-      `Lint is a placeholder ("echo ok") in: ${lintPlaceholders.join(", ")}. ` +
-        "Publish gate blocker: wire a real linter or waive explicitly with --waive lint-placeholder.",
+      "lint-real",
+      `Real ESLint is not wired: ${lintProblems.join("; ")}. ` +
+        "Publish gate blocker: restore the flat config + per-package eslint scripts or waive explicitly with --waive lint-real.",
     );
   } else {
-    pass("quality", "lint-placeholder", "No placeholder lint scripts.");
+    pass(
+      "quality",
+      "lint-real",
+      "Real ESLint wired: flat eslint.config.mjs (typescript-eslint + react-hooks), " +
+        "eslint lint script in every workspace package. Run `pnpm lint` as part of the gate.",
+    );
   }
   const todoHits = sweepFiles.filter((path) => /\b(TODO|FIXME|XXX)\b/.test(read(root, path) ?? ""));
   if (todoHits.length) fail("quality", "todo-fixme", `TODO/FIXME in: ${todoHits.join(", ")}`);
@@ -455,10 +480,10 @@ export function auditRepo(root, options = {}) {
   }
 
   /* --------------------------------- 6 api --------------------------------- */
-  const stateful = ["accordion", "collapsible", "tabs", "toggle", "popover", "tooltip", "hover-card", "sheet", "drawer", "input-otp", "native-select", "slider", "radio-group", "checkbox", "switch"];
+  const stateful = ["accordion", "collapsible", "tabs", "toggle", "popover", "tooltip", "hover-card", "sheet", "drawer", "input-otp", "native-select", "slider", "radio-group", "checkbox", "switch", "dropdown-menu", "select", "pagination"];
   for (const name of stateful) {
     const docPage = read(root, `docs/components/${name}.md`) ?? "";
-    if (!/controlled|v-model|defaultValue|defaultOpen|defaultChecked|defaultPressed/i.test(docPage)) {
+    if (!/controlled|v-model|defaultValue|defaultOpen|defaultChecked|defaultPressed|onOpenChange|onPageChange/i.test(docPage)) {
       warn("api", `api-controlled-${name}`, `${name}: docs do not mention controlled/uncontrolled usage.`);
     }
   }

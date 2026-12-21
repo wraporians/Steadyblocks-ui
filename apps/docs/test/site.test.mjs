@@ -3,10 +3,8 @@ import assert from "node:assert/strict";
 import { existsSync, mkdtempSync, readFileSync, readdirSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
-import { fileURLToPath } from "node:url";
 import { buildSite, loadRegistry } from "../src/site.mjs";
 
-const here = dirname(fileURLToPath(import.meta.url));
 const outDir = mkdtempSync(join(tmpdir(), "wrapcraft-docs-"));
 const { pages } = buildSite({ outDir });
 const registry = loadRegistry();
@@ -77,7 +75,7 @@ test("internal links resolve to emitted files", () => {
 });
 
 test("real token/component CSS and machine-readable files are emitted", () => {
-  for (const name of ["tokens.css", "button.css", "input.css", "dialog.css", "card.css", "display.css", "form.css", "disclosure.css", "layout.css", "overlay.css", "form-advanced.css", "site.css", "site.js"]) {
+  for (const name of ["tokens.css", "button.css", "input.css", "dialog.css", "card.css", "display.css", "form.css", "disclosure.css", "layout.css", "overlay.css", "form-advanced.css", "data.css", "site.css", "site.js"]) {
     assert.ok(existsSync(join(outDir, "assets", name)), name);
   }
   const tokens = read("assets/tokens.css");
@@ -113,7 +111,7 @@ test("palette switcher lists every registry palette; skip link and landmarks pre
   assert.match(read("components/tabs/index.html"), /role="tablist"/);
   assert.match(read("components/tabs/index.html"), /aria-selected="true"/);
   assert.match(read("components/toggle/index.html"), /aria-pressed="true"/);
-  assert.match(read("index.html"), /35 of 66/);
+  assert.match(read("index.html"), /40 of 66/);
   assert.match(read("components/aspect-ratio/index.html"), /wc-aspect-ratio" style="aspect-ratio:16 \/ 9"/);
   assert.match(read("components/breadcrumb/index.html"), /aria-label="Breadcrumb"/);
   assert.match(read("components/breadcrumb/index.html"), /aria-current="page"/);
@@ -135,4 +133,12 @@ test("palette switcher lists every registry palette; skip link and landmarks pre
   assert.match(read("components/native-select/index.html"), /<select class="wc-native-select wc-native-select--md"/);
   assert.match(read("components/slider/index.html"), /<input class="wc-slider__input"[^>]*type="range"/);
   assert.match(read("components/slider/index.html"), /aria-valuetext="40%"/);
+  assert.match(read("components/dropdown-menu/index.html"), /aria-haspopup="menu" aria-expanded="false"/);
+  assert.match(read("components/dropdown-menu/index.html"), /role="menuitem"/);
+  assert.match(read("components/select/index.html"), /role="combobox" aria-haspopup="listbox"/);
+  assert.match(read("components/select/index.html"), /role="listbox"/);
+  assert.match(read("components/table/index.html"), /<caption class="wc-table__caption">Projects<\/caption>/);
+  assert.match(read("components/table/index.html"), /aria-sort="ascending"/);
+  assert.match(read("components/pagination/index.html"), /aria-current="page"/);
+  assert.match(read("components/scroll-area/index.html"), /role="region" aria-label="Release notes" tabindex="0"/);
 });
