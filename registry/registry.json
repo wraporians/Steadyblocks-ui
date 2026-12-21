@@ -1415,6 +1415,119 @@
         "paused",
         "persistent"
       ]
+    },
+    {
+      "name": "calendar",
+      "spec": "@wrapcraft/core/calendar",
+      "implementations": {
+        "react": "@wrapcraft/react",
+        "vue": "@wrapcraft/vue",
+        "react-native": "@wrapcraft/react-native"
+      },
+      "styles": [
+        "@wrapcraft/tokens/tokens.css",
+        "@wrapcraft/tokens/advanced-inputs.css"
+      ],
+      "status": "implemented",
+      "states": [
+        "default",
+        "selected",
+        "today",
+        "outside-month",
+        "disabled",
+        "focus-visible"
+      ]
+    },
+    {
+      "name": "carousel",
+      "spec": "@wrapcraft/core/carousel",
+      "implementations": {
+        "react": "@wrapcraft/react",
+        "vue": "@wrapcraft/vue",
+        "react-native": "@wrapcraft/react-native"
+      },
+      "styles": [
+        "@wrapcraft/tokens/tokens.css",
+        "@wrapcraft/tokens/advanced-inputs.css"
+      ],
+      "status": "implemented",
+      "states": [
+        "default",
+        "first",
+        "last",
+        "autoplaying",
+        "paused",
+        "focus-visible"
+      ]
+    },
+    {
+      "name": "combobox",
+      "spec": "@wrapcraft/core/combobox",
+      "implementations": {
+        "react": "@wrapcraft/react",
+        "vue": "@wrapcraft/vue",
+        "react-native": "@wrapcraft/react-native"
+      },
+      "styles": [
+        "@wrapcraft/tokens/tokens.css",
+        "@wrapcraft/tokens/advanced-inputs.css"
+      ],
+      "status": "implemented",
+      "states": [
+        "closed",
+        "open",
+        "filtered",
+        "empty",
+        "disabled",
+        "invalid",
+        "required"
+      ]
+    },
+    {
+      "name": "command",
+      "spec": "@wrapcraft/core/command",
+      "implementations": {
+        "react": "@wrapcraft/react",
+        "vue": "@wrapcraft/vue",
+        "react-native": "@wrapcraft/react-native"
+      },
+      "styles": [
+        "@wrapcraft/tokens/tokens.css",
+        "@wrapcraft/tokens/advanced-inputs.css"
+      ],
+      "status": "implemented",
+      "states": [
+        "closed",
+        "open",
+        "filtered",
+        "empty",
+        "disabled-item"
+      ]
+    },
+    {
+      "name": "resizable",
+      "spec": "@wrapcraft/core/resizable",
+      "implementations": {
+        "react": "@wrapcraft/react",
+        "vue": "@wrapcraft/vue",
+        "react-native": "@wrapcraft/react-native"
+      },
+      "styles": [
+        "@wrapcraft/tokens/tokens.css",
+        "@wrapcraft/tokens/advanced-inputs.css"
+      ],
+      "status": "implemented",
+      "variants": [
+        "horizontal",
+        "vertical"
+      ],
+      "states": [
+        "default",
+        "dragging",
+        "focus-visible",
+        "min",
+        "max"
+      ]
     }
   ],
   "themes": {
