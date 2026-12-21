@@ -21,12 +21,13 @@
     "./disclosure.css": "./src/disclosure.css",
     "./layout.css": "./src/layout.css",
     "./overlay.css": "./src/overlay.css",
-    "./form-advanced.css": "./src/form-advanced.css"
+    "./form-advanced.css": "./src/form-advanced.css",
+    "./data.css": "./src/data.css"
   },
   "scripts": {
     "build": "tsc -p tsconfig.json",
     "typecheck": "tsc -p tsconfig.json --noEmit",
-    "lint": "echo ok",
+    "lint": "eslint src test --config ../../eslint.config.mjs",
     "test": "node --test \"test/*.test.mjs\""
   },
   "sideEffects": [

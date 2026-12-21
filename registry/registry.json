@@ -870,6 +870,138 @@
         "disabled",
         "invalid"
       ]
+    },
+    {
+      "name": "dropdown-menu",
+      "spec": "@wrapcraft/core/dropdown-menu",
+      "implementations": {
+        "react": "@wrapcraft/react",
+        "vue": "@wrapcraft/vue",
+        "react-native": "@wrapcraft/react-native"
+      },
+      "styles": [
+        "@wrapcraft/tokens/tokens.css",
+        "@wrapcraft/tokens/data.css"
+      ],
+      "status": "implemented",
+      "variants": [
+        "default",
+        "destructive"
+      ],
+      "states": [
+        "closed",
+        "open",
+        "hover",
+        "focus-visible",
+        "disabled",
+        "destructive"
+      ]
+    },
+    {
+      "name": "select",
+      "spec": "@wrapcraft/core/select",
+      "implementations": {
+        "react": "@wrapcraft/react",
+        "vue": "@wrapcraft/vue",
+        "react-native": "@wrapcraft/react-native"
+      },
+      "styles": [
+        "@wrapcraft/tokens/tokens.css",
+        "@wrapcraft/tokens/data.css"
+      ],
+      "status": "implemented",
+      "sizes": [
+        "sm",
+        "md",
+        "lg"
+      ],
+      "states": [
+        "closed",
+        "open",
+        "hover",
+        "focus-visible",
+        "disabled",
+        "invalid",
+        "required"
+      ]
+    },
+    {
+      "name": "table",
+      "spec": "@wrapcraft/core/table",
+      "implementations": {
+        "react": "@wrapcraft/react",
+        "vue": "@wrapcraft/vue",
+        "react-native": "@wrapcraft/react-native"
+      },
+      "styles": [
+        "@wrapcraft/tokens/tokens.css",
+        "@wrapcraft/tokens/data.css"
+      ],
+      "status": "implemented",
+      "sizes": [
+        "sm",
+        "md",
+        "lg"
+      ],
+      "states": [
+        "default",
+        "hover",
+        "selected",
+        "sorted-ascending",
+        "sorted-descending",
+        "empty"
+      ]
+    },
+    {
+      "name": "pagination",
+      "spec": "@wrapcraft/core/pagination",
+      "implementations": {
+        "react": "@wrapcraft/react",
+        "vue": "@wrapcraft/vue",
+        "react-native": "@wrapcraft/react-native"
+      },
+      "styles": [
+        "@wrapcraft/tokens/tokens.css",
+        "@wrapcraft/tokens/data.css"
+      ],
+      "status": "implemented",
+      "sizes": [
+        "sm",
+        "md",
+        "lg"
+      ],
+      "states": [
+        "default",
+        "hover",
+        "focus-visible",
+        "current",
+        "disabled"
+      ]
+    },
+    {
+      "name": "scroll-area",
+      "spec": "@wrapcraft/core/scroll-area",
+      "implementations": {
+        "react": "@wrapcraft/react",
+        "vue": "@wrapcraft/vue",
+        "react-native": "@wrapcraft/react-native"
+      },
+      "styles": [
+        "@wrapcraft/tokens/tokens.css",
+        "@wrapcraft/tokens/data.css"
+      ],
+      "status": "implemented",
+      "variants": [
+        "vertical",
+        "horizontal",
+        "both"
+      ],
+      "states": [
+        "default",
+        "hover",
+        "focus-visible",
+        "scrolling"
+      ]
     }
   ],
   "themes": {

@@ -24,11 +24,11 @@ test("bumpVersion does plain semver math and refuses junk", () => {
 
 test("changelogEntry carries version, registry count and commits", () => {
   const entry = changelogEntry({
-    version: "0.1.0", date: "2026-12-21", components: 35, target: 66,
+    version: "0.1.0", date: "2026-12-21", components: 40, target: 66,
     commits: ["feat: advanced form primitives"],
   });
   assert.match(entry, /## v0\.1\.0 — 2026-12-21/);
-  assert.match(entry, /35 of 66/);
+  assert.match(entry, /40 of 66/);
   assert.match(entry, /feat: advanced form primitives/);
   assert.match(entry, /does not claim a publish/);
 });
@@ -46,7 +46,7 @@ test("release plan covers every package, registry, changelog and tag", () => {
   assert.equal(plan.currentVersion, "0.0.0");
   assert.equal(plan.nextVersion, "0.1.0");
   assert.equal(plan.tag, "v0.1.0");
-  assert.equal(plan.components, 35);
+  assert.equal(plan.components, 40);
   for (const name of PACKAGE_DIRS) {
     assert.ok(plan.files.includes(`packages/${name}/package.json`), name);
   }

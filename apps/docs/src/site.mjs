@@ -727,6 +727,52 @@ const theme = ref("comfort-sage");
     rnNote: "Adjustable Pressable (44dp) with accessibilityValue and increment/decrement actions, plus tap-on-track; no bundled native slider.",
   },
 
+  "dropdown-menu": {
+    summary: "Action menu from a trigger button: menu/menuitem roles, arrows/Home/End/type-ahead, Escape returns focus.",
+    a11y: ["Trigger aria-haspopup=menu, aria-expanded, aria-controls; items are menuitem buttons.", "Arrows wrap and skip disabled; type-ahead matches label starts; Escape/Tab closes, Escape returns focus.", "Destructive items say the action in text, never colour alone; shortcuts are aria-hidden."],
+    agentRules: ['Import DropdownMenu parts from the package root.', "Items are actions: Select chooses a value, links navigate.", "Controlled open/onOpenChange or v-model:open; activation fires onSelect/@select."],
+    react: `import { DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuItem } from "@wrapcraft/react";\nimport "@wrapcraft/tokens/data.css";\n\n<DropdownMenu><DropdownMenuTrigger>Actions</DropdownMenuTrigger><DropdownMenuContent><DropdownMenuItem onSelect={rename}>Rename</DropdownMenuItem></DropdownMenuContent></DropdownMenu>`,
+    vue: `<script setup>\nimport { DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuItem } from "@wrapcraft/vue";\n</script>\n<template><DropdownMenu><DropdownMenuTrigger>Actions</DropdownMenuTrigger><DropdownMenuContent><DropdownMenuItem @select="rename">Rename</DropdownMenuItem></DropdownMenuContent></DropdownMenu></template>`,
+    rn: `import { DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuItem } from "@wrapcraft/react-native";\n\n<DropdownMenu><DropdownMenuTrigger>Actions</DropdownMenuTrigger><DropdownMenuContent title="Actions"><DropdownMenuItem onSelect={rename}>Rename</DropdownMenuItem></DropdownMenuContent></DropdownMenu>`,
+    rnNote: "Trigger Pressable (44dp, expanded state); content opens in a native Modal panel, backdrop/Android back close.",
+  },
+  select: {
+    summary: "Custom listbox select with grouped options: combobox trigger, aria-activedescendant highlight, type-ahead.",
+    a11y: ["Visible label; placeholder is a prompt, never the label. description/error wire aria-describedby, error sets aria-invalid.", "Listbox/option roles, aria-selected on the chosen option, disabled options skipped by arrows.", "Enter/Space commits, Escape cancels without changing the value, Tab closes and moves on."],
+    agentRules: ['Import { Select } from the package root.', "Stable option values and text labels; group with the group field.", "Prefer NativeSelect for the platform picker; Select for grouped options."],
+    react: `import { Select } from "@wrapcraft/react";\nimport "@wrapcraft/tokens/data.css";\n\n<Select label="Country" placeholder="Choose a country" options={countries} value={country} onValueChange={setCountry} />`,
+    vue: `<script setup>\nimport { Select } from "@wrapcraft/vue";\n</script>\n<template><Select v-model="country" label="Country" placeholder="Choose a country" :options="countries" /></template>`,
+    rn: `import { Select } from "@wrapcraft/react-native";\n\n<Select label="Country" options={countries} value={country} onValueChange={setCountry} />`,
+    rnNote: "Combobox trigger (44dp, expanded state, value text) opens a Modal radio option list with group headings.",
+  },
+  table: {
+    summary: "Native table semantics with a caption, scope=col headers and sortable columns; wide tables scroll in their wrapper.",
+    a11y: ["Caption names the data; headers scope=col; aria-sort on the sorted column only.", "Sort headers are buttons cycling ascending/descending/unsorted, state in the label.", "Selected rows carry a text cue, never colour alone; empty state is a text row."],
+    agentRules: ['Import Table parts from the package root.', "Tabular data only; always caption it.", "Sizes sm/md/lg set density; striped never encodes meaning."],
+    react: `import { Table, TableHeader, TableBody, TableRow, TableHead, TableCell } from "@wrapcraft/react";\nimport "@wrapcraft/tokens/data.css";\n\n<Table caption="Projects"><TableHeader><TableRow><TableHead>Name</TableHead></TableRow></TableHeader><TableBody><TableRow><TableCell>Wrapcraft</TableCell></TableRow></TableBody></Table>`,
+    vue: `<script setup>\nimport { Table, TableHeader, TableBody, TableRow, TableHead, TableCell } from "@wrapcraft/vue";\n</script>\n<template><Table caption="Projects"><TableHeader><TableRow><TableHead>Name</TableHead></TableRow></TableHeader><TableBody><TableRow><TableCell>Wrapcraft</TableCell></TableRow></TableBody></Table></template>`,
+    rn: `import { Table, TableHeader, TableBody, TableRow, TableHead, TableCell } from "@wrapcraft/react-native";\n\n<Table caption="Projects"><TableHeader><TableRow><TableHead>Name</TableHead></TableRow></TableHeader><TableBody><TableRow><TableCell>Wrapcraft</TableCell></TableRow></TableBody></Table>`,
+    rnNote: "Row/cell Views in a horizontal ScrollView; caption header text, selected state, sort Pressables at least 44dp.",
+  },
+  pagination: {
+    summary: "Labelled nav of page controls built from paginationRange: first/last/current with ellipses, ends disable.",
+    a11y: ["Nav landmark labelled Pagination (or more specific); list of page controls.", "Exactly one aria-current=page, shown by fill plus weight; ellipsis aria-hidden.", "Previous/next disable at the ends instead of disappearing; page names are Page N."],
+    agentRules: ['Import Pagination parts from the package root.', "Build items from paginationRange(page, totalPages) in @wrapcraft/core.", "href links when pages have URLs, onPageChange buttons when they do not."],
+    react: `import { Pagination, PaginationContent, PaginationItem, PaginationLink, PaginationPrevious, PaginationNext } from "@wrapcraft/react";\nimport "@wrapcraft/tokens/data.css";\n\n<Pagination aria-label="Results pages"><PaginationContent><PaginationItem><PaginationPrevious page={page} totalPages={total} onPageChange={setPage} /></PaginationItem><PaginationItem><PaginationLink page={page} current /></PaginationItem><PaginationItem><PaginationNext page={page} totalPages={total} onPageChange={setPage} /></PaginationItem></PaginationContent></Pagination>`,
+    vue: `<script setup>\nimport { Pagination, PaginationContent, PaginationItem, PaginationLink } from "@wrapcraft/vue";\n</script>\n<template><Pagination aria-label="Results pages"><PaginationContent><PaginationItem><PaginationLink :page="page" current @page-change="setPage" /></PaginationItem></PaginationContent></Pagination></template>`,
+    rn: `import { Pagination, PaginationContent, PaginationItem, PaginationLink } from "@wrapcraft/react-native";\n\n<Pagination aria-label="Results pages"><PaginationContent><PaginationItem><PaginationLink page={page} current onPageChange={setPage} /></PaginationItem></PaginationContent></Pagination>`,
+    rnNote: "Pressable controls at least 44dp (sm via hitSlop) with selected/disabled state; href is web parity only.",
+  },
+  "scroll-area": {
+    summary: "Labelled, keyboard-focusable native scroll region with a styled scrollbar; vertical, horizontal or both.",
+    a11y: ["Region role with an aria-label naming the content; tabIndex 0 so keyboard users can scroll it.", "Native arrow/PageUp/PageDown/Home/End scrolling; no wheel hijacking, no focus trap.", "Interactive children stay in Tab order and scroll into view natively."],
+    agentRules: ['Import { ScrollArea } from the package root.', "Always label it and set maxHeight/maxWidth bounds.", "Never nest scroll areas; unbounded content belongs in page flow."],
+    react: `import { ScrollArea } from "@wrapcraft/react";\nimport "@wrapcraft/tokens/data.css";\n\n<ScrollArea label="Release notes" maxHeight={240}>{notes}</ScrollArea>`,
+    vue: `<script setup>\nimport { ScrollArea } from "@wrapcraft/vue";\n</script>\n<template><ScrollArea label="Release notes" :max-height="240">…</ScrollArea></template>`,
+    rn: `import { ScrollArea } from "@wrapcraft/react-native";\n\n<ScrollArea label="Release notes" maxHeight={240}>{notes}</ScrollArea>`,
+    rnNote: "Labelled ScrollView; horizontal orientation scrolls sideways, indicators follow orientation.",
+  },
+
 };
 
 const MCP_TOOLS = {
@@ -1122,17 +1168,68 @@ function sliderDemo(){return `<div class="demo"><p class="demo__label">Live demo
 <input class="wc-slider__input" id="demo-volume" type="range" min="0" max="100" step="5" value="40" aria-valuetext="40%" aria-describedby="demo-volume-description" style="--wc-slider-fill:40%">
 </div></div>`;}
 
-const DEMOS = { field: fieldDemo, "input-group": inputGroupDemo, "input-otp": inputOtpDemo, "native-select": nativeSelectDemo, slider: sliderDemo, popover: popoverDemo, tooltip: tooltipDemo, "hover-card": hoverCardDemo, sheet: sheetDemo, drawer: drawerDemo, "aspect-ratio": aspectRatioDemo, breadcrumb: breadcrumbDemo, "button-group": buttonGroupDemo, kbd: kbdDemo, typography: typographyDemo, alert: alertDemo, accordion: accordionDemo, collapsible: collapsibleDemo, tabs: tabsDemo, toggle: toggleDemo, button: buttonDemo, input: inputDemo, dialog: dialogDemo, card: cardDemo, badge: badgeDemo, avatar: avatarDemo, separator: separatorDemo, skeleton: skeletonDemo, spinner: spinnerDemo, progress: progressDemo, label: labelDemo, textarea: textareaDemo, checkbox: checkboxDemo, switch: switchDemo, "radio-group": radioGroupDemo };
+function dropdownMenuDemo(){return `<div class="demo"><p class="demo__label">Live demo — click Actions, Escape closes</p>
+<div class="wc-dropdown-menu" data-wc-overlay>
+<button type="button" class="wc-dropdown-menu__trigger" id="demo-menu-trigger" aria-haspopup="menu" aria-expanded="false" aria-controls="demo-menu-content">Actions <span aria-hidden="true">▾</span></button>
+<div class="wc-dropdown-menu__content" id="demo-menu-content" data-wc-overlay-content role="menu" aria-labelledby="demo-menu-trigger" hidden>
+<div class="wc-dropdown-menu__label">Project</div>
+<button type="button" class="wc-dropdown-menu__item" role="menuitem" tabindex="-1">Rename</button>
+<button type="button" class="wc-dropdown-menu__item" role="menuitem" tabindex="-1" disabled>Archive (locked)</button>
+<hr class="wc-dropdown-menu__separator" aria-hidden="true">
+<button type="button" class="wc-dropdown-menu__item wc-dropdown-menu__item--destructive" role="menuitem" tabindex="-1">Delete project</button>
+</div>
+</div></div>`;}
+function selectDemo(){return `<div class="demo"><p class="demo__label">Live demo — custom listbox, grouped options</p>
+<div class="wc-select wc-select--md" data-wc-select-demo>
+<label class="wc-field__label" id="demo-select-label" for="demo-select-trigger">Country</label>
+<button type="button" class="wc-select__trigger" id="demo-select-trigger" role="combobox" aria-haspopup="listbox" aria-expanded="false" aria-controls="demo-select-listbox" aria-labelledby="demo-select-label"><span class="wc-select__value" data-placeholder="true">Choose a country</span><span class="wc-select__chevron" aria-hidden="true">▾</span></button>
+<div class="wc-select__content" id="demo-select-listbox" role="listbox" aria-labelledby="demo-select-label" hidden>
+<div class="wc-select__group" role="group" aria-label="Asia"><div class="wc-select__group-label" aria-hidden="true">Asia</div>
+<div class="wc-select__option" role="option" aria-selected="false" data-value="India"><span class="wc-select__check" aria-hidden="true"></span>India</div>
+<div class="wc-select__option" role="option" aria-selected="false" aria-disabled="true" data-value="Singapore"><span class="wc-select__check" aria-hidden="true"></span>Singapore</div></div>
+<div class="wc-select__group" role="group" aria-label="Americas"><div class="wc-select__group-label" aria-hidden="true">Americas</div>
+<div class="wc-select__option" role="option" aria-selected="false" data-value="United States"><span class="wc-select__check" aria-hidden="true"></span>United States</div></div>
+</div>
+</div></div>`;}
+function tableDemo(){return `<div class="demo"><p class="demo__label">Live demo — caption, sorted header, selected row</p>
+<div class="wc-table__wrapper"><table class="wc-table wc-table--md wc-table--striped">
+<caption class="wc-table__caption">Projects</caption>
+<thead class="wc-table__header"><tr class="wc-table__row"><th scope="col" class="wc-table__head" aria-sort="ascending"><button type="button" class="wc-table__sort" aria-label="Sort by Name, currently ascending">Name <span aria-hidden="true">↑</span></button></th><th scope="col" class="wc-table__head">Status</th></tr></thead>
+<tbody class="wc-table__body">
+<tr class="wc-table__row" data-selected="true" aria-selected="true"><td class="wc-table__cell">✓ Wrapcraft</td><td class="wc-table__cell">Active</td></tr>
+<tr class="wc-table__row"><td class="wc-table__cell">Orbit Forge</td><td class="wc-table__cell">Paused</td></tr>
+</tbody>
+</table></div></div>`;}
+function paginationDemo(){return `<div class="demo"><p class="demo__label">Live demo — page 5 of 10, current page marked</p>
+<nav aria-label="Results pages" class="wc-pagination wc-pagination--md"><ul class="wc-pagination__content">
+<li class="wc-pagination__item"><button type="button" class="wc-pagination__link" aria-label="Previous page"><span aria-hidden="true">‹</span> Previous</button></li>
+<li class="wc-pagination__item"><button type="button" class="wc-pagination__link" aria-label="Page 1">1</button></li>
+<li class="wc-pagination__item"><span class="wc-pagination__ellipsis" aria-hidden="true">…</span></li>
+<li class="wc-pagination__item"><button type="button" class="wc-pagination__link" aria-label="Page 4">4</button></li>
+<li class="wc-pagination__item"><button type="button" class="wc-pagination__link" aria-label="Current page, page 5" aria-current="page">5</button></li>
+<li class="wc-pagination__item"><button type="button" class="wc-pagination__link" aria-label="Page 6">6</button></li>
+<li class="wc-pagination__item"><span class="wc-pagination__ellipsis" aria-hidden="true">…</span></li>
+<li class="wc-pagination__item"><button type="button" class="wc-pagination__link" aria-label="Page 10">10</button></li>
+<li class="wc-pagination__item"><button type="button" class="wc-pagination__link" aria-label="Next page">Next <span aria-hidden="true">›</span></button></li>
+</ul></nav></div>`;}
+function scrollAreaDemo(){return `<div class="demo"><p class="demo__label">Live demo — Tab to the region, arrow keys scroll</p>
+<div class="wc-scroll-area wc-scroll-area--vertical" style="max-height:220px">
+<div class="wc-scroll-area__viewport" role="region" aria-label="Release notes" tabindex="0" style="max-height:220px">
+<p>Release note 1: data and navigation primitives.</p><p>Release note 2: dropdown menu keyboard model.</p><p>Release note 3: grouped select listbox.</p><p>Release note 4: sortable table headers.</p><p>Release note 5: pagination range helper.</p><p>Release note 6: labelled scroll regions.</p><p>Release note 7: real ESLint gate.</p><p>Release note 8: registry at 40 of 66.</p>
+</div>
+</div></div>`;}
+
+const DEMOS = { "dropdown-menu": dropdownMenuDemo, select: selectDemo, table: tableDemo, pagination: paginationDemo, "scroll-area": scrollAreaDemo, field: fieldDemo, "input-group": inputGroupDemo, "input-otp": inputOtpDemo, "native-select": nativeSelectDemo, slider: sliderDemo, popover: popoverDemo, tooltip: tooltipDemo, "hover-card": hoverCardDemo, sheet: sheetDemo, drawer: drawerDemo, "aspect-ratio": aspectRatioDemo, breadcrumb: breadcrumbDemo, "button-group": buttonGroupDemo, kbd: kbdDemo, typography: typographyDemo, alert: alertDemo, accordion: accordionDemo, collapsible: collapsibleDemo, tabs: tabsDemo, toggle: toggleDemo, button: buttonDemo, input: inputDemo, dialog: dialogDemo, card: cardDemo, badge: badgeDemo, avatar: avatarDemo, separator: separatorDemo, skeleton: skeletonDemo, spinner: spinnerDemo, progress: progressDemo, label: labelDemo, textarea: textareaDemo, checkbox: checkboxDemo, switch: switchDemo, "radio-group": radioGroupDemo };
 
 // --- Pages -------------------------------------------------------------------
 
 function homePage(registry, prefix) {
   const palettes = registry.themes.palettes;
   return `
-<p class="eyebrow">[ registry · 35 of 66 ]</p>
+<p class="eyebrow">[ registry · 40 of 66 ]</p>
 <h1>Agent-ready UI components you actually own</h1>
 <p class="lede">Framework-agnostic components with comfort-first tokens and accessibility built into the contract — installed correctly by you or by your AI coding agent, the same way every time.</p>
-<div class="notice"><p><strong>Pre-release.</strong> Nothing is published to npm yet, so install commands on this site describe the first release. In the repo today, run the built CLI/MCP bins directly. Thirty-five components are implemented for React and Vue; all except Dialog for React Native.</p></div>
+<div class="notice"><p><strong>Pre-release.</strong> Nothing is published to npm yet, so install commands on this site describe the first release. In the repo today, run the built CLI/MCP bins directly. Forty components are implemented for React and Vue; all except Dialog for React Native.</p></div>
 <div class="hero-actions">
 <a class="wc-button wc-button--primary wc-button--md" href="${prefix}getting-started/">Get started</a>
 <a class="wc-button wc-button--secondary wc-button--md" href="${prefix}components/">Browse components</a>
@@ -1196,13 +1293,13 @@ Wrapcraft components (registry v${registry.version}):
   textarea react yes  vue yes  react-native yes
   checkbox react yes  vue yes  react-native yes
   switch   react yes  vue yes  react-native yes
-  radio-group react yes  vue yes  react-native yes\n  alert    react yes  vue yes  react-native yes\n  accordion react yes  vue yes  react-native yes\n  collapsible react yes  vue yes  react-native yes\n  tabs     react yes  vue yes  react-native yes\n  toggle   react yes  vue yes  react-native yes\n  aspect-ratio react yes  vue yes  react-native yes\n  breadcrumb react yes  vue yes  react-native yes\n  button-group react yes  vue yes  react-native yes\n  kbd      react yes  vue yes  react-native yes\n  typography react yes  vue yes  react-native yes\n  popover  react yes  vue yes  react-native yes\n  tooltip  react yes  vue yes  react-native yes\n  hover-card react yes  vue yes  react-native yes\n  sheet    react yes  vue yes  react-native yes\n  drawer   react yes  vue yes  react-native yes\n  field    react yes  vue yes  react-native yes\n  input-group react yes  vue yes  react-native yes\n  input-otp react yes  vue yes  react-native yes\n  native-select react yes  vue yes  react-native yes\n  slider   react yes  vue yes  react-native yes`)}
+  radio-group react yes  vue yes  react-native yes\n  alert    react yes  vue yes  react-native yes\n  accordion react yes  vue yes  react-native yes\n  collapsible react yes  vue yes  react-native yes\n  tabs     react yes  vue yes  react-native yes\n  toggle   react yes  vue yes  react-native yes\n  aspect-ratio react yes  vue yes  react-native yes\n  breadcrumb react yes  vue yes  react-native yes\n  button-group react yes  vue yes  react-native yes\n  kbd      react yes  vue yes  react-native yes\n  typography react yes  vue yes  react-native yes\n  popover  react yes  vue yes  react-native yes\n  tooltip  react yes  vue yes  react-native yes\n  hover-card react yes  vue yes  react-native yes\n  sheet    react yes  vue yes  react-native yes\n  drawer   react yes  vue yes  react-native yes\n  field    react yes  vue yes  react-native yes\n  input-group react yes  vue yes  react-native yes\n  input-otp react yes  vue yes  react-native yes\n  native-select react yes  vue yes  react-native yes\n  slider   react yes  vue yes  react-native yes\n  dropdown-menu react yes  vue yes  react-native yes\n  select   react yes  vue yes  react-native yes\n  table    react yes  vue yes  react-native yes\n  pagination react yes  vue yes  react-native yes\n  scroll-area react yes  vue yes  react-native yes`)}
 <p><code>wrapcraft list --json</code> prints the same data machine-readably, for agents and scripts.</p>
 <h2>Or install manually</h2>
 <h3>React</h3>
 ${code(`pnpm add @wrapcraft/react @wrapcraft/tokens
 
-import { Button, Input, Dialog, Card, Badge, Avatar, Separator, Skeleton, Spinner, Progress, Label, Textarea, Checkbox, Switch, RadioGroup, RadioGroupItem, Alert, Accordion, Collapsible, Tabs, Toggle, AspectRatio, Breadcrumb, ButtonGroup, Kbd, Typography, Popover, Tooltip, HoverCard, Sheet, Drawer, Field, InputGroup, InputOTP, NativeSelect, Slider } from "@wrapcraft/react";
+import { Button, Input, Dialog, Card, Badge, Avatar, Separator, Skeleton, Spinner, Progress, Label, Textarea, Checkbox, Switch, RadioGroup, RadioGroupItem, Alert, Accordion, Collapsible, Tabs, Toggle, AspectRatio, Breadcrumb, ButtonGroup, Kbd, Typography, Popover, Tooltip, HoverCard, Sheet, Drawer, Field, InputGroup, InputOTP, NativeSelect, Slider, DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuItem, Select, Table, TableHeader, TableBody, TableRow, TableHead, TableCell, Pagination, PaginationContent, PaginationItem, PaginationLink, PaginationPrevious, PaginationNext, PaginationEllipsis, ScrollArea } from "@wrapcraft/react";
 import "@wrapcraft/tokens/tokens.css";
 import "@wrapcraft/tokens/button.css"; // one CSS file per component you use
 
@@ -1210,12 +1307,12 @@ import "@wrapcraft/tokens/button.css"; // one CSS file per component you use
 <h3>Vue</h3>
 ${code(`pnpm add @wrapcraft/vue @wrapcraft/tokens
 
-import { Button, Input, Dialog, Card, Badge, Avatar, Separator, Skeleton, Spinner, Progress, Label, Textarea, Checkbox, Switch, RadioGroup, RadioGroupItem, Alert, Accordion, Collapsible, Tabs, Toggle, AspectRatio, Breadcrumb, ButtonGroup, Kbd, Typography, Popover, Tooltip, HoverCard, Sheet, Drawer, Field, InputGroup, InputOTP, NativeSelect, Slider } from "@wrapcraft/vue";
+import { Button, Input, Dialog, Card, Badge, Avatar, Separator, Skeleton, Spinner, Progress, Label, Textarea, Checkbox, Switch, RadioGroup, RadioGroupItem, Alert, Accordion, Collapsible, Tabs, Toggle, AspectRatio, Breadcrumb, ButtonGroup, Kbd, Typography, Popover, Tooltip, HoverCard, Sheet, Drawer, Field, InputGroup, InputOTP, NativeSelect, Slider, DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuItem, Select, Table, TableHeader, TableBody, TableRow, TableHead, TableCell, Pagination, PaginationContent, PaginationItem, PaginationLink, PaginationPrevious, PaginationNext, PaginationEllipsis, ScrollArea } from "@wrapcraft/vue";
 // same token + component CSS imports as React`)}
 <h3>React Native</h3>
 ${code(`pnpm add @wrapcraft/react-native
 
-import { WrapcraftProvider, Button, Input, Card, Badge, Avatar, Separator, Skeleton, Spinner, Progress, Label, Textarea, Checkbox, Switch, RadioGroup, RadioGroupItem, Alert, Accordion, Collapsible, Tabs, Toggle, AspectRatio, Breadcrumb, ButtonGroup, Kbd, Typography, Popover, Tooltip, HoverCard, Sheet, Drawer, Field, InputGroup, InputOTP, NativeSelect, Slider } from "@wrapcraft/react-native";
+import { WrapcraftProvider, Button, Input, Card, Badge, Avatar, Separator, Skeleton, Spinner, Progress, Label, Textarea, Checkbox, Switch, RadioGroup, RadioGroupItem, Alert, Accordion, Collapsible, Tabs, Toggle, AspectRatio, Breadcrumb, ButtonGroup, Kbd, Typography, Popover, Tooltip, HoverCard, Sheet, Drawer, Field, InputGroup, InputOTP, NativeSelect, Slider, DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuItem, Select, Table, TableHeader, TableBody, TableRow, TableHead, TableCell, Pagination, PaginationContent, PaginationItem, PaginationLink, PaginationPrevious, PaginationNext, PaginationEllipsis, ScrollArea } from "@wrapcraft/react-native";
 
 <WrapcraftProvider palette="comfort-sage" mode="system">
   {/* your app — no CSS imports; mode="system" follows OS Appearance */}
@@ -1290,7 +1387,7 @@ function componentsIndexPage(registry, prefix) {
   return `
 <p class="eyebrow">Components</p>
 <h1>Components</h1>
-<p class="lede">Thirty-five primitives, one neutral spec each — states, ARIA, keyboard behaviour and agent rules — with thin adapters per framework.</p>
+<p class="lede">Forty primitives, one neutral spec each — states, ARIA, keyboard behaviour and agent rules — with thin adapters per framework.</p>
 ${availabilityTable(registry, prefix)}
 <div class="demo__grid">${cards}</div>
 <p>Import every component from its framework package root (<code>@wrapcraft/react</code>, <code>@wrapcraft/vue</code>, <code>@wrapcraft/react-native</code>). Dialog is not in the React Native adapter yet.</p>`;
@@ -1386,7 +1483,7 @@ function accessibilityPage(registry, prefix) {
 <h2>Per-component contracts</h2>
 ${sections}
 <h2>Checking your usage</h2>
-<p>The MCP <code>check_accessibility</code> tool statically checks a usage snippet or prop config against these rules — accessible name/label, placeholder-as-label, dialog title and controlled state, card click targets, breadcrumb current page, button-group label, kbd interactivity, typography heading order, popover/tooltip/hover-card trigger+content, sheet/drawer title+side, drawer handle honesty, field/input-group/input-otp/native-select/slider label and value rules, separator/skeleton/spinner rules, focus-outline removal, hard-coded colours — and returns findings with fixes.</p>
+<p>The MCP <code>check_accessibility</code> tool statically checks a usage snippet or prop config against these rules — accessible name/label, placeholder-as-label, dialog title and controlled state, card click targets, breadcrumb current page, button-group label, kbd interactivity, typography heading order, popover/tooltip/hover-card trigger+content, sheet/drawer title+side, drawer handle honesty, field/input-group/input-otp/native-select/slider label and value rules, dropdown-menu/select/table/pagination/scroll-area rules, separator/skeleton/spinner rules, focus-outline removal, hard-coded colours — and returns findings with fixes.</p>
 <div class="notice"><p>Honest limit: that check is textual, not a DOM audit. It does not replace keyboard testing, axe, or VoiceOver/TalkBack on device.</p></div>
 <p>This site follows the same rules: skip link, semantic landmarks, visible focus, labelled theme switcher, and full content without JavaScript. Try the palette switcher above, then Tab through a page.</p>`;
 }
@@ -1472,6 +1569,7 @@ function layout({ registry, title, description, path, body }) {
 <link rel="stylesheet" href="${prefix}assets/layout.css">
 <link rel="stylesheet" href="${prefix}assets/overlay.css">
 <link rel="stylesheet" href="${prefix}assets/form-advanced.css">
+<link rel="stylesheet" href="${prefix}assets/data.css">
 <link rel="stylesheet" href="${prefix}assets/site.css">
 <script>(function(){try{var p=localStorage.getItem("wc-palette"),m=localStorage.getItem("wc-mode");if(p)document.documentElement.setAttribute("data-wc-palette",p);if(m==="light"||m==="dark")document.documentElement.setAttribute("data-wc-mode",m);}catch(e){}})();</script>
 </head>
@@ -1530,7 +1628,7 @@ export function buildSite({ outDir = join(docsDir, "dist"), root = repoRoot } = 
   mkdirSync(join(outDir, "assets"), { recursive: true });
 
   // Real token/component CSS from packages/tokens — demos use production styles.
-  for (const name of ["tokens.css", "button.css", "input.css", "dialog.css", "card.css", "display.css", "form.css", "disclosure.css", "layout.css", "overlay.css", "form-advanced.css"]) {
+  for (const name of ["tokens.css", "button.css", "input.css", "dialog.css", "card.css", "display.css", "form.css", "disclosure.css", "layout.css", "overlay.css", "form-advanced.css", "data.css"]) {
     cpSync(join(root, "packages", "tokens", "src", name), join(outDir, "assets", name));
   }
   cpSync(join(here, "site.css"), join(outDir, "assets", "site.css"));

@@ -6,7 +6,7 @@
   "scripts": {
     "storybook": "storybook dev -p 6007",
     "build-storybook": "storybook build",
-    "lint": "echo ok",
+    "lint": "eslint .storybook --config ../../eslint.config.mjs",
     "typecheck": "tsc -p tsconfig.json --noEmit"
   },
   "dependencies": {
