@@ -130,6 +130,26 @@
     "./drawer": {
       "types": "./dist/drawer.d.ts",
       "import": "./dist/drawer.js"
+    },
+    "./field": {
+      "types": "./dist/field.d.ts",
+      "import": "./dist/field.js"
+    },
+    "./input-group": {
+      "types": "./dist/input-group.d.ts",
+      "import": "./dist/input-group.js"
+    },
+    "./input-otp": {
+      "types": "./dist/input-otp.d.ts",
+      "import": "./dist/input-otp.js"
+    },
+    "./native-select": {
+      "types": "./dist/native-select.d.ts",
+      "import": "./dist/native-select.js"
+    },
+    "./slider": {
+      "types": "./dist/slider.d.ts",
+      "import": "./dist/slider.js"
     }
   },
   "scripts": {
@@ -137,5 +157,6 @@
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "lint": "echo ok",
     "test": "node --test \"test/*.test.mjs\""
-  }
+  },
+  "sideEffects": false
 }

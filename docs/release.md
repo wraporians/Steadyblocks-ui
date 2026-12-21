@@ -1,0 +1,83 @@
+# Release gate and versioning
+
+Wrapcraft is pre-release: registry and every package are at `0.0.0`,
+nothing is published to npm, and no git tag exists. Publishing, pushing a
+tag, and announcing a release are Suraj's explicit steps — no script here
+does them.
+
+There is no changesets setup in this repo. All packages share one version
+(`registry/registry.json` plus `packages/*/package.json`), so a release
+bumps that single version everywhere together. Do not invent a second
+versioning system alongside this one.
+
+## Pre-publish audit (multi-phase gate)
+
+```console
+$ pnpm audit:prepublish                 # all nine phases
+$ pnpm audit:prepublish -- --phase parity
+$ pnpm audit:prepublish -- --json
+$ pnpm audit:prepublish -- --waive lint-placeholder   # explicit, printed waiver
+```
+
+`scripts/audit-prepublish.mjs` (Node standard library only) audits **every
+registry component** and reports each phase as PASS / FAIL / WARN / SKIP
+with reasons. It exits non-zero on any unwaived FAIL. A waiver is explicit
+and visible in the report — never silent.
+
+| # | Phase | What it checks | Gate command / honest limit |
+| --- | --- | --- | --- |
+| 1 | TypeScript | `strict: true`, no `any`/`@ts-ignore` sweep, typecheck scripts exist | Run `pnpm typecheck` (packages + Storybooks + docs); the audit does not execute it |
+| 2 | Security | Secret patterns, XSS sinks (`dangerouslySetInnerHTML`/`innerHTML`/`v-html`/`eval`), install lifecycle scripts, lockfile present, workspace-only runtime deps | `pnpm audit` needs network/pnpm and is SKIP offline — never invent a result. No `publishConfig`/provenance yet: decide before first publish |
+| 3 | Quality (Sonar-style) | Placeholder lint, to-do markers, oversized files | **Lint is currently a placeholder (`echo ok`) and is a FAIL / publish blocker** until a real linter is wired or it is explicitly waived. SonarQube is an optional phase: no server/token in repo, not run, never claim a Sonar pass without a run |
+| 4 | Accessibility | Per-component spec contract (states/ARIA/keyboard/agent rules), MCP `check_accessibility` rule, CLI install note, token contrast tests | axe + keyboard + VoiceOver/TalkBack are manual/device gates (SKIP in the static audit): run Storybook with axe and on-device checks before publish |
+| 5 | Bundle | `sideEffects` declarations, dist JS size budgets per package | Run `pnpm build` first so sizes are measured, not guessed |
+| 6 | API consistency | Export naming (kebab → PascalCase, `input-otp` → `InputOTP`), package-root exports, registry sizes/variants mirrored in core, controlled/uncontrolled documented, one shared version | — |
+| 7 | Docs | Every component: `docs/components/<name>.md`, docs-site DETAILS + live demo, `llms.txt` entry, counts consistency (`35 of 66` in README/llms/AGENTS/docs site), no placeholder or to-do text | — |
+| 8 | Tests | Per-component core/React/Vue test presence, React/Vue stories, React Native story | No coverage tooling/threshold yet (tests import `dist`, so source coverage would mislead) — honest gap, WARN. Run `pnpm test` + `pnpm test:scripts` |
+| 9 | Cross-framework parity | Registry/spec/adapter parity (React/Vue/React Native root exports), styles exist and are exported, CLI registry generated file in sync | Dialog has no React Native implementation yet and Svelte/Angular/Solid have no adapters: documented not-yet WARNs, not silent gaps. Registry is 35 of 66; publish must not claim the full set |
+
+The full publish gate is the audit **plus** the commands it names:
+`pnpm typecheck`, `pnpm test`, `pnpm test:scripts`, `pnpm build-storybook`,
+`pnpm docs:build`, `pnpm audit` (online), axe/keyboard/device checks, and a
+real lint run once lint exists. A green audit alone is not a publish pass
+while WARN/SKIP items remain.
+
+## Release script (dry-run first)
+
+```console
+$ pnpm release -- --bump minor            # dry-run (default): plan only, changes nothing
+$ pnpm release -- --bump patch --dry-run  # explicit dry-run
+$ pnpm release -- --bump major --execute  # real run: Suraj only
+```
+
+`scripts/release.mjs` (Node standard library only):
+
+- **Dry-run is the default and is safe.** It prints the exact plan: bump,
+  old → new versions for every package and the registry, files that would
+  change, the tag name (`v<version>`), git state, and the changelog draft.
+  It writes nothing, commits nothing, tags nothing.
+- A real run (`--execute`, explicit `--bump major|minor|patch` required)
+  first requires the pre-publish audit to pass (waivers must be passed
+  through explicitly with `--waive <check-id>` and are recorded in the
+  release commit message), a clean git tree, the `main` branch, and a free
+  tag. It then bumps versions, prepends `CHANGELOG.md`, writes
+  `docs/releases/<version>.md` (from the registry count and commits since
+  the last tag), commits those files, and creates an annotated local tag
+  `v<version>`.
+- It **never publishes to npm and never pushes**. After a real run, Suraj
+  reviews the commit/tag, pushes, and publishes manually (including the
+  npm provenance/access decision from phase 2).
+
+Version math is plain semver on the shared version: major resets
+minor/patch, minor resets patch, patch increments patch. Non-semver
+versions and version mismatches between registry and packages are refused.
+
+## SonarQube (optional phase)
+
+No SonarQube/SonarCloud project, server, or token exists in this repo, and
+the audit reports it as SKIP. To adopt it later: create the project, add
+`sonar-project.properties` (sources `packages/*/src`, tests
+`packages/*/test`, exclusions for `dist`/`node_modules`), run the scanner
+in CI with the token as a CI secret, and only then treat its quality gate
+as part of this release gate. Until a scan actually runs, do not claim
+Sonar results anywhere.

@@ -20,12 +20,16 @@
     "./form.css": "./src/form.css",
     "./disclosure.css": "./src/disclosure.css",
     "./layout.css": "./src/layout.css",
-    "./overlay.css": "./src/overlay.css"
+    "./overlay.css": "./src/overlay.css",
+    "./form-advanced.css": "./src/form-advanced.css"
   },
   "scripts": {
     "build": "tsc -p tsconfig.json",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "lint": "echo ok",
     "test": "node --test \"test/*.test.mjs\""
-  }
+  },
+  "sideEffects": [
+    "**/*.css"
+  ]
 }

@@ -743,6 +743,133 @@
         "focus-visible",
         "disabled"
       ]
+    },
+    {
+      "name": "field",
+      "spec": "@wrapcraft/core/field",
+      "implementations": {
+        "react": "@wrapcraft/react",
+        "vue": "@wrapcraft/vue",
+        "react-native": "@wrapcraft/react-native"
+      },
+      "styles": [
+        "@wrapcraft/tokens/tokens.css",
+        "@wrapcraft/tokens/form-advanced.css"
+      ],
+      "status": "implemented",
+      "variants": [
+        "vertical",
+        "horizontal"
+      ],
+      "states": [
+        "default",
+        "invalid",
+        "required",
+        "disabled"
+      ]
+    },
+    {
+      "name": "input-group",
+      "spec": "@wrapcraft/core/input-group",
+      "implementations": {
+        "react": "@wrapcraft/react",
+        "vue": "@wrapcraft/vue",
+        "react-native": "@wrapcraft/react-native"
+      },
+      "styles": [
+        "@wrapcraft/tokens/tokens.css",
+        "@wrapcraft/tokens/form-advanced.css"
+      ],
+      "status": "implemented",
+      "sizes": [
+        "sm",
+        "md",
+        "lg"
+      ],
+      "states": [
+        "default",
+        "hover",
+        "focus-visible",
+        "disabled",
+        "readonly",
+        "invalid",
+        "required"
+      ]
+    },
+    {
+      "name": "input-otp",
+      "spec": "@wrapcraft/core/input-otp",
+      "implementations": {
+        "react": "@wrapcraft/react",
+        "vue": "@wrapcraft/vue",
+        "react-native": "@wrapcraft/react-native"
+      },
+      "styles": [
+        "@wrapcraft/tokens/tokens.css",
+        "@wrapcraft/tokens/form-advanced.css"
+      ],
+      "status": "implemented",
+      "states": [
+        "default",
+        "focus-visible",
+        "disabled",
+        "invalid",
+        "required",
+        "complete"
+      ]
+    },
+    {
+      "name": "native-select",
+      "spec": "@wrapcraft/core/native-select",
+      "implementations": {
+        "react": "@wrapcraft/react",
+        "vue": "@wrapcraft/vue",
+        "react-native": "@wrapcraft/react-native"
+      },
+      "styles": [
+        "@wrapcraft/tokens/tokens.css",
+        "@wrapcraft/tokens/form-advanced.css"
+      ],
+      "status": "implemented",
+      "sizes": [
+        "sm",
+        "md",
+        "lg"
+      ],
+      "states": [
+        "default",
+        "hover",
+        "focus-visible",
+        "disabled",
+        "invalid",
+        "required"
+      ]
+    },
+    {
+      "name": "slider",
+      "spec": "@wrapcraft/core/slider",
+      "implementations": {
+        "react": "@wrapcraft/react",
+        "vue": "@wrapcraft/vue",
+        "react-native": "@wrapcraft/react-native"
+      },
+      "styles": [
+        "@wrapcraft/tokens/tokens.css",
+        "@wrapcraft/tokens/form-advanced.css"
+      ],
+      "status": "implemented",
+      "sizes": [
+        "sm",
+        "md",
+        "lg"
+      ],
+      "states": [
+        "default",
+        "hover",
+        "focus-visible",
+        "disabled",
+        "invalid"
+      ]
     }
   ],
   "themes": {

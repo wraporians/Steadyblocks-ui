@@ -49,6 +49,10 @@
     "./overlay": {
       "types": "./dist/overlay.d.ts",
       "import": "./dist/overlay.js"
+    },
+    "./form-advanced": {
+      "types": "./dist/form-advanced.d.ts",
+      "import": "./dist/form-advanced.js"
     }
   },
   "license": "MIT",
@@ -66,5 +70,6 @@
   },
   "type": "module",
   "types": "./dist/index.d.ts",
-  "version": "0.0.0"
+  "version": "0.0.0",
+  "sideEffects": false
 }

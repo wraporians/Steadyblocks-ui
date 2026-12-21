@@ -1,5 +1,5 @@
 // Wrapcraft docs: progressive enhancement only. All content works without JS;
-// this wires the palette/mode switcher and the live Dialog/overlay demos.
+// this wires the palette/mode switcher and the live Dialog/overlay/form demos.
 (function () {
   "use strict";
   var root = document.documentElement;
@@ -61,6 +61,44 @@
     root.addEventListener("keydown", function (event) {
       if (event.key === "Escape" && !content.hidden) { setOpen(false); trigger.focus(); }
     });
+  });
+
+  // Advanced form demos: OTP segments and slider readout mirror the real input.
+  document.querySelectorAll(".wc-input-otp").forEach(function (root) {
+    var input = root.querySelector(".wc-input-otp__input");
+    var segments = root.querySelectorAll(".wc-input-otp__segment");
+    if (!input || !segments.length) return;
+    function syncOtp() {
+      var clean = input.value.replace(/\D/g, "").slice(0, segments.length);
+      if (input.value !== clean) input.value = clean;
+      segments.forEach(function (segment, index) {
+        segment.textContent = clean[index] || "";
+        segment.classList.toggle("wc-input-otp__segment--filled", Boolean(clean[index]));
+        segment.classList.toggle(
+          "wc-input-otp__segment--active",
+          document.activeElement === input && index === clean.length,
+        );
+      });
+    }
+    input.addEventListener("input", syncOtp);
+    input.addEventListener("focus", syncOtp);
+    input.addEventListener("blur", syncOtp);
+    syncOtp();
+  });
+  document.querySelectorAll(".wc-slider").forEach(function (root) {
+    var input = root.querySelector(".wc-slider__input");
+    var output = root.querySelector(".wc-slider__value");
+    if (!input) return;
+    function syncSlider() {
+      var min = Number(input.min || 0);
+      var max = Number(input.max || 100);
+      var percent = max > min ? ((Number(input.value) - min) / (max - min)) * 100 : 0;
+      input.style.setProperty("--wc-slider-fill", percent + "%");
+      input.setAttribute("aria-valuetext", input.value + "%");
+      if (output) output.textContent = input.value + "%";
+    }
+    input.addEventListener("input", syncSlider);
+    syncSlider();
   });
 
   document.querySelectorAll("dialog.wc-dialog, dialog[data-wc-modal]").forEach(function (dialog) {

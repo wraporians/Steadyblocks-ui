@@ -36,6 +36,10 @@ Aspect Ratio, Breadcrumb, Button Group, Kbd and Typography follow the same patte
 
 Popover, Tooltip, Hover Card, Sheet and Drawer follow the same pattern: neutral core specs in `@wrapcraft/core` (one file per component, plus pure helpers `overlayDelay`/`isOverlayDismissKey` and shared side/align types from `popover.ts`, unit-tested without a DOM), shared web CSS in `@wrapcraft/tokens/overlay.css`, and thin React/Vue/React Native adapters. Popover is a non-modal anchored `role="dialog"` panel (trigger `aria-haspopup`/`aria-expanded`/`aria-controls`, Escape/outside-pointer close, focus returns, never trapped); Tooltip is `role="tooltip"` plain text on hover/focus with delays, wired by `aria-describedby`, never interactive; HoverCard is a hover/focus preview (700/300ms delays) whose link/button trigger works without the card. Sheet and Drawer are modal: native `<dialog>` with `showModal` on web (title required, `aria-modal`, focus trap via the core `trapTabTarget`, Escape/backdrop close, focus return) anchored to a side (sheet default right, drawer default bottom), and the drawer handle is a visual affordance only — no drag/swipe-to-dismiss in this release. Controlled and uncontrolled forms exist for all five (`open`/`defaultOpen`; Vue `v-model:open`). React Native has no hover or DOM focus trap, so triggers are ≥44dp `Pressable`s with `accessibilityState` expanded and content renders in a native `Modal` (backdrop press and Android back close; Tooltip/HoverCard open on press, honestly); pure alignment/radius/metric logic lives in the RN adapter's `src/logic.ts`. On-device VoiceOver/TalkBack checks are preview-gated.
 
+## Advanced form primitives
+
+Field, Input Group, Input OTP, Native Select and Slider follow the same pattern: neutral core specs in `@wrapcraft/core` (one file per component, plus pure helpers `fieldIds`, `sanitiseInputOTP`/`inputOTPSegments`/`inputOTPComplete`, `nativeSelectOptionIssues`/`nativeSelectPlaceholderOption` and `sliderRange`/`clampSliderValue`/`sliderPercent`/`sliderStepValue` shared by every adapter and unit-tested without a DOM), shared web CSS in `@wrapcraft/tokens/form-advanced.css`, and thin React/Vue/React Native adapters. Registry count is 35 of 66. Field is compositional chrome: it clones its single control child (or hands render-prop/slot props) wiring id, `aria-describedby`, `aria-invalid`, `required` and `disabled` from label/description/error, adding no role or tab stop of its own. InputGroup is a `role="group"` labelled by the visible label around one native input; addons are `aria-hidden` unless `prefixLabel`/`suffixLabel` wires their meaning into `aria-describedby`. InputOTP is deliberately one native input (`autocomplete="one-time-code"`, numeric keyboard, paste/autofill fill all) over `aria-hidden` segment boxes — never one input per digit, never focus-trapping. NativeSelect is a real `<select>` on web (placeholder empty option, disabled options, platform picker/type-ahead); React Native has no select element, so it maps to a combobox trigger opening a Modal radio option list. Slider is native `input[type="range"]` on web with `aria-valuetext` from `unit`/`valueText`; React Native maps it to an `adjustable` Pressable with `accessibilityValue`, increment/decrement actions and tap-on-track. Controlled and uncontrolled forms exist where state applies (`value`/`defaultValue`; Vue `v-model`, InputOTP `@complete`). Pure metric/state logic lives in the RN adapter's `src/logic.ts`. On-device VoiceOver/TalkBack checks are preview-gated.
+
 ## CLI + MCP
 
 `@wrapcraft/cli` is the shared engine: pure logic in `src/lib.ts`
@@ -84,3 +88,21 @@ assert pages emitted, registry components present with honest availability
 emitted files. The site is client/user-facing only and keeps pre-release
 honesty: nothing on npm yet, CLI prints steps, `migrate`/`migration_plan`/
 `upgrade_diff` not implemented.
+
+## Release gate
+
+`scripts/audit-prepublish.mjs` is the zero-dependency pre-publish audit:
+nine phases (TypeScript strict/no-any sweep, security secret/XSS/install-script
+scan, Sonar-style quality with placeholder lint as a FAIL, accessibility
+spec/MCP-rule/CLI-note/contrast checks, bundle sideEffects + size budgets,
+API naming/controlled-uncontrolled/version consistency, docs/llms/counts,
+test/story presence, and cross-framework registry/spec/adapter parity for
+every component). Each check is PASS/FAIL/WARN/SKIP with a reason; unwaived
+FAILs exit non-zero, waivers are explicit (`--waive <id>`) and printed.
+Static limits are honest: typecheck/tests/Storybook/docs builds, online
+`pnpm audit`, axe/device checks, coverage and SonarQube are named gate
+commands or SKIP/WARN, never claimed as run. `scripts/release.mjs` bumps the
+one shared semver version (registry + all packages; no changesets in this
+repo), dry-run by default, and a real run requires the audit to pass on a
+clean `main` before committing and creating a local annotated tag — it
+never publishes or pushes. See docs/release.md.

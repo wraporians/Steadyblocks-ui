@@ -29,3 +29,8 @@ export * from "./tooltip.js";
 export * from "./hover-card.js";
 export * from "./sheet.js";
 export * from "./drawer.js";
+export * from "./field.js";
+export * from "./input-group.js";
+export * from "./input-otp.js";
+export * from "./native-select.js";
+export * from "./slider.js";
