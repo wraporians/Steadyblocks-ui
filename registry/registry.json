@@ -240,6 +240,135 @@
         "determinate",
         "indeterminate"
       ]
+    },
+    {
+      "name": "label",
+      "spec": "@wrapcraft/core/label",
+      "implementations": {
+        "react": "@wrapcraft/react",
+        "vue": "@wrapcraft/vue",
+        "react-native": "@wrapcraft/react-native"
+      },
+      "styles": [
+        "@wrapcraft/tokens/tokens.css",
+        "@wrapcraft/tokens/form.css"
+      ],
+      "status": "implemented",
+      "states": [
+        "default",
+        "required",
+        "disabled"
+      ]
+    },
+    {
+      "name": "textarea",
+      "spec": "@wrapcraft/core/textarea",
+      "implementations": {
+        "react": "@wrapcraft/react",
+        "vue": "@wrapcraft/vue",
+        "react-native": "@wrapcraft/react-native"
+      },
+      "styles": [
+        "@wrapcraft/tokens/tokens.css",
+        "@wrapcraft/tokens/form.css"
+      ],
+      "status": "implemented",
+      "sizes": [
+        "sm",
+        "md",
+        "lg"
+      ],
+      "states": [
+        "default",
+        "hover",
+        "focus-visible",
+        "disabled",
+        "readonly",
+        "invalid",
+        "required"
+      ]
+    },
+    {
+      "name": "checkbox",
+      "spec": "@wrapcraft/core/checkbox",
+      "implementations": {
+        "react": "@wrapcraft/react",
+        "vue": "@wrapcraft/vue",
+        "react-native": "@wrapcraft/react-native"
+      },
+      "styles": [
+        "@wrapcraft/tokens/tokens.css",
+        "@wrapcraft/tokens/form.css"
+      ],
+      "status": "implemented",
+      "sizes": [
+        "sm",
+        "md",
+        "lg"
+      ],
+      "states": [
+        "unchecked",
+        "checked",
+        "indeterminate",
+        "hover",
+        "focus-visible",
+        "disabled",
+        "invalid",
+        "required"
+      ]
+    },
+    {
+      "name": "switch",
+      "spec": "@wrapcraft/core/switch",
+      "implementations": {
+        "react": "@wrapcraft/react",
+        "vue": "@wrapcraft/vue",
+        "react-native": "@wrapcraft/react-native"
+      },
+      "styles": [
+        "@wrapcraft/tokens/tokens.css",
+        "@wrapcraft/tokens/form.css"
+      ],
+      "status": "implemented",
+      "sizes": [
+        "sm",
+        "md",
+        "lg"
+      ],
+      "states": [
+        "off",
+        "on",
+        "hover",
+        "focus-visible",
+        "disabled"
+      ]
+    },
+    {
+      "name": "radio-group",
+      "spec": "@wrapcraft/core/radio-group",
+      "implementations": {
+        "react": "@wrapcraft/react",
+        "vue": "@wrapcraft/vue",
+        "react-native": "@wrapcraft/react-native"
+      },
+      "styles": [
+        "@wrapcraft/tokens/tokens.css",
+        "@wrapcraft/tokens/form.css"
+      ],
+      "status": "implemented",
+      "variants": [
+        "vertical",
+        "horizontal"
+      ],
+      "states": [
+        "unchecked",
+        "checked",
+        "hover",
+        "focus-visible",
+        "disabled",
+        "invalid",
+        "required"
+      ]
     }
   ],
   "themes": {

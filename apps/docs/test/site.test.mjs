@@ -77,7 +77,7 @@ test("internal links resolve to emitted files", () => {
 });
 
 test("real token/component CSS and machine-readable files are emitted", () => {
-  for (const name of ["tokens.css", "button.css", "input.css", "dialog.css", "card.css", "display.css", "site.css", "site.js"]) {
+  for (const name of ["tokens.css", "button.css", "input.css", "dialog.css", "card.css", "display.css", "form.css", "site.css", "site.js"]) {
     assert.ok(existsSync(join(outDir, "assets", name)), name);
   }
   const tokens = read("assets/tokens.css");
@@ -102,4 +102,9 @@ test("palette switcher lists every registry palette; skip link and landmarks pre
   assert.match(read("components/badge/index.html"), /wc-badge wc-badge--success/);
   assert.match(read("components/progress/index.html"), /role="progressbar" aria-label="Upload progress"/);
   assert.match(read("components/avatar/index.html"), /wc-avatar wc-avatar--lg/);
+  assert.match(read("components/checkbox/index.html"), /wc-checkbox wc-checkbox--md/);
+  assert.match(read("components/switch/index.html"), /role="switch"/);
+  assert.match(read("components/radio-group/index.html"), /<fieldset class="wc-radio-group/);
+  assert.match(read("components/radio-group/index.html"), /<h1>Radio Group<\/h1>/);
+  assert.match(read("components/textarea/index.html"), /wc-textarea wc-textarea--md/);
 });

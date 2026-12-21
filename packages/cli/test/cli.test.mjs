@@ -83,7 +83,7 @@ test("detectPackageManager from lockfiles", () => {
 
 test("list: dialog unavailable in react-native, others everywhere", () => {
   const components = listComponents();
-  assert.deepEqual(components.map((c) => c.name), ["button", "input", "dialog", "card", "badge", "avatar", "separator", "skeleton", "spinner", "progress"]);
+  assert.deepEqual(components.map((c) => c.name), ["button", "input", "dialog", "card", "badge", "avatar", "separator", "skeleton", "spinner", "progress", "label", "textarea", "checkbox", "switch", "radio-group"]);
   const dialog = components.find((c) => c.name === "dialog");
   assert.deepEqual(dialog.availableIn, ["react", "vue"]);
   assert.deepEqual(dialog.unavailableIn, ["react-native"]);
@@ -123,7 +123,7 @@ test("planInstall: dialog to react-native errors clearly", () => {
   );
   assert.throws(
     () => planInstall({ component: "tooltip", framework: "react" }),
-    /Unknown component "tooltip"\. Available components: button, input, dialog, card, badge, avatar, separator, skeleton, spinner, progress/,
+    /Unknown component "tooltip"\. Available components: button, input, dialog, card, badge, avatar, separator, skeleton, spinner, progress, label, textarea, checkbox, switch, radio-group/,
   );
 });
 
@@ -179,7 +179,7 @@ test("CLI init + add + list in a React project (pnpm)", () => {
   assert.equal(list.status, 0);
   assert.match(list.stdout, /react-native —/);
   const listJson = JSON.parse(execFileSync(process.execPath, [bin, "list", "--json"], { cwd: dir, encoding: "utf8" }));
-  assert.equal(listJson.components.length, 10);
+  assert.equal(listJson.components.length, 15);
 });
 
 test("CLI in a React Native project: dialog add fails, config untouched", () => {

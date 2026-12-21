@@ -29,7 +29,7 @@ import {
   type PackageManager,
   type ThemeMode,
 } from "@wrapcraft/cli/lib";
-import { avatarSpec, badgeSpec, buttonSpec, cardSpec, dialogSpec, inputSpec, progressSpec, separatorSpec, skeletonSpec, spinnerSpec, type ComponentSpec } from "@wrapcraft/core";
+import { avatarSpec, badgeSpec, buttonSpec, cardSpec, checkboxSpec, dialogSpec, inputSpec, labelSpec, progressSpec, radioGroupSpec, separatorSpec, skeletonSpec, spinnerSpec, switchSpec, textareaSpec, type ComponentSpec } from "@wrapcraft/core";
 import {
   defaultPalette,
   fontSize,
@@ -66,6 +66,11 @@ const specs: Record<string, ComponentSpec> = {
   skeleton: skeletonSpec,
   spinner: spinnerSpec,
   progress: progressSpec,
+  label: labelSpec,
+  textarea: textareaSpec,
+  checkbox: checkboxSpec,
+  switch: switchSpec,
+  "radio-group": radioGroupSpec,
 };
 
 type Args = Record<string, unknown>;
@@ -140,7 +145,7 @@ export function listComponentsTool(args: Args = {}) {
     version,
     framework: framework ?? null,
     components,
-    note: "Dialog is React/Vue only; React Native has Button, Input, Card.",
+    note: "Dialog is React/Vue only; every other component is in React, Vue and React Native.",
   };
 }
 
@@ -430,6 +435,37 @@ export function checkAccessibilityTool(args: Args = {}) {
       findings.push({ severity: "error", rule: "badge-not-clickable",
         message: "Badge has a click/press handler. A badge is plain text.",
         fix: "Use Button for actions or a link for navigation; keep status meaning in the badge text." });
+    }
+  }
+
+  if (["textarea", "checkbox", "switch"].includes(component.name)) {
+    checked.push(`${component.name}-visible-label`);
+    const hasLabel = anyProp("label", "accessibilityLabel") || has(snippet, /<label[\s>]/) || has(snippet, /aria-label\s*=/);
+    if (!hasLabel) {
+      findings.push({ severity: "error", rule: `${component.name}-visible-label`,
+        message: `${exportName(component.name)} has no visible label. The core spec requires a visible label always.`,
+        fix: `Pass label="…" to <${exportName(component.name)}>${component.name === "textarea" ? "; placeholder is never the label" : ""}.` });
+    }
+  }
+  if (component.name === "label") {
+    checked.push("label-association");
+    if (!isNative && !anyProp("htmlFor", "for") && !has(snippet, /\b(htmlFor|for)\s*=/)) {
+      findings.push({ severity: "warning", rule: "label-association",
+        message: "Label is not associated with a control (no htmlFor/for found; wrapping the control also works).",
+        fix: 'Pass htmlFor="control-id" (React) / for="control-id" (Vue) matching the control id, or wrap the control.' });
+    }
+  }
+  if (component.name === "radio-group") {
+    checked.push("radio-group-label", "radio-group-items");
+    if (!anyProp("label") && !has(snippet, /<legend[\s>]/)) {
+      findings.push({ severity: "error", rule: "radio-group-label",
+        message: "RadioGroup has no group label (legend).",
+        fix: 'Pass label="…" naming the choice; every RadioGroupItem also needs its own label.' });
+    }
+    if (!has(snippet, /RadioGroupItem/) && !anyProp("options", "items", "children")) {
+      findings.push({ severity: "warning", rule: "radio-group-items",
+        message: "No RadioGroupItem options found in the snippet.",
+        fix: 'Add <RadioGroupItem value="…" label="…" /> options inside <RadioGroup>.' });
     }
   }
 

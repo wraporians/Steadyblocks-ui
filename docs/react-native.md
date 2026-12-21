@@ -3,7 +3,7 @@
 `@wrapcraft/react-native` — same core specs and 12 comfort palettes as web, mapped to native primitives. No DOM, no CSS: tokens are plain JS values, styling is `StyleSheet`, accessibility uses RN props (`accessibilityRole`, `accessibilityLabel`, `accessibilityState`, `accessibilityHint`) instead of ARIA.
 
 ```tsx
-import { WrapcraftProvider, Button, Input, Card, CardHeader, CardTitle, CardContent, CardFooter, Badge, Avatar, Separator, Skeleton, Spinner, Progress } from "@wrapcraft/react-native";
+import { WrapcraftProvider, Button, Input, Card, CardHeader, CardTitle, CardContent, CardFooter, Badge, Avatar, Separator, Skeleton, Spinner, Progress, Label, Textarea, Checkbox, Switch, RadioGroup, RadioGroupItem } from "@wrapcraft/react-native";
 
 export default function App() {
   return (
@@ -38,6 +38,11 @@ export default function App() {
 - **Skeleton** — animated-opacity `View`, hidden from accessibility; announce loading on the region.
 - **Spinner** — `ActivityIndicator` with `accessibilityRole="progressbar"`, busy state and task label.
 - **Progress** — track/bar `View`s, `accessibilityRole="progressbar"` + `accessibilityValue`; omit `value` for indeterminate.
+- **Label** — visible `Text`; RN has no label element, so the control still needs `accessibilityLabel`.
+- **Textarea** — multiline `TextInput`, sizes sm/md/lg, `rows` sets minimum height; description/error feed `accessibilityHint`, error renders alert text and `aria-invalid`; `disabled`/`readOnly` map to `editable={false}`.
+- **Checkbox** — `Pressable` row (≥44dp) with `accessibilityRole="checkbox"` and `accessibilityState={{ checked: true | false | "mixed", disabled }}`; `checked`/`onCheckedChange` or `defaultChecked`; `indeterminate` is the mixed parent state.
+- **Switch** — platform `Switch` with token track/thumb colours; `checked`/`onCheckedChange` or `defaultChecked`; sizes scale the native control; label text also toggles.
+- **RadioGroup / RadioGroupItem** — `accessibilityRole="radiogroup"`/`"radio"`, `accessibilityState={{ checked, selected, disabled }}`; `value`/`onValueChange` or `defaultValue`, orientation vertical/horizontal, ≥44dp rows.
 - **Dialog** — not in this adapter yet; native `Modal` version follows the same core spec in a later PR.
 
 ## Stories and tests
