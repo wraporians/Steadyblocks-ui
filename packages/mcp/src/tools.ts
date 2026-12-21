@@ -29,7 +29,7 @@ import {
   type PackageManager,
   type ThemeMode,
 } from "@wrapcraft/cli/lib";
-import { accordionSpec, alertSpec, avatarSpec, badgeSpec, buttonSpec, cardSpec, checkboxSpec, collapsibleSpec, dialogSpec, inputSpec, labelSpec, progressSpec, radioGroupSpec, separatorSpec, skeletonSpec, spinnerSpec, switchSpec, tabsSpec, textareaSpec, toggleSpec, aspectRatioSpec, breadcrumbSpec, buttonGroupSpec, kbdSpec, typographySpec, popoverSpec, tooltipSpec, hoverCardSpec, sheetSpec, drawerSpec, type ComponentSpec } from "@wrapcraft/core";
+import { accordionSpec, alertSpec, avatarSpec, badgeSpec, buttonSpec, cardSpec, checkboxSpec, collapsibleSpec, dialogSpec, inputSpec, labelSpec, progressSpec, radioGroupSpec, separatorSpec, skeletonSpec, spinnerSpec, switchSpec, tabsSpec, textareaSpec, toggleSpec, aspectRatioSpec, breadcrumbSpec, buttonGroupSpec, kbdSpec, typographySpec, popoverSpec, tooltipSpec, hoverCardSpec, sheetSpec, drawerSpec, fieldSpec, inputGroupSpec, inputOTPSpec, nativeSelectSpec, sliderSpec, type ComponentSpec } from "@wrapcraft/core";
 import {
   defaultPalette,
   fontSize,
@@ -86,6 +86,11 @@ const specs: Record<string, ComponentSpec> = {
   "hover-card": hoverCardSpec,
   sheet: sheetSpec,
   drawer: drawerSpec,
+  field: fieldSpec,
+  "input-group": inputGroupSpec,
+  "input-otp": inputOTPSpec,
+  "native-select": nativeSelectSpec,
+  slider: sliderSpec,
 };
 
 type Args = Record<string, unknown>;
@@ -683,6 +688,116 @@ export function checkAccessibilityTool(args: Args = {}) {
           message: "Drawer drag/swipe handling found; the handle is visual only in this release, with no swipe-to-dismiss.",
           fix: "Close via Escape, the close button or the overlay; do not promise drag-to-dismiss." });
       }
+    }
+  }
+
+
+  if (component.name === "separator") {
+    checked.push("separator-decorative");
+    if (has(snippet, /<Separator[^>]*\bon(Click|Press)\s*=/) || prop("onClick") || prop("onPress")) {
+      findings.push({ severity: "error", rule: "separator-decorative",
+        message: "Separator has a click/press handler; a divider is never interactive.",
+        fix: "Use Button for actions; keep Separator decorative (or decorative={false} for a semantic divider)." });
+    }
+  }
+  if (component.name === "skeleton") {
+    checked.push("skeleton-hidden-announced");
+    if (!has(snippet, /aria-busy|role\s*=\s*["']status["']|accessibilityLabel/) && !anyProp("label", "accessibilityLabel")) {
+      findings.push({ severity: "warning", rule: "skeleton-hidden-announced",
+        message: "Skeleton region has no loading announcement; skeletons are aria-hidden placeholders.",
+        fix: 'Put aria-busy="true" and a status label (e.g. role="status" "Loading projects") on the region.' });
+    }
+  }
+  if (component.name === "spinner") {
+    checked.push("spinner-label");
+    if (!anyProp("label", "aria-label", "accessibilityLabel")) {
+      findings.push({ severity: "error", rule: "spinner-label",
+        message: "Spinner has no label naming the task in progress.",
+        fix: 'Pass label="Saving" (accessibilityLabel on React Native).' });
+    }
+  }
+
+  if (component.name === "field") {
+    checked.push("field-label", "field-single-control");
+    if (!anyProp("label") && !has(snippet, /<label[\s>]/)) {
+      findings.push({ severity: "error", rule: "field-label",
+        message: "Field has no visible label. The label names the control inside it.",
+        fix: 'Pass label="…" to <Field>; description/error wire aria-describedby and aria-invalid automatically.' });
+    }
+    if (has(snippet, /<(Input|Textarea|NativeSelect|Slider|InputOTP|InputGroup)[^>]*\blabel\s*=/) && anyProp("label")) {
+      findings.push({ severity: "warning", rule: "field-single-control",
+        message: "Both Field and the control inside carry a label; the control would announce twice.",
+        fix: "Keep the label on Field only and remove label from the inner control." });
+    }
+  }
+  if (component.name === "input-group") {
+    checked.push("input-group-label", "input-group-addon-label");
+    if (!anyProp("label", "groupLabel", "aria-label", "accessibilityLabel") && !has(snippet, /<label[\s>]/)) {
+      findings.push({ severity: "error", rule: "input-group-label",
+        message: "InputGroup has no visible label; an addon symbol is never the label.",
+        fix: 'Pass label="Price" (the group and input are named from it); keep the addon decorative or label it with prefixLabel/suffixLabel.' });
+    }
+    if (has(snippet, /prefix\s*=\s*["'][^"']*(USD|EUR|GBP|kg|cm|%)/i) && !anyProp("prefixLabel")) {
+      findings.push({ severity: "warning", rule: "input-group-addon-label",
+        message: "Meaningful prefix addon has no prefixLabel; decorative addons are aria-hidden.",
+        fix: 'Pass prefixLabel="US dollars" so the unit is wired to the input via aria-describedby.' });
+    }
+  }
+  if (component.name === "input-otp") {
+    checked.push("input-otp-label", "input-otp-autocomplete", "input-otp-single-input");
+    if (!anyProp("label", "aria-label", "accessibilityLabel") && !has(snippet, /<label[\s>]/)) {
+      findings.push({ severity: "error", rule: "input-otp-label",
+        message: "InputOTP has no visible label naming the code.",
+        fix: 'Pass label="Verification code" to <InputOTP>.' });
+    }
+    if (has(snippet, /autoComplete\s*=\s*["'](off|none)["']|autocomplete\s*=\s*["'](off|none)["']/)) {
+      findings.push({ severity: "error", rule: "input-otp-autocomplete",
+        message: "One-time-code autocomplete is disabled; SMS autofill and paste must keep working.",
+        fix: 'Remove the override — InputOTP sets autocomplete="one-time-code" and the numeric keyboard itself.' });
+    }
+    if ((snippet.match(/<InputOTP/g) ?? []).length > 1 || has(snippet, /maxLength\s*=\s*\{?1\}?/)) {
+      findings.push({ severity: "warning", rule: "input-otp-single-input",
+        message: "This looks like one input per digit; InputOTP is a single input over segment boxes.",
+        fix: "Render one <InputOTP length={6} />; paste and autofill fill the whole code." });
+    }
+  }
+  if (component.name === "native-select") {
+    checked.push("native-select-label", "native-select-options", "native-select-placeholder");
+    if (!anyProp("label", "aria-label", "accessibilityLabel") && !has(snippet, /<label[\s>]/)) {
+      findings.push({ severity: "error", rule: "native-select-label",
+        message: "NativeSelect has no visible label; the placeholder option is never the label.",
+        fix: 'Pass label="Country" and placeholder="Choose a country" as the empty first option.' });
+    }
+    if (!anyProp("options", "children") && !has(snippet, /<option[\s>]/)) {
+      findings.push({ severity: "warning", rule: "native-select-options",
+        message: "No options found; NativeSelect needs options (or option children on web) with stable values and plain-text labels.",
+        fix: 'Pass options={[{ value: "in", label: "India" }]}; mark unavailable choices disabled instead of removing them.' });
+    }
+    if (anyProp("placeholder") && !anyProp("label")) {
+      findings.push({ severity: "error", rule: "native-select-placeholder",
+        message: "Placeholder is being used as the only label.",
+        fix: "Add a visible label; keep placeholder as the empty first option only." });
+    }
+  }
+  if (component.name === "slider") {
+    checked.push("slider-label", "slider-value-text", "slider-range");
+    if (!anyProp("label", "aria-label", "accessibilityLabel") && !has(snippet, /<label[\s>]/)) {
+      findings.push({ severity: "error", rule: "slider-label",
+        message: "Slider has no visible label naming what is being adjusted.",
+        fix: 'Pass label="Volume" to <Slider>; the current value shows as text next to it.' });
+    }
+    if (!anyProp("unit", "valueText", "aria-valuetext")) {
+      findings.push({ severity: "warning", rule: "slider-value-text",
+        message: "Slider value has no unit/valueText; screen readers would announce a bare number.",
+        fix: 'Pass unit="%" or valueText={(v) => `${v} percent`} so aria-valuetext carries meaning.' });
+    }
+    const min = typeof props.min === "number" ? props.min : undefined;
+    const max = typeof props.max === "number" ? props.max : undefined;
+    const step = typeof props.step === "number" ? props.step : undefined;
+    if ((min !== undefined && max !== undefined && max <= min) || (step !== undefined && !(step > 0))) {
+      findings.push({ severity: "error", rule: "slider-range",
+        message: "Slider range is invalid (max must be above min, step must be positive); adapters sanitise it, but the intent is unclear.",
+        fix: "Pass a real range, e.g. min={0} max={100} step={5}." });
     }
   }
 

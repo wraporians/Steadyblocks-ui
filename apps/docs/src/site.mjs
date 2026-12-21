@@ -22,7 +22,7 @@ export function loadRegistry(root = repoRoot) {
 const esc = (s) =>
   String(s).replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;");
 const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
-const titleCase = (s) => s.split("-").map(cap).join(" ");
+const titleCase = (s) => s === "input-otp" ? "Input OTP" : s.split("-").map(cap).join(" ");
 
 // Per-component prose. Availability/variants/sizes/states/styles come from the
 // registry; this map only carries what the registry does not: summary,
@@ -681,6 +681,52 @@ const theme = ref("comfort-sage");
     rn: `import { Drawer, DrawerTrigger, DrawerContent, DrawerClose } from "@wrapcraft/react-native";\n\n<Drawer><DrawerTrigger>Actions</DrawerTrigger><DrawerContent title="Actions">…</DrawerContent></Drawer>`,
     rnNote: "Native Modal anchored to the side; handle hidden from assistive tech; backdrop/Android-back close.",
   },
+  field: {
+    summary: "Label, description and error chrome around exactly one control, wired onto it — id, aria-describedby, aria-invalid, required, disabled.",
+    a11y: ["Visible label associated via htmlFor/for; required * is aria-hidden, native required carries the meaning.", "description/error wire aria-describedby (existing describedby preserved); error sets aria-invalid and role alert.", "No extra tab stops and no role of its own; the control keeps its semantics. Focus is never trapped."],
+    agentRules: ['Import { Field } from the package root.', "Wrap exactly one control; do not repeat the label inside it.", "Always pass a visible label; placeholder is never the label."],
+    react: `import { Field } from "@wrapcraft/react";\nimport "@wrapcraft/tokens/form-advanced.css";\n\n<Field label="Email" description="Work email only." required>\n  <input className="wc-input wc-input--md" type="email" autoComplete="email" />\n</Field>`,
+    vue: `<script setup>\nimport { Field } from "@wrapcraft/vue";\n</script>\n<template><Field label="Email" required><input class="wc-input wc-input--md" type="email" autocomplete="email" /></Field></template>`,
+    rn: `import { Field } from "@wrapcraft/react-native";\n\n<Field label="Email" required><TextInput keyboardType="email-address" /></Field>`,
+    rnNote: "Label/description/error Text; clones the control with accessibilityLabel/accessibilityHint, aria-invalid and aria-required.",
+  },
+  "input-group": {
+    summary: "An input with start/end addons as one labelled group. Decorative addons are aria-hidden; meaningful ones are labelled into aria-describedby.",
+    a11y: ["role=group labelled by the visible label; the input keeps its own accessible name from that label.", "Addons are aria-hidden unless prefixLabel/suffixLabel wires their meaning via aria-describedby.", "description/error wire aria-describedby; error sets aria-invalid and role alert. Clicking an addon focuses the input."],
+    agentRules: ['Import { InputGroup } from the package root.', "Always pass a visible label; a currency symbol addon is not the label.", "Label meaningful addons with prefixLabel/suffixLabel."],
+    react: `import { InputGroup } from "@wrapcraft/react";\nimport "@wrapcraft/tokens/form-advanced.css";\n\n<InputGroup label="Price" prefix="$" prefixLabel="US dollars" suffix="USD" inputMode="decimal" />`,
+    vue: `<script setup>\nimport { InputGroup } from "@wrapcraft/vue";\n</script>\n<template><InputGroup v-model="price" label="Price" prefix="$" prefix-label="US dollars" /></template>`,
+    rn: `import { InputGroup } from "@wrapcraft/react-native";\n\n<InputGroup label="Price" prefix="$" prefixLabel="US dollars" keyboardType="decimal-pad" />`,
+    rnNote: "TextInput in a bordered row; decorative addons hidden from assistive tech, labelled addons feed accessibilityHint; rows at least 44dp at md.",
+  },
+  "input-otp": {
+    summary: "One-time code as ONE native input (autocomplete one-time-code, numeric keyboard, paste fills all) over aria-hidden segment boxes.",
+    a11y: ["Single input carries the whole code; segments are aria-hidden display only.", "Visible label names the code; description/error wire aria-describedby, error sets aria-invalid.", "Paste and SMS autofill fill all segments; focus never auto-advances and is never trapped."],
+    agentRules: ['Import { InputOTP } from the package root.', "Never build one-input-per-digit OTPs.", "Keep one-time-code autocomplete and the numeric keyboard; onComplete fires at full length."],
+    react: `import { InputOTP } from "@wrapcraft/react";\nimport "@wrapcraft/tokens/form-advanced.css";\n\n<InputOTP label="Verification code" value={code} onValueChange={setCode} onComplete={verify} required />`,
+    vue: `<script setup>\nimport { InputOTP } from "@wrapcraft/vue";\n</script>\n<template><InputOTP v-model="code" label="Verification code" @complete="verify" required /></template>`,
+    rn: `import { InputOTP } from "@wrapcraft/react-native";\n\n<InputOTP label="Verification code" value={code} onValueChange={setCode} />`,
+    rnNote: "One TextInput (number-pad, textContentType oneTimeCode, sms-otp autofill) over accessibility-hidden 44x52dp segments.",
+  },
+  "native-select": {
+    summary: "A real native select with a visible label — platform picker, type-ahead and keyboard behaviour, nothing reimplemented.",
+    a11y: ["Native select element; visible label via htmlFor/for, placeholder option is never the label.", "Placeholder is the empty first option, disabled when required; disabled options stay visible.", "description/error wire aria-describedby; error sets aria-invalid and role alert."],
+    agentRules: ['Import { NativeSelect } from the package root.', "Stable option values, plain-text labels; disabled instead of removing unavailable choices.", "RadioGroup for 2-7 visible options; NativeSelect for long lists."],
+    react: `import { NativeSelect } from "@wrapcraft/react";\nimport "@wrapcraft/tokens/form-advanced.css";\n\n<NativeSelect label="Country" placeholder="Choose a country" required options={[{ value: "in", label: "India" }]} />`,
+    vue: `<script setup>\nimport { NativeSelect } from "@wrapcraft/vue";\n</script>\n<template><NativeSelect v-model="country" label="Country" placeholder="Choose a country" :options="countries" required /></template>`,
+    rn: `import { NativeSelect } from "@wrapcraft/react-native";\n\n<NativeSelect label="Country" placeholder="Choose a country" options={countries} value={country} onValueChange={setCountry} />`,
+    rnNote: "No native select on RN: combobox trigger (44dp, expanded state, value text) opens a Modal radio option list; backdrop/Android back close.",
+  },
+  slider: {
+    summary: "Native range input with a visible label and value readout. Arrows, Home/End and PageUp/PageDown come from the platform.",
+    a11y: ["Native input type=range; label names what adjusts, current value shows as text.", "unit/valueText feeds aria-valuetext so the announced value carries meaning.", "Values clamp and snap to step; disabled is inert. description/error wire aria-describedby."],
+    agentRules: ['Import { Slider } from the package root.', "Always label it and pass unit or valueText.", "Approximate range values only; exact numbers belong in Input/NativeSelect."],
+    react: `import { Slider } from "@wrapcraft/react";\nimport "@wrapcraft/tokens/form-advanced.css";\n\n<Slider label="Volume" unit="%" value={volume} onValueChange={setVolume} />`,
+    vue: `<script setup>\nimport { Slider } from "@wrapcraft/vue";\n</script>\n<template><Slider v-model="volume" label="Volume" unit="%" /></template>`,
+    rn: `import { Slider } from "@wrapcraft/react-native";\n\n<Slider label="Volume" unit="%" value={volume} onValueChange={setVolume} />`,
+    rnNote: "Adjustable Pressable (44dp) with accessibilityValue and increment/decrement actions, plus tap-on-track; no bundled native slider.",
+  },
+
 };
 
 const MCP_TOOLS = {
@@ -1022,17 +1068,71 @@ function drawerDemo(){return `<div class="demo"><p class="demo__label">Live demo
 <div class="wc-drawer__footer"><button type="button" class="wc-drawer__trigger" data-close-dialog>Cancel</button></div>
 </dialog></div>`;}
 
-const DEMOS = { popover: popoverDemo, tooltip: tooltipDemo, "hover-card": hoverCardDemo, sheet: sheetDemo, drawer: drawerDemo, "aspect-ratio": aspectRatioDemo, breadcrumb: breadcrumbDemo, "button-group": buttonGroupDemo, kbd: kbdDemo, typography: typographyDemo, alert: alertDemo, accordion: accordionDemo, collapsible: collapsibleDemo, tabs: tabsDemo, toggle: toggleDemo, button: buttonDemo, input: inputDemo, dialog: dialogDemo, card: cardDemo, badge: badgeDemo, avatar: avatarDemo, separator: separatorDemo, skeleton: skeletonDemo, spinner: spinnerDemo, progress: progressDemo, label: labelDemo, textarea: textareaDemo, checkbox: checkboxDemo, switch: switchDemo, "radio-group": radioGroupDemo };
+function fieldDemo(){return `<div class="demo"><p class="demo__label">Live demo — label, description and error wired to one control</p>
+<div class="demo__stack">
+<div class="wc-field">
+<label class="wc-field__label" id="demo-field-email-label" for="demo-field-email">Email <span class="wc-field__required" aria-hidden="true">*</span></label>
+<p class="wc-field__description" id="demo-field-email-description">Work email only.</p>
+<input class="wc-input wc-input--md" id="demo-field-email" type="email" autocomplete="email" required aria-invalid="true" aria-describedby="demo-field-email-description demo-field-email-error">
+<p class="wc-field__error" id="demo-field-email-error" role="alert">Enter a valid work email.</p>
+</div>
+<div class="wc-field wc-field--horizontal">
+<label class="wc-field__label" id="demo-field-workspace-label" for="demo-field-workspace">Workspace</label>
+<div class="wc-field__control"><input class="wc-input wc-input--md" id="demo-field-workspace" type="text" value="Wrapcraft"></div>
+</div>
+</div></div>`;}
+function inputGroupDemo(){return `<div class="demo"><p class="demo__label">Live demo — labelled group, decorative and labelled addons</p>
+<div class="demo__stack">
+<div class="wc-field">
+<label class="wc-field__label" id="demo-price-label" for="demo-price">Price <span class="wc-field__required" aria-hidden="true">*</span></label>
+<p class="wc-field__description" id="demo-price-description">Before tax.</p>
+<div class="wc-input-group wc-input-group--md" role="group" aria-labelledby="demo-price-label">
+<span class="wc-input-group__addon wc-input-group__addon--start"><span aria-hidden="true">$</span><span class="wc-sr-only" id="demo-price-prefix">US dollars</span></span>
+<input class="wc-input-group__input" id="demo-price" inputmode="decimal" placeholder="0.00" required aria-describedby="demo-price-description demo-price-prefix">
+<span class="wc-input-group__addon wc-input-group__addon--end" aria-hidden="true">USD</span>
+</div>
+</div>
+</div></div>`;}
+function inputOtpDemo(){return `<div class="demo"><p class="demo__label">Live demo — one input, paste or type the code</p>
+<div class="wc-field">
+<label class="wc-field__label" id="demo-otp-label" for="demo-otp">Verification code <span class="wc-field__required" aria-hidden="true">*</span></label>
+<p class="wc-field__description" id="demo-otp-description">Enter the 6-digit code. Segments are display only.</p>
+<div class="wc-input-otp" data-length="6">
+<div class="wc-input-otp__segments" aria-hidden="true"><span class="wc-input-otp__segment wc-input-otp__segment--filled">1</span><span class="wc-input-otp__segment wc-input-otp__segment--filled">2</span><span class="wc-input-otp__segment wc-input-otp__segment--filled">3</span><span class="wc-input-otp__segment"></span><span class="wc-input-otp__segment"></span><span class="wc-input-otp__segment"></span></div>
+<input class="wc-input-otp__input" id="demo-otp" type="text" value="123" maxlength="6" required autocomplete="one-time-code" inputmode="numeric" pattern="[0-9]*" aria-describedby="demo-otp-description">
+</div>
+</div></div>`;}
+function nativeSelectDemo(){return `<div class="demo"><p class="demo__label">Live demo — real native select, platform picker</p>
+<div class="demo__stack">
+<div class="wc-field">
+<label class="wc-field__label" id="demo-country-label" for="demo-country">Country <span class="wc-field__required" aria-hidden="true">*</span></label>
+<span class="wc-native-select-wrap"><select class="wc-native-select wc-native-select--md" id="demo-country" required>
+<option value="" disabled selected>Choose a country</option>
+<option value="in">India</option>
+<option value="ae">United Arab Emirates</option>
+<option value="sg" disabled>Singapore</option>
+<option value="us">United States</option>
+</select></span>
+</div>
+</div></div>`;}
+function sliderDemo(){return `<div class="demo"><p class="demo__label">Live demo — native range, arrow keys adjust</p>
+<div class="wc-slider wc-slider--md">
+<div class="wc-slider__header"><label class="wc-field__label" id="demo-volume-label" for="demo-volume">Volume</label><output class="wc-slider__value" for="demo-volume" aria-hidden="true">40%</output></div>
+<p class="wc-field__description" id="demo-volume-description">Arrow keys adjust by 5, Home/End jump to the ends.</p>
+<input class="wc-slider__input" id="demo-volume" type="range" min="0" max="100" step="5" value="40" aria-valuetext="40%" aria-describedby="demo-volume-description" style="--wc-slider-fill:40%">
+</div></div>`;}
+
+const DEMOS = { field: fieldDemo, "input-group": inputGroupDemo, "input-otp": inputOtpDemo, "native-select": nativeSelectDemo, slider: sliderDemo, popover: popoverDemo, tooltip: tooltipDemo, "hover-card": hoverCardDemo, sheet: sheetDemo, drawer: drawerDemo, "aspect-ratio": aspectRatioDemo, breadcrumb: breadcrumbDemo, "button-group": buttonGroupDemo, kbd: kbdDemo, typography: typographyDemo, alert: alertDemo, accordion: accordionDemo, collapsible: collapsibleDemo, tabs: tabsDemo, toggle: toggleDemo, button: buttonDemo, input: inputDemo, dialog: dialogDemo, card: cardDemo, badge: badgeDemo, avatar: avatarDemo, separator: separatorDemo, skeleton: skeletonDemo, spinner: spinnerDemo, progress: progressDemo, label: labelDemo, textarea: textareaDemo, checkbox: checkboxDemo, switch: switchDemo, "radio-group": radioGroupDemo };
 
 // --- Pages -------------------------------------------------------------------
 
 function homePage(registry, prefix) {
   const palettes = registry.themes.palettes;
   return `
-<p class="eyebrow">[ registry · 30 of 66 ]</p>
+<p class="eyebrow">[ registry · 35 of 66 ]</p>
 <h1>Agent-ready UI components you actually own</h1>
 <p class="lede">Framework-agnostic components with comfort-first tokens and accessibility built into the contract — installed correctly by you or by your AI coding agent, the same way every time.</p>
-<div class="notice"><p><strong>Pre-release.</strong> Nothing is published to npm yet, so install commands on this site describe the first release. In the repo today, run the built CLI/MCP bins directly. Thirty components are implemented for React and Vue; all except Dialog for React Native.</p></div>
+<div class="notice"><p><strong>Pre-release.</strong> Nothing is published to npm yet, so install commands on this site describe the first release. In the repo today, run the built CLI/MCP bins directly. Thirty-five components are implemented for React and Vue; all except Dialog for React Native.</p></div>
 <div class="hero-actions">
 <a class="wc-button wc-button--primary wc-button--md" href="${prefix}getting-started/">Get started</a>
 <a class="wc-button wc-button--secondary wc-button--md" href="${prefix}components/">Browse components</a>
@@ -1096,13 +1196,13 @@ Wrapcraft components (registry v${registry.version}):
   textarea react yes  vue yes  react-native yes
   checkbox react yes  vue yes  react-native yes
   switch   react yes  vue yes  react-native yes
-  radio-group react yes  vue yes  react-native yes\n  alert    react yes  vue yes  react-native yes\n  accordion react yes  vue yes  react-native yes\n  collapsible react yes  vue yes  react-native yes\n  tabs     react yes  vue yes  react-native yes\n  toggle   react yes  vue yes  react-native yes\n  aspect-ratio react yes  vue yes  react-native yes\n  breadcrumb react yes  vue yes  react-native yes\n  button-group react yes  vue yes  react-native yes\n  kbd      react yes  vue yes  react-native yes\n  typography react yes  vue yes  react-native yes\n  popover  react yes  vue yes  react-native yes\n  tooltip  react yes  vue yes  react-native yes\n  hover-card react yes  vue yes  react-native yes\n  sheet    react yes  vue yes  react-native yes\n  drawer   react yes  vue yes  react-native yes`)}
+  radio-group react yes  vue yes  react-native yes\n  alert    react yes  vue yes  react-native yes\n  accordion react yes  vue yes  react-native yes\n  collapsible react yes  vue yes  react-native yes\n  tabs     react yes  vue yes  react-native yes\n  toggle   react yes  vue yes  react-native yes\n  aspect-ratio react yes  vue yes  react-native yes\n  breadcrumb react yes  vue yes  react-native yes\n  button-group react yes  vue yes  react-native yes\n  kbd      react yes  vue yes  react-native yes\n  typography react yes  vue yes  react-native yes\n  popover  react yes  vue yes  react-native yes\n  tooltip  react yes  vue yes  react-native yes\n  hover-card react yes  vue yes  react-native yes\n  sheet    react yes  vue yes  react-native yes\n  drawer   react yes  vue yes  react-native yes\n  field    react yes  vue yes  react-native yes\n  input-group react yes  vue yes  react-native yes\n  input-otp react yes  vue yes  react-native yes\n  native-select react yes  vue yes  react-native yes\n  slider   react yes  vue yes  react-native yes`)}
 <p><code>wrapcraft list --json</code> prints the same data machine-readably, for agents and scripts.</p>
 <h2>Or install manually</h2>
 <h3>React</h3>
 ${code(`pnpm add @wrapcraft/react @wrapcraft/tokens
 
-import { Button, Input, Dialog, Card, Badge, Avatar, Separator, Skeleton, Spinner, Progress, Label, Textarea, Checkbox, Switch, RadioGroup, RadioGroupItem, Alert, Accordion, Collapsible, Tabs, Toggle, AspectRatio, Breadcrumb, ButtonGroup, Kbd, Typography, Popover, Tooltip, HoverCard, Sheet, Drawer } from "@wrapcraft/react";
+import { Button, Input, Dialog, Card, Badge, Avatar, Separator, Skeleton, Spinner, Progress, Label, Textarea, Checkbox, Switch, RadioGroup, RadioGroupItem, Alert, Accordion, Collapsible, Tabs, Toggle, AspectRatio, Breadcrumb, ButtonGroup, Kbd, Typography, Popover, Tooltip, HoverCard, Sheet, Drawer, Field, InputGroup, InputOTP, NativeSelect, Slider } from "@wrapcraft/react";
 import "@wrapcraft/tokens/tokens.css";
 import "@wrapcraft/tokens/button.css"; // one CSS file per component you use
 
@@ -1110,12 +1210,12 @@ import "@wrapcraft/tokens/button.css"; // one CSS file per component you use
 <h3>Vue</h3>
 ${code(`pnpm add @wrapcraft/vue @wrapcraft/tokens
 
-import { Button, Input, Dialog, Card, Badge, Avatar, Separator, Skeleton, Spinner, Progress, Label, Textarea, Checkbox, Switch, RadioGroup, RadioGroupItem, Alert, Accordion, Collapsible, Tabs, Toggle, AspectRatio, Breadcrumb, ButtonGroup, Kbd, Typography, Popover, Tooltip, HoverCard, Sheet, Drawer } from "@wrapcraft/vue";
+import { Button, Input, Dialog, Card, Badge, Avatar, Separator, Skeleton, Spinner, Progress, Label, Textarea, Checkbox, Switch, RadioGroup, RadioGroupItem, Alert, Accordion, Collapsible, Tabs, Toggle, AspectRatio, Breadcrumb, ButtonGroup, Kbd, Typography, Popover, Tooltip, HoverCard, Sheet, Drawer, Field, InputGroup, InputOTP, NativeSelect, Slider } from "@wrapcraft/vue";
 // same token + component CSS imports as React`)}
 <h3>React Native</h3>
 ${code(`pnpm add @wrapcraft/react-native
 
-import { WrapcraftProvider, Button, Input, Card, Badge, Avatar, Separator, Skeleton, Spinner, Progress, Label, Textarea, Checkbox, Switch, RadioGroup, RadioGroupItem, Alert, Accordion, Collapsible, Tabs, Toggle, AspectRatio, Breadcrumb, ButtonGroup, Kbd, Typography, Popover, Tooltip, HoverCard, Sheet, Drawer } from "@wrapcraft/react-native";
+import { WrapcraftProvider, Button, Input, Card, Badge, Avatar, Separator, Skeleton, Spinner, Progress, Label, Textarea, Checkbox, Switch, RadioGroup, RadioGroupItem, Alert, Accordion, Collapsible, Tabs, Toggle, AspectRatio, Breadcrumb, ButtonGroup, Kbd, Typography, Popover, Tooltip, HoverCard, Sheet, Drawer, Field, InputGroup, InputOTP, NativeSelect, Slider } from "@wrapcraft/react-native";
 
 <WrapcraftProvider palette="comfort-sage" mode="system">
   {/* your app — no CSS imports; mode="system" follows OS Appearance */}
@@ -1190,7 +1290,7 @@ function componentsIndexPage(registry, prefix) {
   return `
 <p class="eyebrow">Components</p>
 <h1>Components</h1>
-<p class="lede">Thirty primitives, one neutral spec each — states, ARIA, keyboard behaviour and agent rules — with thin adapters per framework.</p>
+<p class="lede">Thirty-five primitives, one neutral spec each — states, ARIA, keyboard behaviour and agent rules — with thin adapters per framework.</p>
 ${availabilityTable(registry, prefix)}
 <div class="demo__grid">${cards}</div>
 <p>Import every component from its framework package root (<code>@wrapcraft/react</code>, <code>@wrapcraft/vue</code>, <code>@wrapcraft/react-native</code>). Dialog is not in the React Native adapter yet.</p>`;
@@ -1286,7 +1386,7 @@ function accessibilityPage(registry, prefix) {
 <h2>Per-component contracts</h2>
 ${sections}
 <h2>Checking your usage</h2>
-<p>The MCP <code>check_accessibility</code> tool statically checks a usage snippet or prop config against these rules — accessible name/label, placeholder-as-label, dialog title and controlled state, card click targets, breadcrumb current page, button-group label, kbd interactivity, typography heading order, popover/tooltip/hover-card trigger+content, sheet/drawer title+side, drawer handle honesty, focus-outline removal, hard-coded colours — and returns findings with fixes.</p>
+<p>The MCP <code>check_accessibility</code> tool statically checks a usage snippet or prop config against these rules — accessible name/label, placeholder-as-label, dialog title and controlled state, card click targets, breadcrumb current page, button-group label, kbd interactivity, typography heading order, popover/tooltip/hover-card trigger+content, sheet/drawer title+side, drawer handle honesty, field/input-group/input-otp/native-select/slider label and value rules, separator/skeleton/spinner rules, focus-outline removal, hard-coded colours — and returns findings with fixes.</p>
 <div class="notice"><p>Honest limit: that check is textual, not a DOM audit. It does not replace keyboard testing, axe, or VoiceOver/TalkBack on device.</p></div>
 <p>This site follows the same rules: skip link, semantic landmarks, visible focus, labelled theme switcher, and full content without JavaScript. Try the palette switcher above, then Tab through a page.</p>`;
 }
@@ -1371,6 +1471,7 @@ function layout({ registry, title, description, path, body }) {
 <link rel="stylesheet" href="${prefix}assets/disclosure.css">
 <link rel="stylesheet" href="${prefix}assets/layout.css">
 <link rel="stylesheet" href="${prefix}assets/overlay.css">
+<link rel="stylesheet" href="${prefix}assets/form-advanced.css">
 <link rel="stylesheet" href="${prefix}assets/site.css">
 <script>(function(){try{var p=localStorage.getItem("wc-palette"),m=localStorage.getItem("wc-mode");if(p)document.documentElement.setAttribute("data-wc-palette",p);if(m==="light"||m==="dark")document.documentElement.setAttribute("data-wc-mode",m);}catch(e){}})();</script>
 </head>
@@ -1429,7 +1530,7 @@ export function buildSite({ outDir = join(docsDir, "dist"), root = repoRoot } = 
   mkdirSync(join(outDir, "assets"), { recursive: true });
 
   // Real token/component CSS from packages/tokens — demos use production styles.
-  for (const name of ["tokens.css", "button.css", "input.css", "dialog.css", "card.css", "display.css", "form.css", "disclosure.css", "layout.css", "overlay.css"]) {
+  for (const name of ["tokens.css", "button.css", "input.css", "dialog.css", "card.css", "display.css", "form.css", "disclosure.css", "layout.css", "overlay.css", "form-advanced.css"]) {
     cpSync(join(root, "packages", "tokens", "src", name), join(outDir, "assets", name));
   }
   cpSync(join(here, "site.css"), join(outDir, "assets", "site.css"));

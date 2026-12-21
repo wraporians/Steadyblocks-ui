@@ -46,6 +46,10 @@
     "./overlay": {
       "types": "./dist/overlay.d.ts",
       "import": "./dist/overlay.js"
+    },
+    "./form-advanced": {
+      "types": "./dist/form-advanced.d.ts",
+      "import": "./dist/form-advanced.js"
     }
   },
   "scripts": {
@@ -66,5 +70,6 @@
   "dependencies": {
     "@wrapcraft/core": "workspace:*",
     "@wrapcraft/tokens": "workspace:*"
-  }
+  },
+  "sideEffects": false
 }

@@ -77,7 +77,7 @@ test("internal links resolve to emitted files", () => {
 });
 
 test("real token/component CSS and machine-readable files are emitted", () => {
-  for (const name of ["tokens.css", "button.css", "input.css", "dialog.css", "card.css", "display.css", "form.css", "disclosure.css", "layout.css", "overlay.css", "site.css", "site.js"]) {
+  for (const name of ["tokens.css", "button.css", "input.css", "dialog.css", "card.css", "display.css", "form.css", "disclosure.css", "layout.css", "overlay.css", "form-advanced.css", "site.css", "site.js"]) {
     assert.ok(existsSync(join(outDir, "assets", name)), name);
   }
   const tokens = read("assets/tokens.css");
@@ -113,7 +113,7 @@ test("palette switcher lists every registry palette; skip link and landmarks pre
   assert.match(read("components/tabs/index.html"), /role="tablist"/);
   assert.match(read("components/tabs/index.html"), /aria-selected="true"/);
   assert.match(read("components/toggle/index.html"), /aria-pressed="true"/);
-  assert.match(read("index.html"), /30 of 66/);
+  assert.match(read("index.html"), /35 of 66/);
   assert.match(read("components/aspect-ratio/index.html"), /wc-aspect-ratio" style="aspect-ratio:16 \/ 9"/);
   assert.match(read("components/breadcrumb/index.html"), /aria-label="Breadcrumb"/);
   assert.match(read("components/breadcrumb/index.html"), /aria-current="page"/);
@@ -127,4 +127,12 @@ test("palette switcher lists every registry palette; skip link and landmarks pre
   assert.match(read("components/sheet/index.html"), /wc-sheet__content--right/);
   assert.match(read("components/drawer/index.html"), /wc-drawer__handle" aria-hidden="true"/);
   assert.match(read("components/drawer/index.html"), /visual only/);
+  assert.match(read("components/field/index.html"), /aria-describedby="demo-field-email-description demo-field-email-error"/);
+  assert.match(read("components/input-group/index.html"), /role="group" aria-labelledby="demo-price-label"/);
+  assert.match(read("components/input-group/index.html"), /wc-sr-only" id="demo-price-prefix">US dollars/);
+  assert.match(read("components/input-otp/index.html"), /autocomplete="one-time-code"/);
+  assert.match(read("components/input-otp/index.html"), /wc-input-otp__segments" aria-hidden="true"/);
+  assert.match(read("components/native-select/index.html"), /<select class="wc-native-select wc-native-select--md"/);
+  assert.match(read("components/slider/index.html"), /<input class="wc-slider__input"[^>]*type="range"/);
+  assert.match(read("components/slider/index.html"), /aria-valuetext="40%"/);
 });

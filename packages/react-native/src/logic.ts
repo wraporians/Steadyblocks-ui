@@ -306,3 +306,106 @@ export function tooltipAccessibilityHint(hint?: string): string | undefined {
   const text = hint?.trim();
   return text ? text : undefined;
 }
+
+import type { InputGroupSize, NativeSelectSize, SliderSize } from "@wrapcraft/core";
+import { clampSliderValue, sliderRange, sliderStepValue, sliderValueText } from "@wrapcraft/core";
+
+/** Advanced form metrics: every pressable/adjustable target is >=44dp. */
+export const formAdvancedMetrics = {
+  addonMinHeight: 44,
+  otpSegmentWidth: 44,
+  otpSegmentHeight: 52,
+  selectTriggerMinHeight: 44,
+  selectOptionMinHeight: 44,
+  sliderMinHeight: 44,
+  sliderThumbSize: 24,
+  sliderTrackHeight: 8,
+} as const;
+
+export const inputGroupMetrics: Record<InputGroupSize, { minHeight: number; paddingHorizontal: number; fontSize: number }> = {
+  sm: { minHeight: 36, paddingHorizontal: 10, fontSize: 14 },
+  md: { minHeight: 44, paddingHorizontal: 12, fontSize: 16 },
+  lg: { minHeight: 52, paddingHorizontal: 16, fontSize: 17 },
+};
+
+export const nativeSelectMetrics: Record<NativeSelectSize, { minHeight: number; paddingHorizontal: number; fontSize: number }> = {
+  sm: { minHeight: 36, paddingHorizontal: 10, fontSize: 14 },
+  md: { minHeight: 44, paddingHorizontal: 12, fontSize: 16 },
+  lg: { minHeight: 52, paddingHorizontal: 16, fontSize: 17 },
+};
+
+export const sliderMetrics: Record<SliderSize, { minHeight: number; thumbSize: number }> = {
+  sm: { minHeight: 36, thumbSize: 20 },
+  md: { minHeight: 44, thumbSize: 24 },
+  lg: { minHeight: 52, thumbSize: 28 },
+};
+
+/** RN accessibilityValue for Slider (adjustable), with formatted text. */
+export function sliderAccessibilityValue(
+  value: number | undefined,
+  min?: number,
+  max?: number,
+  step?: number,
+  unit?: string,
+  valueText?: string | ((value: number) => string),
+): { min: number; max: number; now: number; text: string } {
+  const range = sliderRange(min, max, step);
+  const now = clampSliderValue(value, range.min, range.max, range.step);
+  const text = typeof valueText === "function"
+    ? valueText(now)
+    : valueText ?? sliderValueText(now, unit, range.min, range.max, range.step);
+  return { min: range.min, max: range.max, now, text };
+}
+
+/** VoiceOver/TalkBack adjustable actions; disabled sliders expose none. */
+export function sliderAccessibilityActions(disabled?: boolean): Array<{ name: "increment" | "decrement"; label: string }> {
+  if (disabled) return [];
+  return [
+    { name: "increment", label: "Increase" },
+    { name: "decrement", label: "Decrease" },
+  ];
+}
+
+/** Value after an adjustable action, snapped/clamped like the core helper. */
+export function sliderActionValue(
+  value: number | undefined,
+  actionName: string,
+  min?: number,
+  max?: number,
+  step?: number,
+): number | undefined {
+  if (actionName === "increment") return sliderStepValue(value, 1, min, max, step);
+  if (actionName === "decrement") return sliderStepValue(value, -1, min, max, step);
+  return undefined;
+}
+
+/** Value from a tap position along the track (ratio 0..1), snapped/clamped. */
+export function sliderValueFromRatio(
+  ratio: number,
+  min?: number,
+  max?: number,
+  step?: number,
+): number {
+  const range = sliderRange(min, max, step);
+  const clampedRatio = Number.isFinite(ratio) ? Math.min(1, Math.max(0, ratio)) : 0;
+  return clampSliderValue(
+    range.min + clampedRatio * (range.max - range.min),
+    range.min, range.max, range.step,
+  );
+}
+
+/** RN accessibilityState for a NativeSelect option row (radio semantics). */
+export function nativeSelectOptionAccessibilityState(
+  selected?: boolean,
+  disabled?: boolean,
+): { checked: boolean; selected: boolean; disabled: boolean } {
+  return { checked: Boolean(selected), selected: Boolean(selected), disabled: Boolean(disabled) };
+}
+
+/** RN accessibilityState for the NativeSelect trigger (combobox). */
+export function nativeSelectTriggerAccessibilityState(
+  expanded?: boolean,
+  disabled?: boolean,
+): { expanded: boolean; disabled: boolean } {
+  return { expanded: Boolean(expanded), disabled: Boolean(disabled) };
+}

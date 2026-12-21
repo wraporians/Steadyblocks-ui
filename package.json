@@ -12,7 +12,10 @@
     "storybook:react": "pnpm --filter @wrapcraft/storybook-react storybook",
     "storybook:vue": "pnpm --filter @wrapcraft/storybook-vue storybook",
     "docs:dev": "pnpm --filter @wrapcraft/docs dev",
-    "docs:build": "pnpm --filter @wrapcraft/docs build"
+    "docs:build": "pnpm --filter @wrapcraft/docs build",
+    "audit:prepublish": "node scripts/audit-prepublish.mjs",
+    "release": "node scripts/release.mjs",
+    "test:scripts": "node --test \"scripts/test/*.test.mjs\""
   },
   "devDependencies": {
     "turbo": "^2.3.0",
