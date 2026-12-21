@@ -35,12 +35,12 @@ server returns the same plans to coding agents (`detect_framework`,
 `wrapcraft migrate`) are not implemented yet and say so. See `docs/cli.md`
 and `docs/mcp.md`.
 
-## Components (implemented): Button, Input, Dialog, Card, Badge, Avatar, Separator, Skeleton, Spinner, Progress, Label, Textarea, Checkbox, Switch, Radio Group, Alert, Accordion, Collapsible, Tabs, Toggle, Aspect Ratio, Breadcrumb, Button Group, Kbd, Typography (React Native: all except Dialog)
+## Components (implemented): Button, Input, Dialog, Card, Badge, Avatar, Separator, Skeleton, Spinner, Progress, Label, Textarea, Checkbox, Switch, Radio Group, Alert, Accordion, Collapsible, Tabs, Toggle, Aspect Ratio, Breadcrumb, Button Group, Kbd, Typography, Popover, Tooltip, Hover Card, Sheet, Drawer (React Native: all except Dialog)
 
-Button, Input, Dialog, Card, the display primitives (Badge, Avatar, Separator, Skeleton, Spinner, Progress), the form primitives (Label, Textarea, Checkbox, Switch, Radio Group), the disclosure primitives (Alert, Accordion, Collapsible, Tabs, Toggle) and the layout primitives (Aspect Ratio, Breadcrumb, Button Group, Kbd, Typography) ship in React and Vue from the package root, driven by 12 comfort palettes × light/dark semantic tokens:
+Button, Input, Dialog, Card, the display primitives (Badge, Avatar, Separator, Skeleton, Spinner, Progress), the form primitives (Label, Textarea, Checkbox, Switch, Radio Group), the disclosure primitives (Alert, Accordion, Collapsible, Tabs, Toggle) the layout primitives (Aspect Ratio, Breadcrumb, Button Group, Kbd, Typography) and the overlay primitives (Popover, Tooltip, Hover Card, Sheet, Drawer) ship in React and Vue from the package root, driven by 12 comfort palettes × light/dark semantic tokens:
 
 ```tsx
-import { Button, Input, Dialog, Card, Badge, Avatar, Separator, Skeleton, Spinner, Progress, Label, Textarea, Checkbox, Switch, RadioGroup, RadioGroupItem, Alert, AlertTitle, AlertDescription, Accordion, AccordionItem, AccordionTrigger, AccordionContent, Collapsible, CollapsibleTrigger, CollapsibleContent, Tabs, TabsList, TabsTrigger, TabsContent, Toggle, AspectRatio, Breadcrumb, BreadcrumbList, BreadcrumbItem, BreadcrumbLink, BreadcrumbPage, BreadcrumbSeparator, BreadcrumbEllipsis, ButtonGroup, ButtonGroupSeparator, Kbd, KbdGroup, Typography } from "@wrapcraft/react";
+import { Button, Input, Dialog, Card, Badge, Avatar, Separator, Skeleton, Spinner, Progress, Label, Textarea, Checkbox, Switch, RadioGroup, RadioGroupItem, Alert, AlertTitle, AlertDescription, Accordion, AccordionItem, AccordionTrigger, AccordionContent, Collapsible, CollapsibleTrigger, CollapsibleContent, Tabs, TabsList, TabsTrigger, TabsContent, Toggle, AspectRatio, Breadcrumb, BreadcrumbList, BreadcrumbItem, BreadcrumbLink, BreadcrumbPage, BreadcrumbSeparator, BreadcrumbEllipsis, ButtonGroup, ButtonGroupSeparator, Kbd, KbdGroup, Typography, Popover, PopoverTrigger, PopoverContent, PopoverClose, Tooltip, TooltipTrigger, TooltipContent, HoverCard, HoverCardTrigger, HoverCardContent, Sheet, SheetTrigger, SheetContent, SheetClose, Drawer, DrawerTrigger, DrawerContent, DrawerClose } from "@wrapcraft/react";
 import "@wrapcraft/tokens/tokens.css";
 import "@wrapcraft/tokens/button.css";
 import "@wrapcraft/tokens/input.css";
@@ -50,13 +50,14 @@ import "@wrapcraft/tokens/display.css";
 import "@wrapcraft/tokens/form.css";
 import "@wrapcraft/tokens/disclosure.css";
 import "@wrapcraft/tokens/layout.css";
+import "@wrapcraft/tokens/overlay.css";
 ```
 
-Set `data-wc-palette` / `data-wc-mode` on `<html>` to theme. See `docs/components/` (button, input, dialog, card, badge, avatar, separator, skeleton, spinner, progress, label, textarea, checkbox, switch, radio-group, alert, accordion, collapsible, tabs, toggle, aspect-ratio, breadcrumb, button-group, kbd, typography). Display primitives share `display.css`, form primitives share `form.css`, disclosure primitives share `disclosure.css` and layout primitives share `layout.css` on web.
+Set `data-wc-palette` / `data-wc-mode` on `<html>` to theme. See `docs/components/` (button, input, dialog, card, badge, avatar, separator, skeleton, spinner, progress, label, textarea, checkbox, switch, radio-group, alert, accordion, collapsible, tabs, toggle, aspect-ratio, breadcrumb, button-group, kbd, typography, popover, tooltip, hover-card, sheet, drawer). Display primitives share `display.css`, form primitives share `form.css`, disclosure primitives share `disclosure.css`, layout primitives share `layout.css` and overlay primitives share `overlay.css` on web.
 
 Storybook: `pnpm storybook:react` (6006) / `pnpm storybook:vue` (6007); `pnpm build-storybook` builds both static sites.
 
-React Native: `import { WrapcraftProvider, Button, Input, Card, Badge, Avatar, Separator, Skeleton, Spinner, Progress, Label, Textarea, Checkbox, Switch, RadioGroup, RadioGroupItem, Alert, AlertTitle, AlertDescription, Accordion, AccordionItem, AccordionTrigger, AccordionContent, Collapsible, CollapsibleTrigger, CollapsibleContent, Tabs, TabsList, TabsTrigger, TabsContent, Toggle, AspectRatio, Breadcrumb, BreadcrumbList, BreadcrumbItem, BreadcrumbLink, BreadcrumbPage, BreadcrumbSeparator, BreadcrumbEllipsis, ButtonGroup, ButtonGroupSeparator, Kbd, KbdGroup, Typography } from "@wrapcraft/react-native"` — no CSS imports; `mode="system"` follows OS Appearance. See `docs/react-native.md`.
+React Native: `import { WrapcraftProvider, Button, Input, Card, Badge, Avatar, Separator, Skeleton, Spinner, Progress, Label, Textarea, Checkbox, Switch, RadioGroup, RadioGroupItem, Alert, AlertTitle, AlertDescription, Accordion, AccordionItem, AccordionTrigger, AccordionContent, Collapsible, CollapsibleTrigger, CollapsibleContent, Tabs, TabsList, TabsTrigger, TabsContent, Toggle, AspectRatio, Breadcrumb, BreadcrumbList, BreadcrumbItem, BreadcrumbLink, BreadcrumbPage, BreadcrumbSeparator, BreadcrumbEllipsis, ButtonGroup, ButtonGroupSeparator, Kbd, KbdGroup, Typography, Popover, PopoverTrigger, PopoverContent, PopoverClose, Tooltip, TooltipTrigger, TooltipContent, HoverCard, HoverCardTrigger, HoverCardContent, Sheet, SheetTrigger, SheetContent, SheetClose, Drawer, DrawerTrigger, DrawerContent, DrawerClose } from "@wrapcraft/react-native"` — no CSS imports; `mode="system"` follows OS Appearance. See `docs/react-native.md`.
 
 ## Docs site
 
@@ -67,5 +68,5 @@ accessibility, and agents/MCP. It is a zero-dependency static site generator
 token/component CSS, so availability, palettes and demos cannot drift from the
 packages. `pnpm docs:build` emits static HTML to `apps/docs/dist/` (content
 works without JavaScript; JS only enhances the palette/mode switcher and the
-Dialog demo); `pnpm docs:dev` builds and serves it on
+overlay demos); `pnpm docs:dev` builds and serves it on
 http://localhost:4321.

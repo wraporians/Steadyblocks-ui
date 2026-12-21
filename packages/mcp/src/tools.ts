@@ -29,7 +29,7 @@ import {
   type PackageManager,
   type ThemeMode,
 } from "@wrapcraft/cli/lib";
-import { accordionSpec, alertSpec, avatarSpec, badgeSpec, buttonSpec, cardSpec, checkboxSpec, collapsibleSpec, dialogSpec, inputSpec, labelSpec, progressSpec, radioGroupSpec, separatorSpec, skeletonSpec, spinnerSpec, switchSpec, tabsSpec, textareaSpec, toggleSpec, aspectRatioSpec, breadcrumbSpec, buttonGroupSpec, kbdSpec, typographySpec, type ComponentSpec } from "@wrapcraft/core";
+import { accordionSpec, alertSpec, avatarSpec, badgeSpec, buttonSpec, cardSpec, checkboxSpec, collapsibleSpec, dialogSpec, inputSpec, labelSpec, progressSpec, radioGroupSpec, separatorSpec, skeletonSpec, spinnerSpec, switchSpec, tabsSpec, textareaSpec, toggleSpec, aspectRatioSpec, breadcrumbSpec, buttonGroupSpec, kbdSpec, typographySpec, popoverSpec, tooltipSpec, hoverCardSpec, sheetSpec, drawerSpec, type ComponentSpec } from "@wrapcraft/core";
 import {
   defaultPalette,
   fontSize,
@@ -81,6 +81,11 @@ const specs: Record<string, ComponentSpec> = {
   "button-group": buttonGroupSpec,
   kbd: kbdSpec,
   typography: typographySpec,
+  popover: popoverSpec,
+  tooltip: tooltipSpec,
+  "hover-card": hoverCardSpec,
+  sheet: sheetSpec,
+  drawer: drawerSpec,
 };
 
 type Args = Record<string, unknown>;
@@ -610,6 +615,74 @@ export function checkAccessibilityTool(args: Args = {}) {
       findings.push({ severity: "warning", rule: "typography-heading-order",
         message: "Typography variant h1 renders the page <h1>; there must be exactly one, and heading levels must not skip.",
         fix: 'If this is not the page title, keep the visual variant and set as="h2"/"h3" to fit the outline.' });
+    }
+  }
+
+  if (component.name === "popover") {
+    checked.push("popover-trigger-content", "popover-trigger-label");
+    if (!has(snippet, /PopoverTrigger/) || !has(snippet, /PopoverContent/)) {
+      findings.push({ severity: "warning", rule: "popover-trigger-content",
+        message: "Popover needs PopoverTrigger + PopoverContent parts so aria-haspopup/expanded/controls wire up.",
+        fix: 'Add <PopoverTrigger>Filters</PopoverTrigger> and <PopoverContent>…</PopoverContent> inside <Popover>.' });
+    }
+    if (has(snippet, /PopoverTrigger[^>]*>\s*(Click here|More|Details)\s*</i)) {
+      findings.push({ severity: "warning", rule: "popover-trigger-label",
+        message: "Popover trigger label does not name what opens.",
+        fix: "Label the trigger with the panel it opens, e.g. \"Filters\" or \"Share options\"." });
+    }
+  }
+  if (component.name === "tooltip") {
+    checked.push("tooltip-content-text", "tooltip-not-interactive", "tooltip-trigger-label");
+    if (!has(snippet, /TooltipContent/) && !anyProp("content", "children", "hint")) {
+      findings.push({ severity: "warning", rule: "tooltip-content-text",
+        message: "No TooltipContent found; the tooltip needs short plain-text hint content.",
+        fix: 'Add <TooltipContent>Save changes</TooltipContent> next to <TooltipTrigger>.' });
+    }
+    if (has(snippet, /<TooltipContent[\s\S]*?<(button|a|input|select|textarea|Button|Input)\b/i)) {
+      findings.push({ severity: "error", rule: "tooltip-not-interactive",
+        message: "Tooltip contains interactive content. Tooltips are plain text only and never focusable.",
+        fix: "Move links/buttons into a Popover; keep the tooltip a short hint." });
+    }
+    if (has(snippet, /TooltipTrigger[^>]*>\s*[×✕⌘⚙]\s*</) && !anyProp("aria-label", "accessibilityLabel", "label")) {
+      findings.push({ severity: "error", rule: "tooltip-trigger-label",
+        message: "Icon-only tooltip trigger has no accessible label; a tooltip never replaces the label.",
+        fix: isNative ? 'Pass accessibilityLabel="…" on TooltipTrigger.' : 'Pass aria-label="…" on TooltipTrigger.' });
+    }
+  }
+  if (component.name === "hover-card") {
+    checked.push("hover-card-trigger-content", "hover-card-not-essential");
+    if (!has(snippet, /HoverCardTrigger/) || !has(snippet, /HoverCardContent/)) {
+      findings.push({ severity: "warning", rule: "hover-card-trigger-content",
+        message: "HoverCard needs HoverCardTrigger + HoverCardContent parts.",
+        fix: 'Add <HoverCardTrigger href="…">…</HoverCardTrigger> and <HoverCardContent>…</HoverCardContent>.' });
+    }
+    if (has(snippet, /HoverCardTrigger(?![^>]*\bhref\s*=)[^>]*>\s*[A-Za-z]/) && !anyProp("href")) {
+      findings.push({ severity: "warning", rule: "hover-card-not-essential",
+        message: "HoverCard trigger has no href; the preview must not be the only path to the destination.",
+        fix: "Give the trigger a real href (or a button action) that works without hovering." });
+    }
+  }
+  if (component.name === "sheet" || component.name === "drawer") {
+    const Name = exportName(component.name);
+    checked.push(`${component.name}-title`, `${component.name}-side`);
+    if (!anyProp("title") && !has(snippet, new RegExp(`${Name}Content[^>]*\\btitle\\s*=`))) {
+      findings.push({ severity: "error", rule: `${component.name}-title`,
+        message: `${Name}Content has no title. Title is required — it becomes the accessible name via aria-labelledby.`,
+        fix: `Pass title="…" to <${Name}Content>.` });
+    }
+    const side = typeof props.side === "string" ? props.side : snippet.match(/\bside\s*=\s*["']([a-z]+)["']/)?.[1];
+    if (side && !["top", "bottom", "left", "right"].includes(side)) {
+      findings.push({ severity: "error", rule: `${component.name}-side`,
+        message: `Unknown ${Name} side "${side}".`,
+        fix: "Use side top, bottom, left or right." });
+    }
+    if (component.name === "drawer") {
+      checked.push("drawer-handle-honest");
+      if (has(snippet, /onDrag|swipe|draggable/i) || prop("onDrag")) {
+        findings.push({ severity: "warning", rule: "drawer-handle-honest",
+          message: "Drawer drag/swipe handling found; the handle is visual only in this release, with no swipe-to-dismiss.",
+          fix: "Close via Escape, the close button or the overlay; do not promise drag-to-dismiss." });
+      }
     }
   }
 

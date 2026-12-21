@@ -24,3 +24,8 @@ export * from "./breadcrumb.js";
 export * from "./button-group.js";
 export * from "./kbd.js";
 export * from "./typography.js";
+export * from "./popover.js";
+export * from "./tooltip.js";
+export * from "./hover-card.js";
+export * from "./sheet.js";
+export * from "./drawer.js";

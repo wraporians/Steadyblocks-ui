@@ -636,6 +636,51 @@ const theme = ref("comfort-sage");
     rn: `import { Typography } from "@wrapcraft/react-native";\n\n<Typography variant="h2">Layout primitives</Typography>`,
     rnNote: "Text scale; heading variants announce as native headers, muted/lead use the muted token, code is monospace on surface.",
   },
+  popover: {
+    summary: "A non-modal panel anchored to its trigger — filters, share options, small forms. Escape or a click outside closes it and focus returns to the trigger.",
+    a11y: ["Trigger button carries aria-haspopup=\"dialog\", aria-expanded and aria-controls.", "Content is a non-modal role=\"dialog\" labelled by the trigger, hidden while closed.", "Tab moves into the content and on through the page; focus is never trapped. Escape closes and returns focus."],
+    agentRules: ['Import Popover, PopoverTrigger, PopoverContent, PopoverClose from the package root.', "Trigger label names what opens, e.g. \"Filters\".", "Use Dialog/Sheet when the task must interrupt; Tooltip for a short hint."],
+    react: `import { Popover, PopoverTrigger, PopoverContent } from "@wrapcraft/react";\nimport "@wrapcraft/tokens/overlay.css";\n\n<Popover side="bottom" align="start">\n  <PopoverTrigger>Filters</PopoverTrigger>\n  <PopoverContent>Filter options…</PopoverContent>\n</Popover>`,
+    vue: `<script setup>\nimport { Popover, PopoverTrigger, PopoverContent } from "@wrapcraft/vue";\n</script>\n<template><Popover><PopoverTrigger>Filters</PopoverTrigger><PopoverContent>…</PopoverContent></Popover></template>`,
+    rn: `import { Popover, PopoverTrigger, PopoverContent } from "@wrapcraft/react-native";\n\n<Popover><PopoverTrigger>Filters</PopoverTrigger><PopoverContent title="Filters">…</PopoverContent></Popover>`,
+    rnNote: "Pressable trigger (44dp, expanded state) toggles a native Modal panel; backdrop press and Android back close.",
+  },
+  tooltip: {
+    summary: "A short plain-text hint on hover and keyboard focus. It supplements the trigger label; it never replaces it and never holds interactive content.",
+    a11y: ["Content is role=\"tooltip\", wired to the trigger with aria-describedby, hidden while closed.", "Hover or focus shows it after 400ms; leave/blur hides it; Escape hides it in place.", "Plain text only — no links, buttons or essential instructions. Icon-only triggers still need an aria-label."],
+    agentRules: ['Import Tooltip, TooltipTrigger, TooltipContent from the package root.', "A few words of hint text; essential content goes inline or in a Popover.", "Never put interactive content in a tooltip."],
+    react: `import { Tooltip, TooltipTrigger, TooltipContent } from "@wrapcraft/react";\nimport "@wrapcraft/tokens/overlay.css";\n\n<Tooltip>\n  <TooltipTrigger aria-label="Save">Save</TooltipTrigger>\n  <TooltipContent>Save changes</TooltipContent>\n</Tooltip>`,
+    vue: `<script setup>\nimport { Tooltip, TooltipTrigger, TooltipContent } from "@wrapcraft/vue";\n</script>\n<template><Tooltip><TooltipTrigger>Save</TooltipTrigger><TooltipContent>Save changes</TooltipContent></Tooltip></template>`,
+    rn: `import { Tooltip, TooltipTrigger, TooltipContent } from "@wrapcraft/react-native";\n\n<Tooltip><TooltipTrigger hint="Save changes">Save</TooltipTrigger><TooltipContent>Save changes</TooltipContent></Tooltip>`,
+    rnNote: "No hover on native: press toggles the hint Modal; the hint prop is also the accessibilityHint.",
+  },
+  "hover-card": {
+    summary: "A rich preview of a linked thing — person, repo, product — on hover and focus. The trigger link works without the card.",
+    a11y: ["Trigger is a real link (href) or button with aria-expanded and aria-controls.", "Opens after 700ms hover/focus; moving into the card keeps it open; leaving closes after 300ms.", "Tab reaches links inside; Escape closes and returns focus to the trigger."],
+    agentRules: ['Import HoverCard, HoverCardTrigger, HoverCardContent from the package root.', "Never hide essential actions only in a hover card.", "The trigger destination must work without hovering."],
+    react: `import { HoverCard, HoverCardTrigger, HoverCardContent } from "@wrapcraft/react";\nimport "@wrapcraft/tokens/overlay.css";\n\n<HoverCard>\n  <HoverCardTrigger href="/people/suraj">@suraj</HoverCardTrigger>\n  <HoverCardContent>Senior Experience Engineer…</HoverCardContent>\n</HoverCard>`,
+    vue: `<script setup>\nimport { HoverCard, HoverCardTrigger, HoverCardContent } from "@wrapcraft/vue";\n</script>\n<template><HoverCard><HoverCardTrigger href="/people/suraj">@suraj</HoverCardTrigger><HoverCardContent>…</HoverCardContent></HoverCard></template>`,
+    rn: `import { HoverCard, HoverCardTrigger, HoverCardContent } from "@wrapcraft/react-native";\n\n<HoverCard><HoverCardTrigger>@suraj</HoverCardTrigger><HoverCardContent title="Suraj Sanwal">…</HoverCardContent></HoverCard>`,
+    rnNote: "Press toggles the preview Modal (no hover on native); navigation stays the app's job.",
+  },
+  sheet: {
+    summary: "A modal panel anchored to an edge for a focused sub-task — filters, details, an edit form. Title required, focus trapped, Escape closes.",
+    a11y: ["Native dialog with showModal; aria-modal, aria-labelledby the title, aria-describedby the description.", "Focus moves in on open, Tab cycles inside, Escape and overlay click close, focus returns to the trigger.", "Side top/bottom/left/right; trigger carries aria-haspopup, aria-expanded, aria-controls."],
+    agentRules: ['Import Sheet, SheetTrigger, SheetContent, SheetClose from the package root.', "Always pass a title to SheetContent.", "Never render a second modal over a sheet."],
+    react: `import { Sheet, SheetTrigger, SheetContent, SheetClose } from "@wrapcraft/react";\nimport "@wrapcraft/tokens/overlay.css";\n\n<Sheet side="right">\n  <SheetTrigger>Open filters</SheetTrigger>\n  <SheetContent title="Filters" footer={<SheetClose>Apply</SheetClose>}>…</SheetContent>\n</Sheet>`,
+    vue: `<script setup>\nimport { Sheet, SheetTrigger, SheetContent } from "@wrapcraft/vue";\n</script>\n<template><Sheet><SheetTrigger>Open filters</SheetTrigger><SheetContent title="Filters">…</SheetContent></Sheet></template>`,
+    rn: `import { Sheet, SheetTrigger, SheetContent, SheetClose } from "@wrapcraft/react-native";\n\n<Sheet side="right"><SheetTrigger>Open filters</SheetTrigger><SheetContent title="Filters">…</SheetContent></Sheet>`,
+    rnNote: "Native Modal anchored to the side; backdrop press and Android back close; 44dp trigger/close.",
+  },
+  drawer: {
+    summary: "A modal bottom-first panel for mobile-style actions. The drag handle is visual only in this release — no swipe-to-dismiss yet.",
+    a11y: ["Native dialog with showModal; aria-modal, aria-labelledby the title, focus trap, Escape/overlay close, focus return.", "Handle is aria-hidden decoration, not a drag target.", "Side bottom (default)/top/left/right; every action is a real button inside."],
+    agentRules: ['Import Drawer, DrawerTrigger, DrawerContent, DrawerClose from the package root.', "Always pass a title to DrawerContent.", "Do not promise swipe/drag-to-dismiss."],
+    react: `import { Drawer, DrawerTrigger, DrawerContent, DrawerClose } from "@wrapcraft/react";\nimport "@wrapcraft/tokens/overlay.css";\n\n<Drawer>\n  <DrawerTrigger>Actions</DrawerTrigger>\n  <DrawerContent title="Actions" footer={<DrawerClose>Cancel</DrawerClose>}>…</DrawerContent>\n</Drawer>`,
+    vue: `<script setup>\nimport { Drawer, DrawerTrigger, DrawerContent } from "@wrapcraft/vue";\n</script>\n<template><Drawer><DrawerTrigger>Actions</DrawerTrigger><DrawerContent title="Actions">…</DrawerContent></Drawer></template>`,
+    rn: `import { Drawer, DrawerTrigger, DrawerContent, DrawerClose } from "@wrapcraft/react-native";\n\n<Drawer><DrawerTrigger>Actions</DrawerTrigger><DrawerContent title="Actions">…</DrawerContent></Drawer>`,
+    rnNote: "Native Modal anchored to the side; handle hidden from assistive tech; backdrop/Android-back close.",
+  },
 };
 
 const MCP_TOOLS = {
@@ -934,17 +979,60 @@ function typographyDemo(){return `<div class="demo"><p class="demo__label">Live 
 <p class="wc-typography wc-typography--body">Inline code: <code class="wc-typography wc-typography--code">import { Typography } from "@wrapcraft/react"</code></p>
 </div></div>`;}
 
-const DEMOS = { "aspect-ratio": aspectRatioDemo, breadcrumb: breadcrumbDemo, "button-group": buttonGroupDemo, kbd: kbdDemo, typography: typographyDemo, alert: alertDemo, accordion: accordionDemo, collapsible: collapsibleDemo, tabs: tabsDemo, toggle: toggleDemo, button: buttonDemo, input: inputDemo, dialog: dialogDemo, card: cardDemo, badge: badgeDemo, avatar: avatarDemo, separator: separatorDemo, skeleton: skeletonDemo, spinner: spinnerDemo, progress: progressDemo, label: labelDemo, textarea: textareaDemo, checkbox: checkboxDemo, switch: switchDemo, "radio-group": radioGroupDemo };
+function popoverDemo(){return `<div class="demo"><p class="demo__label">Live demo — click, Escape or click outside</p>
+<div class="wc-popover" data-wc-overlay>
+<button type="button" class="wc-popover__trigger" id="demo-popover-trigger" aria-haspopup="dialog" aria-expanded="false" aria-controls="demo-popover-content" data-wc-overlay-trigger>Filters</button>
+<div class="wc-popover__content wc-overlay--bottom wc-overlay--align-start" id="demo-popover-content" role="dialog" aria-labelledby="demo-popover-trigger" data-state="closed" data-wc-overlay-content hidden>
+<p style="margin-top:0">Non-modal panel. Tab moves through it and on; Escape closes and returns focus.</p>
+<button type="button" class="wc-popover__trigger" data-wc-overlay-close>Done</button>
+</div></div>
+<noscript><p class="notice">The popover demo needs JavaScript to open; the markup is exactly what the adapters render.</p></noscript></div>`;}
+function tooltipDemo(){return `<div class="demo"><p class="demo__label">Live demo — hover or Tab to the trigger, Escape hides</p>
+<div style="padding:2.5rem 0 .5rem"><span class="wc-tooltip" data-wc-overlay="hover">
+<button type="button" class="wc-tooltip__trigger" id="demo-tooltip-trigger" aria-describedby="demo-tooltip-content" aria-label="Save">Save</button>
+<span class="wc-tooltip__content wc-overlay--top wc-overlay--align-center" id="demo-tooltip-content" role="tooltip" data-state="closed" data-wc-overlay-content hidden>Save changes</span>
+</span></div>
+<noscript><p class="notice">The tooltip demo needs JavaScript; the hint text is "Save changes".</p></noscript></div>`;}
+function hoverCardDemo(prefix){return `<div class="demo"><p class="demo__label">Live demo — hover or Tab to the link</p>
+<p style="padding:1rem 0 7rem">Built by <span class="wc-hover-card" data-wc-overlay="hover">
+<a class="wc-hover-card__trigger" id="demo-hover-trigger" href="${prefix}components/hover-card/" aria-expanded="false" aria-controls="demo-hover-content">@suraj</a>
+<span class="wc-hover-card__content wc-overlay--bottom wc-overlay--align-start" id="demo-hover-content" role="dialog" aria-labelledby="demo-hover-trigger" data-state="closed" data-wc-overlay-content hidden>
+<strong>Suraj Sanwal</strong><br>Senior Experience Engineer — React, Next.js, React Native, GenAI.<br><a href="${prefix}components/hover-card/">View profile</a>
+</span></span> — the link works without the card.</p>
+<noscript><p class="notice">The hover card demo needs JavaScript; the link still works.</p></noscript></div>`;}
+function sheetDemo(){return `<div class="demo"><p class="demo__label">Live demo — modal edge panel</p>
+<p>Open the real native dialog as a sheet. Tab cycles inside, Escape or the overlay closes, focus returns.</p>
+<div class="demo__row"><button type="button" class="wc-sheet__trigger" aria-haspopup="dialog" aria-expanded="false" aria-controls="demo-sheet" data-open-dialog="demo-sheet">Open filters</button></div>
+<noscript><p class="notice">The sheet demo needs JavaScript to open; the markup is exactly what the adapters render.</p></noscript>
+<dialog class="wc-sheet__content wc-sheet__content--right" id="demo-sheet" data-wc-modal aria-modal="true" aria-labelledby="demo-sheet-title" aria-describedby="demo-sheet-description">
+<div class="wc-sheet__header"><div><h2 class="wc-sheet__title" id="demo-sheet-title">Filters</h2>
+<p class="wc-sheet__description" id="demo-sheet-description">Narrow the list.</p></div>
+<button type="button" class="wc-sheet__close" aria-label="Close sheet" data-close-dialog><span aria-hidden="true">×</span></button></div>
+<div class="wc-sheet__body"><p>Filter controls live here.</p></div>
+<div class="wc-sheet__footer"><button type="button" class="wc-sheet__trigger" data-close-dialog>Apply filters</button></div>
+</dialog></div>`;}
+function drawerDemo(){return `<div class="demo"><p class="demo__label">Live demo — modal bottom panel, handle is visual only</p>
+<div class="demo__row"><button type="button" class="wc-drawer__trigger" aria-haspopup="dialog" aria-expanded="false" aria-controls="demo-drawer" data-open-dialog="demo-drawer">Actions</button></div>
+<noscript><p class="notice">The drawer demo needs JavaScript to open; the markup is exactly what the adapters render.</p></noscript>
+<dialog class="wc-drawer__content wc-drawer__content--bottom" id="demo-drawer" data-wc-modal aria-modal="true" aria-labelledby="demo-drawer-title">
+<div class="wc-drawer__handle" aria-hidden="true"></div>
+<div class="wc-drawer__header"><div><h2 class="wc-drawer__title" id="demo-drawer-title">Actions</h2></div>
+<button type="button" class="wc-drawer__close" aria-label="Close drawer" data-close-dialog><span aria-hidden="true">×</span></button></div>
+<div class="wc-drawer__body"><p>Share, duplicate or delete. No swipe-to-dismiss yet — Escape, overlay or a button closes.</p></div>
+<div class="wc-drawer__footer"><button type="button" class="wc-drawer__trigger" data-close-dialog>Cancel</button></div>
+</dialog></div>`;}
+
+const DEMOS = { popover: popoverDemo, tooltip: tooltipDemo, "hover-card": hoverCardDemo, sheet: sheetDemo, drawer: drawerDemo, "aspect-ratio": aspectRatioDemo, breadcrumb: breadcrumbDemo, "button-group": buttonGroupDemo, kbd: kbdDemo, typography: typographyDemo, alert: alertDemo, accordion: accordionDemo, collapsible: collapsibleDemo, tabs: tabsDemo, toggle: toggleDemo, button: buttonDemo, input: inputDemo, dialog: dialogDemo, card: cardDemo, badge: badgeDemo, avatar: avatarDemo, separator: separatorDemo, skeleton: skeletonDemo, spinner: spinnerDemo, progress: progressDemo, label: labelDemo, textarea: textareaDemo, checkbox: checkboxDemo, switch: switchDemo, "radio-group": radioGroupDemo };
 
 // --- Pages -------------------------------------------------------------------
 
 function homePage(registry, prefix) {
   const palettes = registry.themes.palettes;
   return `
-<p class="eyebrow">[ registry · 25 of 66 ]</p>
+<p class="eyebrow">[ registry · 30 of 66 ]</p>
 <h1>Agent-ready UI components you actually own</h1>
 <p class="lede">Framework-agnostic components with comfort-first tokens and accessibility built into the contract — installed correctly by you or by your AI coding agent, the same way every time.</p>
-<div class="notice"><p><strong>Pre-release.</strong> Nothing is published to npm yet, so install commands on this site describe the first release. In the repo today, run the built CLI/MCP bins directly. Twenty-five components are implemented for React and Vue; all except Dialog for React Native.</p></div>
+<div class="notice"><p><strong>Pre-release.</strong> Nothing is published to npm yet, so install commands on this site describe the first release. In the repo today, run the built CLI/MCP bins directly. Thirty components are implemented for React and Vue; all except Dialog for React Native.</p></div>
 <div class="hero-actions">
 <a class="wc-button wc-button--primary wc-button--md" href="${prefix}getting-started/">Get started</a>
 <a class="wc-button wc-button--secondary wc-button--md" href="${prefix}components/">Browse components</a>
@@ -1008,13 +1096,13 @@ Wrapcraft components (registry v${registry.version}):
   textarea react yes  vue yes  react-native yes
   checkbox react yes  vue yes  react-native yes
   switch   react yes  vue yes  react-native yes
-  radio-group react yes  vue yes  react-native yes\n  alert    react yes  vue yes  react-native yes\n  accordion react yes  vue yes  react-native yes\n  collapsible react yes  vue yes  react-native yes\n  tabs     react yes  vue yes  react-native yes\n  toggle   react yes  vue yes  react-native yes\n  aspect-ratio react yes  vue yes  react-native yes\n  breadcrumb react yes  vue yes  react-native yes\n  button-group react yes  vue yes  react-native yes\n  kbd      react yes  vue yes  react-native yes\n  typography react yes  vue yes  react-native yes`)}
+  radio-group react yes  vue yes  react-native yes\n  alert    react yes  vue yes  react-native yes\n  accordion react yes  vue yes  react-native yes\n  collapsible react yes  vue yes  react-native yes\n  tabs     react yes  vue yes  react-native yes\n  toggle   react yes  vue yes  react-native yes\n  aspect-ratio react yes  vue yes  react-native yes\n  breadcrumb react yes  vue yes  react-native yes\n  button-group react yes  vue yes  react-native yes\n  kbd      react yes  vue yes  react-native yes\n  typography react yes  vue yes  react-native yes\n  popover  react yes  vue yes  react-native yes\n  tooltip  react yes  vue yes  react-native yes\n  hover-card react yes  vue yes  react-native yes\n  sheet    react yes  vue yes  react-native yes\n  drawer   react yes  vue yes  react-native yes`)}
 <p><code>wrapcraft list --json</code> prints the same data machine-readably, for agents and scripts.</p>
 <h2>Or install manually</h2>
 <h3>React</h3>
 ${code(`pnpm add @wrapcraft/react @wrapcraft/tokens
 
-import { Button, Input, Dialog, Card, Badge, Avatar, Separator, Skeleton, Spinner, Progress, Label, Textarea, Checkbox, Switch, RadioGroup, RadioGroupItem, Alert, Accordion, Collapsible, Tabs, Toggle, AspectRatio, Breadcrumb, ButtonGroup, Kbd, Typography } from "@wrapcraft/react";
+import { Button, Input, Dialog, Card, Badge, Avatar, Separator, Skeleton, Spinner, Progress, Label, Textarea, Checkbox, Switch, RadioGroup, RadioGroupItem, Alert, Accordion, Collapsible, Tabs, Toggle, AspectRatio, Breadcrumb, ButtonGroup, Kbd, Typography, Popover, Tooltip, HoverCard, Sheet, Drawer } from "@wrapcraft/react";
 import "@wrapcraft/tokens/tokens.css";
 import "@wrapcraft/tokens/button.css"; // one CSS file per component you use
 
@@ -1022,12 +1110,12 @@ import "@wrapcraft/tokens/button.css"; // one CSS file per component you use
 <h3>Vue</h3>
 ${code(`pnpm add @wrapcraft/vue @wrapcraft/tokens
 
-import { Button, Input, Dialog, Card, Badge, Avatar, Separator, Skeleton, Spinner, Progress, Label, Textarea, Checkbox, Switch, RadioGroup, RadioGroupItem, Alert, Accordion, Collapsible, Tabs, Toggle, AspectRatio, Breadcrumb, ButtonGroup, Kbd, Typography } from "@wrapcraft/vue";
+import { Button, Input, Dialog, Card, Badge, Avatar, Separator, Skeleton, Spinner, Progress, Label, Textarea, Checkbox, Switch, RadioGroup, RadioGroupItem, Alert, Accordion, Collapsible, Tabs, Toggle, AspectRatio, Breadcrumb, ButtonGroup, Kbd, Typography, Popover, Tooltip, HoverCard, Sheet, Drawer } from "@wrapcraft/vue";
 // same token + component CSS imports as React`)}
 <h3>React Native</h3>
 ${code(`pnpm add @wrapcraft/react-native
 
-import { WrapcraftProvider, Button, Input, Card, Badge, Avatar, Separator, Skeleton, Spinner, Progress, Label, Textarea, Checkbox, Switch, RadioGroup, RadioGroupItem, Alert, Accordion, Collapsible, Tabs, Toggle, AspectRatio, Breadcrumb, ButtonGroup, Kbd, Typography } from "@wrapcraft/react-native";
+import { WrapcraftProvider, Button, Input, Card, Badge, Avatar, Separator, Skeleton, Spinner, Progress, Label, Textarea, Checkbox, Switch, RadioGroup, RadioGroupItem, Alert, Accordion, Collapsible, Tabs, Toggle, AspectRatio, Breadcrumb, ButtonGroup, Kbd, Typography, Popover, Tooltip, HoverCard, Sheet, Drawer } from "@wrapcraft/react-native";
 
 <WrapcraftProvider palette="comfort-sage" mode="system">
   {/* your app — no CSS imports; mode="system" follows OS Appearance */}
@@ -1102,7 +1190,7 @@ function componentsIndexPage(registry, prefix) {
   return `
 <p class="eyebrow">Components</p>
 <h1>Components</h1>
-<p class="lede">Twenty-five primitives, one neutral spec each — states, ARIA, keyboard behaviour and agent rules — with thin adapters per framework.</p>
+<p class="lede">Thirty primitives, one neutral spec each — states, ARIA, keyboard behaviour and agent rules — with thin adapters per framework.</p>
 ${availabilityTable(registry, prefix)}
 <div class="demo__grid">${cards}</div>
 <p>Import every component from its framework package root (<code>@wrapcraft/react</code>, <code>@wrapcraft/vue</code>, <code>@wrapcraft/react-native</code>). Dialog is not in the React Native adapter yet.</p>`;
@@ -1198,7 +1286,7 @@ function accessibilityPage(registry, prefix) {
 <h2>Per-component contracts</h2>
 ${sections}
 <h2>Checking your usage</h2>
-<p>The MCP <code>check_accessibility</code> tool statically checks a usage snippet or prop config against these rules — accessible name/label, placeholder-as-label, dialog title and controlled state, card click targets, breadcrumb current page, button-group label, kbd interactivity, typography heading order, focus-outline removal, hard-coded colours — and returns findings with fixes.</p>
+<p>The MCP <code>check_accessibility</code> tool statically checks a usage snippet or prop config against these rules — accessible name/label, placeholder-as-label, dialog title and controlled state, card click targets, breadcrumb current page, button-group label, kbd interactivity, typography heading order, popover/tooltip/hover-card trigger+content, sheet/drawer title+side, drawer handle honesty, focus-outline removal, hard-coded colours — and returns findings with fixes.</p>
 <div class="notice"><p>Honest limit: that check is textual, not a DOM audit. It does not replace keyboard testing, axe, or VoiceOver/TalkBack on device.</p></div>
 <p>This site follows the same rules: skip link, semantic landmarks, visible focus, labelled theme switcher, and full content without JavaScript. Try the palette switcher above, then Tab through a page.</p>`;
 }
@@ -1282,6 +1370,7 @@ function layout({ registry, title, description, path, body }) {
 <link rel="stylesheet" href="${prefix}assets/form.css">
 <link rel="stylesheet" href="${prefix}assets/disclosure.css">
 <link rel="stylesheet" href="${prefix}assets/layout.css">
+<link rel="stylesheet" href="${prefix}assets/overlay.css">
 <link rel="stylesheet" href="${prefix}assets/site.css">
 <script>(function(){try{var p=localStorage.getItem("wc-palette"),m=localStorage.getItem("wc-mode");if(p)document.documentElement.setAttribute("data-wc-palette",p);if(m==="light"||m==="dark")document.documentElement.setAttribute("data-wc-mode",m);}catch(e){}})();</script>
 </head>
@@ -1340,7 +1429,7 @@ export function buildSite({ outDir = join(docsDir, "dist"), root = repoRoot } = 
   mkdirSync(join(outDir, "assets"), { recursive: true });
 
   // Real token/component CSS from packages/tokens — demos use production styles.
-  for (const name of ["tokens.css", "button.css", "input.css", "dialog.css", "card.css", "display.css", "form.css", "disclosure.css", "layout.css"]) {
+  for (const name of ["tokens.css", "button.css", "input.css", "dialog.css", "card.css", "display.css", "form.css", "disclosure.css", "layout.css", "overlay.css"]) {
     cpSync(join(root, "packages", "tokens", "src", name), join(outDir, "assets", name));
   }
   cpSync(join(here, "site.css"), join(outDir, "assets", "site.css"));
