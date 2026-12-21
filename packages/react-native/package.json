@@ -41,6 +41,10 @@
     "./disclosure": {
       "types": "./dist/disclosure.d.ts",
       "import": "./dist/disclosure.js"
+    },
+    "./layout": {
+      "types": "./dist/layout.d.ts",
+      "import": "./dist/layout.js"
     }
   },
   "license": "MIT",

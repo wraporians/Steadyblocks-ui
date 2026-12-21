@@ -174,3 +174,78 @@ export function expandedAccessibilityState(expanded?: boolean, disabled?: boolea
 export function tabAccessibilityState(selected?: boolean, disabled?: boolean): { selected: boolean; disabled: boolean } {
   return { selected: Boolean(selected), disabled: Boolean(disabled) };
 }
+
+import type { ButtonGroupOrientation, KbdSize, TypographyElement, TypographyVariant } from "@wrapcraft/core";
+import { typographyElement } from "@wrapcraft/core";
+
+/** RN aspectRatio style value (width/height number), sanitised like core. */
+export function nativeAspectRatio(ratio?: number): number {
+  return typeof ratio === "number" && Number.isFinite(ratio) && ratio > 0 ? ratio : 16 / 9;
+}
+
+/** Breadcrumb link/page metrics: every crumb is a >=44dp target. */
+export const breadcrumbMetrics = { minHeight: 44, paddingVertical: 10, paddingHorizontal: 4, fontSize: 15 } as const;
+
+/** RN accessibilityState for the current breadcrumb page. */
+export function breadcrumbPageAccessibilityState(): { selected: boolean } {
+  return { selected: true };
+}
+
+/** ButtonGroup container direction; children keep their own >=44dp targets. */
+export function buttonGroupDirection(orientation: ButtonGroupOrientation = "horizontal"): "row" | "column" {
+  return orientation === "vertical" ? "column" : "row";
+}
+
+/**
+ * Attached-corner radii for a ButtonGroup child: only the outer corners of
+ * the first/last child stay rounded, inner corners square off.
+ */
+export function buttonGroupChildRadius(
+  orientation: ButtonGroupOrientation,
+  position: "first" | "middle" | "last" | "only",
+  radius = 10,
+): { borderTopLeftRadius: number; borderTopRightRadius: number; borderBottomLeftRadius: number; borderBottomRightRadius: number } {
+  const r = radius;
+  if (position === "only") return { borderTopLeftRadius: r, borderTopRightRadius: r, borderBottomLeftRadius: r, borderBottomRightRadius: r };
+  if (position === "middle") return { borderTopLeftRadius: 0, borderTopRightRadius: 0, borderBottomLeftRadius: 0, borderBottomRightRadius: 0 };
+  if (orientation === "vertical") {
+    return position === "first"
+      ? { borderTopLeftRadius: r, borderTopRightRadius: r, borderBottomLeftRadius: 0, borderBottomRightRadius: 0 }
+      : { borderTopLeftRadius: 0, borderTopRightRadius: 0, borderBottomLeftRadius: r, borderBottomRightRadius: r };
+  }
+  return position === "first"
+    ? { borderTopLeftRadius: r, borderTopRightRadius: 0, borderBottomLeftRadius: r, borderBottomRightRadius: 0 }
+    : { borderTopLeftRadius: 0, borderTopRightRadius: r, borderBottomLeftRadius: 0, borderBottomRightRadius: r };
+}
+
+export const kbdMetrics: Record<KbdSize, { fontSize: number; paddingVertical: number; paddingHorizontal: number }> = {
+  sm: { fontSize: 12, paddingVertical: 3, paddingHorizontal: 6 },
+  md: { fontSize: 13, paddingVertical: 4, paddingHorizontal: 7 },
+  lg: { fontSize: 15, paddingVertical: 6, paddingHorizontal: 9 },
+};
+
+/** Typography scale on native: size/leading/weight per variant (comfort leading). */
+export const typographyMetrics: Record<TypographyVariant, { fontSize: number; lineHeight: number; fontWeight: "400" | "600" | "700" }> = {
+  h1: { fontSize: 32, lineHeight: 38, fontWeight: "700" },
+  h2: { fontSize: 26, lineHeight: 32, fontWeight: "700" },
+  h3: { fontSize: 21, lineHeight: 28, fontWeight: "600" },
+  h4: { fontSize: 18, lineHeight: 25, fontWeight: "600" },
+  lead: { fontSize: 18, lineHeight: 29, fontWeight: "400" },
+  body: { fontSize: 16, lineHeight: 26, fontWeight: "400" },
+  small: { fontSize: 14, lineHeight: 22, fontWeight: "400" },
+  muted: { fontSize: 15, lineHeight: 24, fontWeight: "400" },
+  code: { fontSize: 14, lineHeight: 20, fontWeight: "400" },
+};
+
+/** Heading variants (or an explicit heading `as`) announce as native headers. */
+export function typographyAccessibilityRole(
+  variant: TypographyVariant = "body",
+  as?: TypographyElement,
+): "header" | undefined {
+  return ["h1", "h2", "h3", "h4"].includes(typographyElement(variant, as)) ? "header" : undefined;
+}
+
+/** Text colour token key per typography variant. */
+export function typographyColor(variant: TypographyVariant, t: NativeTokens): string {
+  return variant === "muted" || variant === "lead" ? t.muted : t.text;
+}

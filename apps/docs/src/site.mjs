@@ -591,6 +591,51 @@ const theme = ref("comfort-sage");
     rn: `import { Toggle } from "@wrapcraft/react-native";\n\n<Toggle accessibilityLabel="Bold">B</Toggle>`,
     rnNote: "Pressable with selected accessibilityState and aria-pressed; small size keeps a 44dp target via hitSlop.",
   },
+  "aspect-ratio": {
+    summary: "A reserved width/height box for media, so the page does not shift while it loads. The child fills the box and keeps its own accessible name.",
+    a11y: ["Plain container with no role; the image, video or embed inside carries alt text or a label.", "Invalid or non-positive ratios fall back to 16/9 instead of collapsing.", "Not focusable; interactive children keep their own keyboard behaviour."],
+    agentRules: ['Import { AspectRatio } from the package root.', "Pass ratio as width/height (16/9, 4/3, 1); one media child fills the box.", "Never use the box as a substitute for alt text."],
+    react: `import { AspectRatio } from "@wrapcraft/react";\nimport "@wrapcraft/tokens/layout.css";\n\n<AspectRatio ratio={16 / 9}><img src="/hero.jpg" alt="Team reviewing the dashboard" /></AspectRatio>`,
+    vue: `<script setup>\nimport { AspectRatio } from "@wrapcraft/vue";\n</script>\n<template><AspectRatio :ratio="4 / 3"><img src="/hero.jpg" alt="Team reviewing the dashboard" /></AspectRatio></template>`,
+    rn: `import { AspectRatio } from "@wrapcraft/react-native";\n\n<AspectRatio ratio={16 / 9}><Image source={hero} accessibilityLabel="Team reviewing the dashboard" /></AspectRatio>`,
+    rnNote: "ratio View with an absolute-fill child container; media keeps its own accessibilityLabel.",
+  },
+  breadcrumb: {
+    summary: "The trail back home: a labelled nav landmark with an ordered list, real links for ancestors, and the current page as text.",
+    a11y: ['nav aria-label="Breadcrumb" wrapping ol/li, so position and count are announced.', 'Current page is aria-current="page" text, never a link to itself.', "Separators are aria-hidden; a collapsed ellipsis announces as More pages."],
+    agentRules: ['Import Breadcrumb and parts from the package root, or pass items.', "Last item (or current: true) is the current page; ancestors need real hrefs.", "Collapse long trails with maxItems — the current page always stays visible."],
+    react: `import { Breadcrumb } from "@wrapcraft/react";\nimport "@wrapcraft/tokens/layout.css";\n\n<Breadcrumb maxItems={4} items={[{ label: "Home", href: "/" }, { label: "Settings", href: "/settings" }, { label: "Billing", current: true }]} />`,
+    vue: `<script setup>\nimport { Breadcrumb } from "@wrapcraft/vue";\n</script>\n<template><Breadcrumb :items="[{ label: 'Home', href: '/' }, { label: 'Billing', current: true }]" /></template>`,
+    rn: `import { Breadcrumb } from "@wrapcraft/react-native";\n\n<Breadcrumb items={trail} onNavigate={(item) => navigation.navigate(item.label)} />`,
+    rnNote: "Pressable links with link role and 44dp targets; current page is selected-state text with a Current page hint; separators hidden from assistive tech.",
+  },
+  "button-group": {
+    summary: "Related actions attached into one unit — shared borders, square inner corners, one named group.",
+    a11y: ["role=group with a label naming the set; the group itself is not focusable.", "Children keep their semantics (button, toggle, link) and natural Tab order — no roving tabindex.", "Separator is aria-hidden decoration."],
+    agentRules: ['Import { ButtonGroup, ButtonGroupSeparator } from the package root.', "Always pass label; group 2-5 related actions.", "Tabs switch views, Toggle is one on/off — ButtonGroup is neither."],
+    react: `import { Button, ButtonGroup } from "@wrapcraft/react";\nimport "@wrapcraft/tokens/layout.css";\n\n<ButtonGroup label="Text alignment"><Button variant="secondary">Left</Button><Button variant="secondary">Center</Button><Button variant="secondary">Right</Button></ButtonGroup>`,
+    vue: `<script setup>\nimport { Button, ButtonGroup } from "@wrapcraft/vue";\n</script>\n<template><ButtonGroup label="History"><Button variant="secondary">Undo</Button><Button variant="secondary">Redo</Button></ButtonGroup></template>`,
+    rn: `import { Button, ButtonGroup } from "@wrapcraft/react-native";\n\n<ButtonGroup label="Document actions"><Button variant="secondary">Save</Button><Button variant="secondary">Share</Button></ButtonGroup>`,
+    rnNote: "toolbar-role container; outer corners rounded, borders overlap 1dp, children keep 44dp targets (they must accept a style prop).",
+  },
+  kbd: {
+    summary: "A keyboard key, labelled as one. Plain text in a key cap — it documents a shortcut, it never triggers one.",
+    a11y: ["Semantic kbd element; not focusable, never a button or link.", "Symbol-only keys (Command, Option, Shift glyphs) need the spelled-out name for screen readers.", "The + between keys in a group is aria-hidden decoration."],
+    agentRules: ['Import { Kbd, KbdGroup } from the package root.', "Only for real keyboard keys, next to the action they trigger.", "Spell out symbol keys with aria-label or adjacent text."],
+    react: `import { Kbd, KbdGroup } from "@wrapcraft/react";\nimport "@wrapcraft/tokens/layout.css";\n\n<KbdGroup><Kbd aria-label="Command">\u2318</Kbd><Kbd>K</Kbd></KbdGroup>`,
+    vue: `<script setup>\nimport { Kbd } from "@wrapcraft/vue";\n</script>\n<template>Press <Kbd>Esc</Kbd> to close.</template>`,
+    rn: `import { Kbd, KbdGroup } from "@wrapcraft/react-native";\n\n<KbdGroup><Kbd accessibilityLabel="Command">\u2318</Kbd><Kbd>K</Kbd></KbdGroup>`,
+    rnNote: "key-cap View and Text, never a press target; string children become the accessibilityLabel.",
+  },
+  typography: {
+    summary: "The type scale as a component: variants pick the semantic element, so headings, lead, body, small, muted and code stay in outline order.",
+    a11y: ["h1-h4 render headings, lead/body/muted paragraphs, small and code their elements.", "as decouples visual size from heading level — levels never skip for styling.", "Body and lead keep a 65ch measure and comfortable leading; muted stays AA."],
+    agentRules: ['Import { Typography } from the package root.', "One h1 per page; keep heading levels in order, use as for size/level mismatches.", "No inline font sizes or hard-coded colours."],
+    react: `import { Typography } from "@wrapcraft/react";\nimport "@wrapcraft/tokens/layout.css";\n\n<Typography variant="h1">Comfort tokens, honest contracts</Typography>\n<Typography variant="lead">Twelve palettes, light and dark.</Typography>`,
+    vue: `<script setup>\nimport { Typography } from "@wrapcraft/vue";\n</script>\n<template><Typography variant="h2" as="h3">Section</Typography></template>`,
+    rn: `import { Typography } from "@wrapcraft/react-native";\n\n<Typography variant="h2">Layout primitives</Typography>`,
+    rnNote: "Text scale; heading variants announce as native headers, muted/lead use the muted token, code is monospace on surface.",
+  },
 };
 
 const MCP_TOOLS = {
@@ -848,17 +893,58 @@ function collapsibleDemo(){return `<div class="demo"><p class="demo__label">Live
 function tabsDemo(){return `<div class="demo"><p class="demo__label">Live demo</p><div class="wc-tabs"><div class="wc-tabs__list" role="tablist" aria-label="Settings"><button type="button" role="tab" class="wc-tabs__trigger" aria-selected="true" aria-controls="demo-tab-general" id="demo-tab-general-trigger">General</button><button type="button" role="tab" class="wc-tabs__trigger" aria-selected="false" aria-controls="demo-tab-billing" id="demo-tab-billing-trigger" tabindex="-1">Billing</button></div><div class="wc-tabs__content" role="tabpanel" aria-labelledby="demo-tab-general-trigger" id="demo-tab-general" tabindex="0">Workspace name and timezone.</div><div class="wc-tabs__content" role="tabpanel" aria-labelledby="demo-tab-billing-trigger" id="demo-tab-billing" tabindex="0" hidden>Plan and invoices.</div></div></div>`;}
 function toggleDemo(){return `<div class="demo"><p class="demo__label">Live demo</p><div class="demo__row"><button type="button" class="wc-toggle wc-toggle--default wc-toggle--md" aria-pressed="true" aria-label="Bold">B</button><button type="button" class="wc-toggle wc-toggle--outline wc-toggle--md" aria-pressed="false" aria-label="Italic">I</button><button type="button" class="wc-toggle wc-toggle--ghost wc-toggle--md" aria-pressed="false" disabled aria-label="Underline">U</button></div></div>`;}
 
-const DEMOS = { alert: alertDemo, accordion: accordionDemo, collapsible: collapsibleDemo, tabs: tabsDemo, toggle: toggleDemo, button: buttonDemo, input: inputDemo, dialog: dialogDemo, card: cardDemo, badge: badgeDemo, avatar: avatarDemo, separator: separatorDemo, skeleton: skeletonDemo, spinner: spinnerDemo, progress: progressDemo, label: labelDemo, textarea: textareaDemo, checkbox: checkboxDemo, switch: switchDemo, "radio-group": radioGroupDemo };
+function aspectRatioDemo(){return `<div class="demo"><p class="demo__label">Live demo — reserved boxes, no layout shift</p>
+<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;max-width:45rem">
+<div class="wc-aspect-ratio" style="aspect-ratio:16 / 9"><div style="display:flex;align-items:center;justify-content:center;color:var(--wc-muted)">16/9</div></div>
+<div class="wc-aspect-ratio" style="aspect-ratio:4 / 3"><div style="display:flex;align-items:center;justify-content:center;color:var(--wc-muted)">4/3</div></div>
+<div class="wc-aspect-ratio" style="aspect-ratio:1 / 1"><div style="display:flex;align-items:center;justify-content:center;color:var(--wc-muted)">1/1</div></div>
+</div></div>`;}
+function breadcrumbDemo(prefix){return `<div class="demo"><p class="demo__label">Live demo</p>
+<nav aria-label="Breadcrumb" class="wc-breadcrumb"><ol class="wc-breadcrumb__list">
+<li class="wc-breadcrumb__item"><a class="wc-breadcrumb__link" href="${prefix}">Home</a></li>
+<li role="presentation" aria-hidden="true" class="wc-breadcrumb__separator">/</li>
+<li class="wc-breadcrumb__item"><a class="wc-breadcrumb__link" href="${prefix}components/">Components</a></li>
+<li role="presentation" aria-hidden="true" class="wc-breadcrumb__separator">/</li>
+<li class="wc-breadcrumb__item"><span class="wc-breadcrumb__ellipsis"><span aria-hidden="true">…</span><span class="wc-sr-only">More pages</span></span></li>
+<li role="presentation" aria-hidden="true" class="wc-breadcrumb__separator">/</li>
+<li class="wc-breadcrumb__item"><span aria-current="page" class="wc-breadcrumb__page">Breadcrumb</span></li>
+</ol></nav></div>`;}
+function buttonGroupDemo(){return `<div class="demo"><p class="demo__label">Live demo — attached borders</p>
+<div class="demo__row">
+<div role="group" aria-label="Text alignment" aria-orientation="horizontal" class="wc-button-group wc-button-group--horizontal">
+<button type="button" class="wc-button wc-button--secondary wc-button--md" aria-pressed="true">Left</button>
+<button type="button" class="wc-button wc-button--secondary wc-button--md">Center</button>
+<button type="button" class="wc-button wc-button--secondary wc-button--md">Right</button>
+</div>
+<div role="group" aria-label="View options" aria-orientation="vertical" class="wc-button-group wc-button-group--vertical">
+<button type="button" class="wc-button wc-button--secondary wc-button--md">List</button>
+<button type="button" class="wc-button wc-button--secondary wc-button--md">Grid</button>
+<button type="button" class="wc-button wc-button--secondary wc-button--md" disabled>Map</button>
+</div>
+</div></div>`;}
+function kbdDemo(){return `<div class="demo"><p class="demo__label">Live demo</p>
+<p>Open the command palette with <span class="wc-kbd-group"><kbd class="wc-kbd wc-kbd--md" aria-label="Command">⌘</kbd><span aria-hidden="true">+</span><kbd class="wc-kbd wc-kbd--md">K</kbd></span>, press <kbd class="wc-kbd wc-kbd--sm">Esc</kbd> to close, or <kbd class="wc-kbd wc-kbd--lg">Enter</kbd> to confirm.</p></div>`;}
+function typographyDemo(){return `<div class="demo"><p class="demo__label">Live demo — the scale</p>
+<div style="display:grid;gap:.75rem">
+<p class="wc-typography wc-typography--h2">Heading 2, rendered as a paragraph here so the page outline stays honest</p>
+<p class="wc-typography wc-typography--lead">Lead text introduces a section in larger, muted type.</p>
+<p class="wc-typography wc-typography--body">Body text keeps a readable 65ch measure and comfortable leading in every palette, light or dark.</p>
+<p class="wc-typography wc-typography--small">Small text for captions.</p>
+<p class="wc-typography wc-typography--muted">Muted supporting detail, still AA contrast.</p>
+<p class="wc-typography wc-typography--body">Inline code: <code class="wc-typography wc-typography--code">import { Typography } from "@wrapcraft/react"</code></p>
+</div></div>`;}
+
+const DEMOS = { "aspect-ratio": aspectRatioDemo, breadcrumb: breadcrumbDemo, "button-group": buttonGroupDemo, kbd: kbdDemo, typography: typographyDemo, alert: alertDemo, accordion: accordionDemo, collapsible: collapsibleDemo, tabs: tabsDemo, toggle: toggleDemo, button: buttonDemo, input: inputDemo, dialog: dialogDemo, card: cardDemo, badge: badgeDemo, avatar: avatarDemo, separator: separatorDemo, skeleton: skeletonDemo, spinner: spinnerDemo, progress: progressDemo, label: labelDemo, textarea: textareaDemo, checkbox: checkboxDemo, switch: switchDemo, "radio-group": radioGroupDemo };
 
 // --- Pages -------------------------------------------------------------------
 
 function homePage(registry, prefix) {
   const palettes = registry.themes.palettes;
   return `
-<p class="eyebrow">[ registry · 20 of 66 ]</p>
+<p class="eyebrow">[ registry · 25 of 66 ]</p>
 <h1>Agent-ready UI components you actually own</h1>
 <p class="lede">Framework-agnostic components with comfort-first tokens and accessibility built into the contract — installed correctly by you or by your AI coding agent, the same way every time.</p>
-<div class="notice"><p><strong>Pre-release.</strong> Nothing is published to npm yet, so install commands on this site describe the first release. In the repo today, run the built CLI/MCP bins directly. Twenty components are implemented for React and Vue; all except Dialog for React Native.</p></div>
+<div class="notice"><p><strong>Pre-release.</strong> Nothing is published to npm yet, so install commands on this site describe the first release. In the repo today, run the built CLI/MCP bins directly. Twenty-five components are implemented for React and Vue; all except Dialog for React Native.</p></div>
 <div class="hero-actions">
 <a class="wc-button wc-button--primary wc-button--md" href="${prefix}getting-started/">Get started</a>
 <a class="wc-button wc-button--secondary wc-button--md" href="${prefix}components/">Browse components</a>
@@ -922,13 +1008,13 @@ Wrapcraft components (registry v${registry.version}):
   textarea react yes  vue yes  react-native yes
   checkbox react yes  vue yes  react-native yes
   switch   react yes  vue yes  react-native yes
-  radio-group react yes  vue yes  react-native yes\n  alert    react yes  vue yes  react-native yes\n  accordion react yes  vue yes  react-native yes\n  collapsible react yes  vue yes  react-native yes\n  tabs     react yes  vue yes  react-native yes\n  toggle   react yes  vue yes  react-native yes`)}
+  radio-group react yes  vue yes  react-native yes\n  alert    react yes  vue yes  react-native yes\n  accordion react yes  vue yes  react-native yes\n  collapsible react yes  vue yes  react-native yes\n  tabs     react yes  vue yes  react-native yes\n  toggle   react yes  vue yes  react-native yes\n  aspect-ratio react yes  vue yes  react-native yes\n  breadcrumb react yes  vue yes  react-native yes\n  button-group react yes  vue yes  react-native yes\n  kbd      react yes  vue yes  react-native yes\n  typography react yes  vue yes  react-native yes`)}
 <p><code>wrapcraft list --json</code> prints the same data machine-readably, for agents and scripts.</p>
 <h2>Or install manually</h2>
 <h3>React</h3>
 ${code(`pnpm add @wrapcraft/react @wrapcraft/tokens
 
-import { Button, Input, Dialog, Card, Badge, Avatar, Separator, Skeleton, Spinner, Progress, Label, Textarea, Checkbox, Switch, RadioGroup, RadioGroupItem, Alert, Accordion, Collapsible, Tabs, Toggle } from "@wrapcraft/react";
+import { Button, Input, Dialog, Card, Badge, Avatar, Separator, Skeleton, Spinner, Progress, Label, Textarea, Checkbox, Switch, RadioGroup, RadioGroupItem, Alert, Accordion, Collapsible, Tabs, Toggle, AspectRatio, Breadcrumb, ButtonGroup, Kbd, Typography } from "@wrapcraft/react";
 import "@wrapcraft/tokens/tokens.css";
 import "@wrapcraft/tokens/button.css"; // one CSS file per component you use
 
@@ -936,12 +1022,12 @@ import "@wrapcraft/tokens/button.css"; // one CSS file per component you use
 <h3>Vue</h3>
 ${code(`pnpm add @wrapcraft/vue @wrapcraft/tokens
 
-import { Button, Input, Dialog, Card, Badge, Avatar, Separator, Skeleton, Spinner, Progress, Label, Textarea, Checkbox, Switch, RadioGroup, RadioGroupItem, Alert, Accordion, Collapsible, Tabs, Toggle } from "@wrapcraft/vue";
+import { Button, Input, Dialog, Card, Badge, Avatar, Separator, Skeleton, Spinner, Progress, Label, Textarea, Checkbox, Switch, RadioGroup, RadioGroupItem, Alert, Accordion, Collapsible, Tabs, Toggle, AspectRatio, Breadcrumb, ButtonGroup, Kbd, Typography } from "@wrapcraft/vue";
 // same token + component CSS imports as React`)}
 <h3>React Native</h3>
 ${code(`pnpm add @wrapcraft/react-native
 
-import { WrapcraftProvider, Button, Input, Card, Badge, Avatar, Separator, Skeleton, Spinner, Progress, Label, Textarea, Checkbox, Switch, RadioGroup, RadioGroupItem, Alert, Accordion, Collapsible, Tabs, Toggle } from "@wrapcraft/react-native";
+import { WrapcraftProvider, Button, Input, Card, Badge, Avatar, Separator, Skeleton, Spinner, Progress, Label, Textarea, Checkbox, Switch, RadioGroup, RadioGroupItem, Alert, Accordion, Collapsible, Tabs, Toggle, AspectRatio, Breadcrumb, ButtonGroup, Kbd, Typography } from "@wrapcraft/react-native";
 
 <WrapcraftProvider palette="comfort-sage" mode="system">
   {/* your app — no CSS imports; mode="system" follows OS Appearance */}
@@ -1016,7 +1102,7 @@ function componentsIndexPage(registry, prefix) {
   return `
 <p class="eyebrow">Components</p>
 <h1>Components</h1>
-<p class="lede">Twenty primitives, one neutral spec each — states, ARIA, keyboard behaviour and agent rules — with thin adapters per framework.</p>
+<p class="lede">Twenty-five primitives, one neutral spec each — states, ARIA, keyboard behaviour and agent rules — with thin adapters per framework.</p>
 ${availabilityTable(registry, prefix)}
 <div class="demo__grid">${cards}</div>
 <p>Import every component from its framework package root (<code>@wrapcraft/react</code>, <code>@wrapcraft/vue</code>, <code>@wrapcraft/react-native</code>). Dialog is not in the React Native adapter yet.</p>`;
@@ -1112,7 +1198,7 @@ function accessibilityPage(registry, prefix) {
 <h2>Per-component contracts</h2>
 ${sections}
 <h2>Checking your usage</h2>
-<p>The MCP <code>check_accessibility</code> tool statically checks a usage snippet or prop config against these rules — accessible name/label, placeholder-as-label, dialog title and controlled state, card click targets, focus-outline removal, hard-coded colours — and returns findings with fixes.</p>
+<p>The MCP <code>check_accessibility</code> tool statically checks a usage snippet or prop config against these rules — accessible name/label, placeholder-as-label, dialog title and controlled state, card click targets, breadcrumb current page, button-group label, kbd interactivity, typography heading order, focus-outline removal, hard-coded colours — and returns findings with fixes.</p>
 <div class="notice"><p>Honest limit: that check is textual, not a DOM audit. It does not replace keyboard testing, axe, or VoiceOver/TalkBack on device.</p></div>
 <p>This site follows the same rules: skip link, semantic landmarks, visible focus, labelled theme switcher, and full content without JavaScript. Try the palette switcher above, then Tab through a page.</p>`;
 }
@@ -1195,6 +1281,7 @@ function layout({ registry, title, description, path, body }) {
 <link rel="stylesheet" href="${prefix}assets/display.css">
 <link rel="stylesheet" href="${prefix}assets/form.css">
 <link rel="stylesheet" href="${prefix}assets/disclosure.css">
+<link rel="stylesheet" href="${prefix}assets/layout.css">
 <link rel="stylesheet" href="${prefix}assets/site.css">
 <script>(function(){try{var p=localStorage.getItem("wc-palette"),m=localStorage.getItem("wc-mode");if(p)document.documentElement.setAttribute("data-wc-palette",p);if(m==="light"||m==="dark")document.documentElement.setAttribute("data-wc-mode",m);}catch(e){}})();</script>
 </head>
@@ -1253,7 +1340,7 @@ export function buildSite({ outDir = join(docsDir, "dist"), root = repoRoot } = 
   mkdirSync(join(outDir, "assets"), { recursive: true });
 
   // Real token/component CSS from packages/tokens — demos use production styles.
-  for (const name of ["tokens.css", "button.css", "input.css", "dialog.css", "card.css", "display.css", "form.css", "disclosure.css"]) {
+  for (const name of ["tokens.css", "button.css", "input.css", "dialog.css", "card.css", "display.css", "form.css", "disclosure.css", "layout.css"]) {
     cpSync(join(root, "packages", "tokens", "src", name), join(outDir, "assets", name));
   }
   cpSync(join(here, "site.css"), join(outDir, "assets", "site.css"));

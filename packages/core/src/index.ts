@@ -19,3 +19,8 @@ export * from "./accordion.js";
 export * from "./collapsible.js";
 export * from "./tabs.js";
 export * from "./toggle.js";
+export * from "./aspect-ratio.js";
+export * from "./breadcrumb.js";
+export * from "./button-group.js";
+export * from "./kbd.js";
+export * from "./typography.js";

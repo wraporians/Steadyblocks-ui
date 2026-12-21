@@ -29,7 +29,7 @@ import {
   type PackageManager,
   type ThemeMode,
 } from "@wrapcraft/cli/lib";
-import { accordionSpec, alertSpec, avatarSpec, badgeSpec, buttonSpec, cardSpec, checkboxSpec, collapsibleSpec, dialogSpec, inputSpec, labelSpec, progressSpec, radioGroupSpec, separatorSpec, skeletonSpec, spinnerSpec, switchSpec, tabsSpec, textareaSpec, toggleSpec, type ComponentSpec } from "@wrapcraft/core";
+import { accordionSpec, alertSpec, avatarSpec, badgeSpec, buttonSpec, cardSpec, checkboxSpec, collapsibleSpec, dialogSpec, inputSpec, labelSpec, progressSpec, radioGroupSpec, separatorSpec, skeletonSpec, spinnerSpec, switchSpec, tabsSpec, textareaSpec, toggleSpec, aspectRatioSpec, breadcrumbSpec, buttonGroupSpec, kbdSpec, typographySpec, type ComponentSpec } from "@wrapcraft/core";
 import {
   defaultPalette,
   fontSize,
@@ -76,6 +76,11 @@ const specs: Record<string, ComponentSpec> = {
   collapsible: collapsibleSpec,
   tabs: tabsSpec,
   toggle: toggleSpec,
+  "aspect-ratio": aspectRatioSpec,
+  breadcrumb: breadcrumbSpec,
+  "button-group": buttonGroupSpec,
+  kbd: kbdSpec,
+  typography: typographySpec,
 };
 
 type Args = Record<string, unknown>;
@@ -532,6 +537,79 @@ export function checkAccessibilityTool(args: Args = {}) {
         fix: isNative
           ? 'Pass accessibilityLabel="…" (string children become the label automatically).'
           : 'Pass aria-label="…" for icon-only toggles, or give the toggle visible text.' });
+    }
+  }
+
+  if (component.name === "aspect-ratio") {
+    checked.push("aspect-ratio-child-name", "aspect-ratio-value");
+    if (has(snippet, /<img(?![^>]*\balt\s*=)/) || (has(snippet, /<AspectRatio/) && !has(snippet, /alt\s*=|aria-label|accessibilityLabel|title\s*=/))) {
+      findings.push({ severity: "warning", rule: "aspect-ratio-child-name",
+        message: "AspectRatio child has no accessible name found; the ratio box does not name the media inside it.",
+        fix: 'Give the child alt text (or alt="" when decorative), a title on embeds, or accessibilityLabel on React Native.' });
+    }
+    if (has(snippet, /ratio\s*=\s*\{?\s*(0|-[\d.]+)\s*\}?/) || (typeof props.ratio === "number" && !(props.ratio > 0))) {
+      findings.push({ severity: "error", rule: "aspect-ratio-value",
+        message: "AspectRatio ratio must be a positive width/height number; invalid values fall back to 16/9.",
+        fix: "Pass ratio={16 / 9}, ratio={4 / 3} or ratio={1}." });
+    }
+  }
+  if (component.name === "breadcrumb") {
+    checked.push("breadcrumb-label", "breadcrumb-current-page", "breadcrumb-items");
+    if (has(snippet, /label\s*=\s*["']\s*["']/) || props.label === "") {
+      findings.push({ severity: "error", rule: "breadcrumb-label",
+        message: "Breadcrumb label is empty; the nav landmark needs a name (default \"Breadcrumb\").",
+        fix: 'Omit label for the default, or pass label="Breadcrumb"; rename only with several breadcrumbs on one page.' });
+    }
+    if (has(snippet, /BreadcrumbLink[^>]*aria-current/) || has(snippet, /<BreadcrumbPage[^>]*\bhref\s*=/)) {
+      findings.push({ severity: "error", rule: "breadcrumb-current-page",
+        message: "Current page is rendered as a link; it must be plain text with aria-current=\"page\".",
+        fix: "Use <BreadcrumbPage> for the current page and <BreadcrumbLink href> only for ancestors." });
+    }
+    if (!has(snippet, /items\s*=|BreadcrumbItem|BreadcrumbLink/) && !anyProp("items", "children")) {
+      findings.push({ severity: "warning", rule: "breadcrumb-items",
+        message: "No breadcrumb items found in the snippet.",
+        fix: 'Pass items={[{ label: "Home", href: "/" }, { label: "Settings", current: true }]} or compose BreadcrumbList/Item/Link/Page parts.' });
+    }
+  }
+  if (component.name === "button-group") {
+    checked.push("button-group-label", "button-group-children");
+    if (!anyProp("label", "aria-label", "accessibilityLabel")) {
+      findings.push({ severity: "error", rule: "button-group-label",
+        message: "ButtonGroup has no accessible label naming the set (role=group).",
+        fix: isNative ? 'Pass label="Text alignment" (accessibilityLabel on React Native).' : 'Pass label="Text alignment" so the group is announced as a named set.' });
+    }
+    if (has(snippet, /<div[^>]*\bonClick\s*=/) || prop("onClick")) {
+      findings.push({ severity: "error", rule: "button-group-children",
+        message: "Clickable <div> inside ButtonGroup; children must be real buttons/links with their own semantics.",
+        fix: "Use <Button> or <Toggle> children; grouping adds no roles to them." });
+    }
+  }
+  if (component.name === "kbd") {
+    checked.push("kbd-not-interactive", "kbd-symbol-name");
+    if (has(snippet, /<Kbd[^>]*\bon(Click|Press)\s*=/) || prop("onClick") || prop("onPress")) {
+      findings.push({ severity: "error", rule: "kbd-not-interactive",
+        message: "Kbd has a click/press handler; a keyboard key label is plain text, never interactive.",
+        fix: "Use Button for actions; keep Kbd for documenting the shortcut next to the action." });
+    }
+    if (has(snippet, />\s*[⌘⌥⇧⌃]\s*</) && !anyProp("aria-label", "accessibilityLabel")) {
+      findings.push({ severity: "warning", rule: "kbd-symbol-name",
+        message: "Symbol-only key (⌘/⌥/⇧/⌃) with no spelled-out name for screen readers.",
+        fix: isNative ? 'Pass accessibilityLabel="Command" or spell the key out in adjacent text.' : 'Pass aria-label="Command" or spell the key out in adjacent text.' });
+    }
+  }
+  if (component.name === "typography") {
+    checked.push("typography-heading-order", "typography-variant");
+    const variant = typeof props.variant === "string" ? props.variant : undefined;
+    const snippetVariant = snippet.match(/variant\s*=\s*["'](h[1-4]|lead|body|small|muted|code)["']/)?.[1];
+    if ((variant && !["h1", "h2", "h3", "h4", "lead", "body", "small", "muted", "code"].includes(variant))) {
+      findings.push({ severity: "error", rule: "typography-variant",
+        message: `Unknown Typography variant "${variant}".`,
+        fix: "Use h1, h2, h3, h4, lead, body, small, muted or code." });
+    }
+    if ((variant === "h1" || snippetVariant === "h1") && !anyProp("as")) {
+      findings.push({ severity: "warning", rule: "typography-heading-order",
+        message: "Typography variant h1 renders the page <h1>; there must be exactly one, and heading levels must not skip.",
+        fix: 'If this is not the page title, keep the visual variant and set as="h2"/"h3" to fit the outline.' });
     }
   }
 

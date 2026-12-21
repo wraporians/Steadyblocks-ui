@@ -497,6 +497,118 @@
         "focus-visible",
         "disabled"
       ]
+    },
+    {
+      "name": "aspect-ratio",
+      "spec": "@wrapcraft/core/aspect-ratio",
+      "implementations": {
+        "react": "@wrapcraft/react",
+        "vue": "@wrapcraft/vue",
+        "react-native": "@wrapcraft/react-native"
+      },
+      "styles": [
+        "@wrapcraft/tokens/tokens.css",
+        "@wrapcraft/tokens/layout.css"
+      ],
+      "status": "implemented",
+      "states": [
+        "default",
+        "loading"
+      ]
+    },
+    {
+      "name": "breadcrumb",
+      "spec": "@wrapcraft/core/breadcrumb",
+      "implementations": {
+        "react": "@wrapcraft/react",
+        "vue": "@wrapcraft/vue",
+        "react-native": "@wrapcraft/react-native"
+      },
+      "styles": [
+        "@wrapcraft/tokens/tokens.css",
+        "@wrapcraft/tokens/layout.css"
+      ],
+      "status": "implemented",
+      "states": [
+        "default",
+        "current",
+        "hover",
+        "focus-visible"
+      ]
+    },
+    {
+      "name": "button-group",
+      "spec": "@wrapcraft/core/button-group",
+      "implementations": {
+        "react": "@wrapcraft/react",
+        "vue": "@wrapcraft/vue",
+        "react-native": "@wrapcraft/react-native"
+      },
+      "styles": [
+        "@wrapcraft/tokens/tokens.css",
+        "@wrapcraft/tokens/layout.css"
+      ],
+      "status": "implemented",
+      "variants": [
+        "horizontal",
+        "vertical"
+      ],
+      "states": [
+        "default",
+        "hover",
+        "focus-visible",
+        "disabled"
+      ]
+    },
+    {
+      "name": "kbd",
+      "spec": "@wrapcraft/core/kbd",
+      "implementations": {
+        "react": "@wrapcraft/react",
+        "vue": "@wrapcraft/vue",
+        "react-native": "@wrapcraft/react-native"
+      },
+      "styles": [
+        "@wrapcraft/tokens/tokens.css",
+        "@wrapcraft/tokens/layout.css"
+      ],
+      "status": "implemented",
+      "sizes": [
+        "sm",
+        "md",
+        "lg"
+      ],
+      "states": [
+        "default"
+      ]
+    },
+    {
+      "name": "typography",
+      "spec": "@wrapcraft/core/typography",
+      "implementations": {
+        "react": "@wrapcraft/react",
+        "vue": "@wrapcraft/vue",
+        "react-native": "@wrapcraft/react-native"
+      },
+      "styles": [
+        "@wrapcraft/tokens/tokens.css",
+        "@wrapcraft/tokens/layout.css"
+      ],
+      "status": "implemented",
+      "variants": [
+        "h1",
+        "h2",
+        "h3",
+        "h4",
+        "lead",
+        "body",
+        "small",
+        "muted",
+        "code"
+      ],
+      "states": [
+        "default"
+      ]
     }
   ],
   "themes": {

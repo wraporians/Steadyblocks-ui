@@ -18,7 +18,8 @@
     "./card.css": "./src/card.css",
     "./display.css": "./src/display.css",
     "./form.css": "./src/form.css",
-    "./disclosure.css": "./src/disclosure.css"
+    "./disclosure.css": "./src/disclosure.css",
+    "./layout.css": "./src/layout.css"
   },
   "scripts": {
     "build": "tsc -p tsconfig.json",
