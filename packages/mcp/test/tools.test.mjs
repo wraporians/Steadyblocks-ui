@@ -163,7 +163,7 @@ test("migration_plan and upgrade_diff are honest not-yet results", () => {
   const migration = callTool("migration_plan", { from: "shadcn" });
   assert.equal(migration.status, "not_yet_implemented");
   assert.match(migration.message, /no migration engine yet/);
-  assert.deepEqual(migration.existsToday.components, ["button", "input", "dialog", "card", "badge", "avatar", "separator", "skeleton", "spinner", "progress", "label", "textarea", "checkbox", "switch", "radio-group", "alert", "accordion", "collapsible", "tabs", "toggle", "aspect-ratio", "breadcrumb", "button-group", "kbd", "typography", "popover", "tooltip", "hover-card", "sheet", "drawer", "field", "input-group", "input-otp", "native-select", "slider", "dropdown-menu", "select", "table", "pagination", "scroll-area", "alert-dialog", "context-menu", "menubar", "navigation-menu", "toggle-group", "attachment", "bubble", "message", "message-scroller", "trace"]);
+  assert.deepEqual(migration.existsToday.components, ["button", "input", "dialog", "card", "badge", "avatar", "separator", "skeleton", "spinner", "progress", "label", "textarea", "checkbox", "switch", "radio-group", "alert", "accordion", "collapsible", "tabs", "toggle", "aspect-ratio", "breadcrumb", "button-group", "kbd", "typography", "popover", "tooltip", "hover-card", "sheet", "drawer", "field", "input-group", "input-otp", "native-select", "slider", "dropdown-menu", "select", "table", "pagination", "scroll-area", "alert-dialog", "context-menu", "menubar", "navigation-menu", "toggle-group", "attachment", "bubble", "message", "message-scroller", "trace", "empty", "item", "marker", "direction", "toast"]);
   assert.ok(migration.plannedPhases.length >= 3);
 
   const upgrade = callTool("upgrade_diff", { fromVersion: "0.0.0", toVersion: "0.1.0" });
@@ -196,8 +196,8 @@ test("JSON-RPC: initialize, tools/list, tools/call, errors, notifications", () =
     params: { name: "list_components", arguments: {} },
   });
   assert.equal(call.result.isError, false);
-  assert.equal(call.result.structuredContent.components.length, 50);
-  assert.equal(JSON.parse(call.result.content[0].text).components.length, 50);
+  assert.equal(call.result.structuredContent.components.length, 55);
+  assert.equal(JSON.parse(call.result.content[0].text).components.length, 55);
 
   const badCall = handleJsonRpc({
     jsonrpc: "2.0",
@@ -589,4 +589,68 @@ test("agent/chat primitives: get_component spec and accessibility checks", () =>
     config: { props: { label: "Agent trace", steps: [{ id: "a", label: "A", status: "succeeded" }] } },
   });
   assert.equal(goodTrace.ok, true);
+});
+
+test("feedback primitives: get_component spec and accessibility checks", () => {
+  const toast = callTool("get_component", { name: "toast", framework: "react" });
+  assert.equal(toast.spec.name, "toast");
+  assert.equal(toast.importLine, 'import { Toast } from "@wrapcraft/react";');
+  assert.ok(toast.cssImports.includes('import "@wrapcraft/tokens/feedback.css";'));
+  const directionRn = callTool("get_component",
+    { name: "direction", framework: "react-native" });
+  assert.equal(directionRn.importLine,
+    'import { Direction } from "@wrapcraft/react-native";');
+  assert.deepEqual(directionRn.cssImports, []);
+
+  const badEmpty = callTool("check_accessibility", {
+    component: "empty", snippet: "<Empty />",
+  });
+  assert.ok(badEmpty.findings.some(
+    (f) => f.rule === "empty-title" && f.severity === "error"));
+  const goodEmpty = callTool("check_accessibility", {
+    component: "empty",
+    snippet: '<Empty title="No projects yet" description="Create one." actionLabel="Create project" onAction={create} />',
+  });
+  assert.equal(goodEmpty.ok, true);
+  const badItem = callTool("check_accessibility", {
+    component: "item",
+    snippet: '<ItemGroup label="Projects"><Item title="Wrapcraft" href="/w" onClick={open} /></ItemGroup>',
+  });
+  assert.ok(badItem.findings.some(
+    (f) => f.rule === "item-interactive" && f.severity === "error"));
+  const goodItem = callTool("check_accessibility", {
+    component: "item",
+    snippet: '<ItemGroup label="Projects"><Item title="Wrapcraft" href="/w" selected /></ItemGroup>',
+  });
+  assert.equal(goodItem.ok, true);
+  const badMarker = callTool("check_accessibility", {
+    component: "marker", snippet: '<Marker variant="success" />',
+  });
+  assert.ok(badMarker.findings.some(
+    (f) => f.rule === "marker-label" && f.severity === "error"));
+  const goodMarker = callTool("check_accessibility", {
+    component: "marker", snippet: '<Marker variant="success" label="Saved" />',
+  });
+  assert.equal(goodMarker.ok, true);
+  const badDirection = callTool("check_accessibility", {
+    component: "direction", config: { props: { dir: "sideways" } },
+  });
+  assert.ok(badDirection.findings.some(
+    (f) => f.rule === "direction-dir" && f.severity === "error"));
+  const goodDirection = callTool("check_accessibility", {
+    component: "direction",
+    snippet: '<DirectionProvider dir="rtl" lang="ar"><p>مرحبا</p></DirectionProvider>',
+  });
+  assert.equal(goodDirection.ok, true);
+  const badToast = callTool("check_accessibility", {
+    component: "toast",
+    snippet: '<Toast title="Saved" dismissLabel="x" onDismiss={close} />',
+  });
+  assert.ok(badToast.findings.some(
+    (f) => f.rule === "toast-dismiss-label" && f.severity === "error"));
+  const goodToast = callTool("check_accessibility", {
+    component: "toast",
+    config: { props: { title: "Project saved", variant: "success", maxToasts: 3 } },
+  });
+  assert.equal(goodToast.ok, true);
 });

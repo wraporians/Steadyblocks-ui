@@ -24,7 +24,8 @@
     "./form-advanced.css": "./src/form-advanced.css",
     "./data.css": "./src/data.css",
     "./navigation.css": "./src/navigation.css",
-    "./agent-chat.css": "./src/agent-chat.css"
+    "./agent-chat.css": "./src/agent-chat.css",
+    "./feedback.css": "./src/feedback.css"
   },
   "scripts": {
     "build": "tsc -p tsconfig.json",

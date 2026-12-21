@@ -655,3 +655,85 @@ export function messageScrollerAtBottom(
 ): boolean {
   return metrics.contentHeight - metrics.contentOffsetY - metrics.layoutHeight <= threshold;
 }
+
+import { directionSide } from "@wrapcraft/core";
+import type {
+  DirectionValue, ItemSize, ItemVariant, MarkerVariant, ToastPosition,
+  ToastVariant,
+} from "@wrapcraft/core";
+
+/** Feedback touch targets: item rows, empty/toast actions and dismiss >=44dp. */
+export const feedbackMetrics = {
+  itemMinHeight: 44,
+  actionMinHeight: 44,
+  dismissMinHeight: 44,
+  dismissMinWidth: 44,
+  toastRadius: 12,
+  emptyIconSize: 48,
+} as const;
+
+export const itemMetrics: Record<ItemSize, { minHeight: number; paddingVertical: number; paddingHorizontal: number; hitSlop: number }> = {
+  sm: { minHeight: 40, paddingVertical: 8, paddingHorizontal: 12, hitSlop: 2 },
+  md: { minHeight: 52, paddingVertical: 12, paddingHorizontal: 16, hitSlop: 0 },
+  lg: { minHeight: 64, paddingVertical: 16, paddingHorizontal: 20, hitSlop: 0 },
+};
+
+/** Item surface colours; selected is accent border plus the Selected text cue. */
+export function itemColors(
+  variant: ItemVariant, selected: boolean | undefined, t: NativeTokens,
+): { backgroundColor: string; borderColor: string } {
+  const backgroundColor = variant === "outline"
+    ? t.surfaceRaised : variant === "muted" ? t.surface : "transparent";
+  return { backgroundColor, borderColor: selected ? t.accent : t.border };
+}
+
+/** RN accessibilityState for interactive items. */
+export function itemAccessibilityState(
+  selected?: boolean, disabled?: boolean,
+): { selected: boolean; disabled: boolean } {
+  return { selected: Boolean(selected), disabled: Boolean(disabled) };
+}
+
+/** Marker text colour; the label words carry the meaning. */
+export function markerColor(variant: MarkerVariant, t: NativeTokens): string {
+  switch (variant) {
+    case "info": return t.accent;
+    case "success": return t.success;
+    case "warning": return t.warning;
+    case "danger": return t.danger;
+    default: return t.muted;
+  }
+}
+
+/** Toast accent/icon colours per variant; title text carries the meaning. */
+export function toastColors(
+  variant: ToastVariant, t: NativeTokens,
+): { accentColor: string; iconBackgroundColor: string; iconColor: string } {
+  switch (variant) {
+    case "success":
+      return { accentColor: t.success, iconBackgroundColor: t.success, iconColor: t.onSuccess };
+    case "warning":
+      return { accentColor: t.warning, iconBackgroundColor: t.warning, iconColor: t.onWarning };
+    case "danger":
+      return { accentColor: t.danger, iconBackgroundColor: t.danger, iconColor: t.onDanger };
+    default:
+      return { accentColor: t.accent, iconBackgroundColor: t.accent, iconColor: t.onAccent };
+  }
+}
+
+/** Yoga direction for a DirectionProvider subtree. */
+export function directionStyle(dir: DirectionValue): { direction: DirectionValue } {
+  return { direction: dir };
+}
+
+/**
+ * Absolute anchoring for a toast viewport: logical start/end resolve to a
+ * physical side through the current direction, so rtl flips the stack.
+ */
+export function toastViewportAnchor(
+  position: ToastPosition, dir: DirectionValue = "ltr",
+): { top?: number; bottom?: number; left?: number; right?: number } {
+  const vertical = position.startsWith("top") ? { top: 16 } : { bottom: 16 };
+  const side = directionSide(dir, position.endsWith("start") ? "start" : "end");
+  return side === "left" ? { ...vertical, left: 16 } : { ...vertical, right: 16 };
+}

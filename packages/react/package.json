@@ -62,6 +62,10 @@
     "./agent-chat": {
       "types": "./dist/agent-chat.d.ts",
       "import": "./dist/agent-chat.js"
+    },
+    "./feedback": {
+      "types": "./dist/feedback.d.ts",
+      "import": "./dist/feedback.js"
     }
   },
   "scripts": {

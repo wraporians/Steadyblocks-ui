@@ -94,20 +94,22 @@ function mentions(text, component) {
   return tokens.some((token) => text.includes(token));
 }
 
-// Total unminified dist JS budgets, scaled with the registry: at 50 of 66
-// components core specs alone measure ~127 KB and the Vue adapter ~190 KB
-// (measured after the agent/chat batch build), so the 45-component budgets
-// (core 120 / vue 190) no longer fit a complete batch; core scales to 140
-// and vue to 210 (same increments as the navigation batch), react
-// (~131 KB) and react-native (~164 KB) stay inside their budgets.
-// Per-component subpath imports + sideEffects:false keep consumer bundles
-// tree-shaken; revisit at each batch, never silently.
+// Total unminified dist JS budgets, scaled with the registry: at 55 of 66
+// components the feedback batch (Empty/Item/Marker/Direction/Toast, incl.
+// the Toast queue provider in every adapter) measures core ~144 KB, react
+// ~142 KB and react-native ~183 KB after a full build, so the 50-component
+// budgets (core 140 / react 140 / react-native 170) no longer fit a
+// complete batch; those three scale by the same +20 KB increment as the
+// agent/chat batch (core 160 / react 160 / react-native 190). Vue measures
+// ~208 KB and stays inside its 210 KB budget. Per-component subpath
+// imports + sideEffects:false keep consumer bundles tree-shaken; revisit
+// at each batch, never silently.
 const BUNDLE_BUDGETS_KB = {
-  core: 140,
+  core: 160,
   tokens: 40,
-  react: 140,
+  react: 160,
   vue: 210,
-  "react-native": 170,
+  "react-native": 190,
   cli: 160,
   mcp: 120,
 };
@@ -483,7 +485,7 @@ export function auditRepo(root, options = {}) {
   }
 
   /* --------------------------------- 6 api --------------------------------- */
-  const stateful = ["accordion", "collapsible", "tabs", "toggle", "popover", "tooltip", "hover-card", "sheet", "drawer", "input-otp", "native-select", "slider", "radio-group", "checkbox", "switch", "dropdown-menu", "select", "pagination", "alert-dialog", "context-menu", "navigation-menu", "toggle-group", "trace", "message-scroller"];
+  const stateful = ["accordion", "collapsible", "tabs", "toggle", "popover", "tooltip", "hover-card", "sheet", "drawer", "input-otp", "native-select", "slider", "radio-group", "checkbox", "switch", "dropdown-menu", "select", "pagination", "alert-dialog", "context-menu", "navigation-menu", "toggle-group", "trace", "message-scroller", "toast"];
   for (const name of stateful) {
     const docPage = read(root, `docs/components/${name}.md`) ?? "";
     if (!/controlled|v-model|defaultValue|defaultOpen|defaultChecked|defaultPressed|defaultExpandedIds|onOpenChange|onPageChange/i.test(docPage)) {
