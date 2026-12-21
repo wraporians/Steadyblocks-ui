@@ -78,6 +78,11 @@ export default function App() {
 - **Message** — `View` with accessible label from author/time/status and busy state while sending/streaming; header author/time/status `Text` (failed assertive, streaming polite live region). `dateTime` is web parity.
 - **MessageScroller** — labelled `ScrollView` with polite live region and `maxHeight` bound; auto-scrolls to the end only while at the bottom (same 48dp rule from `onScroll` metrics), ≥44dp scroll-to-latest Pressable appears when scrolled up.
 - **Trace** — ordered step `View`s with status/duration `Text`, polite summary live region, busy state while running; detail toggles are ≥44dp Pressables with `accessibilityState` expanded, detail text selectable. `expandedIds`/`onExpandedChange` or `defaultExpandedIds`.
+- **Empty / EmptyAction** — polite live-region `View`, title `accessibilityRole="header"`, description `Text`, action ≥44dp Pressable (button, or link role with `href`; opening is the app `onAction`). Variant default/outline, icon hidden from assistive tech.
+- **Item / ItemGroup** — labelled group `View`; static rows are plain Views, `href`/`onPress` rows are ≥44dp Pressables (link/button role, selected/disabled state, "✓ Selected" text cue), secondary actions outside the main pressable. Variants default/outline/muted, sizes sm/md/lg (sm via hitSlop).
+- **Marker** — inline `View` + `Text`; label is the `accessibilityLabel`, glyph hidden; variant default/info/success/warning/danger, sizes sm/md.
+- **Direction / DirectionProvider** — context + Yoga `direction` on the wrapper, `useDirection()` returns `{ dir, isRTL }`, defaulting from `I18nManager.isRTL`. It never calls `I18nManager.forceRTL`/`allowRTL`: flipping a running app needs a reload and is the app's startup decision.
+- **Toast / ToastProvider** — polite/assertive live-region Views in an anchored viewport (logical start/end resolve through direction), ≥44dp dismiss/action Pressables, timer pauses while a control is focused/pressed; `useToast().toast(...)` queue with `maxToasts` visible cap and FIFO promotion.
 - **Dialog** — not in this adapter yet; native `Modal` version follows the same core spec in a later PR.
 
 ## Stories and tests

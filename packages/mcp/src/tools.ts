@@ -29,7 +29,7 @@ import {
   type PackageManager,
   type ThemeMode,
 } from "@wrapcraft/cli/lib";
-import { accordionSpec, alertSpec, avatarSpec, badgeSpec, buttonSpec, cardSpec, checkboxSpec, collapsibleSpec, dialogSpec, inputSpec, labelSpec, progressSpec, radioGroupSpec, separatorSpec, skeletonSpec, spinnerSpec, switchSpec, tabsSpec, textareaSpec, toggleSpec, aspectRatioSpec, breadcrumbSpec, buttonGroupSpec, kbdSpec, typographySpec, popoverSpec, tooltipSpec, hoverCardSpec, sheetSpec, drawerSpec, fieldSpec, inputGroupSpec, inputOTPSpec, nativeSelectSpec, sliderSpec, dropdownMenuSpec, selectSpec, tableSpec, paginationSpec, scrollAreaSpec, alertDialogSpec, contextMenuSpec, menubarSpec, navigationMenuSpec, toggleGroupSpec, attachmentSpec, bubbleSpec, messageSpec, messageScrollerSpec, traceSpec, type ComponentSpec } from "@wrapcraft/core";
+import { accordionSpec, alertSpec, avatarSpec, badgeSpec, buttonSpec, cardSpec, checkboxSpec, collapsibleSpec, dialogSpec, inputSpec, labelSpec, progressSpec, radioGroupSpec, separatorSpec, skeletonSpec, spinnerSpec, switchSpec, tabsSpec, textareaSpec, toggleSpec, aspectRatioSpec, breadcrumbSpec, buttonGroupSpec, kbdSpec, typographySpec, popoverSpec, tooltipSpec, hoverCardSpec, sheetSpec, drawerSpec, fieldSpec, inputGroupSpec, inputOTPSpec, nativeSelectSpec, sliderSpec, dropdownMenuSpec, selectSpec, tableSpec, paginationSpec, scrollAreaSpec, alertDialogSpec, contextMenuSpec, menubarSpec, navigationMenuSpec, toggleGroupSpec, attachmentSpec, bubbleSpec, messageSpec, messageScrollerSpec, traceSpec, emptySpec, itemSpec, markerSpec, directionSpec, toastSpec, type ComponentSpec } from "@wrapcraft/core";
 import {
   defaultPalette,
   fontSize,
@@ -106,6 +106,11 @@ const specs: Record<string, ComponentSpec> = {
   message: messageSpec,
   "message-scroller": messageScrollerSpec,
   trace: traceSpec,
+  empty: emptySpec,
+  item: itemSpec,
+  marker: markerSpec,
+  direction: directionSpec,
+  toast: toastSpec,
 };
 
 type Args = Record<string, unknown>;
@@ -1114,6 +1119,122 @@ export function checkAccessibilityTool(args: Args = {}) {
       findings.push({ severity: "warning", rule: "trace-label",
         message: "Trace uses the default region label; several runs on one page need distinct labels.",
         fix: 'Pass label="Agent trace — invoice run" naming this run.' });
+    }
+  }
+
+  if (component.name === "empty") {
+    checked.push("empty-title", "empty-description", "empty-action", "empty-heading-level");
+    if (!anyProp("title")) {
+      findings.push({ severity: "error", rule: "empty-title",
+        message: "Empty has no title; the title is the heading and the status announcement.",
+        fix: 'Pass title="No projects yet" naming what is empty.' });
+    }
+    if (!anyProp("description")) {
+      findings.push({ severity: "warning", rule: "empty-description",
+        message: "Empty has no description; users need why it is empty and what to do next.",
+        fix: 'Add description="Create your first project to get started."' });
+    }
+    if (!anyProp("actionLabel", "children") && !has(snippet, /EmptyAction|<button|<Button|<a[\s>]/)) {
+      findings.push({ severity: "warning", rule: "empty-action",
+        message: "Empty has no recovery action; a dead-end empty state strands the user.",
+        fix: 'Pass actionLabel="Create project" with onAction/href, or render an action button as children.' });
+    }
+    if (typeof props.headingLevel === "number" && ![2, 3, 4].includes(props.headingLevel)) {
+      findings.push({ severity: "error", rule: "empty-heading-level",
+        message: "Empty headingLevel must be 2, 3 or 4 so the title fits the page outline.",
+        fix: "Use headingLevel={2} at page level, 3/4 inside sections." });
+    }
+  }
+  if (component.name === "item") {
+    checked.push("item-title", "item-group", "item-interactive", "item-selected");
+    if (!anyProp("title", "children") && !has(snippet, /ItemTitle/)) {
+      findings.push({ severity: "error", rule: "item-title",
+        message: "Item has no title; the title text names the row (and its link/button).",
+        fix: 'Pass title="Wrapcraft" or compose <ItemTitle> inside the Item.' });
+    }
+    if (has(snippet, /<Item[\s>]/) && !has(snippet, /ItemGroup/)) {
+      findings.push({ severity: "warning", rule: "item-group",
+        message: "Item outside ItemGroup loses list semantics (count/position).",
+        fix: 'Wrap rows in <ItemGroup label="Projects"> so they render as a real list.' });
+    }
+    if ((anyProp("href") && (anyProp("onClick", "onPress") || has(snippet, /<Item[^>]*(onClick|@click|onPress)/)))
+      || has(snippet, /<Item[^>]*href\s*=[^>]*>\s*<(button|Button)\b/)) {
+      findings.push({ severity: "error", rule: "item-interactive",
+        message: "Item mixes link and button behaviour; nested interactives break keyboard and screen-reader models.",
+        fix: "Use href for navigation OR onClick/@click/onPress for an action; secondary actions go in ItemActions, outside the main control." });
+    }
+    if (has(snippet, /selected/) && has(snippet, /className\s*=\s*["'][^"']*(bg-|text-(green|red|blue))/) && !has(snippet, /Selected/)) {
+      findings.push({ severity: "warning", rule: "item-selected",
+        message: "Selected item may rely on colour alone; selection needs the text/state cue.",
+        fix: "Use the selected prop (renders the Selected cue + aria-current/aria-pressed) instead of colour classes." });
+    }
+  }
+  if (component.name === "marker") {
+    checked.push("marker-label", "marker-variant", "marker-interactive");
+    if (!anyProp("label", "children") && !has(snippet, /<Marker[^>]*>\s*[A-Za-z0-9]/)) {
+      findings.push({ severity: "error", rule: "marker-label",
+        message: "Marker has no label text; status must never be a colour-only dot.",
+        fix: 'Pass label="Saved" / label="3 errors" naming the state in words.' });
+    }
+    if (typeof props.variant === "string"
+      && !["default", "info", "success", "warning", "danger"].includes(props.variant)) {
+      findings.push({ severity: "error", rule: "marker-variant",
+        message: "Marker variant must be default, info, success, warning or danger.",
+        fix: 'Use variant="success" with label text; the variant only tints.' });
+    }
+    if (has(snippet, /<Marker[^>]*(onClick|@click|onPress)/) || prop("onClick") || prop("onPress")) {
+      findings.push({ severity: "error", rule: "marker-interactive",
+        message: "Marker is not interactive; it only labels state inline.",
+        fix: "Use Button/Badge patterns for actions; keep Marker as plain text." });
+    }
+  }
+  if (component.name === "direction") {
+    checked.push("direction-dir", "direction-lang", "direction-native-force");
+    const dir = typeof props.dir === "string" ? props.dir
+      : snippet.match(/\bdir\s*=\s*["']([a-z]+)["']/)?.[1];
+    if (dir && !["ltr", "rtl"].includes(dir)) {
+      findings.push({ severity: "error", rule: "direction-dir",
+        message: `Direction dir must be "ltr" or "rtl", got "${dir}".`,
+        fix: 'Use dir="rtl" for right-to-left locales, dir="ltr" otherwise.' });
+    }
+    if (dir === "rtl" && !anyProp("lang") && !has(snippet, /\blang\s*=/)) {
+      findings.push({ severity: "warning", rule: "direction-lang",
+        message: "rtl subtree without lang; screen readers need the language for voice/pronunciation.",
+        fix: 'Pair dir="rtl" with lang="ar" (or the actual locale) on the same subtree.' });
+    }
+    if (has(snippet, /forceRTL|allowRTL/)) {
+      findings.push({ severity: "warning", rule: "direction-native-force",
+        message: "I18nManager.forceRTL/allowRTL flips the whole app and needs a reload; DirectionProvider deliberately never calls it.",
+        fix: "Set forceRTL once in app startup if the app is rtl-first; let DirectionProvider reflect I18nManager.isRTL for subtrees." });
+    }
+  }
+  if (component.name === "toast") {
+    checked.push("toast-title", "toast-variant", "toast-duration", "toast-dismiss-label", "toast-queue");
+    if (!anyProp("title")) {
+      findings.push({ severity: "error", rule: "toast-title",
+        message: "Toast has no title; the title text is the live-region announcement.",
+        fix: 'Pass title="Project saved" naming what happened; description adds detail.' });
+    }
+    if (typeof props.variant === "string"
+      && !["info", "success", "warning", "danger"].includes(props.variant)) {
+      findings.push({ severity: "error", rule: "toast-variant",
+        message: "Toast variant must be info, success, warning or danger.",
+        fix: "info/success announce politely; warning/danger assertively — reserve assertive for interruptions." });
+    }
+    if (typeof props.duration === "number" && props.duration > 0 && props.duration < 1000) {
+      findings.push({ severity: "warning", rule: "toast-duration",
+        message: "Toast duration under 1000ms is clamped; too-short toasts are missed, especially with the pause-on-hover/focus contract.",
+        fix: "Use the 5000ms default, longer for action toasts, or duration 0 (persistent) when the user must act." });
+    }
+    if (has(snippet, /dismissLabel\s*=\s*["'](x|close|dismiss)["']/i)) {
+      findings.push({ severity: "error", rule: "toast-dismiss-label",
+        message: "Dismiss label does not name the toast; with several toasts it is ambiguous.",
+        fix: 'Drop dismissLabel (defaults to "Dismiss notification: <title>") or name the toast explicitly.' });
+    }
+    if (typeof props.maxToasts === "number" && props.maxToasts > 5) {
+      findings.push({ severity: "warning", rule: "toast-queue",
+        message: "maxToasts above 5 is clamped; more visible toasts flood the live region and the screen.",
+        fix: "Keep maxToasts at 3 (default) and coalesce bursts into one summary toast; extras queue FIFO." });
     }
   }
 

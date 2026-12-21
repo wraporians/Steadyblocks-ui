@@ -1279,6 +1279,144 @@ export const registry = {
         "expanded",
         "collapsed"
       ]
+    },
+    {
+      "name": "empty",
+      "spec": "@wrapcraft/core/empty",
+      "implementations": {
+        "react": "@wrapcraft/react",
+        "vue": "@wrapcraft/vue",
+        "react-native": "@wrapcraft/react-native"
+      },
+      "styles": [
+        "@wrapcraft/tokens/tokens.css",
+        "@wrapcraft/tokens/feedback.css"
+      ],
+      "status": "implemented",
+      "variants": [
+        "default",
+        "outline"
+      ],
+      "states": [
+        "default",
+        "outline",
+        "with-icon",
+        "with-action"
+      ]
+    },
+    {
+      "name": "item",
+      "spec": "@wrapcraft/core/item",
+      "implementations": {
+        "react": "@wrapcraft/react",
+        "vue": "@wrapcraft/vue",
+        "react-native": "@wrapcraft/react-native"
+      },
+      "styles": [
+        "@wrapcraft/tokens/tokens.css",
+        "@wrapcraft/tokens/feedback.css"
+      ],
+      "status": "implemented",
+      "variants": [
+        "default",
+        "outline",
+        "muted"
+      ],
+      "sizes": [
+        "sm",
+        "md",
+        "lg"
+      ],
+      "states": [
+        "default",
+        "interactive",
+        "selected",
+        "disabled",
+        "focus-visible"
+      ]
+    },
+    {
+      "name": "marker",
+      "spec": "@wrapcraft/core/marker",
+      "implementations": {
+        "react": "@wrapcraft/react",
+        "vue": "@wrapcraft/vue",
+        "react-native": "@wrapcraft/react-native"
+      },
+      "styles": [
+        "@wrapcraft/tokens/tokens.css",
+        "@wrapcraft/tokens/feedback.css"
+      ],
+      "status": "implemented",
+      "variants": [
+        "default",
+        "info",
+        "success",
+        "warning",
+        "danger"
+      ],
+      "sizes": [
+        "sm",
+        "md"
+      ],
+      "states": [
+        "default",
+        "info",
+        "success",
+        "warning",
+        "danger"
+      ]
+    },
+    {
+      "name": "direction",
+      "spec": "@wrapcraft/core/direction",
+      "implementations": {
+        "react": "@wrapcraft/react",
+        "vue": "@wrapcraft/vue",
+        "react-native": "@wrapcraft/react-native"
+      },
+      "styles": [
+        "@wrapcraft/tokens/tokens.css",
+        "@wrapcraft/tokens/feedback.css"
+      ],
+      "status": "implemented",
+      "variants": [
+        "ltr",
+        "rtl"
+      ],
+      "states": [
+        "ltr",
+        "rtl"
+      ]
+    },
+    {
+      "name": "toast",
+      "spec": "@wrapcraft/core/toast",
+      "implementations": {
+        "react": "@wrapcraft/react",
+        "vue": "@wrapcraft/vue",
+        "react-native": "@wrapcraft/react-native"
+      },
+      "styles": [
+        "@wrapcraft/tokens/tokens.css",
+        "@wrapcraft/tokens/feedback.css"
+      ],
+      "status": "implemented",
+      "variants": [
+        "info",
+        "success",
+        "warning",
+        "danger"
+      ],
+      "states": [
+        "info",
+        "success",
+        "warning",
+        "danger",
+        "queued",
+        "paused",
+        "persistent"
+      ]
     }
   ],
   "themes": {

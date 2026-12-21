@@ -12,6 +12,7 @@ import "@wrapcraft/tokens/form-advanced.css";
 import "@wrapcraft/tokens/data.css";
 import "@wrapcraft/tokens/navigation.css";
 import "@wrapcraft/tokens/agent-chat.css";
+import "@wrapcraft/tokens/feedback.css";
 
 // Comfort Sage, light by default. Flip data-wc-palette / data-wc-mode on
 // <html> in devtools to preview the other 11 palettes and dark mode.
