@@ -33,9 +33,32 @@
     "build": "tsc -p tsconfig.json",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "lint": "eslint src test --config ../../eslint.config.mjs",
-    "test": "node --test \"test/*.test.mjs\""
+    "test": "node --test \"test/*.test.mjs\"",
+    "prepublishOnly": "pnpm run build"
   },
   "sideEffects": [
     "**/*.css"
-  ]
+  ],
+  "files": [
+    "dist",
+    "src/*.css"
+  ],
+  "keywords": [
+    "wrapcraft",
+    "design-tokens",
+    "css",
+    "theming"
+  ],
+  "homepage": "https://github.com/wraporians/Wrapcraft#readme",
+  "bugs": {
+    "url": "https://github.com/wraporians/Wrapcraft/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/wraporians/Wrapcraft.git",
+    "directory": "packages/tokens"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
 }
