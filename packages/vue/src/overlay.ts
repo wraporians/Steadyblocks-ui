@@ -7,6 +7,7 @@ import {
   popoverClassName, popoverContentClassName, popoverTriggerClassName, sheetClassName, sheetContentClassName,
   sheetSides, sheetTriggerClassName, tooltipClassName, tooltipCloseDelay, tooltipContentClassName,
   tooltipOpenDelay, tooltipTriggerClassName, trapTabTarget,
+  safeHref, safeTargetRel,
 } from "@steadyblocks/core";
 import type { DrawerSide, OverlayAlign, OverlaySide, SheetSide } from "@steadyblocks/core";
 
@@ -122,7 +123,7 @@ function triggerButton(
 const popoverKey: InjectionKey<ComputedRef<OverlayContextValue>> = Symbol("sb-popover");
 
 export const Popover = defineComponent({
-  name: "WcPopover",
+  name: "SbPopover",
   inheritAttrs: false,
   props: rootProps,
   emits: ["update:open"],
@@ -149,7 +150,7 @@ export const Popover = defineComponent({
 });
 
 export const PopoverTrigger = defineComponent({
-  name: "WcPopoverTrigger",
+  name: "SbPopoverTrigger",
   inheritAttrs: false,
   props: { disabled: { type: Boolean, default: false } },
   setup(props, { attrs, slots }) {
@@ -164,7 +165,7 @@ export const PopoverTrigger = defineComponent({
 });
 
 export const PopoverContent = defineComponent({
-  name: "WcPopoverContent",
+  name: "SbPopoverContent",
   inheritAttrs: false,
   setup(_props, { attrs, slots }) {
     const ctx = inject(popoverKey, undefined);
@@ -182,7 +183,7 @@ export const PopoverContent = defineComponent({
 });
 
 export const PopoverClose = defineComponent({
-  name: "WcPopoverClose",
+  name: "SbPopoverClose",
   inheritAttrs: false,
   setup(_props, { attrs, slots }) {
     const ctx = inject(popoverKey, undefined);
@@ -201,7 +202,7 @@ export const PopoverClose = defineComponent({
 const tooltipKey: InjectionKey<ComputedRef<OverlayContextValue>> = Symbol("sb-tooltip");
 
 export const Tooltip = defineComponent({
-  name: "WcTooltip",
+  name: "SbTooltip",
   inheritAttrs: false,
   props: {
     ...rootProps,
@@ -229,7 +230,7 @@ export const Tooltip = defineComponent({
 });
 
 export const TooltipTrigger = defineComponent({
-  name: "WcTooltipTrigger",
+  name: "SbTooltipTrigger",
   inheritAttrs: false,
   props: { disabled: { type: Boolean, default: false } },
   setup(props, { attrs, slots }) {
@@ -241,7 +242,7 @@ export const TooltipTrigger = defineComponent({
 });
 
 export const TooltipContent = defineComponent({
-  name: "WcTooltipContent",
+  name: "SbTooltipContent",
   inheritAttrs: false,
   setup(_props, { attrs, slots }) {
     const ctx = inject(tooltipKey, undefined);
@@ -262,7 +263,7 @@ export const TooltipContent = defineComponent({
 const hoverCardKey: InjectionKey<ComputedRef<OverlayContextValue>> = Symbol("sb-hover-card");
 
 export const HoverCard = defineComponent({
-  name: "WcHoverCard",
+  name: "SbHoverCard",
   inheritAttrs: false,
   props: {
     ...rootProps,
@@ -293,7 +294,7 @@ export const HoverCard = defineComponent({
 });
 
 export const HoverCardTrigger = defineComponent({
-  name: "WcHoverCardTrigger",
+  name: "SbHoverCardTrigger",
   inheritAttrs: false,
   props: { href: { type: String, default: undefined } },
   setup(props, { attrs, slots }) {
@@ -309,14 +310,14 @@ export const HoverCardTrigger = defineComponent({
         "aria-controls": ctx?.value.contentId,
       };
       return props.href
-        ? h("a", { ...common, href: props.href }, slots.default?.())
+        ? h("a", { ...common, href: safeHref(props.href), rel: safeTargetRel(attrs.target as string, attrs.rel as string) }, slots.default?.())
         : h("button", { ...common, type: "button" }, slots.default?.());
     };
   },
 });
 
 export const HoverCardContent = defineComponent({
-  name: "WcHoverCardContent",
+  name: "SbHoverCardContent",
   inheritAttrs: false,
   setup(_props, { attrs, slots }) {
     const ctx = inject(hoverCardKey, undefined);
@@ -340,7 +341,7 @@ const drawerKey: InjectionKey<ComputedRef<OverlayContextValue>> = Symbol("sb-dra
 
 function modalRoot(kind: "sheet" | "drawer", key: InjectionKey<ComputedRef<OverlayContextValue>>) {
   return defineComponent({
-    name: kind === "sheet" ? "WcSheet" : "WcDrawer",
+    name: kind === "sheet" ? "SbSheet" : "SbDrawer",
     inheritAttrs: false,
     props: {
       open: { type: Boolean, default: undefined },
@@ -394,12 +395,12 @@ function modalTrigger(
   });
 }
 
-export const SheetTrigger = modalTrigger("WcSheetTrigger", sheetKey, sheetTriggerClassName);
-export const DrawerTrigger = modalTrigger("WcDrawerTrigger", drawerKey, drawerTriggerClassName);
+export const SheetTrigger = modalTrigger("SbSheetTrigger", sheetKey, sheetTriggerClassName);
+export const DrawerTrigger = modalTrigger("SbDrawerTrigger", drawerKey, drawerTriggerClassName);
 
 function modalContent(kind: "sheet" | "drawer", key: InjectionKey<ComputedRef<OverlayContextValue>>) {
   return defineComponent({
-    name: kind === "sheet" ? "WcSheetContent" : "WcDrawerContent",
+    name: kind === "sheet" ? "SbSheetContent" : "SbDrawerContent",
     inheritAttrs: false,
     props: {
       title: { type: String, required: true },
@@ -500,5 +501,5 @@ function modalClose(
   });
 }
 
-export const SheetClose = modalClose("WcSheetClose", sheetKey, sheetTriggerClassName);
-export const DrawerClose = modalClose("WcDrawerClose", drawerKey, drawerTriggerClassName);
+export const SheetClose = modalClose("SbSheetClose", sheetKey, sheetTriggerClassName);
+export const DrawerClose = modalClose("SbDrawerClose", drawerKey, drawerTriggerClassName);

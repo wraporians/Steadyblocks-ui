@@ -10,6 +10,7 @@ import {
   messageScrollerIsAtBottom, messageScrollerViewportClassName,
   messageStatusLabel, messageStatuses, traceClassName, traceStepClassName,
   traceStepStatusLabel, traceSummary,
+  safeHref,
 } from "@steadyblocks/core";
 import type {
   AttachmentStatus, BubbleAlignment, BubblePosition, BubbleVariant,
@@ -23,7 +24,7 @@ const validator = (values: readonly string[]) => (v: string) => values.includes(
 /* ------------------------------- Attachment ------------------------------- */
 
 export const Attachment = defineComponent({
-  name: "WcAttachment",
+  name: "SbAttachment",
   inheritAttrs: false,
   props: {
     name: { type: String, required: true },
@@ -51,7 +52,7 @@ export const Attachment = defineComponent({
       const nameNode = props.href
         ? h("a", {
           class: "sb-attachment__name sb-attachment__link",
-          href: props.href, download: props.download,
+          href: safeHref(props.href), download: props.download,
         }, props.name)
         : h("span", { class: "sb-attachment__name" }, props.name);
       return h("div", {
@@ -86,7 +87,7 @@ export const Attachment = defineComponent({
 });
 
 export const AttachmentList = defineComponent({
-  name: "WcAttachmentList",
+  name: "SbAttachmentList",
   inheritAttrs: false,
   props: { label: { type: String, default: "Attachments" } },
   setup(props, { attrs, slots }) {
@@ -103,7 +104,7 @@ export const AttachmentList = defineComponent({
 /* --------------------------------- Bubble --------------------------------- */
 
 export const Bubble = defineComponent({
-  name: "WcBubble",
+  name: "SbBubble",
   inheritAttrs: false,
   props: {
     variant: {
@@ -138,7 +139,7 @@ export const Bubble = defineComponent({
 /* --------------------------------- Message -------------------------------- */
 
 export const Message = defineComponent({
-  name: "WcMessage",
+  name: "SbMessage",
   inheritAttrs: false,
   props: {
     author: { type: String, required: true },
@@ -189,7 +190,7 @@ export const Message = defineComponent({
 /* ----------------------------- MessageScroller ----------------------------- */
 
 export const MessageScroller = defineComponent({
-  name: "WcMessageScroller",
+  name: "SbMessageScroller",
   inheritAttrs: false,
   props: {
     label: { type: String, default: "Conversation" },
@@ -250,7 +251,7 @@ export const MessageScroller = defineComponent({
 /* ---------------------------------- Trace ---------------------------------- */
 
 export const Trace = defineComponent({
-  name: "WcTrace",
+  name: "SbTrace",
   inheritAttrs: false,
   props: {
     label: { type: String, default: "Agent trace" },

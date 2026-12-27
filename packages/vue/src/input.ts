@@ -4,7 +4,7 @@ import { describedByIds, inputClassName, inputSizes } from "@steadyblocks/core";
 import type { InputSize } from "@steadyblocks/core";
 
 export const Input = defineComponent({
-  name: "WcInput",
+  name: "SbInput",
   inheritAttrs: false,
   props: {
     modelValue: { type: [String, Number], default: undefined },

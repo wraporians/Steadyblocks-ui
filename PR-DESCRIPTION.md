@@ -5,10 +5,10 @@
 Adds the five disclosure primitives from the required component list — Alert,
 Accordion, Collapsible, Tabs and Toggle (with their compound parts) —
 following the established chain end to end: neutral core specs in
-`@wrapcraft/core` (no framework imports, plus pure helpers `alertRole`/
+`@steadyblocks/core` (no framework imports, plus pure helpers `alertRole`/
 `alertIcon`, `nextAccordionValue`, `nextTabValue`), shared web CSS in
-`@wrapcraft/tokens/disclosure.css`, thin React/Vue/React Native adapters
-exported from the package roots (`import { Tabs } from "@wrapcraft/react"`),
+`@steadyblocks/tokens/disclosure.css`, thin React/Vue/React Native adapters
+exported from the package roots (`import { Tabs } from "@steadyblocks/react"`),
 registry entries (20 components total), component docs, `llms.txt`,
 README/AGENTS/architecture/RN/CLI/MCP docs, enhanced Storybook stories
 (React + Vue per component, one RN disclosure story), and tests per package.
@@ -38,10 +38,10 @@ labels, tabs list label + trigger/content pairs, toggle accessible name).
 - Toggle: native `<button>` with `aria-pressed`; RN `Pressable` with
   `accessibilityState={{ selected, disabled }}`. Variants
   default/outline/ghost, sizes sm/md/lg, disabled not toggleable.
-- Visible 2px `--wc-focus` ring on `:focus-visible`, forced-colours
+- Visible 2px `--sb-focus` ring on `:focus-visible`, forced-colours
   `Highlight`, transitions removed under `prefers-reduced-motion`, ≥44px web
   triggers/tabs / ≥44dp RN targets.
-- Comfort tokens only; the only hex values are `--wc-*` var() fallbacks,
+- Comfort tokens only; the only hex values are `--sb-*` var() fallbacks,
   matching the existing `display.css`/`form.css` pattern.
 
 ## Verification (local, this tree)
@@ -53,8 +53,8 @@ labels, tabs list label + trigger/content pairs, toggle accessible name).
   react-native 14, cli 15, mcp 11; +23 new disclosure tests).
 - Storybook builds (React + Vue) — pass, including the five new story files
   in each; `disclosure.css` wired into both previews.
-- CLI smoke: `wrapcraft add alert accordion collapsible tabs toggle` prints
-  package-root imports + `disclosure.css` and records them; `wrapcraft list`
+- CLI smoke: `steadyblocks add alert accordion collapsible tabs toggle` prints
+  package-root imports + `disclosure.css` and records them; `steadyblocks list`
   shows all 20.
 - Docs site build/test: pending the docs-identity change adding DETAILS/
   DEMOS entries and the `disclosure.css` link/copy in `apps/docs/src/site.mjs`

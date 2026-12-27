@@ -33,7 +33,7 @@ const todayString = () => {
 /* --------------------------------- Calendar --------------------------------- */
 
 export const Calendar = defineComponent({
-  name: "WcCalendar",
+  name: "SbCalendar",
   inheritAttrs: false,
   props: {
     label: { type: String, default: "Choose a date" },
@@ -158,7 +158,7 @@ export const Calendar = defineComponent({
 /* --------------------------------- Carousel --------------------------------- */
 
 export const Carousel = defineComponent({
-  name: "WcCarousel",
+  name: "SbCarousel",
   inheritAttrs: false,
   props: {
     label: { type: String, required: true },
@@ -276,7 +276,7 @@ export const Carousel = defineComponent({
 /* --------------------------------- Combobox --------------------------------- */
 
 export const Combobox = defineComponent({
-  name: "WcCombobox",
+  name: "SbCombobox",
   inheritAttrs: false,
   props: {
     label: { type: String, required: true },
@@ -430,7 +430,7 @@ export const Combobox = defineComponent({
 /* ---------------------------------- Command ---------------------------------- */
 
 export const Command = defineComponent({
-  name: "WcCommand",
+  name: "SbCommand",
   inheritAttrs: false,
   props: {
     title: { type: String, required: true },
@@ -581,7 +581,7 @@ export const Command = defineComponent({
 /* --------------------------------- Resizable --------------------------------- */
 
 export const Resizable = defineComponent({
-  name: "WcResizable",
+  name: "SbResizable",
   inheritAttrs: false,
   props: {
     label: { type: String, required: true },

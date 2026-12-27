@@ -5,7 +5,7 @@ import { safeHref, safeHrefSchemes, safeTargetRel } from "../dist/index.js";
 test("safeHref allows relative, fragment and allowlisted schemes", () => {
   for (const href of [
     "/", "/settings", "./sibling", "../parent", "#section", "?page=2",
-    "projects/wrapcraft", "//example.com/path",
+    "projects/steadyblocks", "//example.com/path",
     "https://example.com", "http://example.com", "HTTPS://example.com",
     "mailto:hello@example.com", "tel:+911234567890", "sms:+911234567890",
   ]) {

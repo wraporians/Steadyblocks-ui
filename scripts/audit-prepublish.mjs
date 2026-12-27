@@ -104,11 +104,13 @@ function mentions(text, component) {
 // (200/200), vue by +40 KB (300, its render-function adapter is the
 // largest) and react-native by +30 KB (250). Per-component subpath
 // imports + sideEffects:false keep consumer bundles tree-shaken; revisit
-// at each batch, never silently.
+// at each batch, never silently. React raised 200 -> 210 KB on
+// 2026-12-27: a11y focus-return + safeHref/safeTargetRel anchor wiring
+// measured 200.2 KB; security/a11y code is not trimmed to fit a budget.
 const BUNDLE_BUDGETS_KB = {
   core: 200,
   tokens: 40,
-  react: 200,
+  react: 210,
   vue: 300,
   "react-native": 250,
   cli: 160,

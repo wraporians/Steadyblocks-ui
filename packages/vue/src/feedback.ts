@@ -11,6 +11,7 @@ import {
   sanitizeToastDuration, toastClassName, toastDismissLabel, toastIcon,
   toastLive, toastPositions, toastQueueState, toastRole, toastVariants,
   toastViewportClassName,
+  safeHref,
 } from "@steadyblocks/core";
 import type {
   DirectionValue, EmptyHeadingLevel, EmptyVariant, ItemSize, ItemVariant,
@@ -24,7 +25,7 @@ const validator = (values: readonly string[]) => (v: string) => values.includes(
 /* ---------------------------------- Empty ---------------------------------- */
 
 export const Empty = defineComponent({
-  name: "WcEmpty",
+  name: "SbEmpty",
   inheritAttrs: false,
   props: {
     title: { type: String, required: true },
@@ -46,7 +47,7 @@ export const Empty = defineComponent({
       const baseId = props.id ?? `sb-empty-${generated}`;
       const action = props.actionLabel
         ? props.href
-          ? h("a", { class: "sb-empty__action-button", href: props.href },
+          ? h("a", { class: "sb-empty__action-button", href: safeHref(props.href) },
             props.actionLabel)
           : h("button", {
             type: "button", class: "sb-empty__action-button",
@@ -81,7 +82,7 @@ export const Empty = defineComponent({
 });
 
 export const EmptyAction = defineComponent({
-  name: "WcEmptyAction",
+  name: "SbEmptyAction",
   inheritAttrs: false,
   setup(_props, { attrs, slots }) {
     return () => {
@@ -95,7 +96,7 @@ export const EmptyAction = defineComponent({
 /* ----------------------------------- Item ----------------------------------- */
 
 export const ItemGroup = defineComponent({
-  name: "WcItemGroup",
+  name: "SbItemGroup",
   inheritAttrs: false,
   props: { label: { type: String, default: undefined } },
   setup(props, { attrs, slots }) {
@@ -110,7 +111,7 @@ export const ItemGroup = defineComponent({
 });
 
 export const Item = defineComponent({
-  name: "WcItem",
+  name: "SbItem",
   inheritAttrs: false,
   props: {
     title: { type: String, default: undefined },
@@ -151,7 +152,7 @@ export const Item = defineComponent({
       const main = kind === "link"
         ? h("a", {
           class: itemMainClassName(kind),
-          href: props.disabled ? undefined : props.href,
+          href: props.disabled ? undefined : safeHref(props.href),
           "aria-disabled": props.disabled ? "true" : undefined,
           "aria-current": props.selected ? "true" : undefined,
         }, body)
@@ -198,12 +199,12 @@ function itemPart(name: string, className: string) {
     },
   });
 }
-export const ItemMedia = itemPart("WcItemMedia", "sb-item__media");
-export const ItemContent = itemPart("WcItemContent", "sb-item__content");
-export const ItemTitle = itemPart("WcItemTitle", "sb-item__title");
-export const ItemDescription = itemPart("WcItemDescription", "sb-item__description");
+export const ItemMedia = itemPart("SbItemMedia", "sb-item__media");
+export const ItemContent = itemPart("SbItemContent", "sb-item__content");
+export const ItemTitle = itemPart("SbItemTitle", "sb-item__title");
+export const ItemDescription = itemPart("SbItemDescription", "sb-item__description");
 export const ItemActions = defineComponent({
-  name: "WcItemActions",
+  name: "SbItemActions",
   inheritAttrs: false,
   setup(_props, { attrs, slots }) {
     return () => {
@@ -219,7 +220,7 @@ export const ItemActions = defineComponent({
 /* ---------------------------------- Marker ---------------------------------- */
 
 export const Marker = defineComponent({
-  name: "WcMarker",
+  name: "SbMarker",
   inheritAttrs: false,
   props: {
     label: { type: String, default: undefined },
@@ -255,7 +256,7 @@ const directionKey: InjectionKey<Ref<DirectionContextValue>> =
   Symbol("sb-direction");
 
 export const DirectionProvider = defineComponent({
-  name: "WcDirectionProvider",
+  name: "SbDirectionProvider",
   inheritAttrs: false,
   props: {
     dir: {
@@ -288,7 +289,7 @@ export function useDirection(): Ref<DirectionContextValue> {
 /* ----------------------------------- Toast ----------------------------------- */
 
 export const Toast = defineComponent({
-  name: "WcToast",
+  name: "SbToast",
   inheritAttrs: false,
   props: {
     title: { type: String, required: true },
@@ -387,7 +388,7 @@ export const Toast = defineComponent({
 });
 
 export const ToastViewport = defineComponent({
-  name: "WcToastViewport",
+  name: "SbToastViewport",
   inheritAttrs: false,
   props: {
     label: { type: String, default: "Notifications" },
@@ -422,7 +423,7 @@ export interface ToastContextValue {
 const toastKey: InjectionKey<ToastContextValue> = Symbol("sb-toast");
 
 export const ToastProvider = defineComponent({
-  name: "WcToastProvider",
+  name: "SbToastProvider",
   props: {
     position: {
       type: String as PropType<ToastPosition>, default: "bottom-end",

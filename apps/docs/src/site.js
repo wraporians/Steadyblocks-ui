@@ -1,20 +1,20 @@
-// Wrapcraft docs: progressive enhancement only. All content works without JS;
+// Steadyblocks docs: progressive enhancement only. All content works without JS;
 // this wires the palette/mode switcher and the live Dialog/overlay/form demos.
 (function () {
   "use strict";
   const root = document.documentElement;
-  const palette = document.getElementById("wc-palette");
-  const mode = document.getElementById("wc-mode");
+  const palette = document.getElementById("sb-palette");
+  const mode = document.getElementById("sb-mode");
   function sync() {
-    if (palette) palette.value = root.getAttribute("data-wc-palette") || "comfort-sage";
-    if (mode) mode.value = root.getAttribute("data-wc-mode") || "light";
+    if (palette) palette.value = root.getAttribute("data-sb-palette") || "comfort-sage";
+    if (mode) mode.value = root.getAttribute("data-sb-mode") || "light";
   }
   function apply() {
-    if (palette) root.setAttribute("data-wc-palette", palette.value);
-    if (mode) root.setAttribute("data-wc-mode", mode.value);
+    if (palette) root.setAttribute("data-sb-palette", palette.value);
+    if (mode) root.setAttribute("data-sb-mode", mode.value);
     try {
-      localStorage.setItem("wc-palette", root.getAttribute("data-wc-palette"));
-      localStorage.setItem("wc-mode", root.getAttribute("data-wc-mode"));
+      localStorage.setItem("sb-palette", root.getAttribute("data-sb-palette"));
+      localStorage.setItem("sb-mode", root.getAttribute("data-sb-mode"));
     } catch { /* private mode: theme still applies for this page */ }
   }
   if (palette) palette.addEventListener("change", apply);
@@ -28,16 +28,16 @@
     });
   });
   // Overlay demos: popover toggles on click; tooltip/hover-card on hover/focus.
-  document.querySelectorAll("[data-wc-overlay]").forEach(function (root) {
+  document.querySelectorAll("[data-sb-overlay]").forEach(function (root) {
     const trigger = root.querySelector("[aria-controls], [aria-describedby]");
-    const content = root.querySelector("[data-wc-overlay-content]");
+    const content = root.querySelector("[data-sb-overlay-content]");
     if (!trigger || !content) return;
     function setOpen(open) {
       content.hidden = !open;
       content.setAttribute("data-state", open ? "open" : "closed");
       if (trigger.hasAttribute("aria-expanded")) trigger.setAttribute("aria-expanded", String(open));
     }
-    if (root.getAttribute("data-wc-overlay") === "hover") {
+    if (root.getAttribute("data-sb-overlay") === "hover") {
       let timer;
       function schedule(open, delay) {
         clearTimeout(timer);
@@ -54,7 +54,7 @@
       document.addEventListener("pointerdown", function (event) {
         if (!content.hidden && !root.contains(event.target)) setOpen(false);
       });
-      root.querySelectorAll("[data-wc-overlay-close]").forEach(function (button) {
+      root.querySelectorAll("[data-sb-overlay-close]").forEach(function (button) {
         button.addEventListener("click", function () { setOpen(false); trigger.focus(); });
       });
     }
@@ -64,18 +64,18 @@
   });
 
   // Advanced form demos: OTP segments and slider readout mirror the real input.
-  document.querySelectorAll(".wc-input-otp").forEach(function (root) {
-    const input = root.querySelector(".wc-input-otp__input");
-    const segments = root.querySelectorAll(".wc-input-otp__segment");
+  document.querySelectorAll(".sb-input-otp").forEach(function (root) {
+    const input = root.querySelector(".sb-input-otp__input");
+    const segments = root.querySelectorAll(".sb-input-otp__segment");
     if (!input || !segments.length) return;
     function syncOtp() {
       const clean = input.value.replace(/\D/g, "").slice(0, segments.length);
       if (input.value !== clean) input.value = clean;
       segments.forEach(function (segment, index) {
         segment.textContent = clean[index] || "";
-        segment.classList.toggle("wc-input-otp__segment--filled", Boolean(clean[index]));
+        segment.classList.toggle("sb-input-otp__segment--filled", Boolean(clean[index]));
         segment.classList.toggle(
-          "wc-input-otp__segment--active",
+          "sb-input-otp__segment--active",
           document.activeElement === input && index === clean.length,
         );
       });
@@ -85,15 +85,15 @@
     input.addEventListener("blur", syncOtp);
     syncOtp();
   });
-  document.querySelectorAll(".wc-slider").forEach(function (root) {
-    const input = root.querySelector(".wc-slider__input");
-    const output = root.querySelector(".wc-slider__value");
+  document.querySelectorAll(".sb-slider").forEach(function (root) {
+    const input = root.querySelector(".sb-slider__input");
+    const output = root.querySelector(".sb-slider__value");
     if (!input) return;
     function syncSlider() {
       const min = Number(input.min || 0);
       const max = Number(input.max || 100);
       const percent = max > min ? ((Number(input.value) - min) / (max - min)) * 100 : 0;
-      input.style.setProperty("--wc-slider-fill", percent + "%");
+      input.style.setProperty("--sb-slider-fill", percent + "%");
       input.setAttribute("aria-valuetext", input.value + "%");
       if (output) output.textContent = input.value + "%";
     }
@@ -103,10 +103,10 @@
 
   // Select demo: combobox toggles the listbox; choosing an option updates
   // the trigger text and aria-selected, Escape closes.
-  document.querySelectorAll("[data-wc-select-demo]").forEach(function (root) {
+  document.querySelectorAll("[data-sb-select-demo]").forEach(function (root) {
     const trigger = root.querySelector('[role="combobox"]');
     const listbox = root.querySelector('[role="listbox"]');
-    const value = root.querySelector(".wc-select__value");
+    const value = root.querySelector(".sb-select__value");
     if (!trigger || !listbox || !value) return;
     function setOpen(open) {
       listbox.hidden = !open;
@@ -121,7 +121,7 @@
         if (option.getAttribute("aria-disabled") === "true") return;
         listbox.querySelectorAll('[role="option"]').forEach(function (other) {
           other.setAttribute("aria-selected", String(other === option));
-          const check = other.querySelector(".wc-select__check");
+          const check = other.querySelector(".sb-select__check");
           if (check) check.textContent = other === option ? "✓" : "";
         });
         value.textContent = option.getAttribute("data-value");
@@ -149,9 +149,9 @@
       if (items[next]) items[next].focus();
     }
   }
-  document.querySelectorAll("[data-wc-context-menu]").forEach(function (root) {
-    const trigger = root.querySelector(".wc-context-menu__trigger");
-    const content = root.querySelector(".wc-context-menu__content");
+  document.querySelectorAll("[data-sb-context-menu]").forEach(function (root) {
+    const trigger = root.querySelector(".sb-context-menu__trigger");
+    const content = root.querySelector(".sb-context-menu__content");
     if (!trigger || !content) return;
     function setOpen(open) {
       content.hidden = !open;
@@ -179,8 +179,8 @@
       if (!content.hidden && !root.contains(event.target)) setOpen(false);
     });
   });
-  document.querySelectorAll("[data-wc-menubar]").forEach(function (root) {
-    const triggers = [...root.querySelectorAll(".wc-menubar__trigger")];
+  document.querySelectorAll("[data-sb-menubar]").forEach(function (root) {
+    const triggers = [...root.querySelectorAll(".sb-menubar__trigger")];
     function closeAll(except) {
       triggers.forEach(function (trigger) {
         const content = document.getElementById(trigger.getAttribute("aria-controls"));
@@ -227,8 +227,8 @@
       if (!root.contains(event.target)) closeAll(null);
     });
   });
-  document.querySelectorAll("[data-wc-navigation-menu]").forEach(function (root) {
-    const triggers = [...root.querySelectorAll(".wc-navigation-menu__trigger")];
+  document.querySelectorAll("[data-sb-navigation-menu]").forEach(function (root) {
+    const triggers = [...root.querySelectorAll(".sb-navigation-menu__trigger")];
     triggers.forEach(function (trigger) {
       const content = document.getElementById(trigger.getAttribute("aria-controls"));
       if (!content) return;
@@ -245,9 +245,9 @@
       });
     });
   });
-  document.querySelectorAll("[data-wc-toggle-group]").forEach(function (root) {
-    const items = [...root.querySelectorAll(".wc-toggle-group__item:not([disabled])")];
-    const single = root.getAttribute("data-wc-toggle-group") === "single";
+  document.querySelectorAll("[data-sb-toggle-group]").forEach(function (root) {
+    const items = [...root.querySelectorAll(".sb-toggle-group__item:not([disabled])")];
+    const single = root.getAttribute("data-sb-toggle-group") === "single";
     items.forEach(function (item, index) {
       item.addEventListener("click", function () {
         const pressed = item.getAttribute("aria-pressed") === "true";
@@ -272,13 +272,13 @@
   });
 
   // Agent/chat demos: attachment remove, trace detail toggle, scroller latest.
-  document.querySelectorAll("[data-wc-remove-attachment]").forEach(function (button) {
+  document.querySelectorAll("[data-sb-remove-attachment]").forEach(function (button) {
     button.addEventListener("click", function () {
-      const chip = button.closest(".wc-attachment");
+      const chip = button.closest(".sb-attachment");
       if (chip) chip.remove();
     });
   });
-  document.querySelectorAll("[data-wc-trace-toggle]").forEach(function (button) {
+  document.querySelectorAll("[data-sb-trace-toggle]").forEach(function (button) {
     button.addEventListener("click", function () {
       const detail = document.getElementById(button.getAttribute("aria-controls"));
       if (!detail) return;
@@ -290,9 +290,9 @@
         (expanded ? "Show" : "Hide") + " details for Write fix");
     });
   });
-  document.querySelectorAll("[data-wc-message-scroller]").forEach(function (root) {
-    const viewport = root.querySelector(".wc-message-scroller__viewport");
-    const latest = root.querySelector("[data-wc-scroll-latest]");
+  document.querySelectorAll("[data-sb-message-scroller]").forEach(function (root) {
+    const viewport = root.querySelector(".sb-message-scroller__viewport");
+    const latest = root.querySelector("[data-sb-scroll-latest]");
     if (!viewport || !latest) return;
     function syncLatest() {
       const atBottom = viewport.scrollHeight - viewport.scrollTop
@@ -308,58 +308,58 @@
   });
 
   // Feedback demos: empty action result, item button press, toast dismiss/add.
-  document.querySelectorAll("[data-wc-empty-action]").forEach(function (button) {
+  document.querySelectorAll("[data-sb-empty-action]").forEach(function (button) {
     let created = 0;
     button.addEventListener("click", function () {
       created += 1;
-      const result = button.closest(".wc-empty")
-        ?.querySelector("[data-wc-empty-result]");
+      const result = button.closest(".sb-empty")
+        ?.querySelector("[data-sb-empty-result]");
       if (result) result.textContent = "Created: " + created;
     });
   });
-  document.querySelectorAll("[data-wc-item-button]").forEach(function (button) {
+  document.querySelectorAll("[data-sb-item-button]").forEach(function (button) {
     button.addEventListener("click", function () {
       const pressed = button.getAttribute("aria-pressed") === "true";
       button.setAttribute("aria-pressed", String(!pressed));
     });
   });
-  document.querySelectorAll("[data-wc-toast-viewport]").forEach(function (viewport) {
+  document.querySelectorAll("[data-sb-toast-viewport]").forEach(function (viewport) {
     let added = 0;
     function wireDismiss(button) {
       button.addEventListener("click", function () {
-        button.closest(".wc-toast")?.remove();
+        button.closest(".sb-toast")?.remove();
       });
     }
-    viewport.querySelectorAll("[data-wc-toast-dismiss]").forEach(wireDismiss);
+    viewport.querySelectorAll("[data-sb-toast-dismiss]").forEach(wireDismiss);
     const demo = viewport.closest(".demo");
-    demo?.querySelector("[data-wc-toast-add]")?.addEventListener("click", function () {
+    demo?.querySelector("[data-sb-toast-add]")?.addEventListener("click", function () {
       added += 1;
       const title = "Queued demo toast " + added;
       const toast = document.createElement("div");
-      toast.className = "wc-toast wc-toast--info";
+      toast.className = "sb-toast sb-toast--info";
       toast.setAttribute("role", "status");
       toast.setAttribute("aria-live", "polite");
       toast.setAttribute("aria-atomic", "true");
       const icon = document.createElement("span");
-      icon.className = "wc-toast__icon";
+      icon.className = "sb-toast__icon";
       icon.setAttribute("aria-hidden", "true");
       icon.textContent = "i";
       const body = document.createElement("span");
-      body.className = "wc-toast__body";
+      body.className = "sb-toast__body";
       const titleEl = document.createElement("span");
-      titleEl.className = "wc-toast__title";
+      titleEl.className = "sb-toast__title";
       titleEl.textContent = title;
       body.append(titleEl);
       const dismiss = document.createElement("button");
       dismiss.type = "button";
-      dismiss.className = "wc-toast__dismiss";
+      dismiss.className = "sb-toast__dismiss";
       dismiss.setAttribute("aria-label", "Dismiss notification: " + title);
       dismiss.textContent = "×";
       wireDismiss(dismiss);
       toast.append(icon, body, dismiss);
       // Queue limit demo: keep at most 3 visible, extras wait (removed oldest demo toast).
-      while (viewport.querySelectorAll(".wc-toast").length >= 3) {
-        viewport.querySelector(".wc-toast")?.remove();
+      while (viewport.querySelectorAll(".sb-toast").length >= 3) {
+        viewport.querySelector(".sb-toast")?.remove();
       }
       viewport.append(toast);
     });
@@ -368,11 +368,11 @@
 
   // Advanced-input demos: calendar select, carousel controls, combobox/command
   // filtering, resizable keyboard + drag. Adapters carry the full models.
-  document.querySelectorAll("[data-wc-calendar]").forEach(function (root) {
-    const selected = root.querySelector("[data-wc-calendar-selected]");
-    root.querySelectorAll("[data-wc-calendar-day]").forEach(function (day) {
+  document.querySelectorAll("[data-sb-calendar]").forEach(function (root) {
+    const selected = root.querySelector("[data-sb-calendar-selected]");
+    root.querySelectorAll("[data-sb-calendar-day]").forEach(function (day) {
       day.addEventListener("click", function () {
-        root.querySelectorAll("[data-wc-calendar-day]").forEach(function (other) {
+        root.querySelectorAll("[data-sb-calendar-day]").forEach(function (other) {
           other.setAttribute("aria-pressed", "false");
           other.tabIndex = -1;
           other.closest('[role="gridcell"]')?.setAttribute("aria-selected", "false");
@@ -384,10 +384,10 @@
       });
     });
   });
-  document.querySelectorAll("[data-wc-carousel]").forEach(function (root) {
-    const slides = [...root.querySelectorAll("[data-wc-carousel-slide]")];
-    const dots = [...root.querySelectorAll("[data-wc-carousel-dot]")];
-    const status = root.querySelector("[data-wc-carousel-status]");
+  document.querySelectorAll("[data-sb-carousel]").forEach(function (root) {
+    const slides = [...root.querySelectorAll("[data-sb-carousel-slide]")];
+    const dots = [...root.querySelectorAll("[data-sb-carousel-dot]")];
+    const status = root.querySelector("[data-sb-carousel-status]");
     let index = 0;
     function show(next) {
       index = Math.min(slides.length - 1, Math.max(0, next));
@@ -397,13 +397,13 @@
         else dot.removeAttribute("aria-current");
         dot.tabIndex = i === index ? 0 : -1;
       });
-      root.querySelector("[data-wc-carousel-prev]").disabled = index === 0;
-      root.querySelector("[data-wc-carousel-next]").disabled = index === slides.length - 1;
+      root.querySelector("[data-sb-carousel-prev]").disabled = index === 0;
+      root.querySelector("[data-sb-carousel-next]").disabled = index === slides.length - 1;
       if (status) status.textContent = slides[index].getAttribute("aria-label");
       root.setAttribute("data-index", String(index));
     }
-    root.querySelector("[data-wc-carousel-prev]")?.addEventListener("click", () => show(index - 1));
-    root.querySelector("[data-wc-carousel-next]")?.addEventListener("click", () => show(index + 1));
+    root.querySelector("[data-sb-carousel-prev]")?.addEventListener("click", () => show(index - 1));
+    root.querySelector("[data-sb-carousel-next]")?.addEventListener("click", () => show(index + 1));
     dots.forEach(function (dot, i) {
       dot.addEventListener("click", () => show(i));
       dot.addEventListener("keydown", function (event) {
@@ -417,12 +417,12 @@
       });
     });
   });
-  document.querySelectorAll("[data-wc-combobox]").forEach(function (root) {
-    const input = root.querySelector("[data-wc-combobox-input]");
-    const listbox = root.querySelector("[data-wc-combobox-listbox]");
-    const options = [...root.querySelectorAll("[data-wc-combobox-option]")];
-    const empty = root.querySelector("[data-wc-combobox-empty]");
-    const status = root.querySelector("[data-wc-combobox-status]");
+  document.querySelectorAll("[data-sb-combobox]").forEach(function (root) {
+    const input = root.querySelector("[data-sb-combobox-input]");
+    const listbox = root.querySelector("[data-sb-combobox-listbox]");
+    const options = [...root.querySelectorAll("[data-sb-combobox-option]")];
+    const empty = root.querySelector("[data-sb-combobox-empty]");
+    const status = root.querySelector("[data-sb-combobox-status]");
     function filter() {
       const query = input.value.trim().toLowerCase();
       let visible = 0;
@@ -465,13 +465,13 @@
       if (!root.contains(event.target)) close();
     });
   });
-  document.querySelectorAll("[data-wc-command]").forEach(function (root) {
-    const trigger = root.querySelector("[data-wc-command-trigger]");
-    const dialog = root.querySelector("[data-wc-command-dialog]");
-    const input = root.querySelector("[data-wc-command-input]");
-    const items = [...root.querySelectorAll("[data-wc-command-item]")];
-    const empty = root.querySelector("[data-wc-command-empty]");
-    const result = root.querySelector("[data-wc-command-result]");
+  document.querySelectorAll("[data-sb-command]").forEach(function (root) {
+    const trigger = root.querySelector("[data-sb-command-trigger]");
+    const dialog = root.querySelector("[data-sb-command-dialog]");
+    const input = root.querySelector("[data-sb-command-input]");
+    const items = [...root.querySelectorAll("[data-sb-command-item]")];
+    const empty = root.querySelector("[data-sb-command-empty]");
+    const result = root.querySelector("[data-sb-command-result]");
     function close() {
       if (dialog.open) dialog.close();
       trigger?.setAttribute("aria-expanded", "false");
@@ -482,7 +482,7 @@
       trigger.setAttribute("aria-expanded", "true");
       input.focus();
     });
-    root.querySelector("[data-wc-command-close]")?.addEventListener("click", close);
+    root.querySelector("[data-sb-command-close]")?.addEventListener("click", close);
     dialog.addEventListener("click", function (event) {
       if (event.target === dialog) close();
     });
@@ -504,9 +504,9 @@
       });
     });
   });
-  document.querySelectorAll("[data-wc-resizable]").forEach(function (root) {
-    const handle = root.querySelector("[data-wc-resizable-handle]");
-    const panels = root.querySelectorAll("[data-wc-resizable-panel]");
+  document.querySelectorAll("[data-sb-resizable]").forEach(function (root) {
+    const handle = root.querySelector("[data-sb-resizable-handle]");
+    const panels = root.querySelectorAll("[data-sb-resizable-panel]");
     let size = 30;
     function apply(next) {
       size = Math.min(60, Math.max(15, next));
@@ -545,10 +545,10 @@
   // Final-component demos: code copy, data-table sort/filter/select,
   // date-picker toggle, questionnaire steps, sidebar collapse.
   // Adapters carry the full models; Chart needs no wiring (table is static).
-  document.querySelectorAll("[data-wc-code-block]").forEach(function (root) {
-    const status = root.querySelector("[data-wc-code-status]");
-    root.querySelector("[data-wc-code-copy]")?.addEventListener("click", async function () {
-      const code = root.querySelector("[data-wc-code]")?.textContent ?? "";
+  document.querySelectorAll("[data-sb-code-block]").forEach(function (root) {
+    const status = root.querySelector("[data-sb-code-status]");
+    root.querySelector("[data-sb-code-copy]")?.addEventListener("click", async function () {
+      const code = root.querySelector("[data-sb-code]")?.textContent ?? "";
       try {
         await navigator.clipboard.writeText(code);
         if (status) { status.hidden = false; status.textContent = "Copied to clipboard."; }
@@ -560,15 +560,15 @@
       }
     });
   });
-  document.querySelectorAll("[data-wc-data-table]").forEach(function (root) {
-    const body = root.querySelector("[data-wc-data-table-body]");
-    const status = root.querySelector("[data-wc-data-table-status]");
-    const empty = root.querySelector("[data-wc-data-table-empty]");
-    const rows = [...body.querySelectorAll(".wc-data-table__row")];
+  document.querySelectorAll("[data-sb-data-table]").forEach(function (root) {
+    const body = root.querySelector("[data-sb-data-table-body]");
+    const status = root.querySelector("[data-sb-data-table-status]");
+    const empty = root.querySelector("[data-sb-data-table-empty]");
+    const rows = [...body.querySelectorAll(".sb-data-table__row")];
     let sortKey = "name";
     let direction = "ascending";
     function refresh() {
-      const query = root.querySelector("[data-wc-data-table-filter]").value
+      const query = root.querySelector("[data-sb-data-table-filter]").value
         .trim().toLowerCase();
       const visible = rows.filter((row) =>
         row.textContent.toLowerCase().includes(query));
@@ -583,60 +583,60 @@
       rows.forEach((row) => { row.hidden = !visible.includes(row); });
       if (empty) empty.hidden = visible.length !== 0;
       const selected = rows.filter((row) =>
-        row.querySelector("[data-wc-data-table-row]").checked).length;
+        row.querySelector("[data-sb-data-table-row]").checked).length;
       if (status) {
         status.textContent = visible.length + " of " + rows.length + " rows"
           + (selected ? ", " + selected + " selected" : "");
       }
-      root.querySelectorAll("[data-wc-data-table-th]").forEach(function (th) {
-        const key = th.getAttribute("data-wc-data-table-th");
+      root.querySelectorAll("[data-sb-data-table-th]").forEach(function (th) {
+        const key = th.getAttribute("data-sb-data-table-th");
         if (key === sortKey) th.setAttribute("aria-sort", direction);
         else th.removeAttribute("aria-sort");
-        const arrow = th.querySelector("[data-wc-data-table-arrow]");
+        const arrow = th.querySelector("[data-sb-data-table-arrow]");
         if (arrow) {
           arrow.textContent = key === sortKey
             ? direction === "ascending" ? " ↑" : " ↓" : " ↕";
         }
       });
     }
-    root.querySelectorAll("[data-wc-data-table-sort]").forEach(function (button) {
+    root.querySelectorAll("[data-sb-data-table-sort]").forEach(function (button) {
       button.addEventListener("click", function () {
-        const key = button.getAttribute("data-wc-data-table-sort");
+        const key = button.getAttribute("data-sb-data-table-sort");
         direction = key === sortKey && direction === "ascending"
           ? "descending" : "ascending";
         sortKey = key;
         refresh();
       });
     });
-    root.querySelector("[data-wc-data-table-filter]")
+    root.querySelector("[data-sb-data-table-filter]")
       ?.addEventListener("input", refresh);
     rows.forEach(function (row) {
-      row.querySelector("[data-wc-data-table-row]")
+      row.querySelector("[data-sb-data-table-row]")
         .addEventListener("change", function (event) {
           row.toggleAttribute("data-selected", event.target.checked);
-          const cue = row.querySelector("[data-wc-data-table-cue]");
+          const cue = row.querySelector("[data-sb-data-table-cue]");
           if (cue) cue.hidden = !event.target.checked;
           refresh();
         });
     });
-    root.querySelector("[data-wc-data-table-all]")
+    root.querySelector("[data-sb-data-table-all]")
       ?.addEventListener("change", function (event) {
         rows.forEach(function (row) {
           if (row.hidden) return;
-          const box = row.querySelector("[data-wc-data-table-row]");
+          const box = row.querySelector("[data-sb-data-table-row]");
           box.checked = event.target.checked;
           row.toggleAttribute("data-selected", box.checked);
-          const cue = row.querySelector("[data-wc-data-table-cue]");
+          const cue = row.querySelector("[data-sb-data-table-cue]");
           if (cue) cue.hidden = !box.checked;
         });
         refresh();
       });
   });
-  document.querySelectorAll("[data-wc-date-picker]").forEach(function (root) {
-    const input = root.querySelector("[data-wc-date-picker-input]");
-    const toggle = root.querySelector("[data-wc-date-picker-toggle]");
-    const panel = root.querySelector("[data-wc-date-picker-panel]");
-    const value = root.querySelector("[data-wc-date-picker-value]");
+  document.querySelectorAll("[data-sb-date-picker]").forEach(function (root) {
+    const input = root.querySelector("[data-sb-date-picker-input]");
+    const toggle = root.querySelector("[data-sb-date-picker-toggle]");
+    const panel = root.querySelector("[data-sb-date-picker-panel]");
+    const value = root.querySelector("[data-sb-date-picker-value]");
     function show() {
       if (!input.value || !value) return;
       const date = new Date(input.value + "T00:00:00Z");
@@ -657,10 +657,10 @@
         toggle.focus();
       }
     });
-    root.querySelectorAll("[data-wc-date-picker-day]").forEach(function (day) {
+    root.querySelectorAll("[data-sb-date-picker-day]").forEach(function (day) {
       day.addEventListener("click", function () {
-        input.value = day.getAttribute("data-wc-date-picker-day");
-        root.querySelectorAll("[data-wc-date-picker-day]").forEach((other) =>
+        input.value = day.getAttribute("data-sb-date-picker-day");
+        root.querySelectorAll("[data-sb-date-picker-day]").forEach((other) =>
           other.setAttribute("aria-pressed", String(other === day)));
         panel.hidden = true;
         toggle.setAttribute("aria-expanded", "false");
@@ -670,19 +670,19 @@
     });
     input?.addEventListener("change", show);
   });
-  document.querySelectorAll("[data-wc-questionnaire]").forEach(function (form) {
-    const steps = [...form.querySelectorAll("[data-wc-questionnaire-step]")];
-    const progress = form.querySelector("[data-wc-questionnaire-progress]");
-    const bar = form.querySelector("[data-wc-questionnaire-bar]");
-    const fill = form.querySelector("[data-wc-questionnaire-fill]");
-    const error = form.querySelector("[data-wc-questionnaire-error]");
-    const back = form.querySelector("[data-wc-questionnaire-back]");
-    const next = form.querySelector("[data-wc-questionnaire-next]");
-    const result = form.querySelector("[data-wc-questionnaire-result]");
+  document.querySelectorAll("[data-sb-questionnaire]").forEach(function (form) {
+    const steps = [...form.querySelectorAll("[data-sb-questionnaire-step]")];
+    const progress = form.querySelector("[data-sb-questionnaire-progress]");
+    const bar = form.querySelector("[data-sb-questionnaire-bar]");
+    const fill = form.querySelector("[data-sb-questionnaire-fill]");
+    const error = form.querySelector("[data-sb-questionnaire-error]");
+    const back = form.querySelector("[data-sb-questionnaire-back]");
+    const next = form.querySelector("[data-sb-questionnaire-next]");
+    const result = form.querySelector("[data-sb-questionnaire-result]");
     let step = 0;
     function answered() {
       return steps.filter((fieldset) =>
-        [...fieldset.querySelectorAll("[data-wc-questionnaire-answer]")]
+        [...fieldset.querySelectorAll("[data-sb-questionnaire-answer]")]
           .some((field) => field.type === "radio" || field.type === "checkbox"
             ? field.checked : field.value.trim())).length;
     }
@@ -705,7 +705,7 @@
     form.addEventListener("submit", function (event) {
       event.preventDefault();
       const required = step === 0;
-      const done = [...steps[step].querySelectorAll("[data-wc-questionnaire-answer]")]
+      const done = [...steps[step].querySelectorAll("[data-sb-questionnaire-answer]")]
         .some((field) => field.checked || field.value?.trim());
       if (required && !done) {
         error.hidden = false;
@@ -718,23 +718,23 @@
     });
     show();
   });
-  document.querySelectorAll("[data-wc-sidebar]").forEach(function (root) {
-    const toggle = root.querySelector("[data-wc-sidebar-toggle]");
+  document.querySelectorAll("[data-sb-sidebar]").forEach(function (root) {
+    const toggle = root.querySelector("[data-sb-sidebar-toggle]");
     toggle?.addEventListener("click", function () {
-      const collapsed = root.classList.toggle("wc-sidebar--collapsed");
+      const collapsed = root.classList.toggle("sb-sidebar--collapsed");
       toggle.setAttribute("aria-expanded", String(!collapsed));
       toggle.setAttribute("aria-label",
         (collapsed ? "Expand " : "Collapse ") + "Primary");
-      const glyph = root.querySelector("[data-wc-sidebar-glyph]");
+      const glyph = root.querySelector("[data-sb-sidebar-glyph]");
       if (glyph) glyph.textContent = collapsed ? "»" : "«";
-      root.querySelectorAll("[data-wc-sidebar-item]").forEach(function (item) {
+      root.querySelectorAll("[data-sb-sidebar-item]").forEach(function (item) {
         if (collapsed) item.setAttribute("aria-label", item.getAttribute("data-label"));
         else item.removeAttribute("aria-label");
       });
     });
   });
 
-  document.querySelectorAll("dialog.wc-dialog, dialog[data-wc-modal]").forEach(function (dialog) {
+  document.querySelectorAll("dialog.sb-dialog, dialog[data-sb-modal]").forEach(function (dialog) {
     dialog.querySelectorAll("[data-close-dialog]").forEach(function (button) {
       button.addEventListener("click", function () { dialog.close(); });
     });

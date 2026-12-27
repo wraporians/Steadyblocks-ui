@@ -3,7 +3,7 @@ export default { title: "Components/Label", component: Label };
 export const Default = () => (
   <div style={{ display: "grid", gap: 6, maxWidth: 360 }}>
     <Label htmlFor="story-email">Email</Label>
-    <input id="story-email" className="wc-input wc-input--md" type="email" autoComplete="email" />
+    <input id="story-email" className="sb-input sb-input--md" type="email" autoComplete="email" />
   </div>
 );
 export const Required = () => <Label htmlFor="story-name" required>Full name</Label>;

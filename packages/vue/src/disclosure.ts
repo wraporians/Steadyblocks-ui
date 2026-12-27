@@ -19,7 +19,7 @@ const validator = (values: readonly string[]) => (v: string) => values.includes(
 /* ---------------------------------- Alert --------------------------------- */
 
 export const Alert = defineComponent({
-  name: "WcAlert",
+  name: "SbAlert",
   inheritAttrs: false,
   props: {
     variant: { type: String as PropType<AlertVariant>, default: "info", validator: validator(alertVariants) },
@@ -53,7 +53,7 @@ export const Alert = defineComponent({
 });
 
 export const AlertTitle = defineComponent({
-  name: "WcAlertTitle",
+  name: "SbAlertTitle",
   inheritAttrs: false,
   setup(_props, { attrs, slots }) {
     return () => h("p", { ...attrs, class: ["sb-alert__title", attrClass(attrs)].filter(Boolean).join(" ") }, slots.default?.());
@@ -61,7 +61,7 @@ export const AlertTitle = defineComponent({
 });
 
 export const AlertDescription = defineComponent({
-  name: "WcAlertDescription",
+  name: "SbAlertDescription",
   inheritAttrs: false,
   setup(_props, { attrs, slots }) {
     return () => h("p", { ...attrs, class: ["sb-alert__description", attrClass(attrs)].filter(Boolean).join(" ") }, slots.default?.());
@@ -80,7 +80,7 @@ interface AccordionContextValue {
 const accordionKey: InjectionKey<ComputedRef<AccordionContextValue>> = Symbol("sb-accordion");
 
 export const Accordion = defineComponent({
-  name: "WcAccordion",
+  name: "SbAccordion",
   inheritAttrs: false,
   props: {
     type: { type: String as PropType<AccordionType>, default: "single", validator: validator(accordionTypes) },
@@ -148,7 +148,7 @@ interface AccordionItemContextValue {
 const accordionItemKey: InjectionKey<ComputedRef<AccordionItemContextValue>> = Symbol("sb-accordion-item");
 
 export const AccordionItem = defineComponent({
-  name: "WcAccordionItem",
+  name: "SbAccordionItem",
   inheritAttrs: false,
   props: {
     value: { type: String, required: true },
@@ -185,7 +185,7 @@ export const AccordionItem = defineComponent({
 });
 
 export const AccordionTrigger = defineComponent({
-  name: "WcAccordionTrigger",
+  name: "SbAccordionTrigger",
   inheritAttrs: false,
   props: { disabled: { type: Boolean, default: false } },
   setup(props, { attrs, slots }) {
@@ -224,7 +224,7 @@ export const AccordionTrigger = defineComponent({
 });
 
 export const AccordionContent = defineComponent({
-  name: "WcAccordionContent",
+  name: "SbAccordionContent",
   inheritAttrs: false,
   setup(_props, { attrs, slots }) {
     const item = inject(accordionItemKey, undefined);
@@ -259,7 +259,7 @@ interface CollapsibleContextValue {
 const collapsibleKey: InjectionKey<ComputedRef<CollapsibleContextValue>> = Symbol("sb-collapsible");
 
 export const Collapsible = defineComponent({
-  name: "WcCollapsible",
+  name: "SbCollapsible",
   inheritAttrs: false,
   props: {
     open: { type: Boolean, default: undefined },
@@ -307,7 +307,7 @@ export const Collapsible = defineComponent({
 });
 
 export const CollapsibleTrigger = defineComponent({
-  name: "WcCollapsibleTrigger",
+  name: "SbCollapsibleTrigger",
   inheritAttrs: false,
   props: { disabled: { type: Boolean, default: false } },
   setup(props, { attrs, slots }) {
@@ -342,7 +342,7 @@ export const CollapsibleTrigger = defineComponent({
 });
 
 export const CollapsibleContent = defineComponent({
-  name: "WcCollapsibleContent",
+  name: "SbCollapsibleContent",
   inheritAttrs: false,
   setup(_props, { attrs, slots }) {
     const collapsible = inject(collapsibleKey, undefined);
@@ -386,7 +386,7 @@ function effectiveSelected(tabs: TabsContextValue | undefined, registered: TabLi
 }
 
 export const Tabs = defineComponent({
-  name: "WcTabs",
+  name: "SbTabs",
   inheritAttrs: false,
   props: {
     modelValue: { type: String, default: undefined },
@@ -437,7 +437,7 @@ export const Tabs = defineComponent({
 });
 
 export const TabsList = defineComponent({
-  name: "WcTabsList",
+  name: "SbTabsList",
   inheritAttrs: false,
   props: { label: { type: String, default: undefined } },
   setup(props, { attrs, slots }) {
@@ -460,7 +460,7 @@ export const TabsList = defineComponent({
 });
 
 export const TabsTrigger = defineComponent({
-  name: "WcTabsTrigger",
+  name: "SbTabsTrigger",
   inheritAttrs: false,
   props: {
     value: { type: String, required: true },
@@ -519,7 +519,7 @@ export const TabsTrigger = defineComponent({
 });
 
 export const TabsContent = defineComponent({
-  name: "WcTabsContent",
+  name: "SbTabsContent",
   inheritAttrs: false,
   props: { value: { type: String, required: true } },
   setup(props, { attrs, slots }) {
@@ -551,7 +551,7 @@ export const TabsContent = defineComponent({
 /* --------------------------------- Toggle --------------------------------- */
 
 export const Toggle = defineComponent({
-  name: "WcToggle",
+  name: "SbToggle",
   inheritAttrs: false,
   props: {
     modelValue: { type: Boolean, default: undefined },

@@ -17,6 +17,7 @@ import {
   navigationMenuLinkClassName, navigationMenuListClassName, navigationMenuNextIndex,
   navigationMenuTriggerClassName, toggleGroupClassName, toggleGroupItemClassName,
   toggleGroupNextIndex, toggleGroupNextValue, trapTabTarget,
+  safeHref, safeTargetRel,
 } from "@steadyblocks/core";
 import type {
   AlertDialogSize, AlertDialogVariant, ContextMenuItemVariant, MenubarItemVariant,
@@ -885,9 +886,9 @@ export interface NavigationMenuLinkProps extends AnchorHTMLAttributes<HTMLAnchor
   children?: ReactNode;
 }
 export const NavigationMenuLink = forwardRef<HTMLAnchorElement, NavigationMenuLinkProps>(
-  function NavigationMenuLink({ active, className, children, ...props }, ref) {
+  function NavigationMenuLink({ active, className, children, href, target, rel, ...props }, ref) {
     return (
-      <a {...props} ref={ref} aria-current={active ? "page" : undefined}
+      <a {...props} ref={ref} href={safeHref(href)} target={target} rel={safeTargetRel(target, rel)} aria-current={active ? "page" : undefined}
         data-active={active || undefined}
         className={navigationMenuLinkClassName(Boolean(active), className)}>
         {children}

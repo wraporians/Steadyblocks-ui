@@ -19,6 +19,7 @@ import {
   toggleGroupClassName, toggleGroupItemClassName, toggleGroupNextIndex, toggleGroupNextValue,
   toggleGroupOrientations, toggleGroupSizes, toggleGroupTypes, toggleGroupVariants,
   trapTabTarget,
+  safeHref, safeTargetRel,
 } from "@steadyblocks/core";
 import type {
   AlertDialogSize, AlertDialogVariant, ContextMenuItemVariant, MenubarItemVariant,
@@ -98,7 +99,7 @@ const alertDialogKey: InjectionKey<ComputedRef<AlertDialogContextValue>> =
   Symbol("sb-alert-dialog");
 
 export const AlertDialog = defineComponent({
-  name: "WcAlertDialog",
+  name: "SbAlertDialog",
   inheritAttrs: false,
   props: {
     open: { type: Boolean, default: undefined },
@@ -136,7 +137,7 @@ export const AlertDialog = defineComponent({
 });
 
 export const AlertDialogTrigger = defineComponent({
-  name: "WcAlertDialogTrigger",
+  name: "SbAlertDialogTrigger",
   inheritAttrs: false,
   props: { disabled: { type: Boolean, default: false } },
   setup(props, { attrs, slots }) {
@@ -163,7 +164,7 @@ export const AlertDialogTrigger = defineComponent({
 });
 
 export const AlertDialogContent = defineComponent({
-  name: "WcAlertDialogContent",
+  name: "SbAlertDialogContent",
   inheritAttrs: false,
   props: {
     title: { type: String, required: true },
@@ -272,7 +273,7 @@ const contextMenuKey: InjectionKey<ComputedRef<ContextMenuContextValue>> =
   Symbol("sb-context-menu");
 
 export const ContextMenu = defineComponent({
-  name: "WcContextMenu",
+  name: "SbContextMenu",
   inheritAttrs: false,
   props: {
     open: { type: Boolean, default: undefined },
@@ -332,7 +333,7 @@ export const ContextMenu = defineComponent({
 });
 
 export const ContextMenuTrigger = defineComponent({
-  name: "WcContextMenuTrigger",
+  name: "SbContextMenuTrigger",
   inheritAttrs: false,
   props: { disabled: { type: Boolean, default: false } },
   setup(props, { attrs, slots }) {
@@ -385,7 +386,7 @@ export const ContextMenuTrigger = defineComponent({
 });
 
 export const ContextMenuContent = defineComponent({
-  name: "WcContextMenuContent",
+  name: "SbContextMenuContent",
   inheritAttrs: false,
   setup(_props, { attrs, slots }) {
     const ctx = inject(contextMenuKey, undefined);
@@ -419,7 +420,7 @@ export const ContextMenuContent = defineComponent({
 });
 
 export const ContextMenuItem = defineComponent({
-  name: "WcContextMenuItem",
+  name: "SbContextMenuItem",
   inheritAttrs: false,
   props: {
     variant: {
@@ -454,7 +455,7 @@ export const ContextMenuItem = defineComponent({
 });
 
 export const ContextMenuLabel = defineComponent({
-  name: "WcContextMenuLabel", inheritAttrs: false,
+  name: "SbContextMenuLabel", inheritAttrs: false,
   setup(_props, { attrs, slots }) {
     return () => {
       const { class: _class, ...rest } = attrs;
@@ -464,7 +465,7 @@ export const ContextMenuLabel = defineComponent({
   },
 });
 export const ContextMenuSeparator = defineComponent({
-  name: "WcContextMenuSeparator", inheritAttrs: false,
+  name: "SbContextMenuSeparator", inheritAttrs: false,
   setup(_props, { attrs }) {
     return () => {
       const { class: _class, ...rest } = attrs;
@@ -476,7 +477,7 @@ export const ContextMenuSeparator = defineComponent({
   },
 });
 export const ContextMenuShortcut = defineComponent({
-  name: "WcContextMenuShortcut", inheritAttrs: false,
+  name: "SbContextMenuShortcut", inheritAttrs: false,
   setup(_props, { attrs, slots }) {
     return () => {
       const { class: _class, ...rest } = attrs;
@@ -508,7 +509,7 @@ const menubarMenuKey: InjectionKey<ComputedRef<MenubarMenuContextValue>> =
   Symbol("sb-menubar-menu");
 
 export const Menubar = defineComponent({
-  name: "WcMenubar",
+  name: "SbMenubar",
   inheritAttrs: false,
   props: {
     label: { type: String, default: "Menu bar" },
@@ -582,7 +583,7 @@ export const Menubar = defineComponent({
 });
 
 export const MenubarMenu = defineComponent({
-  name: "WcMenubarMenu",
+  name: "SbMenubarMenu",
   inheritAttrs: false,
   props: { value: { type: String, required: true } },
   setup(props, { attrs, slots }) {
@@ -602,7 +603,7 @@ export const MenubarMenu = defineComponent({
 });
 
 export const MenubarTrigger = defineComponent({
-  name: "WcMenubarTrigger",
+  name: "SbMenubarTrigger",
   inheritAttrs: false,
   props: { disabled: { type: Boolean, default: false } },
   setup(props, { attrs, slots }) {
@@ -656,7 +657,7 @@ export const MenubarTrigger = defineComponent({
 });
 
 export const MenubarContent = defineComponent({
-  name: "WcMenubarContent",
+  name: "SbMenubarContent",
   inheritAttrs: false,
   setup(_props, { attrs, slots }) {
     const bar = inject(menubarKey, undefined);
@@ -692,7 +693,7 @@ export const MenubarContent = defineComponent({
 });
 
 export const MenubarItem = defineComponent({
-  name: "WcMenubarItem",
+  name: "SbMenubarItem",
   inheritAttrs: false,
   props: {
     variant: {
@@ -728,7 +729,7 @@ export const MenubarItem = defineComponent({
 });
 
 export const MenubarLabel = defineComponent({
-  name: "WcMenubarLabel", inheritAttrs: false,
+  name: "SbMenubarLabel", inheritAttrs: false,
   setup(_props, { attrs, slots }) {
     return () => {
       const { class: _class, ...rest } = attrs;
@@ -738,7 +739,7 @@ export const MenubarLabel = defineComponent({
   },
 });
 export const MenubarSeparator = defineComponent({
-  name: "WcMenubarSeparator", inheritAttrs: false,
+  name: "SbMenubarSeparator", inheritAttrs: false,
   setup(_props, { attrs }) {
     return () => {
       const { class: _class, ...rest } = attrs;
@@ -750,7 +751,7 @@ export const MenubarSeparator = defineComponent({
   },
 });
 export const MenubarShortcut = defineComponent({
-  name: "WcMenubarShortcut", inheritAttrs: false,
+  name: "SbMenubarShortcut", inheritAttrs: false,
   setup(_props, { attrs, slots }) {
     return () => {
       const { class: _class, ...rest } = attrs;
@@ -781,7 +782,7 @@ const navigationMenuItemKey: InjectionKey<ComputedRef<NavigationMenuItemContextV
   Symbol("sb-navigation-menu-item");
 
 export const NavigationMenu = defineComponent({
-  name: "WcNavigationMenu",
+  name: "SbNavigationMenu",
   inheritAttrs: false,
   props: {
     label: { type: String, default: "Main" },
@@ -853,7 +854,7 @@ export const NavigationMenu = defineComponent({
 });
 
 export const NavigationMenuList = defineComponent({
-  name: "WcNavigationMenuList", inheritAttrs: false,
+  name: "SbNavigationMenuList", inheritAttrs: false,
   setup(_props, { attrs, slots }) {
     return () => {
       const { class: _class, ...rest } = attrs;
@@ -864,7 +865,7 @@ export const NavigationMenuList = defineComponent({
 });
 
 export const NavigationMenuItem = defineComponent({
-  name: "WcNavigationMenuItem",
+  name: "SbNavigationMenuItem",
   inheritAttrs: false,
   props: { value: { type: String, default: "" } },
   setup(props, { attrs, slots }) {
@@ -884,7 +885,7 @@ export const NavigationMenuItem = defineComponent({
 });
 
 export const NavigationMenuTrigger = defineComponent({
-  name: "WcNavigationMenuTrigger",
+  name: "SbNavigationMenuTrigger",
   inheritAttrs: false,
   props: { disabled: { type: Boolean, default: false } },
   setup(props, { attrs, slots }) {
@@ -927,7 +928,7 @@ export const NavigationMenuTrigger = defineComponent({
 });
 
 export const NavigationMenuContent = defineComponent({
-  name: "WcNavigationMenuContent",
+  name: "SbNavigationMenuContent",
   inheritAttrs: false,
   setup(_props, { attrs, slots }) {
     const nav = inject(navigationMenuKey, undefined);
@@ -955,7 +956,7 @@ export const NavigationMenuContent = defineComponent({
 });
 
 export const NavigationMenuLink = defineComponent({
-  name: "WcNavigationMenuLink",
+  name: "SbNavigationMenuLink",
   inheritAttrs: false,
   props: {
     href: { type: String, required: true },
@@ -965,7 +966,8 @@ export const NavigationMenuLink = defineComponent({
     return () => {
       const { class: _class, ...rest } = attrs;
       return h("a", {
-        ...rest, href: props.href,
+        ...rest, href: safeHref(props.href),
+        rel: safeTargetRel(attrs.target as string, attrs.rel as string),
         "aria-current": props.active ? "page" : undefined,
         "data-active": props.active || undefined,
         class: navigationMenuLinkClassName(props.active, attrClass(attrs)),
@@ -991,7 +993,7 @@ const toggleGroupKey: InjectionKey<ComputedRef<ToggleGroupContextValue>> =
   Symbol("sb-toggle-group");
 
 export const ToggleGroup = defineComponent({
-  name: "WcToggleGroup",
+  name: "SbToggleGroup",
   inheritAttrs: false,
   props: {
     label: { type: String, required: true },
@@ -1071,7 +1073,7 @@ export const ToggleGroup = defineComponent({
 });
 
 export const ToggleGroupItem = defineComponent({
-  name: "WcToggleGroupItem",
+  name: "SbToggleGroupItem",
   inheritAttrs: false,
   props: {
     value: { type: String, required: true },
