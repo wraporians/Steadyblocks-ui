@@ -23,7 +23,8 @@
     "build": "tsc -p tsconfig.json",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "lint": "eslint src test --config ../../eslint.config.mjs",
-    "test": "node --test \"test/*.test.mjs\""
+    "test": "node --test \"test/*.test.mjs\"",
+    "prepublishOnly": "pnpm run build"
   },
   "dependencies": {
     "@wrapcraft/cli": "workspace:*",
@@ -32,5 +33,29 @@
   },
   "devDependencies": {
     "@types/node": "^22.0.0"
+  },
+  "files": [
+    "dist"
+  ],
+  "keywords": [
+    "wrapcraft",
+    "mcp",
+    "model-context-protocol",
+    "ai-agents"
+  ],
+  "homepage": "https://github.com/wraporians/Wrapcraft#readme",
+  "bugs": {
+    "url": "https://github.com/wraporians/Wrapcraft/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/wraporians/Wrapcraft.git",
+    "directory": "packages/mcp"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "engines": {
+    "node": ">=18"
   }
 }
