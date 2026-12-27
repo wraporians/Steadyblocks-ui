@@ -15,7 +15,7 @@ test("calendar: grid, month heading, selected/today/disabled days, roving tabind
   assert.match(out, /aria-label="Next month"/);
   assert.match(out, /aria-live="polite">December 2026<\/p>/);
   assert.match(out, /role="grid" aria-label="Choose a delivery date, December 2026"/);
-  assert.match(out, /role="columnheader" class="wc-calendar__weekday">Mon<\/span>/);
+  assert.match(out, /role="columnheader" class="sb-calendar__weekday">Mon<\/span>/);
   assert.match(out, /role="gridcell" aria-selected="true"/);
   assert.match(out, /aria-label="Monday, December 21, 2026" data-selected="true"/);
   assert.doesNotMatch(out, /aria-pressed/);
@@ -56,7 +56,7 @@ test("combobox: label, combobox input, hidden listbox, clear, error", () => {
     label: "Framework", options, defaultValue: "react",
     description: "Pick one.", emptyText: "No frameworks match", name: "framework",
   }));
-  assert.match(out, /<label class="wc-combobox__label" for="[^"]+-input">Framework<\/label>/);
+  assert.match(out, /<label class="sb-combobox__label" for="[^"]+-input">Framework<\/label>/);
   assert.match(out, /role="combobox" aria-expanded="false" aria-controls="[^"]+-listbox" aria-autocomplete="list"/);
   assert.match(out, /value="React"/);
   assert.match(out, /aria-label="Clear Framework"/);
@@ -82,12 +82,12 @@ test("command: trigger, dialog, combobox search, grouped listbox, shortcut hint"
   }));
   assert.match(out, /aria-haspopup="dialog" aria-expanded="false"/);
   assert.match(out, /Open command palette<span aria-hidden="true"> ⌘K<\/span>/);
-  assert.match(out, /<dialog class="wc-command" aria-labelledby="[^"]+-title">/);
+  assert.match(out, /<dialog class="sb-command" aria-labelledby="[^"]+-title">/);
   assert.match(out, /role="combobox" aria-expanded="false" aria-controls="[^"]+-listbox"/);
   assert.match(out, /role="listbox" aria-label="Command palette"/);
   assert.match(out, /role="group" aria-label="Actions"/);
   assert.match(out, /role="option" aria-selected="false"/);
-  assert.match(out, /wc-command__shortcut" aria-hidden="true">⌘N<\/span>/);
+  assert.match(out, /sb-command__shortcut" aria-hidden="true">⌘N<\/span>/);
 });
 
 test("resizable: group, labelled panels, separator value contract, alias", () => {
@@ -96,12 +96,12 @@ test("resizable: group, labelled panels, separator value contract, alias", () =>
     { id: "main", label: "Editor", defaultSize: 70 },
   ];
   const out = renderToStaticMarkup(h(Resizable, { label: "Editor layout", panels }));
-  assert.match(out, /role="group" aria-label="Editor layout" data-direction="horizontal" class="wc-resizable wc-resizable--horizontal"/);
-  assert.match(out, /<section aria-label="Sidebar" class="wc-resizable__panel" style="flex-basis:30%/);
+  assert.match(out, /role="group" aria-label="Editor layout" data-direction="horizontal" class="sb-resizable sb-resizable--horizontal"/);
+  assert.match(out, /<section aria-label="Sidebar" class="sb-resizable__panel" style="flex-basis:30%/);
   assert.match(out, /role="separator" tabindex="0" aria-orientation="vertical" aria-label="Resize Sidebar" aria-valuenow="30" aria-valuemin="15" aria-valuemax="60" aria-valuetext="Sidebar size 30 percent"/);
   const vertical = renderToStaticMarkup(h(ResizablePanelGroup, {
     label: "Stack", panels, direction: "vertical",
   }));
-  assert.match(vertical, /wc-resizable--vertical/);
+  assert.match(vertical, /sb-resizable--vertical/);
   assert.match(vertical, /aria-orientation="horizontal"/);
 });

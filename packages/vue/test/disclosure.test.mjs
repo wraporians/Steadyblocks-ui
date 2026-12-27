@@ -13,15 +13,15 @@ const render = (vnode) => renderToString(createSSRApp({ render: () => vnode }));
 
 test("alert role by variant, title + description", async () => {
   const danger = await render(h(Alert, { variant: "danger", title: "Payment failed", description: "Card declined." }));
-  assert.match(danger, /role="alert" class="wc-alert wc-alert--danger"/);
-  assert.match(danger, /wc-alert__title">Payment failed/);
-  assert.match(danger, /wc-alert__icon" aria-hidden="true"/);
+  assert.match(danger, /role="alert" class="sb-alert sb-alert--danger"/);
+  assert.match(danger, /sb-alert__title">Payment failed/);
+  assert.match(danger, /sb-alert__icon" aria-hidden="true"/);
   const parts = await render(h(Alert, { variant: "success" }, () => [
     h(AlertTitle, null, () => "Saved"),
     h(AlertDescription, null, () => "All good."),
   ]));
   assert.match(parts, /role="status"/);
-  assert.match(parts, /wc-alert__description">All good\./);
+  assert.match(parts, /sb-alert__description">All good\./);
 });
 
 test("accordion v-model open item, aria wiring, disabled", async () => {
@@ -35,10 +35,10 @@ test("accordion v-model open item, aria wiring, disabled", async () => {
       h(AccordionContent, null, () => "30 days."),
     ]),
   ]));
-  assert.match(out, /<h3 class="wc-accordion__heading"><button[^>]*aria-expanded="true" aria-controls="[^"]+-shipping-content"/);
+  assert.match(out, /<h3 class="sb-accordion__heading"><button[^>]*aria-expanded="true" aria-controls="[^"]+-shipping-content"/);
   assert.match(out, /role="region" aria-labelledby="[^"]+-shipping-trigger"/);
   assert.match(out, /aria-expanded="false"[^>]*disabled/);
-  assert.match(out, /hidden[^>]*class="wc-accordion__content" data-state="closed"/);
+  assert.match(out, /hidden[^>]*class="sb-accordion__content" data-state="closed"/);
 });
 
 test("collapsible v-model:open wiring", async () => {
@@ -76,7 +76,7 @@ test("tabs v-model selected, roving tabindex, panels", async () => {
 
 test("toggle v-model pressed, variant/size/disabled", async () => {
   const on = await render(h(Toggle, { modelValue: true, variant: "outline", size: "lg" }, () => "Bold"));
-  assert.match(on, /class="wc-toggle wc-toggle--outline wc-toggle--lg"/);
+  assert.match(on, /class="sb-toggle sb-toggle--outline sb-toggle--lg"/);
   assert.match(on, /aria-pressed="true"/);
   const off = await render(h(Toggle, { modelValue: false, disabled: true }, () => "Mute"));
   assert.match(off, /aria-pressed="false"/);

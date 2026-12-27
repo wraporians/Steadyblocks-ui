@@ -16,13 +16,13 @@ test("popover trigger haspopup/expanded/controls, content dialog labelled by tri
     h(PopoverContent, null, h("p", null, "Filter options"))));
   assert.match(closed, /aria-haspopup="dialog" aria-expanded="false" aria-controls="[^"]+-content"/);
   assert.match(closed, /role="dialog" aria-labelledby="[^"]+-trigger" hidden=""/);
-  assert.match(closed, /wc-popover__content wc-overlay--bottom wc-overlay--align-center/);
+  assert.match(closed, /sb-popover__content sb-overlay--bottom sb-overlay--align-center/);
   const open = renderToStaticMarkup(h(Popover, { open: true, side: "top", align: "start" },
     h(PopoverTrigger, null, "Filters"),
     h(PopoverContent, null, h(PopoverClose, null, "Done"))));
   assert.match(open, /aria-expanded="true"/);
   assert.doesNotMatch(open, /role="dialog"[^>]*hidden/);
-  assert.match(open, /wc-overlay--top wc-overlay--align-start/);
+  assert.match(open, /sb-overlay--top sb-overlay--align-start/);
   assert.match(open, />Done<\/button>/);
 });
 
@@ -32,7 +32,7 @@ test("tooltip role=tooltip, describedby wiring, hidden while closed", () => {
     h(TooltipContent, null, "Save changes")));
   assert.match(out, /aria-describedby="[^"]+-content"/);
   assert.match(out, /role="tooltip"/);
-  assert.match(out, /wc-tooltip__content wc-overlay--top/);
+  assert.match(out, /sb-tooltip__content sb-overlay--top/);
   assert.match(out, />Save changes<\/div>/);
   const closed = renderToStaticMarkup(h(Tooltip, null,
     h(TooltipTrigger, null, "Save"), h(TooltipContent, null, "Save changes")));
@@ -59,11 +59,11 @@ test("sheet modal dialog semantics, side variant, title/description/footer/close
       footer: h(SheetClose, null, "Apply"),
     }, h("p", null, "Filter body"))));
   assert.match(out, /aria-haspopup="dialog" aria-expanded="false" aria-controls="[^"]+-content"/);
-  assert.match(out, /<dialog[^>]*class="wc-sheet__content wc-sheet__content--left"[^>]*data-side="left"/);
+  assert.match(out, /<dialog[^>]*class="sb-sheet__content sb-sheet__content--left"[^>]*data-side="left"/);
   assert.match(out, /aria-modal="true" tabindex="-1" aria-labelledby="[^"]+-content-title" aria-describedby="[^"]+-content-description"/);
-  assert.match(out, /<h2 class="wc-sheet__title"[^>]*>Filters<\/h2>/);
+  assert.match(out, /<h2 class="sb-sheet__title"[^>]*>Filters<\/h2>/);
   assert.match(out, /aria-label="Close sheet"/);
-  assert.match(out, /wc-sheet__footer/);
+  assert.match(out, /sb-sheet__footer/);
   assert.match(out, />Apply<\/button>/);
 });
 
@@ -72,11 +72,11 @@ test("drawer bottom default, visual-only handle, side override", () => {
     h(DrawerTrigger, null, "Actions"),
     h(DrawerContent, { title: "Actions", footer: h(DrawerClose, null, "Cancel") },
       h(Button, null, "Share"))));
-  assert.match(out, /class="wc-drawer__content wc-drawer__content--bottom"/);
-  assert.match(out, /<div class="wc-drawer__handle" aria-hidden="true"><\/div>/);
+  assert.match(out, /class="sb-drawer__content sb-drawer__content--bottom"/);
+  assert.match(out, /<div class="sb-drawer__handle" aria-hidden="true"><\/div>/);
   assert.match(out, /aria-modal="true"/);
   assert.match(out, /aria-label="Close drawer"/);
   const right = renderToStaticMarkup(h(Drawer, { side: "right" },
     h(DrawerTrigger, null, "Menu"), h(DrawerContent, { title: "Menu" }, "Links")));
-  assert.match(right, /wc-drawer__content--right/);
+  assert.match(right, /sb-drawer__content--right/);
 });

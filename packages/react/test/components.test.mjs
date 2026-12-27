@@ -8,7 +8,7 @@ test("input renders visible label wired with htmlFor, native input", () => {
   const out = renderToStaticMarkup(h(Input, { label: "Email", type: "email", autoComplete: "email", id: "email" }));
   assert.match(out, /<label[^>]*for="email"[^>]*>Email<\/label>/);
   assert.match(out, /<input[^>]*type="email"[^>]*id="email"/);
-  assert.match(out, /wc-input wc-input--md/);
+  assert.match(out, /sb-input sb-input--md/);
   assert.doesNotMatch(out, /aria-invalid/);
 });
 
@@ -23,7 +23,7 @@ test("input description + error wire aria-describedby and aria-invalid", () => {
 });
 
 test("input sizes, disabled and readonly pass through", () => {
-  assert.match(renderToStaticMarkup(h(Input, { label: "A", size: "lg" })), /wc-input--lg/);
+  assert.match(renderToStaticMarkup(h(Input, { label: "A", size: "lg" })), /sb-input--lg/);
   assert.match(renderToStaticMarkup(h(Input, { label: "A", disabled: true })), /disabled=""/);
   assert.match(renderToStaticMarkup(h(Input, { label: "A", readOnly: true })), /readonly=""/i);
 });
@@ -40,8 +40,8 @@ test("dialog renders native dialog, labelledby title, describedby, close label",
   const describedby = out.match(/aria-describedby="([^"]+)"/)[1];
   assert.match(out, new RegExp(`id="${describedby}"[^>]*>Cannot be undone\\.`));
   assert.match(out, /aria-label="Close dialog"/);
-  assert.match(out, /wc-dialog wc-dialog--md/);
-  assert.match(out, /wc-dialog__footer/);
+  assert.match(out, /sb-dialog sb-dialog--md/);
+  assert.match(out, /sb-dialog__footer/);
 });
 
 test("card renders parts, variant, article semantics, heading level", () => {
@@ -51,10 +51,10 @@ test("card renders parts, variant, article semantics, heading level", () => {
       h(CardContent, null, "Body"),
       h(CardFooter, null, h(Button, null, "Go"))),
   );
-  assert.match(out, /^<article[^>]*class="wc-card wc-card--outlined"/);
-  assert.match(out, /<h2[^>]*class="wc-card__title"[^>]*>Title<\/h2>/);
-  assert.match(out, /wc-card__description/);
-  assert.match(out, /wc-card__content/);
-  assert.match(out, /wc-card__footer/);
+  assert.match(out, /^<article[^>]*class="sb-card sb-card--outlined"/);
+  assert.match(out, /<h2[^>]*class="sb-card__title"[^>]*>Title<\/h2>/);
+  assert.match(out, /sb-card__description/);
+  assert.match(out, /sb-card__content/);
+  assert.match(out, /sb-card__footer/);
   assert.doesNotMatch(out, /tabindex/);
 });

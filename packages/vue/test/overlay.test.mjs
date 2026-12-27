@@ -19,7 +19,7 @@ test("popover trigger haspopup/expanded/controls, content dialog", async () => {
   ]));
   assert.match(out, /aria-haspopup="dialog" aria-expanded="true" aria-controls="[^"]+-content"/);
   assert.match(out, /role="dialog" aria-labelledby="[^"]+-trigger"/);
-  assert.match(out, /wc-popover__content wc-overlay--top/);
+  assert.match(out, /sb-popover__content sb-overlay--top/);
 });
 
 test("tooltip role=tooltip and describedby", async () => {
@@ -46,14 +46,14 @@ test("sheet and drawer modal dialog semantics and sides", async () => {
     h(SheetTrigger, null, () => "Open filters"),
     h(SheetContent, { title: "Filters", description: "Narrow the list." }, () => "Body"),
   ]));
-  assert.match(sheet, /<dialog[^>]*wc-sheet__content--left/);
+  assert.match(sheet, /<dialog[^>]*sb-sheet__content--left/);
   assert.match(sheet, /aria-modal="true" aria-labelledby="[^"]+-title"/);
   assert.match(sheet, /aria-label="Close sheet"/);
   const drawer = await render(h(Drawer, null, () => [
     h(DrawerTrigger, null, () => "Actions"),
     h(DrawerContent, { title: "Actions" }, () => "Share"),
   ]));
-  assert.match(drawer, /wc-drawer__content--bottom/);
-  assert.match(drawer, /wc-drawer__handle" aria-hidden="true"/);
+  assert.match(drawer, /sb-drawer__content--bottom/);
+  assert.match(drawer, /sb-drawer__handle" aria-hidden="true"/);
   assert.match(drawer, /aria-label="Close drawer"/);
 });

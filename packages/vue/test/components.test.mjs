@@ -10,7 +10,7 @@ test("input renders visible label wired with for, v-model value", async () => {
   const out = await html(h(Input, { label: "Email", type: "email", id: "email", modelValue: "a@b.co" }));
   assert.match(out, /<label[^>]*for="email"[^>]*>Email(?:<!---->)?<\/label>/);
   assert.match(out, /<input[^>]*id="email"[^>]*type="email"[^>]*value="a@b\.co"/);
-  assert.match(out, /wc-input wc-input--md/);
+  assert.match(out, /sb-input sb-input--md/);
 });
 
 test("input description + error wire aria-describedby and aria-invalid", async () => {
@@ -33,7 +33,7 @@ test("dialog renders native dialog, labelledby title, close label, footer slot",
   const labelledby = out.match(/aria-labelledby="([^"]+)"/)[1];
   assert.match(out, new RegExp(`<h2[^>]*id="${labelledby}"[^>]*>Delete project\\?</h2>`));
   assert.match(out, /aria-label="Close dialog"/);
-  assert.match(out, /wc-dialog__footer/);
+  assert.match(out, /sb-dialog__footer/);
 });
 
 test("card renders parts, variant, article semantics, heading level", async () => {
@@ -44,8 +44,8 @@ test("card renders parts, variant, article semantics, heading level", async () =
       h(CardFooter, null, () => h(Button, null, () => "Go")),
     ]),
   );
-  assert.match(out, /^<article[^>]*class="wc-card wc-card--flat"/);
-  assert.match(out, /<h2[^>]*class="wc-card__title"[^>]*>Title<\/h2>/);
-  assert.match(out, /wc-card__content/);
+  assert.match(out, /^<article[^>]*class="sb-card sb-card--flat"/);
+  assert.match(out, /<h2[^>]*class="sb-card__title"[^>]*>Title<\/h2>/);
+  assert.match(out, /sb-card__content/);
   assert.doesNotMatch(out, /tabindex/);
 });

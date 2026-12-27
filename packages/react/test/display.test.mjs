@@ -6,14 +6,14 @@ import { Badge, Avatar, Separator, Skeleton, Spinner, Progress } from "../dist/i
 
 test("badge renders variant text, not interactive", () => {
   const out = renderToStaticMarkup(h(Badge, { variant: "success" }, "Passed"));
-  assert.match(out, /class="wc-badge wc-badge--success"/);
+  assert.match(out, /class="sb-badge sb-badge--success"/);
   assert.match(out, />Passed</);
   assert.doesNotMatch(out, /tabindex|role=/);
 });
 
 test("avatar fallback initials with accessible name; image alt from name", () => {
   const fallback = renderToStaticMarkup(h(Avatar, { name: "Suraj Sanwal", size: "lg" }));
-  assert.match(fallback, /wc-avatar wc-avatar--lg/);
+  assert.match(fallback, /sb-avatar sb-avatar--lg/);
   assert.match(fallback, /role="img" aria-label="Suraj Sanwal"/);
   assert.match(fallback, /aria-hidden="true">SS</);
   const img = renderToStaticMarkup(h(Avatar, { name: "Suraj Sanwal", src: "/a.png" }));
@@ -28,10 +28,10 @@ test("separator decorative hidden, semantic horizontal is hr, vertical role", ()
 });
 
 test("skeleton aria-hidden, spinner status label, decorative spinner hidden", () => {
-  assert.match(renderToStaticMarkup(h(Skeleton, { variant: "text", width: "60%" })), /aria-hidden="true" class="wc-skeleton wc-skeleton--text"/);
+  assert.match(renderToStaticMarkup(h(Skeleton, { variant: "text", width: "60%" })), /aria-hidden="true" class="sb-skeleton sb-skeleton--text"/);
   const spin = renderToStaticMarkup(h(Spinner, { label: "Saving" }));
   assert.match(spin, /role="status" aria-label="Saving"/);
-  assert.match(spin, /wc-spinner--md/);
+  assert.match(spin, /sb-spinner--md/);
   const deco = renderToStaticMarkup(h(Spinner, { "aria-hidden": true }));
   assert.doesNotMatch(deco, /role="status"/);
 });
@@ -39,9 +39,9 @@ test("skeleton aria-hidden, spinner status label, decorative spinner hidden", ()
 test("progress determinate values and indeterminate omits valuenow", () => {
   const out = renderToStaticMarkup(h(Progress, { label: "Upload progress", value: 40 }));
   assert.match(out, /role="progressbar" aria-label="Upload progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="40" aria-valuetext="40%"/);
-  assert.match(out, /wc-progress__bar" style="width:40%"/);
+  assert.match(out, /sb-progress__bar" style="width:40%"/);
   const ind = renderToStaticMarkup(h(Progress, { label: "Loading" }));
-  assert.match(ind, /wc-progress--indeterminate/);
+  assert.match(ind, /sb-progress--indeterminate/);
   assert.doesNotMatch(ind, /aria-valuenow/);
   assert.match(renderToStaticMarkup(h(Progress, { label: "X", value: 150 })), /aria-valuenow="100"/);
 });
