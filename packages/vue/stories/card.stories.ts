@@ -7,7 +7,7 @@ export const Elevated = () =>
       h(CardTitle, null, () => "Comfort Sage"),
       h(CardDescription, null, () => "Softened dark theme, AA contrast in every state."),
     ]),
-    h(CardContent, null, () => "12 palettes × light/dark, driven by semantic tokens."),
+    h(CardContent, null, () => "4 curated palettes × light/dark, driven by semantic tokens."),
     h(CardFooter, null, () => [h(Button, null, () => "Use theme"), h(Button, { variant: "ghost" }, () => "Preview")]),
   ]);
 export const Outlined = () =>

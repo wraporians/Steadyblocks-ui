@@ -57,4 +57,4 @@ Set palette and mode on `<html>` or any subtree:
 <html data-wc-palette="ocean-depth" data-wc-mode="dark">
 ```
 
-12 palettes (comfort-sage, ocean-depth, indigo-studio, violet-dusk, rosewood, terracotta, amber-sand, slate-mono, teal-lagoon, crimson-signal, citrus-pop, espresso), each light and dark, comfort-tuned (no pure-black surfaces, softened text). Every palette/mode passes WCAG AA (≥4.5:1) for text, muted, accent and on-accent pairs — enforced by tests in `packages/tokens/test`.
+4 curated palettes (comfort-sage, ocean-depth, slate-mono, terracotta), each light and dark, comfort-tuned (no pure-black surfaces, softened text); 8 earlier palettes are deprecated but still resolve. Comfort axes: data-wc-density/data-wc-motion/data-wc-text-size (docs/theming.md). Every palette/mode passes WCAG AA (≥4.5:1) for text, muted, accent and on-accent pairs — enforced by tests in `packages/tokens/test`.

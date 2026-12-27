@@ -8,7 +8,7 @@ import "@wrapcraft/tokens/tokens.css";
 import "@wrapcraft/tokens/layout.css"; // web only
 
 <Typography variant="h1">Comfort tokens, honest contracts</Typography>
-<Typography variant="lead">Twelve palettes, light and dark.</Typography>
+<Typography variant="lead">Four curated palettes, light and dark.</Typography>
 <Typography>Body text keeps a readable measure and comfortable leading.</Typography>
 <Typography variant="muted">Supporting detail, still AA contrast.</Typography>
 ```
