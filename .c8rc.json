@@ -1,0 +1,1 @@
+{"all":true,"branches":75,"check-coverage":true,"exclude":["packages/cli/dist/registry.generated.js"],"functions":63,"include":["packages/*/dist/**/*.js","apps/docs/src/*.mjs","scripts/*.mjs"],"lines":74,"reporter":["text","lcov"],"reports-dir":"coverage","statements":74}

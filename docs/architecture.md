@@ -121,8 +121,11 @@ test/story presence, and cross-framework registry/spec/adapter parity for
 every component). Each check is PASS/FAIL/WARN/SKIP with a reason; unwaived
 FAILs exit non-zero, waivers are explicit (`--waive <id>`) and printed.
 Static limits are honest: typecheck/tests/Storybook/docs builds, online
-`pnpm audit`, axe/device checks, coverage and SonarQube are named gate
-commands or SKIP/WARN, never claimed as run. `scripts/release.mjs` bumps the
+`pnpm audit`, axe/device checks and SonarQube are named gate
+commands or SKIP/WARN, never claimed as run. Coverage is c8 over built
+`dist` JS + docs/scripts `.mjs` (`pnpm test:coverage`, `.c8rc.json`
+ratchet thresholds, `all: true`); the audit checks that wiring statically
+and CI runs the gate. `scripts/release.mjs` bumps the
 one shared semver version (registry + all packages; no changesets in this
 repo), dry-run by default, and a real run requires the audit to pass on a
 clean `main` before committing and creating a local annotated tag — it
