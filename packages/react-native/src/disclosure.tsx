@@ -25,7 +25,7 @@ export interface AlertProps extends Omit<ViewProps, "style"> {
   children?: ReactNode;
 }
 /** Live-region message: warning/danger assertive, info/success polite. */
-export const Alert = forwardRef<View, AlertProps>(function Alert(
+export const Alert = /*#__PURE__*/ forwardRef<View, AlertProps>(function Alert(
   { variant = "info", title, description, accessibilityLabel, style, children, ...props }, ref,
 ) {
   const { tokens } = useWrapcraftTheme();
@@ -61,7 +61,7 @@ export const Alert = forwardRef<View, AlertProps>(function Alert(
 });
 
 export interface AlertTitleProps extends TextProps { children?: ReactNode }
-export const AlertTitle = forwardRef<Text, AlertTitleProps>(function AlertTitle(
+export const AlertTitle = /*#__PURE__*/ forwardRef<Text, AlertTitleProps>(function AlertTitle(
   { style, children, ...props }, ref,
 ) {
   const { tokens } = useWrapcraftTheme();
@@ -73,7 +73,7 @@ export const AlertTitle = forwardRef<Text, AlertTitleProps>(function AlertTitle(
 });
 
 export interface AlertDescriptionProps extends TextProps { children?: ReactNode }
-export const AlertDescription = forwardRef<Text, AlertDescriptionProps>(function AlertDescription(
+export const AlertDescription = /*#__PURE__*/ forwardRef<Text, AlertDescriptionProps>(function AlertDescription(
   { style, children, ...props }, ref,
 ) {
   const { tokens } = useWrapcraftTheme();
@@ -91,7 +91,7 @@ interface AccordionContextValue {
   disabled?: boolean;
   toggle: (value: string) => void;
 }
-const AccordionContext = createContext<AccordionContextValue | null>(null);
+const AccordionContext = /*#__PURE__*/ createContext<AccordionContextValue | null>(null);
 
 export interface AccordionProps extends Omit<ViewProps, "style"> {
   type?: AccordionType;
@@ -128,7 +128,7 @@ export function Accordion({
 }
 
 interface AccordionItemContextValue { value: string; open: boolean; disabled?: boolean }
-const AccordionItemContext = createContext<AccordionItemContextValue | null>(null);
+const AccordionItemContext = /*#__PURE__*/ createContext<AccordionItemContextValue | null>(null);
 
 export interface AccordionItemProps extends Omit<ViewProps, "style"> {
   value: string;
@@ -156,7 +156,7 @@ export interface AccordionTriggerProps extends Omit<ViewProps, "style"> {
   children?: ReactNode;
 }
 /** Pressable trigger: accessibilityState expanded carries the state. */
-export const AccordionTrigger = forwardRef<View, AccordionTriggerProps>(function AccordionTrigger(
+export const AccordionTrigger = /*#__PURE__*/ forwardRef<View, AccordionTriggerProps>(function AccordionTrigger(
   { disabled, accessibilityLabel, style, children, ...props }, ref,
 ) {
   const { tokens } = useWrapcraftTheme();
@@ -211,7 +211,7 @@ function ContentText({ children }: { children: ReactNode }) {
 /* ------------------------------- Collapsible ------------------------------ */
 
 interface CollapsibleContextValue { open: boolean; disabled?: boolean; toggle: () => void }
-const CollapsibleContext = createContext<CollapsibleContextValue | null>(null);
+const CollapsibleContext = /*#__PURE__*/ createContext<CollapsibleContextValue | null>(null);
 
 export interface CollapsibleProps extends Omit<ViewProps, "style"> {
   open?: boolean;
@@ -250,7 +250,7 @@ export interface CollapsibleTriggerProps extends Omit<ViewProps, "style"> {
   style?: StyleProp<ViewStyle>;
   children?: ReactNode;
 }
-export const CollapsibleTrigger = forwardRef<View, CollapsibleTriggerProps>(function CollapsibleTrigger(
+export const CollapsibleTrigger = /*#__PURE__*/ forwardRef<View, CollapsibleTriggerProps>(function CollapsibleTrigger(
   { disabled, accessibilityLabel, style, children, ...props }, ref,
 ) {
   const { tokens } = useWrapcraftTheme();
@@ -305,7 +305,7 @@ interface TabsContextValue {
   register: (tab: TabLike) => TabLike[];
   tabs: () => TabLike[];
 }
-const TabsContext = createContext<TabsContextValue | null>(null);
+const TabsContext = /*#__PURE__*/ createContext<TabsContextValue | null>(null);
 
 function effectiveSelected(tabs: TabsContextValue | null, registered: TabLike[]): string | undefined {
   if (tabs?.selected !== undefined) return tabs.selected;
@@ -386,7 +386,7 @@ export interface TabsTriggerProps extends Omit<ViewProps, "style"> {
   style?: StyleProp<ViewStyle>;
   children?: ReactNode;
 }
-export const TabsTrigger = forwardRef<View, TabsTriggerProps>(function TabsTrigger(
+export const TabsTrigger = /*#__PURE__*/ forwardRef<View, TabsTriggerProps>(function TabsTrigger(
   { value, disabled, accessibilityLabel, style, children, ...props }, ref,
 ) {
   const { tokens } = useWrapcraftTheme();
@@ -459,7 +459,7 @@ export interface ToggleProps extends Omit<ViewProps, "style"> {
   children?: ReactNode;
 }
 /** Pressed/unpressed command: accessibilityState selected carries the state. */
-export const Toggle = forwardRef<View, ToggleProps>(function Toggle(
+export const Toggle = /*#__PURE__*/ forwardRef<View, ToggleProps>(function Toggle(
   { pressed, defaultPressed, onPressedChange, variant = "default", size = "md", disabled, accessibilityLabel, style, children, ...props },
   ref,
 ) {
@@ -503,7 +503,7 @@ export const Toggle = forwardRef<View, ToggleProps>(function Toggle(
   );
 });
 
-const styles = StyleSheet.create({
+const styles = /*#__PURE__*/ StyleSheet.create({
   alert: {
     flexDirection: "row", gap: 12, alignItems: "flex-start", padding: 16,
     borderWidth: 1, borderLeftWidth: 4, borderRadius: 10,

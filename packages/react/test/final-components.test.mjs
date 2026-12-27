@@ -33,7 +33,7 @@ test("code-block: language header, copy button, pre/code, line numbers", () => {
   assert.match(out, /wc-code-block__title">install\.ts<\/span>/);
   assert.match(out, /wc-code-block__language">TypeScript<\/span>/);
   assert.match(out, /aria-label="Copy code: install\.ts">Copy<\/button>/);
-  assert.match(out, /<pre class="wc-code-block__pre" tabindex="0" aria-label="install\.ts">/);
+  assert.match(out, /<pre class="wc-code-block__pre" tabindex="0" role="region" aria-label="install\.ts">/);
   assert.match(out, /class="wc-code-block__code language-ts"/);
   assert.match(out, /wc-code-block__line-number" aria-hidden="true">1<\/span>/);
   const plain = renderToStaticMarkup(h(CodeBlock, {
@@ -110,9 +110,9 @@ test("questionnaire: title, progress, fieldset/legend, options, nav", () => {
   assert.match(out, /<h2[^>]*class="wc-questionnaire__title">Onboarding questions<\/h2>/);
   assert.match(out, /aria-live="polite">Question 1 of 2 · 1 of 2 answered<\/p>/);
   assert.match(out, /role="progressbar" aria-label="Onboarding questions progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"/);
-  assert.match(out, /<fieldset class="wc-questionnaire__fieldset">/);
+  assert.match(out, /<fieldset tabindex="-1" class="wc-questionnaire__fieldset">/);
   assert.match(out, /<legend class="wc-questionnaire__legend">Your role\?/);
-  assert.match(out, /<input type="radio" name="[^"]+-role" checked="" value="dev"\/>/);
+  assert.match(out, /<input type="radio" required="" name="[^"]+-role" checked="" value="dev"\/>/);
   assert.match(out, /disabled="">Back<\/button>/);
   assert.match(out, />Next<\/button>/);
   const empty = renderToStaticMarkup(h(Questionnaire, {

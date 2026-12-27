@@ -49,10 +49,10 @@ Options:
   -v, --version                          Show version
 
 Examples:
-  npx wrapcraft init
-  npx wrapcraft add button
-  npx wrapcraft add input card
-  npx wrapcraft list`;
+  npx @wrapcraft/cli init
+  npx @wrapcraft/cli add button
+  npx @wrapcraft/cli add input card
+  npx @wrapcraft/cli list`;
 
 interface Flags {
   framework?: Framework;

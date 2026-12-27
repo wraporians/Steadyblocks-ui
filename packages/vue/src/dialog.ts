@@ -3,7 +3,7 @@ import type { PropType } from "vue";
 import { dialogClassName, dialogSizes, focusableSelector, trapTabTarget } from "@wrapcraft/core";
 import type { DialogSize } from "@wrapcraft/core";
 
-export const Dialog = defineComponent({
+export const Dialog = /*#__PURE__*/ defineComponent({
   name: "WcDialog",
   inheritAttrs: false,
   props: {

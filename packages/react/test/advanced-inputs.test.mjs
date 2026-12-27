@@ -17,9 +17,10 @@ test("calendar: grid, month heading, selected/today/disabled days, roving tabind
   assert.match(out, /role="grid" aria-label="Choose a delivery date, December 2026"/);
   assert.match(out, /role="columnheader" class="wc-calendar__weekday">Mon<\/span>/);
   assert.match(out, /role="gridcell" aria-selected="true"/);
-  assert.match(out, /aria-label="Monday, December 21, 2026" aria-pressed="true"/);
+  assert.match(out, /aria-label="Monday, December 21, 2026" data-selected="true"/);
+  assert.doesNotMatch(out, /aria-pressed/);
   assert.match(out, /tabindex="0"[^>]*>21<\/button>/);
-  assert.match(out, /aria-label="Friday, December 25, 2026"[^>]*disabled/);
+  assert.match(out, /aria-label="Friday, December 25, 2026, unavailable" aria-disabled="true"/);
   assert.match(out, /Selected: Monday, December 21, 2026/);
 });
 

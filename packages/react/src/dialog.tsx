@@ -49,6 +49,13 @@ export function Dialog({
     }
   }, [open]);
 
+  // Unmounting while open must not strand focus on <body>.
+  useEffect(() => () => {
+    if (openerRef.current instanceof HTMLElement && openerRef.current.isConnected) {
+      openerRef.current.focus();
+    }
+  }, []);
+
   function handleKeyDown(event: KeyboardEvent<HTMLDialogElement>) {
     if (event.key !== "Tab") return;
     const dialog = ref.current;
@@ -72,6 +79,7 @@ export function Dialog({
       className={dialogClassName(size, className)}
       data-size={size}
       aria-modal="true"
+      tabIndex={-1}
       aria-labelledby={titleId}
       aria-describedby={descriptionId}
       onClose={onClose}

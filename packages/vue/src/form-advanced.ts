@@ -53,7 +53,7 @@ const chromeProps = {
   id: { type: String, default: undefined },
 };
 
-export const Field = defineComponent({
+export const Field = /*#__PURE__*/ defineComponent({
   name: "WcField",
   inheritAttrs: false,
   props: {
@@ -128,7 +128,7 @@ export const Field = defineComponent({
   },
 });
 
-export const InputGroup = defineComponent({
+export const InputGroup = /*#__PURE__*/ defineComponent({
   name: "WcInputGroup",
   inheritAttrs: false,
   props: {
@@ -222,7 +222,7 @@ export const InputGroup = defineComponent({
   },
 });
 
-export const InputOTP = defineComponent({
+export const InputOTP = /*#__PURE__*/ defineComponent({
   name: "WcInputOTP",
   inheritAttrs: false,
   props: {
@@ -306,7 +306,7 @@ export const InputOTP = defineComponent({
   },
 });
 
-export const NativeSelect = defineComponent({
+export const NativeSelect = /*#__PURE__*/ defineComponent({
   name: "WcNativeSelect",
   inheritAttrs: false,
   props: {
@@ -375,7 +375,7 @@ export const NativeSelect = defineComponent({
   },
 });
 
-export const Slider = defineComponent({
+export const Slider = /*#__PURE__*/ defineComponent({
   name: "WcSlider",
   inheritAttrs: false,
   props: {

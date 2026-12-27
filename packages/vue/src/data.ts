@@ -9,7 +9,8 @@ import {
   dropdownMenuShortcutClassName, dropdownMenuTriggerClassName,
   dropdownMenuTypeaheadIndex, paginationClassName, paginationContentClassName,
   paginationEllipsisClassName, paginationItemClassName, paginationLinkClassName,
-  paginationPageLabel, paginationSizes, scrollAreaClassName, scrollAreaOrientations,
+  paginationPageLabel, paginationSizes, safeHref, safeTargetRel, scrollAreaClassName,
+  scrollAreaOrientations,
   scrollAreaViewportClassName, selectClassName, selectContentClassName,
   selectGroupClassName, selectNextIndex, selectOptionClassName, selectSelectedOption,
   selectSizes, selectTriggerClassName, selectTriggerText, tableAriaSort,
@@ -43,7 +44,7 @@ interface DropdownMenuContextValue {
 const dropdownMenuKey: InjectionKey<ComputedRef<DropdownMenuContextValue>> =
   Symbol("wc-dropdown-menu");
 
-export const DropdownMenu = defineComponent({
+export const DropdownMenu = /*#__PURE__*/ defineComponent({
   name: "WcDropdownMenu",
   inheritAttrs: false,
   props: {
@@ -108,7 +109,7 @@ export const DropdownMenu = defineComponent({
   },
 });
 
-export const DropdownMenuTrigger = defineComponent({
+export const DropdownMenuTrigger = /*#__PURE__*/ defineComponent({
   name: "WcDropdownMenuTrigger",
   inheritAttrs: false,
   props: { disabled: { type: Boolean, default: false } },
@@ -147,7 +148,7 @@ export const DropdownMenuTrigger = defineComponent({
   },
 });
 
-export const DropdownMenuContent = defineComponent({
+export const DropdownMenuContent = /*#__PURE__*/ defineComponent({
   name: "WcDropdownMenuContent",
   inheritAttrs: false,
   setup(_props, { attrs, slots }) {
@@ -199,7 +200,7 @@ export const DropdownMenuContent = defineComponent({
   },
 });
 
-export const DropdownMenuItem = defineComponent({
+export const DropdownMenuItem = /*#__PURE__*/ defineComponent({
   name: "WcDropdownMenuItem",
   inheritAttrs: false,
   props: {
@@ -242,7 +243,7 @@ export const DropdownMenuItem = defineComponent({
   },
 });
 
-export const DropdownMenuLabel = defineComponent({
+export const DropdownMenuLabel = /*#__PURE__*/ defineComponent({
   name: "WcDropdownMenuLabel",
   inheritAttrs: false,
   setup(_props, { attrs, slots }) {
@@ -254,7 +255,7 @@ export const DropdownMenuLabel = defineComponent({
   },
 });
 
-export const DropdownMenuSeparator = defineComponent({
+export const DropdownMenuSeparator = /*#__PURE__*/ defineComponent({
   name: "WcDropdownMenuSeparator",
   inheritAttrs: false,
   setup(_props, { attrs }) {
@@ -268,7 +269,7 @@ export const DropdownMenuSeparator = defineComponent({
   },
 });
 
-export const DropdownMenuShortcut = defineComponent({
+export const DropdownMenuShortcut = /*#__PURE__*/ defineComponent({
   name: "WcDropdownMenuShortcut",
   inheritAttrs: false,
   setup(_props, { attrs, slots }) {
@@ -284,7 +285,7 @@ export const DropdownMenuShortcut = defineComponent({
 
 /* --------------------------------- Select --------------------------------- */
 
-export const Select = defineComponent({
+export const Select = /*#__PURE__*/ defineComponent({
   name: "WcSelect",
   inheritAttrs: false,
   props: {
@@ -483,7 +484,7 @@ function simplePart(
   });
 }
 
-export const Table = defineComponent({
+export const Table = /*#__PURE__*/ defineComponent({
   name: "WcTable",
   inheritAttrs: false,
   props: {
@@ -520,7 +521,7 @@ export const TableBody = simplePart("WcTableBody", "tbody", tableBodyClassName);
 export const TableFooter = simplePart("WcTableFooter", "tfoot", tableFooterClassName);
 export const TableCell = simplePart("WcTableCell", "td", tableCellClassName);
 
-export const TableRow = defineComponent({
+export const TableRow = /*#__PURE__*/ defineComponent({
   name: "WcTableRow",
   inheritAttrs: false,
   props: { selected: { type: Boolean, default: false } },
@@ -537,7 +538,7 @@ export const TableRow = defineComponent({
   },
 });
 
-export const TableHead = defineComponent({
+export const TableHead = /*#__PURE__*/ defineComponent({
   name: "WcTableHead",
   inheritAttrs: false,
   props: {
@@ -582,7 +583,7 @@ export const TableHead = defineComponent({
 
 /* ------------------------------- Pagination ------------------------------- */
 
-export const Pagination = defineComponent({
+export const Pagination = /*#__PURE__*/ defineComponent({
   name: "WcPagination",
   inheritAttrs: false,
   props: {
@@ -607,7 +608,7 @@ export const PaginationContent =
   simplePart("WcPaginationContent", "ul", paginationContentClassName);
 export const PaginationItem = simplePart("WcPaginationItem", "li", paginationItemClassName);
 
-export const PaginationLink = defineComponent({
+export const PaginationLink = /*#__PURE__*/ defineComponent({
   name: "WcPaginationLink",
   inheritAttrs: false,
   props: {
@@ -627,7 +628,8 @@ export const PaginationLink = defineComponent({
       if (props.href && !props.disabled) {
         return h("a", {
           ...rest,
-          href: props.href,
+          href: safeHref(props.href),
+          rel: safeTargetRel(rest.target as string | undefined, rest.rel as string | undefined),
           class: paginationLinkClassName(attrClass(attrs)),
           "aria-label": label,
           "aria-current": props.current ? "page" : undefined,
@@ -687,7 +689,7 @@ function paginationStep(name: string, direction: -1 | 1) {
 export const PaginationPrevious = paginationStep("WcPaginationPrevious", -1);
 export const PaginationNext = paginationStep("WcPaginationNext", 1);
 
-export const PaginationEllipsis = defineComponent({
+export const PaginationEllipsis = /*#__PURE__*/ defineComponent({
   name: "WcPaginationEllipsis",
   inheritAttrs: false,
   setup(_props, { attrs }) {
@@ -703,7 +705,7 @@ export const PaginationEllipsis = defineComponent({
 
 /* ------------------------------- ScrollArea ------------------------------- */
 
-export const ScrollArea = defineComponent({
+export const ScrollArea = /*#__PURE__*/ defineComponent({
   name: "WcScrollArea",
   inheritAttrs: false,
   props: {

@@ -32,7 +32,7 @@ const todayString = () => {
 
 /* --------------------------------- Calendar --------------------------------- */
 
-export const Calendar = defineComponent({
+export const Calendar = /*#__PURE__*/ defineComponent({
   name: "WcCalendar",
   inheritAttrs: false,
   props: {
@@ -157,7 +157,7 @@ export const Calendar = defineComponent({
 
 /* --------------------------------- Carousel --------------------------------- */
 
-export const Carousel = defineComponent({
+export const Carousel = /*#__PURE__*/ defineComponent({
   name: "WcCarousel",
   inheritAttrs: false,
   props: {
@@ -275,7 +275,7 @@ export const Carousel = defineComponent({
 
 /* --------------------------------- Combobox --------------------------------- */
 
-export const Combobox = defineComponent({
+export const Combobox = /*#__PURE__*/ defineComponent({
   name: "WcCombobox",
   inheritAttrs: false,
   props: {
@@ -429,7 +429,7 @@ export const Combobox = defineComponent({
 
 /* ---------------------------------- Command ---------------------------------- */
 
-export const Command = defineComponent({
+export const Command = /*#__PURE__*/ defineComponent({
   name: "WcCommand",
   inheritAttrs: false,
   props: {
@@ -580,7 +580,7 @@ export const Command = defineComponent({
 
 /* --------------------------------- Resizable --------------------------------- */
 
-export const Resizable = defineComponent({
+export const Resizable = /*#__PURE__*/ defineComponent({
   name: "WcResizable",
   inheritAttrs: false,
   props: {

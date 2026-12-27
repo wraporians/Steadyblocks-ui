@@ -9,7 +9,7 @@ export interface CardProps extends HTMLAttributes<HTMLElement> {
   children?: ReactNode;
 }
 
-export const Card = forwardRef<HTMLElement, CardProps>(function Card(
+export const Card = /*#__PURE__*/ forwardRef<HTMLElement, CardProps>(function Card(
   { variant = "elevated", as: Tag = "div", className, children, ...props },
   ref,
 ) {
@@ -35,7 +35,7 @@ export interface CardTitleProps extends HTMLAttributes<HTMLHeadingElement> {
   children?: ReactNode;
 }
 
-export const CardTitle = forwardRef<HTMLHeadingElement, CardTitleProps>(function CardTitle(
+export const CardTitle = /*#__PURE__*/ forwardRef<HTMLHeadingElement, CardTitleProps>(function CardTitle(
   { as: Tag = "h3", className, children, ...props },
   ref,
 ) {
@@ -46,7 +46,7 @@ export const CardTitle = forwardRef<HTMLHeadingElement, CardTitleProps>(function
   );
 });
 
-export const CardDescription = forwardRef<HTMLParagraphElement, HTMLAttributes<HTMLParagraphElement>>(
+export const CardDescription = /*#__PURE__*/ forwardRef<HTMLParagraphElement, HTMLAttributes<HTMLParagraphElement>>(
   function CardDescription({ className, ...props }, ref) {
     return <p {...props} ref={ref} className={[cardPartClassNames.description, className].filter(Boolean).join(" ")} />;
   },

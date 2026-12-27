@@ -10,7 +10,7 @@ import type { CheckboxSize, RadioGroupOrientation, SwitchSize, TextareaSize } fr
 const cls = (base: string, attrs: Record<string, unknown>) =>
   [base, typeof attrs.class === "string" ? attrs.class : undefined].filter(Boolean).join(" ");
 
-export const Label = defineComponent({
+export const Label = /*#__PURE__*/ defineComponent({
   name: "WcLabel",
   inheritAttrs: false,
   props: {
@@ -36,7 +36,7 @@ export const Label = defineComponent({
   },
 });
 
-export const Textarea = defineComponent({
+export const Textarea = /*#__PURE__*/ defineComponent({
   name: "WcTextarea",
   inheritAttrs: false,
   props: {
@@ -110,7 +110,7 @@ function checkText(label: string | undefined, description: string | undefined, d
   ]);
 }
 
-export const Checkbox = defineComponent({
+export const Checkbox = /*#__PURE__*/ defineComponent({
   name: "WcCheckbox",
   inheritAttrs: false,
   props: {
@@ -165,7 +165,7 @@ export const Checkbox = defineComponent({
   },
 });
 
-export const Switch = defineComponent({
+export const Switch = /*#__PURE__*/ defineComponent({
   name: "WcSwitch",
   inheritAttrs: false,
   props: {
@@ -216,7 +216,7 @@ interface RadioGroupContextValue {
 }
 const radioGroupKey: InjectionKey<ComputedRef<RadioGroupContextValue>> = Symbol("wc-radio-group");
 
-export const RadioGroup = defineComponent({
+export const RadioGroup = /*#__PURE__*/ defineComponent({
   name: "WcRadioGroup",
   inheritAttrs: false,
   props: {
@@ -275,7 +275,7 @@ export const RadioGroup = defineComponent({
   },
 });
 
-export const RadioGroupItem = defineComponent({
+export const RadioGroupItem = /*#__PURE__*/ defineComponent({
   name: "WcRadioGroupItem",
   inheritAttrs: false,
   props: {

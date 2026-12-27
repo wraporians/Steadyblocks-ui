@@ -4,7 +4,8 @@ import {
   drawerClassName, drawerContentClassName, drawerHandleClassName, drawerSides, drawerTriggerClassName,
   focusableSelector, hoverCardClassName, hoverCardCloseDelay, hoverCardContentClassName, hoverCardOpenDelay,
   hoverCardTriggerClassName, isOverlayDismissKey, overlayAligns, overlayDelay, overlaySides,
-  popoverClassName, popoverContentClassName, popoverTriggerClassName, sheetClassName, sheetContentClassName,
+  popoverClassName, popoverContentClassName, popoverTriggerClassName, safeHref,
+  safeTargetRel, sheetClassName, sheetContentClassName,
   sheetSides, sheetTriggerClassName, tooltipClassName, tooltipCloseDelay, tooltipContentClassName,
   tooltipOpenDelay, tooltipTriggerClassName, trapTabTarget,
 } from "@wrapcraft/core";
@@ -121,7 +122,7 @@ function triggerButton(
 
 const popoverKey: InjectionKey<ComputedRef<OverlayContextValue>> = Symbol("wc-popover");
 
-export const Popover = defineComponent({
+export const Popover = /*#__PURE__*/ defineComponent({
   name: "WcPopover",
   inheritAttrs: false,
   props: rootProps,
@@ -148,7 +149,7 @@ export const Popover = defineComponent({
   },
 });
 
-export const PopoverTrigger = defineComponent({
+export const PopoverTrigger = /*#__PURE__*/ defineComponent({
   name: "WcPopoverTrigger",
   inheritAttrs: false,
   props: { disabled: { type: Boolean, default: false } },
@@ -163,7 +164,7 @@ export const PopoverTrigger = defineComponent({
   },
 });
 
-export const PopoverContent = defineComponent({
+export const PopoverContent = /*#__PURE__*/ defineComponent({
   name: "WcPopoverContent",
   inheritAttrs: false,
   setup(_props, { attrs, slots }) {
@@ -181,7 +182,7 @@ export const PopoverContent = defineComponent({
   },
 });
 
-export const PopoverClose = defineComponent({
+export const PopoverClose = /*#__PURE__*/ defineComponent({
   name: "WcPopoverClose",
   inheritAttrs: false,
   setup(_props, { attrs, slots }) {
@@ -200,7 +201,7 @@ export const PopoverClose = defineComponent({
 
 const tooltipKey: InjectionKey<ComputedRef<OverlayContextValue>> = Symbol("wc-tooltip");
 
-export const Tooltip = defineComponent({
+export const Tooltip = /*#__PURE__*/ defineComponent({
   name: "WcTooltip",
   inheritAttrs: false,
   props: {
@@ -228,7 +229,7 @@ export const Tooltip = defineComponent({
   },
 });
 
-export const TooltipTrigger = defineComponent({
+export const TooltipTrigger = /*#__PURE__*/ defineComponent({
   name: "WcTooltipTrigger",
   inheritAttrs: false,
   props: { disabled: { type: Boolean, default: false } },
@@ -240,7 +241,7 @@ export const TooltipTrigger = defineComponent({
   },
 });
 
-export const TooltipContent = defineComponent({
+export const TooltipContent = /*#__PURE__*/ defineComponent({
   name: "WcTooltipContent",
   inheritAttrs: false,
   setup(_props, { attrs, slots }) {
@@ -261,7 +262,7 @@ export const TooltipContent = defineComponent({
 
 const hoverCardKey: InjectionKey<ComputedRef<OverlayContextValue>> = Symbol("wc-hover-card");
 
-export const HoverCard = defineComponent({
+export const HoverCard = /*#__PURE__*/ defineComponent({
   name: "WcHoverCard",
   inheritAttrs: false,
   props: {
@@ -292,7 +293,7 @@ export const HoverCard = defineComponent({
   },
 });
 
-export const HoverCardTrigger = defineComponent({
+export const HoverCardTrigger = /*#__PURE__*/ defineComponent({
   name: "WcHoverCardTrigger",
   inheritAttrs: false,
   props: { href: { type: String, default: undefined } },
@@ -309,13 +310,16 @@ export const HoverCardTrigger = defineComponent({
         "aria-controls": ctx?.value.contentId,
       };
       return props.href
-        ? h("a", { ...common, href: props.href }, slots.default?.())
+        ? h("a", {
+          ...common, href: safeHref(props.href),
+          rel: safeTargetRel(rest.target as string | undefined, rest.rel as string | undefined),
+        }, slots.default?.())
         : h("button", { ...common, type: "button" }, slots.default?.());
     };
   },
 });
 
-export const HoverCardContent = defineComponent({
+export const HoverCardContent = /*#__PURE__*/ defineComponent({
   name: "WcHoverCardContent",
   inheritAttrs: false,
   setup(_props, { attrs, slots }) {

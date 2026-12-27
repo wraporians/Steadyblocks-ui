@@ -15,7 +15,7 @@ export interface ButtonProps extends Omit<PressableProps, "children" | "style"> 
   textStyle?: StyleProp<TextStyle>;
 }
 
-export const Button = forwardRef<View, ButtonProps>(function Button(
+export const Button = /*#__PURE__*/ forwardRef<View, ButtonProps>(function Button(
   { children, variant = "primary", size = "md", loading = false, disabled, accessibilityLabel, style, textStyle, ...props },
   ref,
 ) {
@@ -55,7 +55,7 @@ export const Button = forwardRef<View, ButtonProps>(function Button(
   );
 });
 
-const styles = StyleSheet.create({
+const styles = /*#__PURE__*/ StyleSheet.create({
   base: {
     flexDirection: "row",
     alignItems: "center",

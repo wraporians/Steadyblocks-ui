@@ -115,6 +115,7 @@
 - Style only through semantic tokens: --wc-surface, --wc-surface-raised, --wc-text, --wc-muted, --wc-border, --wc-accent, --wc-on-accent, --wc-focus, --wc-danger/--wc-on-danger, --wc-success/--wc-on-success, --wc-warning/--wc-on-warning.
 
 ## CLI
+- Published form: `npx @wrapcraft/cli <command>` (the bin inside is `wrapcraft`; never `npx wrapcraft` — the unscoped name is not this project). Pre-release: nothing on npm yet.
 - `wrapcraft init [--palette <name>] [--mode light|dark|system]` detects the framework from package.json (react-native/expo beats react; next=React, nuxt=Vue), writes wrapcraft.json {framework, palette, mode, components}, prints install/import/theme steps. mode system is React Native only.
 - `wrapcraft add <component...>` validates against the registry, prints exact install command + package-root import + CSS imports (web) or WrapcraftProvider setup (RN), records components in wrapcraft.json. All 66 components install for react, vue and react-native; svelte/angular/solid are detected but have no adapter yet and error clearly.
 - `wrapcraft list [--json]` shows components × framework availability. The CLI prints steps; it never installs packages or edits source. `wrapcraft migrate` is not implemented yet.
@@ -126,6 +127,7 @@
 
 ## Rules for agents
 - Detect framework first (MCP detect_framework or wrapcraft init). Use package-root imports. Use semantic tokens. Keep ARIA/keyboard/focus contracts. Include all states.
+- Link safety: React/Vue anchors run href through @wrapcraft/core safeHref (allowlist relative + http/https/mailto/tel/sms; javascript:/data: dropped), target=_blank always rel="noopener noreferrer", Avatar img referrerPolicy="no-referrer". CLI/MCP packageManager is allowlist-validated (pnpm/npm/yarn/bun).
 
 ## Release gate
 - Pre-publish audit: `pnpm audit:prepublish` (nine phases: typescript, security, quality, accessibility, bundle, api, docs, tests, parity; --phase/--waive/--json). Exits non-zero on unwaived FAIL. Lint is real ESLint (flat config, typescript-eslint + react-hooks); audit fails on placeholder/missing lint. SonarQube/axe/coverage/dependency-audit are honest SKIP/WARN until actually run.

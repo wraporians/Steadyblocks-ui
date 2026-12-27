@@ -44,7 +44,7 @@ test("select: combobox/listbox, label, grouped options, selected + disabled", ()
   assert.match(out, /<label class="wc-field__label" id="[^"]+-label" for="[^"]+-trigger">Country/);
   assert.match(out, /role="combobox" aria-haspopup="listbox" aria-expanded="false"/);
   assert.match(out, /aria-describedby="[^"]+-description"/);
-  assert.match(out, /<span class="wc-select__value">India<\/span>/);
+  assert.match(out, /<span id="[^"]+-value" class="wc-select__value">India<\/span>/);
   assert.match(out, /role="listbox" aria-labelledby="[^"]+-label" hidden=""/);
   assert.match(out, /role="group" aria-label="Asia"/);
   assert.match(out, /role="option" aria-selected="true"/);
@@ -73,7 +73,7 @@ test("table: caption, scope, aria-sort, selected row, striped density", () => {
   assert.match(out, /wc-table wc-table--sm wc-table--striped/);
   assert.match(out, /scope="col" class="wc-table__head" aria-sort="ascending"/);
   assert.match(out, /aria-label="Sort by Name, currently ascending"/);
-  assert.match(out, /data-selected="true" aria-selected="true"/);
+  assert.match(out, /data-selected="true">/);
 });
 
 test("pagination: nav label, current page, disabled ends, ellipsis hidden", () => {

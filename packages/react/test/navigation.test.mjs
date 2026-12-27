@@ -21,7 +21,7 @@ test("alert dialog: trigger aria, alertdialog role, title/description, explicit 
       confirmLabel: "Delete project", variant: "destructive",
     })));
   assert.match(out, /aria-haspopup="dialog" aria-expanded="false" aria-controls="[^"]+-content"/);
-  assert.match(out, /role="alertdialog" aria-modal="true" aria-labelledby="[^"]+-title" aria-describedby="[^"]+-description"/);
+  assert.match(out, /role="alertdialog" aria-modal="true" tabindex="-1" aria-labelledby="[^"]+-title" aria-describedby="[^"]+-description"/);
   assert.match(out, /<h2 class="wc-alert-dialog__title" id="[^"]+-title">Delete this project\?<\/h2>/);
   assert.match(out, /wc-alert-dialog__description" id="[^"]+-description">This permanently deletes/);
   assert.match(out, /wc-alert-dialog__content--md wc-alert-dialog__content--destructive/);
@@ -80,7 +80,7 @@ test("navigation menu: nav landmark, disclosure trigger, real links, current pag
         h(NavigationMenuLink, { href: "/docs" }, "Docs")))));
   assert.match(out, /<nav aria-label="Main" data-orientation="horizontal" class="wc-navigation-menu wc-navigation-menu--horizontal">/);
   assert.match(out, /aria-expanded="true" aria-controls="[^"]+-products-content"/);
-  assert.match(out, /data-wc-nav-content="products" aria-labelledby="[^"]+-products-trigger" data-state="open"/);
+  assert.match(out, /data-wc-nav-content="products" role="group" aria-labelledby="[^"]+-products-trigger" data-state="open"/);
   assert.match(out, /<a href="\/wrapcraft" aria-current="page" data-active="true" class="wc-navigation-menu__link wc-navigation-menu__link--active">Wrapcraft<\/a>/);
   assert.match(out, /<a href="\/docs" class="wc-navigation-menu__link">Docs<\/a>/);
 });
@@ -91,7 +91,7 @@ test("toggle group: group label, single pressed, roving tabindex, disabled", () 
     h(ToggleGroupItem, { value: "left" }, "Left"),
     h(ToggleGroupItem, { value: "center" }, "Center"),
     h(ToggleGroupItem, { value: "right", disabled: true }, "Right")));
-  assert.match(single, /role="group" aria-label="Text alignment" aria-orientation="horizontal" data-type="single"/);
+  assert.match(single, /role="group" aria-label="Text alignment" data-type="single"/);
   assert.match(single, /data-wc-toggle-group-item="left"[^>]*aria-pressed="false" data-state="off" tabindex="0"/);
   assert.match(single, /data-wc-toggle-group-item="center"[^>]*aria-pressed="true" data-state="on" tabindex="-1"/);
   assert.match(single, /data-wc-toggle-group-item="right"[^>]*disabled=""/);

@@ -26,7 +26,7 @@ export interface AlertProps extends Omit<HTMLAttributes<HTMLDivElement>, "title"
   children?: ReactNode;
 }
 /** Live-region message: warning/danger role=alert, info/success role=status. */
-export const Alert = forwardRef<HTMLDivElement, AlertProps>(function Alert(
+export const Alert = /*#__PURE__*/ forwardRef<HTMLDivElement, AlertProps>(function Alert(
   { variant = "info", title, description, className, children, ...props }, ref,
 ) {
   return (
@@ -42,14 +42,14 @@ export const Alert = forwardRef<HTMLDivElement, AlertProps>(function Alert(
 });
 
 export interface AlertTitleProps extends HTMLAttributes<HTMLParagraphElement> { children?: ReactNode }
-export const AlertTitle = forwardRef<HTMLParagraphElement, AlertTitleProps>(function AlertTitle(
+export const AlertTitle = /*#__PURE__*/ forwardRef<HTMLParagraphElement, AlertTitleProps>(function AlertTitle(
   { className, ...props }, ref,
 ) {
   return <p {...props} ref={ref} className={["wc-alert__title", className].filter(Boolean).join(" ")} />;
 });
 
 export interface AlertDescriptionProps extends HTMLAttributes<HTMLParagraphElement> { children?: ReactNode }
-export const AlertDescription = forwardRef<HTMLParagraphElement, AlertDescriptionProps>(function AlertDescription(
+export const AlertDescription = /*#__PURE__*/ forwardRef<HTMLParagraphElement, AlertDescriptionProps>(function AlertDescription(
   { className, ...props }, ref,
 ) {
   return <p {...props} ref={ref} className={["wc-alert__description", className].filter(Boolean).join(" ")} />;
@@ -64,7 +64,7 @@ interface AccordionContextValue {
   baseId: string;
   toggle: (value: string) => void;
 }
-const AccordionContext = createContext<AccordionContextValue | null>(null);
+const AccordionContext = /*#__PURE__*/ createContext<AccordionContextValue | null>(null);
 
 export interface AccordionProps extends Omit<HTMLAttributes<HTMLDivElement>, "defaultValue" | "onChange"> {
   type?: AccordionType;
@@ -123,7 +123,7 @@ interface AccordionItemContextValue {
   triggerId: string;
   contentId: string;
 }
-const AccordionItemContext = createContext<AccordionItemContextValue | null>(null);
+const AccordionItemContext = /*#__PURE__*/ createContext<AccordionItemContextValue | null>(null);
 
 export interface AccordionItemProps extends HTMLAttributes<HTMLDivElement> {
   value: string;
@@ -153,7 +153,7 @@ export function AccordionItem({ value, disabled, className, children, ...props }
 export interface AccordionTriggerProps extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, "value"> {
   children?: ReactNode;
 }
-export const AccordionTrigger = forwardRef<HTMLButtonElement, AccordionTriggerProps>(function AccordionTrigger(
+export const AccordionTrigger = /*#__PURE__*/ forwardRef<HTMLButtonElement, AccordionTriggerProps>(function AccordionTrigger(
   { className, disabled, onClick, children, ...props }, ref,
 ) {
   const accordion = useContext(AccordionContext);
@@ -185,7 +185,7 @@ export const AccordionTrigger = forwardRef<HTMLButtonElement, AccordionTriggerPr
 });
 
 export interface AccordionContentProps extends HTMLAttributes<HTMLDivElement> { children?: ReactNode }
-export const AccordionContent = forwardRef<HTMLDivElement, AccordionContentProps>(function AccordionContent(
+export const AccordionContent = /*#__PURE__*/ forwardRef<HTMLDivElement, AccordionContentProps>(function AccordionContent(
   { className, children, ...props }, ref,
 ) {
   const item = useContext(AccordionItemContext);
@@ -214,7 +214,7 @@ interface CollapsibleContextValue {
   contentId: string;
   toggle: () => void;
 }
-const CollapsibleContext = createContext<CollapsibleContextValue | null>(null);
+const CollapsibleContext = /*#__PURE__*/ createContext<CollapsibleContextValue | null>(null);
 
 export interface CollapsibleProps extends Omit<HTMLAttributes<HTMLDivElement>, "onChange"> {
   open?: boolean;
@@ -247,7 +247,7 @@ export function Collapsible({
 }
 
 export interface CollapsibleTriggerProps extends ButtonHTMLAttributes<HTMLButtonElement> { children?: ReactNode }
-export const CollapsibleTrigger = forwardRef<HTMLButtonElement, CollapsibleTriggerProps>(function CollapsibleTrigger(
+export const CollapsibleTrigger = /*#__PURE__*/ forwardRef<HTMLButtonElement, CollapsibleTriggerProps>(function CollapsibleTrigger(
   { className, disabled, onClick, children, ...props }, ref,
 ) {
   const collapsible = useContext(CollapsibleContext);
@@ -274,7 +274,7 @@ export const CollapsibleTrigger = forwardRef<HTMLButtonElement, CollapsibleTrigg
 });
 
 export interface CollapsibleContentProps extends HTMLAttributes<HTMLDivElement> { children?: ReactNode }
-export const CollapsibleContent = forwardRef<HTMLDivElement, CollapsibleContentProps>(function CollapsibleContent(
+export const CollapsibleContent = /*#__PURE__*/ forwardRef<HTMLDivElement, CollapsibleContentProps>(function CollapsibleContent(
   { className, children, ...props }, ref,
 ) {
   const collapsible = useContext(CollapsibleContext);
@@ -308,7 +308,7 @@ interface TabsContextValue {
   tabs: () => TabLike[];
   focusTab: (value: string) => void;
 }
-const TabsContext = createContext<TabsContextValue | null>(null);
+const TabsContext = /*#__PURE__*/ createContext<TabsContextValue | null>(null);
 
 export interface TabsProps extends Omit<HTMLAttributes<HTMLDivElement>, "defaultValue" | "onChange"> {
   value?: string;
@@ -367,7 +367,7 @@ export interface TabsListProps extends HTMLAttributes<HTMLDivElement> {
   label?: string;
   children?: ReactNode;
 }
-export const TabsList = forwardRef<HTMLDivElement, TabsListProps>(function TabsList(
+export const TabsList = /*#__PURE__*/ forwardRef<HTMLDivElement, TabsListProps>(function TabsList(
   { label, className, children, ...props }, ref,
 ) {
   const tabs = useContext(TabsContext);
@@ -389,7 +389,7 @@ export interface TabsTriggerProps extends Omit<ButtonHTMLAttributes<HTMLButtonEl
   value: string;
   children?: ReactNode;
 }
-export const TabsTrigger = forwardRef<HTMLButtonElement, TabsTriggerProps>(function TabsTrigger(
+export const TabsTrigger = /*#__PURE__*/ forwardRef<HTMLButtonElement, TabsTriggerProps>(function TabsTrigger(
   { value, className, disabled, onClick, onKeyDown, onFocus, children, ...props }, ref,
 ) {
   const tabs = useContext(TabsContext);
@@ -435,7 +435,7 @@ export interface TabsContentProps extends HTMLAttributes<HTMLDivElement> {
   value: string;
   children?: ReactNode;
 }
-export const TabsContent = forwardRef<HTMLDivElement, TabsContentProps>(function TabsContent(
+export const TabsContent = /*#__PURE__*/ forwardRef<HTMLDivElement, TabsContentProps>(function TabsContent(
   { value, className, children, ...props }, ref,
 ) {
   const tabs = useContext(TabsContext);
@@ -469,7 +469,7 @@ export interface ToggleProps extends Omit<ButtonHTMLAttributes<HTMLButtonElement
   children?: ReactNode;
 }
 /** Pressed/unpressed command button: aria-pressed carries the state. */
-export const Toggle = forwardRef<HTMLButtonElement, ToggleProps>(function Toggle(
+export const Toggle = /*#__PURE__*/ forwardRef<HTMLButtonElement, ToggleProps>(function Toggle(
   { pressed, defaultPressed, onPressedChange, variant = "default", size = "md", className, disabled, onClick, children, ...props },
   ref,
 ) {

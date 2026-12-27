@@ -8,7 +8,7 @@ import type {
 import {
   directionClassName, emptyActionClassName, emptyClassName, emptyHeadingTag,
   enqueueToast, isRtl, itemClassName, itemGroupClassName, itemKind,
-  itemMainClassName, markerClassName, markerIcon, resolveDirection,
+  itemMainClassName, markerClassName, markerIcon, resolveDirection, safeHref,
   sanitizeToastDuration, toastClassName, toastDismissLabel, toastIcon,
   toastLive, toastQueueState, toastRole, toastViewportClassName,
 } from "@wrapcraft/core";
@@ -35,7 +35,7 @@ export interface EmptyProps extends Omit<HTMLAttributes<HTMLDivElement>, "title"
   children?: ReactNode;
 }
 /** Empty state: polite status, real heading, description, recovery action. */
-export const Empty = forwardRef<HTMLDivElement, EmptyProps>(function Empty(
+export const Empty = /*#__PURE__*/ forwardRef<HTMLDivElement, EmptyProps>(function Empty(
   { title, description, variant = "default", headingLevel = 2, icon,
     actionLabel, onAction, href, id, className, children, ...props }, ref,
 ) {
@@ -44,7 +44,7 @@ export const Empty = forwardRef<HTMLDivElement, EmptyProps>(function Empty(
   const Heading = emptyHeadingTag(headingLevel);
   const action = actionLabel ? (
     href ? (
-      <a className="wc-empty__action-button" href={href}>{actionLabel}</a>
+      <a className="wc-empty__action-button" href={safeHref(href)}>{actionLabel}</a>
     ) : (
       <button type="button" className="wc-empty__action-button" onClick={onAction}>
         {actionLabel}
@@ -72,7 +72,7 @@ export interface EmptyActionProps extends HTMLAttributes<HTMLDivElement> {
   children?: ReactNode;
 }
 /** Action row for composing Empty recovery actions. */
-export const EmptyAction = forwardRef<HTMLDivElement, EmptyActionProps>(
+export const EmptyAction = /*#__PURE__*/ forwardRef<HTMLDivElement, EmptyActionProps>(
   function EmptyAction({ className, children, ...props }, ref) {
     return (
       <div {...props} ref={ref} className={emptyActionClassName(className)}>
@@ -90,7 +90,7 @@ export interface ItemGroupProps extends HTMLAttributes<HTMLUListElement> {
   children?: ReactNode;
 }
 /** Real list (ul) of Item rows. */
-export const ItemGroup = forwardRef<HTMLUListElement, ItemGroupProps>(
+export const ItemGroup = /*#__PURE__*/ forwardRef<HTMLUListElement, ItemGroupProps>(
   function ItemGroup({ label, className, children, ...props }, ref) {
     return (
       <ul {...props} ref={ref} aria-label={label}
@@ -122,7 +122,7 @@ export interface ItemProps extends Omit<HTMLAttributes<HTMLLIElement>, "title" |
  * List row: static by default, a real link with href, a real button with
  * onClick. Selected carries a text cue, never colour alone.
  */
-export const Item = forwardRef<HTMLLIElement, ItemProps>(function Item(
+export const Item = /*#__PURE__*/ forwardRef<HTMLLIElement, ItemProps>(function Item(
   { title, description, meta, media, variant = "default", size = "md", href,
     onClick, selected, disabled, actions, className, children, ...props }, ref,
 ) {
@@ -140,7 +140,7 @@ export const Item = forwardRef<HTMLLIElement, ItemProps>(function Item(
     </>
   );
   const main = kind === "link" ? (
-    <a className={itemMainClassName(kind)} href={disabled ? undefined : href}
+    <a className={itemMainClassName(kind)} href={disabled ? undefined : safeHref(href)}
       aria-disabled={disabled || undefined}
       aria-current={selected ? "true" : undefined}>{body}</a>
   ) : kind === "button" ? (
@@ -176,7 +176,7 @@ export const ItemMedia = itemPart("wc-item__media");
 export const ItemContent = itemPart("wc-item__content");
 export const ItemTitle = itemPart("wc-item__title");
 export const ItemDescription = itemPart("wc-item__description");
-export const ItemActions = forwardRef<HTMLDivElement, HTMLAttributes<HTMLDivElement>>(
+export const ItemActions = /*#__PURE__*/ forwardRef<HTMLDivElement, HTMLAttributes<HTMLDivElement>>(
   function ItemActions({ className, children, ...props }, ref) {
     return (
       <div {...props} ref={ref}
@@ -197,7 +197,7 @@ export interface MarkerProps extends Omit<HTMLAttributes<HTMLSpanElement>, "chil
   children?: ReactNode;
 }
 /** Inline state marker: label text always visible, glyph decorative. */
-export const Marker = forwardRef<HTMLSpanElement, MarkerProps>(function Marker(
+export const Marker = /*#__PURE__*/ forwardRef<HTMLSpanElement, MarkerProps>(function Marker(
   { label, variant = "default", size = "md", className, children, ...props }, ref,
 ) {
   return (
@@ -212,7 +212,7 @@ export const Marker = forwardRef<HTMLSpanElement, MarkerProps>(function Marker(
 /* --------------------------------- Direction --------------------------------- */
 
 export interface DirectionContextValue { dir: DirectionValue; isRTL: boolean }
-const DirectionContext = createContext<DirectionContextValue>({
+const DirectionContext = /*#__PURE__*/ createContext<DirectionContextValue>({
   dir: "ltr", isRTL: false,
 });
 
@@ -221,7 +221,7 @@ export interface DirectionProviderProps extends HTMLAttributes<HTMLDivElement> {
   children?: ReactNode;
 }
 /** Sets dir on its subtree and publishes it via useDirection(). */
-export const DirectionProvider = forwardRef<HTMLDivElement, DirectionProviderProps>(
+export const DirectionProvider = /*#__PURE__*/ forwardRef<HTMLDivElement, DirectionProviderProps>(
   function DirectionProvider({ dir = "ltr", className, children, ...props }, ref) {
     const resolved = resolveDirection(dir);
     const value = useMemo<DirectionContextValue>(
@@ -260,7 +260,7 @@ export interface ToastProps extends Omit<HTMLAttributes<HTMLDivElement>, "title"
  * One toast live region. Timer pauses on hover/focus and resumes with the
  * remaining time; Escape while focus is inside dismisses.
  */
-export const Toast = forwardRef<HTMLDivElement, ToastProps>(function Toast(
+export const Toast = /*#__PURE__*/ forwardRef<HTMLDivElement, ToastProps>(function Toast(
   { title, description, variant = "info", duration, dismissLabel, onDismiss,
     actionLabel, onAction, className, children, ...props }, ref,
 ) {
@@ -271,6 +271,8 @@ export const Toast = forwardRef<HTMLDivElement, ToastProps>(function Toast(
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const dismissRef = useRef(onDismiss);
   dismissRef.current = onDismiss;
+  const hoverRef = useRef(false);
+  const focusRef = useRef(false);
 
   const clearTimer = useCallback(() => {
     if (timerRef.current !== null) clearTimeout(timerRef.current);
@@ -293,6 +295,7 @@ export const Toast = forwardRef<HTMLDivElement, ToastProps>(function Toast(
     setPaused(true);
   }, [clearTimer]);
   const resume = useCallback(() => {
+    if (hoverRef.current || focusRef.current) return;
     setPaused(false);
     startTimer();
   }, [startTimer]);
@@ -315,8 +318,16 @@ export const Toast = forwardRef<HTMLDivElement, ToastProps>(function Toast(
       data-variant={variant} data-paused={paused || undefined}
       data-persistent={total === 0 || undefined}
       className={toastClassName(variant, className)}
-      onMouseEnter={pause} onMouseLeave={resume}
-      onFocus={pause} onBlur={resume} onKeyDown={onKeyDown}>
+      onMouseEnter={() => { hoverRef.current = true; pause(); }}
+      onMouseLeave={() => { hoverRef.current = false; resume(); }}
+      onFocus={() => { focusRef.current = true; pause(); }}
+      onBlur={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget as Node | null)) {
+          focusRef.current = false;
+          resume();
+        }
+      }}
+      onKeyDown={onKeyDown}>
       <span className="wc-toast__icon" aria-hidden="true">{toastIcon(variant)}</span>
       <span className="wc-toast__body">
         <span className="wc-toast__title">{title}</span>
@@ -344,7 +355,7 @@ export interface ToastViewportProps extends HTMLAttributes<HTMLDivElement> {
   children?: ReactNode;
 }
 /** Anchored stack region for toasts; not itself a live region. */
-export const ToastViewport = forwardRef<HTMLDivElement, ToastViewportProps>(
+export const ToastViewport = /*#__PURE__*/ forwardRef<HTMLDivElement, ToastViewportProps>(
   function ToastViewport(
     { label = "Notifications", position = "bottom-end", className, children, ...props },
     ref,
@@ -368,7 +379,7 @@ export interface ToastContextValue {
   toasts: ToastData[];
   queuedCount: number;
 }
-const ToastContext = createContext<ToastContextValue | null>(null);
+const ToastContext = /*#__PURE__*/ createContext<ToastContextValue | null>(null);
 
 export interface ToastProviderProps {
   position?: ToastPosition;

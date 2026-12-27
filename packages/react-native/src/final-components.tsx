@@ -44,7 +44,7 @@ export interface ChartProps extends Omit<ViewProps, "style"> {
   emptyText?: string;
   style?: StyleProp<ViewStyle>;
 }
-export const Chart = forwardRef<View, ChartProps>(function Chart(
+export const Chart = /*#__PURE__*/ forwardRef<View, ChartProps>(function Chart(
   { title, description, data, type = "bar", unit, emptyText = "No data to chart.",
     accessibilityLabel, style, ...props }, ref,
 ) {
@@ -106,7 +106,7 @@ export interface CodeBlockProps extends Omit<ViewProps, "style"> {
   onCopy?: (code: string) => void;
   style?: StyleProp<ViewStyle>;
 }
-export const CodeBlock = forwardRef<View, CodeBlockProps>(function CodeBlock(
+export const CodeBlock = /*#__PURE__*/ forwardRef<View, CodeBlockProps>(function CodeBlock(
   { code, language = "text", title, showLineNumbers, copyable = true, onCopy,
     accessibilityLabel, style, ...props }, ref,
 ) {
@@ -174,7 +174,7 @@ export interface DataTableProps extends Omit<ViewProps, "style"> {
   emptyText?: string;
   style?: StyleProp<ViewStyle>;
 }
-export const DataTable = forwardRef<View, DataTableProps>(function DataTable(
+export const DataTable = /*#__PURE__*/ forwardRef<View, DataTableProps>(function DataTable(
   { label, columns, rows, sort, defaultSort, onSortChange, selectable,
     selectedIds, defaultSelectedIds = [], onSelectionChange, searchable,
     filterLabel = "Filter rows", pageSize, page, defaultPage = 1, onPageChange,
@@ -327,7 +327,7 @@ export interface DatePickerProps extends Omit<ViewProps, "style"> {
   weekStartsOn?: 0 | 1;
   style?: StyleProp<ViewStyle>;
 }
-export const DatePicker = forwardRef<View, DatePickerProps>(function DatePicker(
+export const DatePicker = /*#__PURE__*/ forwardRef<View, DatePickerProps>(function DatePicker(
   { label, value, defaultValue, onValueChange, min, max, disabledDates,
     description, error, required, disabled, locale = "en", weekStartsOn = 1,
     accessibilityLabel, style, ...props }, ref,
@@ -404,7 +404,7 @@ export interface QuestionnaireProps extends Omit<ViewProps, "style"> {
   emptyText?: string;
   style?: StyleProp<ViewStyle>;
 }
-export const Questionnaire = forwardRef<View, QuestionnaireProps>(function Questionnaire(
+export const Questionnaire = /*#__PURE__*/ forwardRef<View, QuestionnaireProps>(function Questionnaire(
   { title, questions, answers, defaultAnswers = {}, onAnswersChange, step,
     defaultStep = 0, onStepChange, onSubmit, submitLabel = "Submit answers",
     emptyText = "No questions yet.", accessibilityLabel, style, ...props }, ref,
@@ -556,7 +556,7 @@ export interface SidebarProps extends Omit<ViewProps, "style"> {
   style?: StyleProp<ViewStyle>;
   children?: ReactNode;
 }
-export const Sidebar = forwardRef<View, SidebarProps>(function Sidebar(
+export const Sidebar = /*#__PURE__*/ forwardRef<View, SidebarProps>(function Sidebar(
   { label, title, groups, collapsed, defaultCollapsed = false, onCollapsedChange,
     collapsible = true, onSelect, footer, accessibilityLabel, style, children,
     ...props }, ref,
@@ -641,7 +641,7 @@ export const Sidebar = forwardRef<View, SidebarProps>(function Sidebar(
   );
 });
 
-const styles = StyleSheet.create({
+const styles = /*#__PURE__*/ StyleSheet.create({
   card: {
     borderWidth: 1, borderRadius: finalComponentMetrics.radius, padding: 16, gap: 12,
   },

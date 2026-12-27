@@ -4,7 +4,8 @@ import {
   drawerClassName, drawerContentClassName, drawerHandleClassName, drawerTriggerClassName,
   focusableSelector, hoverCardClassName, hoverCardCloseDelay, hoverCardContentClassName,
   hoverCardOpenDelay, hoverCardTriggerClassName, isOverlayDismissKey, overlayDelay,
-  popoverClassName, popoverContentClassName, popoverTriggerClassName, sheetClassName,
+  popoverClassName, popoverContentClassName, popoverTriggerClassName, safeHref,
+  safeTargetRel, sheetClassName,
   sheetContentClassName, sheetTriggerClassName, tooltipClassName, tooltipCloseDelay,
   tooltipContentClassName, tooltipOpenDelay, tooltipTriggerClassName, trapTabTarget,
 } from "@wrapcraft/core";
@@ -29,6 +30,8 @@ interface OverlayContextValue {
   cancelTimers: () => void;
   registerTrigger: (el: HTMLElement | null) => void;
   focusTrigger: () => void;
+  suppressFocusOpen: () => void;
+  consumeSuppressFocusOpen: () => boolean;
 }
 
 function useOverlayState(opts: {
@@ -39,6 +42,7 @@ function useOverlayState(opts: {
   const isOpen = opts.open ?? internal;
   const timers = useRef<ReturnType<typeof setTimeout>[]>([]);
   const triggerRef = useRef<HTMLElement | null>(null);
+  const suppressFocusOpenRef = useRef(false);
   const cancelTimers = () => { timers.current.forEach(clearTimeout); timers.current = []; };
   useEffect(() => cancelTimers, []);
   const setOpen = (next: boolean) => {
@@ -59,6 +63,12 @@ function useOverlayState(opts: {
     scheduleClose: () => schedule(false, overlayDelay(opts.closeDelay, 0)),
     registerTrigger: (el: HTMLElement | null) => { triggerRef.current = el; },
     focusTrigger: () => triggerRef.current?.focus(),
+    suppressFocusOpen: () => { suppressFocusOpenRef.current = true; },
+    consumeSuppressFocusOpen: () => {
+      const value = suppressFocusOpenRef.current;
+      suppressFocusOpenRef.current = false;
+      return value;
+    },
   };
 }
 
@@ -73,6 +83,8 @@ function contextValue(
     scheduleOpen: state.scheduleOpen, scheduleClose: state.scheduleClose,
     cancelTimers: state.cancelTimers, registerTrigger: state.registerTrigger,
     focusTrigger: state.focusTrigger,
+    suppressFocusOpen: state.suppressFocusOpen,
+    consumeSuppressFocusOpen: state.consumeSuppressFocusOpen,
   };
 }
 
@@ -82,15 +94,19 @@ function escapeHandler(ctx: OverlayContextValue | null, onKeyDown?: (e: Keyboard
     onKeyDown?.(event);
     if (ctx?.open && isOverlayDismissKey(event.key)) {
       event.preventDefault();
+      // Returning focus to the trigger must not re-open hover/focus overlays:
+      // the focus event fires synchronously inside focusTrigger().
+      ctx.suppressFocusOpen();
       ctx.setOpen(false);
       ctx.focusTrigger();
+      ctx.consumeSuppressFocusOpen();
     }
   };
 }
 
 /* --------------------------------- Popover -------------------------------- */
 
-const PopoverContext = createContext<OverlayContextValue | null>(null);
+const PopoverContext = /*#__PURE__*/ createContext<OverlayContextValue | null>(null);
 
 export interface PopoverProps extends Omit<HTMLAttributes<HTMLDivElement>, "onChange"> {
   open?: boolean;
@@ -114,7 +130,10 @@ export function Popover({
   useEffect(() => {
     if (!state.isOpen) return;
     const onPointerDown = (event: PointerEvent) => {
-      if (rootRef.current && !rootRef.current.contains(event.target as Node)) state.setOpen(false);
+      if (rootRef.current && !rootRef.current.contains(event.target as Node)) {
+        if (rootRef.current.contains(document.activeElement)) state.focusTrigger();
+        state.setOpen(false);
+      }
     };
     document.addEventListener("pointerdown", onPointerDown);
     return () => document.removeEventListener("pointerdown", onPointerDown);
@@ -134,7 +153,7 @@ export function Popover({
 }
 
 export interface PopoverTriggerProps extends ButtonHTMLAttributes<HTMLButtonElement> { children?: ReactNode }
-export const PopoverTrigger = forwardRef<HTMLButtonElement, PopoverTriggerProps>(function PopoverTrigger(
+export const PopoverTrigger = /*#__PURE__*/ forwardRef<HTMLButtonElement, PopoverTriggerProps>(function PopoverTrigger(
   { className, disabled, onClick, children, ...props }, ref,
 ) {
   const ctx = useContext(PopoverContext);
@@ -152,7 +171,7 @@ export const PopoverTrigger = forwardRef<HTMLButtonElement, PopoverTriggerProps>
 });
 
 export interface PopoverContentProps extends HTMLAttributes<HTMLDivElement> { children?: ReactNode }
-export const PopoverContent = forwardRef<HTMLDivElement, PopoverContentProps>(function PopoverContent(
+export const PopoverContent = /*#__PURE__*/ forwardRef<HTMLDivElement, PopoverContentProps>(function PopoverContent(
   { className, children, ...props }, ref,
 ) {
   const ctx = useContext(PopoverContext);
@@ -167,7 +186,7 @@ export const PopoverContent = forwardRef<HTMLDivElement, PopoverContentProps>(fu
 });
 
 export interface PopoverCloseProps extends ButtonHTMLAttributes<HTMLButtonElement> { children?: ReactNode }
-export const PopoverClose = forwardRef<HTMLButtonElement, PopoverCloseProps>(function PopoverClose(
+export const PopoverClose = /*#__PURE__*/ forwardRef<HTMLButtonElement, PopoverCloseProps>(function PopoverClose(
   { className, onClick, children, ...props }, ref,
 ) {
   const ctx = useContext(PopoverContext);
@@ -181,7 +200,7 @@ export const PopoverClose = forwardRef<HTMLButtonElement, PopoverCloseProps>(fun
 
 /* --------------------------------- Tooltip -------------------------------- */
 
-const TooltipContext = createContext<OverlayContextValue | null>(null);
+const TooltipContext = /*#__PURE__*/ createContext<OverlayContextValue | null>(null);
 
 export interface TooltipProps extends Omit<HTMLAttributes<HTMLDivElement>, "onChange"> {
   open?: boolean;
@@ -211,9 +230,20 @@ export function Tooltip({
         data-state={state.isOpen ? "open" : "closed"} data-side={side}
         onKeyDown={escapeHandler(ctx, onKeyDown)}
         onMouseEnter={(e) => { if (!disabled) state.scheduleOpen(); onMouseEnter?.(e); }}
-        onMouseLeave={(e) => { state.scheduleClose(); onMouseLeave?.(e); }}
-        onFocus={(e) => { if (!disabled) state.scheduleOpen(); onFocus?.(e); }}
-        onBlur={(e) => { state.scheduleClose(); onBlur?.(e); }}>
+        onMouseLeave={(e) => {
+          // Pointer leaving must not hide the tooltip from a keyboard user
+          // whose focus is still on the trigger.
+          if (!e.currentTarget.contains(document.activeElement)) state.scheduleClose();
+          onMouseLeave?.(e);
+        }}
+        onFocus={(e) => {
+          if (!disabled && !ctx.consumeSuppressFocusOpen()) state.scheduleOpen();
+          onFocus?.(e);
+        }}
+        onBlur={(e) => {
+          if (!e.currentTarget.contains(e.relatedTarget as Node | null)) state.scheduleClose();
+          onBlur?.(e);
+        }}>
         {children}
       </div>
     </TooltipContext.Provider>
@@ -221,7 +251,7 @@ export function Tooltip({
 }
 
 export interface TooltipTriggerProps extends ButtonHTMLAttributes<HTMLButtonElement> { children?: ReactNode }
-export const TooltipTrigger = forwardRef<HTMLButtonElement, TooltipTriggerProps>(function TooltipTrigger(
+export const TooltipTrigger = /*#__PURE__*/ forwardRef<HTMLButtonElement, TooltipTriggerProps>(function TooltipTrigger(
   { className, disabled, children, ...props }, ref,
 ) {
   const ctx = useContext(TooltipContext);
@@ -230,7 +260,7 @@ export const TooltipTrigger = forwardRef<HTMLButtonElement, TooltipTriggerProps>
     <button {...props} type="button" id={ctx?.triggerId}
       ref={(el) => { ctx?.registerTrigger(el); if (typeof ref === "function") ref(el); else if (ref) ref.current = el; }}
       className={tooltipTriggerClassName(className)}
-      aria-describedby={ctx?.contentId} disabled={triggerDisabled}>
+      aria-describedby={ctx?.open ? ctx.contentId : undefined} disabled={triggerDisabled}>
       {children}
     </button>
   );
@@ -238,7 +268,7 @@ export const TooltipTrigger = forwardRef<HTMLButtonElement, TooltipTriggerProps>
 
 export interface TooltipContentProps extends HTMLAttributes<HTMLDivElement> { children?: ReactNode }
 /** Plain text only — never put links, buttons or form controls in a tooltip. */
-export const TooltipContent = forwardRef<HTMLDivElement, TooltipContentProps>(function TooltipContent(
+export const TooltipContent = /*#__PURE__*/ forwardRef<HTMLDivElement, TooltipContentProps>(function TooltipContent(
   { className, children, ...props }, ref,
 ) {
   const ctx = useContext(TooltipContext);
@@ -253,7 +283,7 @@ export const TooltipContent = forwardRef<HTMLDivElement, TooltipContentProps>(fu
 
 /* -------------------------------- HoverCard ------------------------------- */
 
-const HoverCardContext = createContext<OverlayContextValue | null>(null);
+const HoverCardContext = /*#__PURE__*/ createContext<OverlayContextValue | null>(null);
 
 export interface HoverCardProps extends Omit<HTMLAttributes<HTMLDivElement>, "onChange"> {
   open?: boolean;
@@ -285,8 +315,14 @@ export function HoverCard({
         data-state={state.isOpen ? "open" : "closed"} data-side={side}
         onKeyDown={escapeHandler(ctx, onKeyDown)}
         onMouseEnter={(e) => { state.scheduleOpen(); onMouseEnter?.(e); }}
-        onMouseLeave={(e) => { state.scheduleClose(); onMouseLeave?.(e); }}
-        onFocus={(e) => { state.scheduleOpen(); onFocus?.(e); }}
+        onMouseLeave={(e) => {
+          if (!e.currentTarget.contains(document.activeElement)) state.scheduleClose();
+          onMouseLeave?.(e);
+        }}
+        onFocus={(e) => {
+          if (!ctx.consumeSuppressFocusOpen()) state.scheduleOpen();
+          onFocus?.(e);
+        }}
         onBlur={(e) => { blurOutside(e); onBlur?.(e); }}>
         {children}
       </div>
@@ -299,8 +335,8 @@ export interface HoverCardTriggerProps extends Omit<AnchorHTMLAttributes<HTMLAnc
   href?: string;
   children?: ReactNode;
 }
-export const HoverCardTrigger = forwardRef<HTMLElement, HoverCardTriggerProps>(function HoverCardTrigger(
-  { href, className, onClick, children, ...props }, ref,
+export const HoverCardTrigger = /*#__PURE__*/ forwardRef<HTMLElement, HoverCardTriggerProps>(function HoverCardTrigger(
+  { href, className, onClick, children, target, rel, ...props }, ref,
 ) {
   const ctx = useContext(HoverCardContext);
   const common = {
@@ -316,7 +352,8 @@ export const HoverCardTrigger = forwardRef<HTMLElement, HoverCardTriggerProps>(f
   };
   if (href) {
     return (
-      <a {...props} {...common} ref={register as never} href={href} onClick={onClick as never}>
+      <a {...props} {...common} ref={register as never} href={safeHref(href)}
+        target={target} rel={safeTargetRel(target, rel)} onClick={onClick as never}>
         {children}
       </a>
     );
@@ -330,7 +367,7 @@ export const HoverCardTrigger = forwardRef<HTMLElement, HoverCardTriggerProps>(f
 });
 
 export interface HoverCardContentProps extends HTMLAttributes<HTMLDivElement> { children?: ReactNode }
-export const HoverCardContent = forwardRef<HTMLDivElement, HoverCardContentProps>(function HoverCardContent(
+export const HoverCardContent = /*#__PURE__*/ forwardRef<HTMLDivElement, HoverCardContentProps>(function HoverCardContent(
   { className, children, ...props }, ref,
 ) {
   const ctx = useContext(HoverCardContext);
@@ -347,8 +384,8 @@ export const HoverCardContent = forwardRef<HTMLDivElement, HoverCardContentProps
 /* ------------------------------ Sheet / Drawer ---------------------------- */
 
 interface ModalContextValue extends OverlayContextValue { side: OverlaySide }
-const SheetContext = createContext<ModalContextValue | null>(null);
-const DrawerContext = createContext<ModalContextValue | null>(null);
+const SheetContext = /*#__PURE__*/ createContext<ModalContextValue | null>(null);
+const DrawerContext = /*#__PURE__*/ createContext<ModalContextValue | null>(null);
 
 export interface SheetProps extends Omit<HTMLAttributes<HTMLDivElement>, "onChange"> {
   open?: boolean;
@@ -420,12 +457,12 @@ function ModalTrigger(
 }
 
 export interface SheetTriggerProps extends ButtonHTMLAttributes<HTMLButtonElement> { children?: ReactNode }
-export const SheetTrigger = forwardRef<HTMLButtonElement, SheetTriggerProps>(function SheetTrigger(props, ref) {
+export const SheetTrigger = /*#__PURE__*/ forwardRef<HTMLButtonElement, SheetTriggerProps>(function SheetTrigger(props, ref) {
   return ModalTrigger(useContext(SheetContext), sheetTriggerClassName, props, ref);
 });
 
 export interface DrawerTriggerProps extends ButtonHTMLAttributes<HTMLButtonElement> { children?: ReactNode }
-export const DrawerTrigger = forwardRef<HTMLButtonElement, DrawerTriggerProps>(function DrawerTrigger(props, ref) {
+export const DrawerTrigger = /*#__PURE__*/ forwardRef<HTMLButtonElement, DrawerTriggerProps>(function DrawerTrigger(props, ref) {
   return ModalTrigger(useContext(DrawerContext), drawerTriggerClassName, props, ref);
 });
 
@@ -476,6 +513,11 @@ function ModalContent(
       openerRef.current = null;
     }
   }, [open]);
+  useEffect(() => () => {
+    if (openerRef.current instanceof HTMLElement && openerRef.current.isConnected) {
+      openerRef.current.focus();
+    }
+  }, []);
 
   const close = () => ctx?.setOpen(false);
   const contentClass = kind === "sheet" ? sheetContentClassName : drawerContentClassName;
@@ -484,7 +526,7 @@ function ModalContent(
       ref={(el) => { dialogRef.current = el; if (typeof ref === "function") ref(el); else if (ref) (ref as { current: HTMLDialogElement | null }).current = el; }}
       id={baseId} className={contentClass(resolvedSide, className)}
       data-side={resolvedSide} data-state={open ? "open" : "closed"}
-      aria-modal="true" aria-labelledby={titleId} aria-describedby={descriptionId}
+      aria-modal="true" tabIndex={-1} aria-labelledby={titleId} aria-describedby={descriptionId}
       onClose={() => { if (open) close(); }}
       onCancel={(event) => { event.preventDefault(); close(); }}
       onKeyDown={(event: KeyboardEvent<HTMLDialogElement>) => {
@@ -514,10 +556,10 @@ function ModalContent(
   );
 }
 
-export const SheetContent = forwardRef<HTMLDialogElement, SheetContentProps>(function SheetContent(props, ref) {
+export const SheetContent = /*#__PURE__*/ forwardRef<HTMLDialogElement, SheetContentProps>(function SheetContent(props, ref) {
   return ModalContent("sheet", useContext(SheetContext), props, ref);
 });
-export const DrawerContent = forwardRef<HTMLDialogElement, DrawerContentProps>(function DrawerContent(props, ref) {
+export const DrawerContent = /*#__PURE__*/ forwardRef<HTMLDialogElement, DrawerContentProps>(function DrawerContent(props, ref) {
   return ModalContent("drawer", useContext(DrawerContext), props, ref);
 });
 
@@ -536,10 +578,10 @@ function ModalClose(
 }
 
 export interface SheetCloseProps extends ButtonHTMLAttributes<HTMLButtonElement> { children?: ReactNode }
-export const SheetClose = forwardRef<HTMLButtonElement, SheetCloseProps>(function SheetClose(props, ref) {
+export const SheetClose = /*#__PURE__*/ forwardRef<HTMLButtonElement, SheetCloseProps>(function SheetClose(props, ref) {
   return ModalClose(useContext(SheetContext), sheetTriggerClassName, props, ref);
 });
 export interface DrawerCloseProps extends ButtonHTMLAttributes<HTMLButtonElement> { children?: ReactNode }
-export const DrawerClose = forwardRef<HTMLButtonElement, DrawerCloseProps>(function DrawerClose(props, ref) {
+export const DrawerClose = /*#__PURE__*/ forwardRef<HTMLButtonElement, DrawerCloseProps>(function DrawerClose(props, ref) {
   return ModalClose(useContext(DrawerContext), drawerTriggerClassName, props, ref);
 });
