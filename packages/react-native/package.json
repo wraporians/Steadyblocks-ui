@@ -26,10 +26,6 @@
       "import": "./dist/input.js",
       "types": "./dist/input.d.ts"
     },
-    "./dialog": {
-      "import": "./dist/dialog.js",
-      "types": "./dist/dialog.d.ts"
-    },
     "./theme": {
       "import": "./dist/theme.js",
       "types": "./dist/theme.d.ts"
@@ -81,6 +77,10 @@
     "./final-components": {
       "types": "./dist/final-components.d.ts",
       "import": "./dist/final-components.js"
+    },
+    "./dialog": {
+      "import": "./dist/dialog.js",
+      "types": "./dist/dialog.d.ts"
     }
   },
   "license": "MIT",
@@ -94,10 +94,32 @@
     "build": "tsc -p tsconfig.build.json",
     "lint": "eslint src stories test --config ../../eslint.config.mjs",
     "test": "node --test \"test/*.test.mjs\"",
-    "typecheck": "tsc -p tsconfig.json --noEmit"
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "prepublishOnly": "pnpm run build"
   },
   "type": "module",
   "types": "./dist/index.d.ts",
   "version": "0.0.0",
-  "sideEffects": false
+  "sideEffects": false,
+  "files": [
+    "dist"
+  ],
+  "keywords": [
+    "wrapcraft",
+    "react-native",
+    "ui-components",
+    "design-system"
+  ],
+  "homepage": "https://github.com/wraporians/Wrapcraft#readme",
+  "bugs": {
+    "url": "https://github.com/wraporians/Wrapcraft/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/wraporians/Wrapcraft.git",
+    "directory": "packages/react-native"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
 }
