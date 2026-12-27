@@ -52,7 +52,7 @@ test("command: trigger, dialog, grouped listbox", async () => {
     items: [{ id: "new", label: "Create project", group: "Actions" }],
   }));
   assert.match(out, /aria-haspopup="dialog" aria-expanded="false"/);
-  assert.match(out, /<dialog class="wc-command"/);
+  assert.match(out, /<dialog class="sb-command"/);
   assert.match(out, /role="combobox" aria-expanded="false"/);
   assert.match(out, /role="group" aria-label="Actions"/);
 });

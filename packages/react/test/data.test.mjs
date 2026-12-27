@@ -23,7 +23,7 @@ test("dropdown menu: trigger aria, menu/menuitem roles, destructive + disabled",
   assert.match(out, /role="menu" aria-labelledby="[^"]+-trigger"/);
   assert.match(out, /role="menuitem" tabindex="-1" data-label="Rename"/);
   assert.match(out, /data-label="Duplicate" data-variant="default" disabled=""/);
-  assert.match(out, /wc-dropdown-menu__item--destructive/);
+  assert.match(out, /sb-dropdown-menu__item--destructive/);
   const closed = renderToStaticMarkup(h(DropdownMenu, null,
     h(DropdownMenuTrigger, null, "Actions"),
     h(DropdownMenuContent, null, h(DropdownMenuItem, null, "Rename"))));
@@ -41,10 +41,10 @@ test("select: combobox/listbox, label, grouped options, selected + disabled", ()
     label: "Country", placeholder: "Choose a country", options, value: "in",
     required: true, description: "Where you live.", name: "country",
   }));
-  assert.match(out, /<label class="wc-field__label" id="[^"]+-label" for="[^"]+-trigger">Country/);
+  assert.match(out, /<label class="sb-field__label" id="[^"]+-label" for="[^"]+-trigger">Country/);
   assert.match(out, /role="combobox" aria-haspopup="listbox" aria-expanded="false"/);
   assert.match(out, /aria-describedby="[^"]+-description"/);
-  assert.match(out, /<span id="[^"]+-value" class="wc-select__value">India<\/span>/);
+  assert.match(out, /<span id="[^"]+-value" class="sb-select__value">India<\/span>/);
   assert.match(out, /role="listbox" aria-labelledby="[^"]+-label" hidden=""/);
   assert.match(out, /role="group" aria-label="Asia"/);
   assert.match(out, /role="option" aria-selected="true"/);
@@ -66,12 +66,12 @@ test("table: caption, scope, aria-sort, selected row, striped density", () => {
       h(TableHead, null, "Status"))),
     h(TableBody, null,
       h(TableRow, { selected: true },
-        h(TableCell, null, "Wrapcraft"), h(TableCell, null, "Active")),
+        h(TableCell, null, "Steadyblocks"), h(TableCell, null, "Active")),
       h(TableRow, null, h(TableCell, null, "Orbit"), h(TableCell, null, "Paused")))));
-  assert.match(out, /wc-table__wrapper/);
-  assert.match(out, /<caption class="wc-table__caption">Projects<\/caption>/);
-  assert.match(out, /wc-table wc-table--sm wc-table--striped/);
-  assert.match(out, /scope="col" class="wc-table__head" aria-sort="ascending"/);
+  assert.match(out, /sb-table__wrapper/);
+  assert.match(out, /<caption class="sb-table__caption">Projects<\/caption>/);
+  assert.match(out, /sb-table sb-table--sm sb-table--striped/);
+  assert.match(out, /scope="col" class="sb-table__head" aria-sort="ascending"/);
   assert.match(out, /aria-label="Sort by Name, currently ascending"/);
   assert.match(out, /data-selected="true">/);
 });
@@ -86,11 +86,11 @@ test("pagination: nav label, current page, disabled ends, ellipsis hidden", () =
           ? h(PaginationEllipsis)
           : h(PaginationLink, { page: item, current: item === page }))),
       h(PaginationItem, null, h(PaginationNext, { page, totalPages: total })))));
-  assert.match(out, /<nav aria-label="Results pages" class="wc-pagination wc-pagination--md"/);
+  assert.match(out, /<nav aria-label="Results pages" class="sb-pagination sb-pagination--md"/);
   assert.match(out, /aria-label="Previous page"/);
   assert.match(out, /aria-label="Current page, page 5" aria-current="page"/);
   assert.match(out, /aria-label="Page 10"/);
-  assert.match(out, /wc-pagination__ellipsis" aria-hidden="true"|aria-hidden="true" class="wc-pagination__ellipsis"/);
+  assert.match(out, /sb-pagination__ellipsis" aria-hidden="true"|aria-hidden="true" class="sb-pagination__ellipsis"/);
   const first = renderToStaticMarkup(h(Pagination, null, h(PaginationContent, null,
     h(PaginationItem, null, h(PaginationPrevious, { page: 1, totalPages: 3 })),
     h(PaginationItem, null, h(PaginationNext, { page: 3, totalPages: 3 })))));
@@ -102,10 +102,10 @@ test("pagination: nav label, current page, disabled ends, ellipsis hidden", () =
 test("scroll area: labelled focusable region, orientation, bounds", () => {
   const out = renderToStaticMarkup(h(ScrollArea,
     { label: "Release notes", maxHeight: 240 }, h("p", null, "Notes")));
-  assert.match(out, /wc-scroll-area wc-scroll-area--vertical/);
+  assert.match(out, /sb-scroll-area sb-scroll-area--vertical/);
   assert.match(out, /role="region" aria-label="Release notes" tabindex="0"/);
   assert.match(out, /max-height:240px/);
   const horizontal = renderToStaticMarkup(h(ScrollArea,
     { label: "Gallery", orientation: "horizontal", maxWidth: 320 }, "Cards"));
-  assert.match(horizontal, /wc-scroll-area--horizontal/);
+  assert.match(horizontal, /sb-scroll-area--horizontal/);
 });

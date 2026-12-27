@@ -16,9 +16,9 @@ test("chart: labelled figure, data table, summary", async () => {
       { label: "Week 2", value: 67 },
     ],
   }));
-  assert.match(out, /<figure[^>]*class="wc-chart wc-chart--bar">/);
+  assert.match(out, /<figure[^>]*class="sb-chart sb-chart--bar">/);
   assert.match(out, /Highest: Week 2: 67 signups/);
-  assert.match(out, /class="wc-chart__visual" aria-hidden="true"/);
+  assert.match(out, /class="sb-chart__visual" aria-hidden="true"/);
   assert.match(out, /<caption>Signups by week data \(signups\)<\/caption>/);
   assert.match(out, /<th scope="row">Week 2<\/th><td>67<\/td>/);
 });
@@ -27,10 +27,10 @@ test("code-block: language header, copy button, pre/code", async () => {
   const out = await render(h(CodeBlock, {
     title: "install.ts", language: "ts", code: "const x = 1;",
   }));
-  assert.match(out, /wc-code-block__language">TypeScript<\/span>/);
+  assert.match(out, /sb-code-block__language">TypeScript<\/span>/);
   assert.match(out, /aria-label="Copy code: install\.ts">Copy<\/button>/);
-  assert.match(out, /<pre class="wc-code-block__pre" tabindex="0" aria-label="install\.ts">/);
-  assert.match(out, /class="wc-code-block__code language-ts">const x = 1;<\/code>/);
+  assert.match(out, /<pre class="sb-code-block__pre" tabindex="0" aria-label="install\.ts">/);
+  assert.match(out, /class="sb-code-block__code language-ts">const x = 1;<\/code>/);
 });
 
 test("data-table: caption, aria-sort, selection, pagination", async () => {
@@ -48,7 +48,7 @@ test("data-table: caption, aria-sort, selection, pagination", async () => {
     defaultSelectedIds: ["b"],
     defaultSort: { key: "stars", direction: "descending" },
   }));
-  assert.match(out, /<caption class="wc-data-table__caption">Projects<\/caption>/);
+  assert.match(out, /<caption class="sb-data-table__caption">Projects<\/caption>/);
   assert.match(out, /aria-sort="descending"/);
   assert.match(out, /aria-label="Select row Beta" checked/);
   assert.match(out, /Selected<\/span>/);
@@ -60,7 +60,7 @@ test("date-picker: label, native input, toggle, error", async () => {
   const out = await render(h(DatePicker, {
     label: "Delivery date", defaultValue: "2026-12-21", required: true,
   }));
-  assert.match(out, /<label class="wc-date-picker__label" for="[^"]+-input">Delivery date/);
+  assert.match(out, /<label class="sb-date-picker__label" for="[^"]+-input">Delivery date/);
   assert.match(out, /type="date"[^>]*value="2026-12-21"/);
   assert.match(out, /aria-haspopup="dialog" aria-expanded="false"/);
   assert.match(out, /Monday, December 21, 2026/);
@@ -85,8 +85,8 @@ test("questionnaire: progress, fieldset/legend, options", async () => {
   }));
   assert.match(out, /Question 1 of 1 · 1 of 1 answered/);
   assert.match(out, /role="progressbar"[^>]*aria-valuenow="100"/);
-  assert.match(out, /<fieldset class="wc-questionnaire__fieldset">/);
-  assert.match(out, /<legend class="wc-questionnaire__legend">Your role\?/);
+  assert.match(out, /<fieldset class="sb-questionnaire__fieldset">/);
+  assert.match(out, /<legend class="sb-questionnaire__legend">Your role\?/);
   assert.match(out, /type="radio"[^>]*value="dev" checked/);
   assert.match(out, />Submit answers<\/button>/);
 });
@@ -98,14 +98,14 @@ test("sidebar: nav landmark, current, badge, collapsed names", async () => {
       { id: "inbox", label: "Inbox", href: "/inbox", badge: "3" },
     ] },
   ];
-  const out = await render(h(Sidebar, { label: "Primary", title: "Wrapcraft", groups }));
-  assert.match(out, /<nav aria-label="Primary" class="wc-sidebar">/);
+  const out = await render(h(Sidebar, { label: "Primary", title: "Steadyblocks", groups }));
+  assert.match(out, /<nav aria-label="Primary" class="sb-sidebar">/);
   assert.match(out, /aria-expanded="true" aria-label="Collapse Primary"/);
   assert.match(out, /href="\/" aria-current="page"/);
-  assert.match(out, /wc-sidebar__badge">3<\/span>/);
+  assert.match(out, /sb-sidebar__badge">3<\/span>/);
   const collapsed = await render(h(Sidebar, {
     label: "Primary", groups, defaultCollapsed: true,
   }));
-  assert.match(collapsed, /wc-sidebar--collapsed/);
+  assert.match(collapsed, /sb-sidebar--collapsed/);
   assert.match(collapsed, /aria-label="Inbox, 3"/);
 });

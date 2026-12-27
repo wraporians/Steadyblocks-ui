@@ -11,7 +11,7 @@ const render = (vnode) => renderToString(createSSRApp({ render: () => vnode }));
 
 test("aspect ratio reserves box, invalid ratio falls back", async () => {
   const out = await render(h(AspectRatio, { ratio: 1 }, () => h("img", { src: "/x.jpg", alt: "Team" })));
-  assert.match(out, /class="wc-aspect-ratio" style="aspect-ratio:1 \/ 1"/);
+  assert.match(out, /class="sb-aspect-ratio" style="aspect-ratio:1 \/ 1"/);
   assert.match(out, /alt="Team"/);
   const fallback = await render(h(AspectRatio, { ratio: -1 }, () => "media"));
   assert.match(fallback, /aspect-ratio:1\.7777777777777777 \/ 1/);
@@ -21,10 +21,10 @@ test("breadcrumb items: nav label, ol/li, aria-current page, hidden separators",
   const out = await render(h(Breadcrumb, {
     items: [{ label: "Home", href: "/" }, { label: "Settings", href: "/settings" }, { label: "Billing", current: true }],
   }));
-  assert.match(out, /<nav aria-label="Breadcrumb" class="wc-breadcrumb"><ol class="wc-breadcrumb__list">/);
-  assert.match(out, /<a href="\/" class="wc-breadcrumb__link">Home<\/a>/);
-  assert.match(out, /aria-hidden="true" class="wc-breadcrumb__separator">\/<\/li>/);
-  assert.match(out, /<span aria-current="page" class="wc-breadcrumb__page">Billing<\/span>/);
+  assert.match(out, /<nav aria-label="Breadcrumb" class="sb-breadcrumb"><ol class="sb-breadcrumb__list">/);
+  assert.match(out, /<a href="\/" class="sb-breadcrumb__link">Home<\/a>/);
+  assert.match(out, /aria-hidden="true" class="sb-breadcrumb__separator">\/<\/li>/);
+  assert.match(out, /<span aria-current="page" class="sb-breadcrumb__page">Billing<\/span>/);
 });
 
 test("breadcrumb parts + collapsed trail keeps current page", async () => {
@@ -40,7 +40,7 @@ test("breadcrumb parts + collapsed trail keeps current page", async () => {
   assert.match(parts, /More pages/);
   const collapsed = await render(h(Breadcrumb, {
     maxItems: 4,
-    items: ["Home", "Projects", "Wrapcraft", "Settings", "Billing", "Invoices"]
+    items: ["Home", "Projects", "Steadyblocks", "Settings", "Billing", "Invoices"]
       .map((label, i) => ({ label, href: `/${i}`, current: label === "Invoices" })),
   }));
   assert.doesNotMatch(collapsed, />Settings</);
@@ -52,9 +52,9 @@ test("button group role/label/orientation", async () => {
     h(Button, { variant: "secondary" }, () => "Left"),
     h(Button, { variant: "secondary", disabled: true }, () => "Right"),
   ]));
-  assert.match(out, /role="group" aria-label="Text alignment" aria-orientation="horizontal" class="wc-button-group wc-button-group--horizontal"/);
+  assert.match(out, /role="group" aria-label="Text alignment" aria-orientation="horizontal" class="sb-button-group sb-button-group--horizontal"/);
   const vertical = await render(h(ButtonGroup, { label: "View", orientation: "vertical" }, () => h(Button, null, () => "List")));
-  assert.match(vertical, /wc-button-group--vertical/);
+  assert.match(vertical, /sb-button-group--vertical/);
 });
 
 test("kbd semantic element, sizes, group", async () => {
@@ -63,13 +63,13 @@ test("kbd semantic element, sizes, group", async () => {
     h("span", { "aria-hidden": "true" }, "+"),
     h(Kbd, { size: "sm" }, () => "K"),
   ]));
-  assert.match(out, /<span class="wc-kbd-group"><kbd aria-label="Command" class="wc-kbd wc-kbd--md" data-size="md">⌘<\/kbd>/);
-  assert.match(out, /<kbd class="wc-kbd wc-kbd--sm" data-size="sm">K<\/kbd>/);
+  assert.match(out, /<span class="sb-kbd-group"><kbd aria-label="Command" class="sb-kbd sb-kbd--md" data-size="md">⌘<\/kbd>/);
+  assert.match(out, /<kbd class="sb-kbd sb-kbd--sm" data-size="sm">K<\/kbd>/);
 });
 
 test("typography variant picks semantic element, as decouples level", async () => {
-  assert.match(await render(h(Typography, { variant: "h1" }, () => "Title")), /<h1 class="wc-typography wc-typography--h1"/);
-  assert.match(await render(h(Typography, { variant: "h2", as: "h3" }, () => "Section")), /<h3 class="wc-typography wc-typography--h2"/);
-  assert.match(await render(h(Typography, null, () => "Body")), /<p class="wc-typography wc-typography--body"/);
-  assert.match(await render(h(Typography, { variant: "code" }, () => "npm test")), /<code class="wc-typography wc-typography--code"/);
+  assert.match(await render(h(Typography, { variant: "h1" }, () => "Title")), /<h1 class="sb-typography sb-typography--h1"/);
+  assert.match(await render(h(Typography, { variant: "h2", as: "h3" }, () => "Section")), /<h3 class="sb-typography sb-typography--h2"/);
+  assert.match(await render(h(Typography, null, () => "Body")), /<p class="sb-typography sb-typography--body"/);
+  assert.match(await render(h(Typography, { variant: "code" }, () => "npm test")), /<code class="sb-typography sb-typography--code"/);
 });

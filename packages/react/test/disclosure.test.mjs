@@ -11,15 +11,15 @@ import {
 
 test("alert role by variant, title + description, icon hidden from AT", () => {
   const danger = renderToStaticMarkup(h(Alert, { variant: "danger", title: "Payment failed", description: "Card declined." }));
-  assert.match(danger, /role="alert" class="wc-alert wc-alert--danger"/);
-  assert.match(danger, /wc-alert__title">Payment failed/);
-  assert.match(danger, /wc-alert__description">Card declined\./);
-  assert.match(danger, /wc-alert__icon" aria-hidden="true"/);
+  assert.match(danger, /role="alert" class="sb-alert sb-alert--danger"/);
+  assert.match(danger, /sb-alert__title">Payment failed/);
+  assert.match(danger, /sb-alert__description">Card declined\./);
+  assert.match(danger, /sb-alert__icon" aria-hidden="true"/);
   const info = renderToStaticMarkup(h(Alert, { title: "Heads up" }, h(AlertDescription, null, "Details.")));
-  assert.match(info, /role="status" class="wc-alert wc-alert--info"/);
+  assert.match(info, /role="status" class="sb-alert sb-alert--info"/);
   const parts = renderToStaticMarkup(h(Alert, { variant: "success" }, h(AlertTitle, null, "Saved"), h(AlertDescription, null, "All good.")));
   assert.match(parts, /role="status"/);
-  assert.match(parts, /wc-alert__title">Saved/);
+  assert.match(parts, /sb-alert__title">Saved/);
 });
 
 test("accordion trigger aria-expanded/controls, region labelledby, disabled", () => {
@@ -33,15 +33,15 @@ test("accordion trigger aria-expanded/controls, region labelledby, disabled", ()
         h(AccordionContent, null, "30 days."))),
   );
   assert.match(out, /data-type="multiple"/);
-  assert.match(out, /<h3 class="wc-accordion__heading"><button[^>]*aria-expanded="true" aria-controls="([^"]+-shipping-content)"/);
+  assert.match(out, /<h3 class="sb-accordion__heading"><button[^>]*aria-expanded="true" aria-controls="([^"]+-shipping-content)"/);
   assert.match(out, /role="region" aria-labelledby="[^"]+-shipping-trigger"/);
   assert.match(out, /aria-expanded="false"[^>]*disabled=""/);
-  assert.match(out, /hidden="" class="wc-accordion__content" data-state="closed"/);
+  assert.match(out, /hidden="" class="sb-accordion__content" data-state="closed"/);
   const single = renderToStaticMarkup(
     h(Accordion, { value: "a", headingLevel: 2 },
       h(AccordionItem, { value: "a" }, h(AccordionTrigger, null, "A"), h(AccordionContent, null, "a"))),
   );
-  assert.match(single, /<h2 class="wc-accordion__heading">/);
+  assert.match(single, /<h2 class="sb-accordion__heading">/);
 });
 
 test("collapsible controlled open wiring", () => {
@@ -72,8 +72,8 @@ test("tabs tablist/tab/tabpanel, aria-selected, roving tabindex, disabled", () =
   assert.match(out, /role="tab"[^>]*aria-selected="false" aria-controls="[^"]+-general-panel" tabindex="-1"/);
   assert.match(out, /role="tab"[^>]*aria-selected="true" aria-controls="[^"]+-billing-panel" tabindex="0"/);
   assert.match(out, /aria-selected="false"[^>]*disabled=""/);
-  assert.match(out, /role="tabpanel"[^>]*aria-labelledby="[^"]+-billing-tab" tabindex="0" class="wc-tabs__content" data-state="active"/);
-  assert.match(out, /hidden="" class="wc-tabs__content" data-state="inactive"/);
+  assert.match(out, /role="tabpanel"[^>]*aria-labelledby="[^"]+-billing-tab" tabindex="0" class="sb-tabs__content" data-state="active"/);
+  assert.match(out, /hidden="" class="sb-tabs__content" data-state="inactive"/);
 });
 
 test("tabs without value select first enabled tab; vertical orientation", () => {
@@ -85,7 +85,7 @@ test("tabs without value select first enabled tab; vertical orientation", () => 
       h(TabsContent, { value: "a" }, "pa"),
       h(TabsContent, { value: "b" }, "pb")),
   );
-  assert.match(out, /wc-tabs wc-tabs--vertical/);
+  assert.match(out, /sb-tabs sb-tabs--vertical/);
   assert.match(out, /aria-orientation="vertical"/);
   assert.match(out, /aria-selected="true" aria-controls="[^"]+-b-panel" tabindex="0"/);
   assert.match(out, /data-state="active">pb/);
@@ -93,7 +93,7 @@ test("tabs without value select first enabled tab; vertical orientation", () => 
 
 test("toggle aria-pressed, variants, sizes, disabled", () => {
   const on = renderToStaticMarkup(h(Toggle, { defaultPressed: true, variant: "outline", size: "lg" }, "Bold"));
-  assert.match(on, /class="wc-toggle wc-toggle--outline wc-toggle--lg"/);
+  assert.match(on, /class="sb-toggle sb-toggle--outline sb-toggle--lg"/);
   assert.match(on, /aria-pressed="true"/);
   assert.match(on, /data-state="on"/);
   const off = renderToStaticMarkup(h(Toggle, { pressed: false, disabled: true, "aria-label": "Mute" }, "M"));

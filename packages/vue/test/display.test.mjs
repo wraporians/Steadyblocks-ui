@@ -7,7 +7,7 @@ import { Badge, Avatar, Separator, Skeleton, Spinner, Progress } from "../dist/i
 const render = (vnode) => renderToString(createSSRApp({ render: () => vnode }));
 
 test("badge and avatar fallback", async () => {
-  assert.match(await render(h(Badge, { variant: "danger" }, () => "Failed")), /wc-badge--danger[^>]*>Failed</);
+  assert.match(await render(h(Badge, { variant: "danger" }, () => "Failed")), /sb-badge--danger[^>]*>Failed</);
   const avatar = await render(h(Avatar, { name: "Suraj Sanwal" }));
   assert.match(avatar, /role="img" aria-label="Suraj Sanwal"/);
   assert.match(avatar, />SS</);
@@ -18,7 +18,7 @@ test("separator, skeleton, spinner semantics", async () => {
   assert.match(await render(h(Separator)), /aria-hidden="true"/);
   assert.match(await render(h(Separator, { decorative: false })), /^<hr/);
   assert.match(await render(h(Separator, { orientation: "vertical", decorative: false })), /role="separator" aria-orientation="vertical"/);
-  assert.match(await render(h(Skeleton, { variant: "circular", width: 40 })), /aria-hidden="true" class="wc-skeleton wc-skeleton--circular"/);
+  assert.match(await render(h(Skeleton, { variant: "circular", width: 40 })), /aria-hidden="true" class="sb-skeleton sb-skeleton--circular"/);
   assert.match(await render(h(Spinner, { label: "Saving" })), /role="status" aria-label="Saving"/);
 });
 
@@ -28,6 +28,6 @@ test("progress determinate and indeterminate", async () => {
   assert.match(out, /aria-valuenow="40"/);
   assert.match(out, /width:40%/);
   const ind = await render(h(Progress, { label: "Loading" }));
-  assert.match(ind, /wc-progress--indeterminate/);
+  assert.match(ind, /sb-progress--indeterminate/);
   assert.doesNotMatch(ind, /aria-valuenow/);
 });
