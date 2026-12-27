@@ -26,6 +26,10 @@
       "import": "./dist/input.js",
       "types": "./dist/input.d.ts"
     },
+    "./dialog": {
+      "import": "./dist/dialog.js",
+      "types": "./dist/dialog.d.ts"
+    },
     "./theme": {
       "import": "./dist/theme.js",
       "types": "./dist/theme.d.ts"

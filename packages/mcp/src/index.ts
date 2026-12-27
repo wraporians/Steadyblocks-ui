@@ -53,7 +53,7 @@ export function handleJsonRpc(message: unknown): Record<string, unknown> | null 
         serverInfo,
         instructions:
           "Wrapcraft: detect_framework first, then list_components/get_component/install_component. " +
-          "Dialog is not in react-native. migration_plan/upgrade_diff are not implemented yet and say so.",
+          "All 66 components are in react, vue and react-native. migration_plan/upgrade_diff are not implemented yet and say so.",
       });
     }
     case "ping":

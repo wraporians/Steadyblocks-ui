@@ -88,12 +88,15 @@ Button (react)
 Recorded in wrapcraft.json: button
 ```
 
-Unavailable combinations fail clearly and write nothing — for example
-`wrapcraft add dialog` in a React Native project:
+All 66 components are available in React, Vue and React Native (Dialog
+included — `wrapcraft add dialog` in a React Native project prints the
+`@wrapcraft/react-native` import and provider setup, no CSS). Unavailable
+combinations still fail clearly and write nothing — for example adding in a
+Svelte project, whose adapter is detected but not implemented yet:
 
 ```console
 $ wrapcraft add dialog
-wrapcraft: error: Dialog is not available in @wrapcraft/react-native yet. The React Native Dialog (native Modal) is planned but not in the adapter yet. Available in: react, vue. Components in react-native: button, input, card.
+wrapcraft: error: Detected svelte, but @wrapcraft/svelte is not implemented yet. Adapters available today: react, vue, react-native. Planned: svelte, angular, solid.
 ```
 
 (exit code 1; all user errors go to stderr prefixed `wrapcraft: error:`)
@@ -105,7 +108,7 @@ $ wrapcraft list
 Wrapcraft components (registry v0.0.0, status: implemented unless noted):
   button   react yes  vue yes  react-native yes  (variants: primary/secondary/ghost/danger; sizes: sm/md/lg)
   input    react yes  vue yes  react-native yes  (sizes: sm/md/lg)
-  dialog   react yes  vue yes  react-native —  (sizes: sm/md/lg)
+  dialog   react yes  vue yes  react-native yes  (sizes: sm/md/lg)
   card     react yes  vue yes  react-native yes  (variants: elevated/outlined/flat)
 ```
 
