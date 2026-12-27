@@ -79,15 +79,15 @@ export const sliderSpec: ComponentSpec = {
     "On React Native, VoiceOver/TalkBack increment/decrement actions adjust by step",
   ],
   agentRules: [
-    'Import from the framework package root: import { Slider } from "@wrapcraft/react" (or "@wrapcraft/vue", "@wrapcraft/react-native").',
+    'Import from the framework package root: import { Slider } from "@steadyblocks/react" (or "@steadyblocks/vue", "@steadyblocks/react-native").',
     "Always pass a visible label and show the current value as text; pass unit or valueText so the announced value carries meaning (\"40%\", not \"40\").",
     "Set min/max/step for the real range; values are clamped and snapped to step. Control with value/onValueChange (React, React Native) or v-model (Vue), or defaultValue uncontrolled.",
     "Use Slider for approximate values in a range; use Input/NativeSelect when the exact number must be typed or chosen.",
     "Keep the visible focus ring on the thumb; disabled sliders are inert.",
-    "Style only through semantic tokens (--wc-accent, --wc-border, --wc-surface-raised, --wc-focus); never hard-code colours.",
+    "Style only through semantic tokens (--sb-accent, --sb-border, --sb-surface-raised, --sb-focus); never hard-code colours.",
   ],
 };
 
 export function sliderClassName(size: SliderSize = "md", extra?: string): string {
-  return ["wc-slider", `wc-slider--${size}`, extra].filter(Boolean).join(" ");
+  return ["sb-slider", `sb-slider--${size}`, extra].filter(Boolean).join(" ");
 }

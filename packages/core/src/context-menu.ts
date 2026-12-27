@@ -28,7 +28,7 @@ export const contextMenuSpec: ComponentSpec = {
     "Escape or Tab closes without activating; Escape returns focus to the trigger region",
   ],
   agentRules: [
-    'Import from the framework package root: import { ContextMenu, ContextMenuTrigger, ContextMenuContent, ContextMenuItem } from "@wrapcraft/react" (or "@wrapcraft/vue", "@wrapcraft/react-native").',
+    'Import from the framework package root: import { ContextMenu, ContextMenuTrigger, ContextMenuContent, ContextMenuItem } from "@steadyblocks/react" (or "@steadyblocks/vue", "@steadyblocks/react-native").',
     "Always label the trigger region with what the actions apply to (label=\"Project actions\"); the menu takes that name.",
     "Context menu actions must also be reachable without right-click/long-press (a visible button or menu elsewhere); never hide the only path to an action here.",
     "Every item needs a text label naming the action; destructive items use variant=\"destructive\" plus explicit wording.",
@@ -38,27 +38,27 @@ export const contextMenuSpec: ComponentSpec = {
 };
 
 export function contextMenuClassName(extra?: string): string {
-  return ["wc-context-menu", extra].filter(Boolean).join(" ");
+  return ["sb-context-menu", extra].filter(Boolean).join(" ");
 }
 export function contextMenuTriggerClassName(extra?: string): string {
-  return ["wc-context-menu__trigger", extra].filter(Boolean).join(" ");
+  return ["sb-context-menu__trigger", extra].filter(Boolean).join(" ");
 }
 export function contextMenuContentClassName(extra?: string): string {
-  return ["wc-context-menu__content", extra].filter(Boolean).join(" ");
+  return ["sb-context-menu__content", extra].filter(Boolean).join(" ");
 }
 export function contextMenuItemClassName(
   variant: ContextMenuItemVariant = "default", extra?: string,
 ): string {
-  return ["wc-context-menu__item",
-    variant === "destructive" ? "wc-context-menu__item--destructive" : undefined, extra]
+  return ["sb-context-menu__item",
+    variant === "destructive" ? "sb-context-menu__item--destructive" : undefined, extra]
     .filter(Boolean).join(" ");
 }
 export function contextMenuLabelClassName(extra?: string): string {
-  return ["wc-context-menu__label", extra].filter(Boolean).join(" ");
+  return ["sb-context-menu__label", extra].filter(Boolean).join(" ");
 }
 export function contextMenuSeparatorClassName(extra?: string): string {
-  return ["wc-context-menu__separator", extra].filter(Boolean).join(" ");
+  return ["sb-context-menu__separator", extra].filter(Boolean).join(" ");
 }
 export function contextMenuShortcutClassName(extra?: string): string {
-  return ["wc-context-menu__shortcut", extra].filter(Boolean).join(" ");
+  return ["sb-context-menu__shortcut", extra].filter(Boolean).join(" ");
 }

@@ -3,9 +3,9 @@
 Transient notification stack with a queue: polite/assertive live regions, labelled dismiss, pause on hover/focus. Variants: `info`, `success`, `warning`, `danger`. Positions: `top-start`, `top-end`, `bottom-start`, `bottom-end` (logical sides flip under rtl). Parts: `ToastProvider`, `useToast`, `Toast`, `ToastViewport`.
 
 ```tsx
-import { ToastProvider, useToast } from "@wrapcraft/react"; // or @wrapcraft/vue (@dismiss/@action), @wrapcraft/react-native
-import "@wrapcraft/tokens/tokens.css";
-import "@wrapcraft/tokens/feedback.css"; // web only
+import { ToastProvider, useToast } from "@steadyblocks/react"; // or @steadyblocks/vue (@dismiss/@action), @steadyblocks/react-native
+import "@steadyblocks/tokens/tokens.css";
+import "@steadyblocks/tokens/feedback.css"; // web only
 
 <ToastProvider position="bottom-end" maxToasts={3}>{/* app */}</ToastProvider>
 
@@ -20,4 +20,4 @@ toast({ title: "Message deleted", actionLabel: "Undo", onAction: undo, duration:
 - Auto-dismiss after `duration` (default 5000ms, clamped 1000–30000; `0` = persistent) pauses on hover and while focus is inside, then resumes with the remaining time. Dismiss is a real button labelled "Dismiss notification: <title>"; Escape while focus is inside dismisses. Toasts never steal focus; motion is removed under `prefers-reduced-motion`.
 - Use persistent toasts (or Alert/Dialog) for anything the user must act on; reserve assertive variants for things that truly interrupt.
 - React Native: polite/assertive live-region Views, ≥44dp dismiss/action Pressables, timer pauses while a control is focused/pressed (no hover on native), viewport anchors resolve logical start/end through the current direction.
-- Semantic tokens only (`--wc-surface-raised`, `--wc-border`, `--wc-success`, `--wc-warning`, `--wc-danger`, `--wc-focus`); forced colours respected.
+- Semantic tokens only (`--sb-surface-raised`, `--sb-border`, `--sb-success`, `--sb-warning`, `--sb-danger`, `--sb-focus`); forced colours respected.

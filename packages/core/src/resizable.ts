@@ -90,22 +90,22 @@ export const resizableSpec: ComponentSpec = {
     "PageUp/PageDown resize by 10 percent; Home/End move the panel to its min/max size",
   ],
   agentRules: [
-    'Import from the framework package root: import { Resizable } from "@wrapcraft/react" (or "@wrapcraft/vue", "@wrapcraft/react-native"); ResizablePanelGroup is an alias.',
+    'Import from the framework package root: import { Resizable } from "@steadyblocks/react" (or "@steadyblocks/vue", "@steadyblocks/react-native"); ResizablePanelGroup is an alias.',
     "Pass label naming the group, direction horizontal/vertical and panels=[{ id, label, description, defaultSize, minSize, maxSize }] (percentages); sizes/onSizesChange (Vue v-model:sizes) controlled or defaultSizes uncontrolled; renderPanel/panel slot for rich content.",
     "Set minSize so panel content stays usable; never make essential content reachable only by dragging — keyboard resize is part of the contract.",
     "React Native: flex-proportioned Views, handle Pressable with adjustable role and increment/decrement accessibility actions plus drag; value text announces the panel percentage.",
-    "Style only through semantic tokens (--wc-surface, --wc-border, --wc-accent, --wc-focus); never hard-code colours.",
+    "Style only through semantic tokens (--sb-surface, --sb-border, --sb-accent, --sb-focus); never hard-code colours.",
   ],
 };
 
 export function resizableClassName(
   direction: ResizableDirection = "horizontal", extra?: string,
 ): string {
-  return ["wc-resizable", `wc-resizable--${direction}`, extra].filter(Boolean).join(" ");
+  return ["sb-resizable", `sb-resizable--${direction}`, extra].filter(Boolean).join(" ");
 }
 export function resizableHandleClassName(extra?: string): string {
-  return ["wc-resizable__handle", extra].filter(Boolean).join(" ");
+  return ["sb-resizable__handle", extra].filter(Boolean).join(" ");
 }
 export function resizablePanelClassName(extra?: string): string {
-  return ["wc-resizable__panel", extra].filter(Boolean).join(" ");
+  return ["sb-resizable__panel", extra].filter(Boolean).join(" ");
 }

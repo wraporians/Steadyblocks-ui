@@ -31,21 +31,21 @@ export const popoverSpec: ComponentSpec = {
     "Pointer down outside the popover closes it",
   ],
   agentRules: [
-    'Import from the framework package root: import { Popover, PopoverTrigger, PopoverContent } from "@wrapcraft/react" (or "@wrapcraft/vue", "@wrapcraft/react-native").',
+    'Import from the framework package root: import { Popover, PopoverTrigger, PopoverContent } from "@steadyblocks/react" (or "@steadyblocks/vue", "@steadyblocks/react-native").',
     "The trigger label must name what opens (e.g. \"Filters\"), never \"Click here\" or a bare icon without aria-label.",
     "Control with open/onOpenChange (React/RN) or v-model:open (Vue), or defaultOpen uncontrolled; side top/bottom/left/right, align start/center/end.",
     "Popover is non-modal: use it for small interactive panels anchored to a trigger; use Dialog/Sheet when the task must interrupt, Tooltip for a short non-interactive hint.",
     "Do not put content the user must see to complete a task only inside a closed popover.",
-    "Style only through semantic tokens (--wc-surface-raised, --wc-text, --wc-border, --wc-focus); never hard-code colours.",
+    "Style only through semantic tokens (--sb-surface-raised, --sb-text, --sb-border, --sb-focus); never hard-code colours.",
   ],
 };
 
 export function popoverClassName(extra?: string): string {
-  return ["wc-popover", extra].filter(Boolean).join(" ");
+  return ["sb-popover", extra].filter(Boolean).join(" ");
 }
 export function popoverTriggerClassName(extra?: string): string {
-  return ["wc-popover__trigger", extra].filter(Boolean).join(" ");
+  return ["sb-popover__trigger", extra].filter(Boolean).join(" ");
 }
 export function popoverContentClassName(side: OverlaySide = "bottom", align: OverlayAlign = "center", extra?: string): string {
-  return ["wc-popover__content", `wc-overlay--${side}`, `wc-overlay--align-${align}`, extra].filter(Boolean).join(" ");
+  return ["sb-popover__content", `sb-overlay--${side}`, `sb-overlay--align-${align}`, extra].filter(Boolean).join(" ");
 }

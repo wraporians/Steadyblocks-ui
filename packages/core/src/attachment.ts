@@ -57,19 +57,19 @@ export const attachmentSpec: ComponentSpec = {
     "Disabled remove buttons are not focusable and say why nearby (e.g. upload in progress)",
   ],
   agentRules: [
-    'Import from the framework package root: import { Attachment, AttachmentList } from "@wrapcraft/react" (or "@wrapcraft/vue", "@wrapcraft/react-native").',
+    'Import from the framework package root: import { Attachment, AttachmentList } from "@steadyblocks/react" (or "@steadyblocks/vue", "@steadyblocks/react-native").',
     "name is required and is the visible file name; pass sizeBytes and mimeType so type/size/status metadata renders as text.",
     "status ready/uploading/error with progress 0-100 while uploading; error text must say what failed and offer retry nearby — never colour alone.",
     "onRemove renders the labelled remove button; omit it for read-only attachments (sent messages) instead of disabling it silently.",
     "Group several files in AttachmentList with a label (e.g. \"Attachments\"); each Attachment keeps its own name and remove label.",
     "React Native: remove is a >=44dp Pressable with the same label; href opens via the app onPress handler, there is no anchor element.",
-    "Style only through semantic tokens (--wc-surface-raised, --wc-border, --wc-muted, --wc-danger, --wc-focus); never hard-code colours.",
+    "Style only through semantic tokens (--sb-surface-raised, --sb-border, --sb-muted, --sb-danger, --sb-focus); never hard-code colours.",
   ],
 };
 
 export function attachmentClassName(status: AttachmentStatus = "ready", extra?: string): string {
-  return ["wc-attachment", `wc-attachment--${status}`, extra].filter(Boolean).join(" ");
+  return ["sb-attachment", `sb-attachment--${status}`, extra].filter(Boolean).join(" ");
 }
 export function attachmentListClassName(extra?: string): string {
-  return ["wc-attachment-list", extra].filter(Boolean).join(" ");
+  return ["sb-attachment-list", extra].filter(Boolean).join(" ");
 }

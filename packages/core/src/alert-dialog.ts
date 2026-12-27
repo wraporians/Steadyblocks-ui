@@ -48,7 +48,7 @@ export const alertDialogSpec: ComponentSpec = {
     "Focus returns to the element that opened the alert dialog on close",
   ],
   agentRules: [
-    'Import from the framework package root: import { AlertDialog, AlertDialogTrigger, AlertDialogContent } from "@wrapcraft/react" (or "@wrapcraft/vue", "@wrapcraft/react-native").',
+    'Import from the framework package root: import { AlertDialog, AlertDialogTrigger, AlertDialogContent } from "@steadyblocks/react" (or "@steadyblocks/vue", "@steadyblocks/react-native").',
     "Title and description are both required: the title names the decision, the description states the consequence (what is lost, whether it can be undone).",
     "Confirm label names the action (\"Delete project\"), never \"OK\"/\"Yes\"; destructive actions use variant=\"destructive\" plus that explicit wording.",
     "Control with open/onOpenChange (React, React Native) or v-model:open (Vue), or defaultOpen uncontrolled; confirm fires onConfirm, cancel/Escape fires onCancel.",
@@ -58,34 +58,34 @@ export const alertDialogSpec: ComponentSpec = {
 };
 
 export function alertDialogClassName(extra?: string): string {
-  return ["wc-alert-dialog", extra].filter(Boolean).join(" ");
+  return ["sb-alert-dialog", extra].filter(Boolean).join(" ");
 }
 export function alertDialogTriggerClassName(extra?: string): string {
-  return ["wc-alert-dialog__trigger", extra].filter(Boolean).join(" ");
+  return ["sb-alert-dialog__trigger", extra].filter(Boolean).join(" ");
 }
 export function alertDialogContentClassName(
   size: AlertDialogSize = "md", variant: AlertDialogVariant = "default", extra?: string,
 ): string {
-  return ["wc-alert-dialog__content", `wc-alert-dialog__content--${size}`,
-    variant === "destructive" ? "wc-alert-dialog__content--destructive" : undefined, extra]
+  return ["sb-alert-dialog__content", `sb-alert-dialog__content--${size}`,
+    variant === "destructive" ? "sb-alert-dialog__content--destructive" : undefined, extra]
     .filter(Boolean).join(" ");
 }
 export function alertDialogTitleClassName(extra?: string): string {
-  return ["wc-alert-dialog__title", extra].filter(Boolean).join(" ");
+  return ["sb-alert-dialog__title", extra].filter(Boolean).join(" ");
 }
 export function alertDialogDescriptionClassName(extra?: string): string {
-  return ["wc-alert-dialog__description", extra].filter(Boolean).join(" ");
+  return ["sb-alert-dialog__description", extra].filter(Boolean).join(" ");
 }
 export function alertDialogFooterClassName(extra?: string): string {
-  return ["wc-alert-dialog__footer", extra].filter(Boolean).join(" ");
+  return ["sb-alert-dialog__footer", extra].filter(Boolean).join(" ");
 }
 export function alertDialogCancelClassName(extra?: string): string {
-  return ["wc-alert-dialog__cancel", extra].filter(Boolean).join(" ");
+  return ["sb-alert-dialog__cancel", extra].filter(Boolean).join(" ");
 }
 export function alertDialogActionClassName(
   variant: AlertDialogVariant = "default", extra?: string,
 ): string {
-  return ["wc-alert-dialog__action",
-    variant === "destructive" ? "wc-alert-dialog__action--destructive" : undefined, extra]
+  return ["sb-alert-dialog__action",
+    variant === "destructive" ? "sb-alert-dialog__action--destructive" : undefined, extra]
     .filter(Boolean).join(" ");
 }

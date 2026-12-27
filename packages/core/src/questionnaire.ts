@@ -73,15 +73,15 @@ export const questionnaireSpec: ComponentSpec = {
     "Tab reaches options then Back/Next in order; Enter on Next advances when the step is valid",
   ],
   agentRules: [
-    'Import from the framework package root: import { Questionnaire } from "@wrapcraft/react" (or "@wrapcraft/vue", "@wrapcraft/react-native").',
+    'Import from the framework package root: import { Questionnaire } from "@steadyblocks/react" (or "@steadyblocks/vue", "@steadyblocks/react-native").',
     "title + questions=[{ id, label, type: single|multiple|text, options, description, required, placeholder }] are required data; answers/onAnswersChange (Vue v-model:answers) hold string (single/text) or string[] (multiple) per question id; onSubmit receives the final answers.",
     "step/onStepChange (Vue v-model:step) or defaultStep control the current question; required questions block Next with an announced error, optional ones may be skipped.",
     "Keep one idea per question and option labels self-contained; Questionnaire is a stepped form, not a quiz scorer — scoring/branching belongs to the app.",
     "React Native: radio/checkbox Pressables >=44dp with checked state, TextInput for text, progress text + bar Views, Back/Next Pressables.",
-    "Style only through semantic tokens (--wc-surface-raised, --wc-text, --wc-accent, --wc-focus); never hard-code colours.",
+    "Style only through semantic tokens (--sb-surface-raised, --sb-text, --sb-accent, --sb-focus); never hard-code colours.",
   ],
 };
 
 export function questionnaireClassName(extra?: string): string {
-  return ["wc-questionnaire", extra].filter(Boolean).join(" ");
+  return ["sb-questionnaire", extra].filter(Boolean).join(" ");
 }

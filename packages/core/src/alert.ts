@@ -13,17 +13,17 @@ export const alertSpec: ComponentSpec = {
   },
   keyboard: ["Alert is not focusable and has no keyboard behaviour; actions inside it keep their own tab order"],
   agentRules: [
-    'Import from the framework package root: import { Alert, AlertTitle, AlertDescription } from "@wrapcraft/react" (or "@wrapcraft/vue", "@wrapcraft/react-native").',
+    'Import from the framework package root: import { Alert, AlertTitle, AlertDescription } from "@steadyblocks/react" (or "@steadyblocks/vue", "@steadyblocks/react-native").',
     "Always pass a title (prop or AlertTitle) naming what happened; add a description with the detail and next step.",
     "Meaning must read in the title/description text and the variant icon — never colour alone.",
     "warning/danger announce assertively (role=alert); info/success announce politely (role=status). Do not override the role to make routine messages interrupt.",
     "Render the alert when the message occurs; a permanently-mounted empty live region announces nothing useful.",
-    "Style only through semantic tokens (--wc-accent, --wc-success, --wc-warning, --wc-danger, --wc-border); never hard-code colours.",
+    "Style only through semantic tokens (--sb-accent, --sb-success, --sb-warning, --sb-danger, --sb-border); never hard-code colours.",
   ],
 };
 
 export function alertClassName(variant: AlertVariant = "info", extra?: string): string {
-  return ["wc-alert", `wc-alert--${variant}`, extra].filter(Boolean).join(" ");
+  return ["sb-alert", `sb-alert--${variant}`, extra].filter(Boolean).join(" ");
 }
 
 /** Live-region role for a variant: urgent variants interrupt, routine ones wait. */

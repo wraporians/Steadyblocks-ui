@@ -19,17 +19,17 @@ export const inputSpec: ComponentSpec = {
     "Enter submits only when the input is inside a form with a submit control",
   ],
   agentRules: [
-    'Import from the framework package root: import { Input } from "@wrapcraft/react" (or "@wrapcraft/vue", "@wrapcraft/react-native").',
+    'Import from the framework package root: import { Input } from "@steadyblocks/react" (or "@steadyblocks/vue", "@steadyblocks/react-native").',
     "Always pass a visible label; never use placeholder as the only label.",
     "Pass description for format hints and error for validation messages; both are wired via aria-describedby.",
     "Set type, autoComplete, inputMode and name for the data being collected (email, tel, one-time-code, etc.).",
     "Keep the visible focus ring; invalid state must not rely on colour alone — always show error text.",
-    "Style only through semantic tokens (--wc-surface-raised, --wc-text, --wc-border, --wc-focus); never hard-code colours.",
+    "Style only through semantic tokens (--sb-surface-raised, --sb-text, --sb-border, --sb-focus); never hard-code colours.",
   ],
 };
 
 export function inputClassName(size: InputSize = "md", extra?: string): string {
-  return ["wc-input", `wc-input--${size}`, extra].filter(Boolean).join(" ");
+  return ["sb-input", `sb-input--${size}`, extra].filter(Boolean).join(" ");
 }
 
 /** Join description/error ids into an aria-describedby value, dropping empties. */

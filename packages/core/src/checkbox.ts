@@ -18,15 +18,15 @@ export const checkboxSpec: ComponentSpec = {
     "Space toggles checked (native behaviour); Enter does not toggle",
   ],
   agentRules: [
-    'Import from the framework package root: import { Checkbox } from "@wrapcraft/react" (or "@wrapcraft/vue", "@wrapcraft/react-native").',
+    'Import from the framework package root: import { Checkbox } from "@steadyblocks/react" (or "@steadyblocks/vue", "@steadyblocks/react-native").',
     "Always pass a visible label naming what is being agreed to or selected.",
     "Use indeterminate only for a parent checkbox with some (not all) children checked; it is a visual/mixed state, not a third value to submit.",
     "Checked state must read from the check mark and label, never colour alone.",
     "Keep the visible focus ring; disabled checkboxes are not focusable or toggleable.",
-    "Style only through semantic tokens (--wc-accent, --wc-on-accent, --wc-border, --wc-focus); never hard-code colours.",
+    "Style only through semantic tokens (--sb-accent, --sb-on-accent, --sb-border, --sb-focus); never hard-code colours.",
   ],
 };
 
 export function checkboxClassName(size: CheckboxSize = "md", extra?: string): string {
-  return ["wc-checkbox", `wc-checkbox--${size}`, extra].filter(Boolean).join(" ");
+  return ["sb-checkbox", `sb-checkbox--${size}`, extra].filter(Boolean).join(" ");
 }

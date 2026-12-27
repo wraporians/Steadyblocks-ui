@@ -1,0 +1,5 @@
+
+> @steadyblocks/cli@0.0.0 build /home/hatch/workspace/steadyblocks-rn-dialog/packages/cli
+> node scripts/sync-registry.mjs && tsc -p tsconfig.json
+
+sync-registry: wrote /home/hatch/workspace/steadyblocks-rn-dialog/packages/cli/src/registry.generated.ts

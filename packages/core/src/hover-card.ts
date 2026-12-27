@@ -18,21 +18,21 @@ export const hoverCardSpec: ComponentSpec = {
     "Escape closes the card and returns focus to the trigger",
   ],
   agentRules: [
-    'Import from the framework package root: import { HoverCard, HoverCardTrigger, HoverCardContent } from "@wrapcraft/react" (or "@wrapcraft/vue", "@wrapcraft/react-native").',
+    'Import from the framework package root: import { HoverCard, HoverCardTrigger, HoverCardContent } from "@steadyblocks/react" (or "@steadyblocks/vue", "@steadyblocks/react-native").',
     "HoverCard previews a linked thing (person, repo, product). The trigger stays a real link/button that works without the card.",
     "Never hide essential actions or information only in a hover card — touch and keyboard users must reach the same destination via the trigger.",
     "Control with open/onOpenChange (React/RN) or v-model:open (Vue), or let hover/focus drive it; side top/bottom/left/right, align start/center/end.",
     "On React Native there is no hover: pressing the trigger toggles the preview card.",
-    "Style only through semantic tokens (--wc-surface-raised, --wc-text, --wc-border, --wc-focus); never hard-code colours.",
+    "Style only through semantic tokens (--sb-surface-raised, --sb-text, --sb-border, --sb-focus); never hard-code colours.",
   ],
 };
 
 export function hoverCardClassName(extra?: string): string {
-  return ["wc-hover-card", extra].filter(Boolean).join(" ");
+  return ["sb-hover-card", extra].filter(Boolean).join(" ");
 }
 export function hoverCardTriggerClassName(extra?: string): string {
-  return ["wc-hover-card__trigger", extra].filter(Boolean).join(" ");
+  return ["sb-hover-card__trigger", extra].filter(Boolean).join(" ");
 }
 export function hoverCardContentClassName(side: OverlaySide = "bottom", align: OverlayAlign = "center", extra?: string): string {
-  return ["wc-hover-card__content", `wc-overlay--${side}`, `wc-overlay--align-${align}`, extra].filter(Boolean).join(" ");
+  return ["sb-hover-card__content", `sb-overlay--${side}`, `sb-overlay--align-${align}`, extra].filter(Boolean).join(" ");
 }

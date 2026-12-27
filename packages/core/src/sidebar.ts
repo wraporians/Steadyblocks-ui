@@ -44,16 +44,16 @@ export const sidebarSpec: ComponentSpec = {
     "Enter activates links/buttons natively; disabled items are not focusable",
   ],
   agentRules: [
-    'Import from the framework package root: import { Sidebar } from "@wrapcraft/react" (or "@wrapcraft/vue", "@wrapcraft/react-native").',
+    'Import from the framework package root: import { Sidebar } from "@steadyblocks/react" (or "@steadyblocks/vue", "@steadyblocks/react-native").',
     "label names the nav landmark (for example \"Primary\"); groups=[{ id, label, items: [{ id, label, href, current, disabled, badge }] }]; title/header and footer content compose around the list.",
     "collapsed/onCollapsedChange (Vue v-model:collapsed) or defaultCollapsed; collapsible=false removes the toggle. onSelect/@select/onPress fires for button items (and alongside link navigation).",
     "Mark the current page from the router (current: true, one item); Sidebar does not guess the route.",
     "React Native: labelled View with link/button Pressables >=44dp, selected state on the current item, collapse toggle Pressable with expanded state; no drawer/gesture behaviour is bundled.",
-    "Style only through semantic tokens (--wc-surface, --wc-text, --wc-accent, --wc-focus); never hard-code colours.",
+    "Style only through semantic tokens (--sb-surface, --sb-text, --sb-accent, --sb-focus); never hard-code colours.",
   ],
 };
 
 export function sidebarClassName(collapsed?: boolean, extra?: string): string {
-  return ["wc-sidebar", collapsed ? "wc-sidebar--collapsed" : undefined, extra]
+  return ["sb-sidebar", collapsed ? "sb-sidebar--collapsed" : undefined, extra]
     .filter(Boolean).join(" ");
 }

@@ -53,18 +53,18 @@ export const commandSpec: ComponentSpec = {
     "Enter runs the highlighted command and closes; Escape closes without running anything",
   ],
   agentRules: [
-    'Import from the framework package root: import { Command } from "@wrapcraft/react" (or "@wrapcraft/vue", "@wrapcraft/react-native").',
+    'Import from the framework package root: import { Command } from "@steadyblocks/react" (or "@steadyblocks/vue", "@steadyblocks/react-native").',
     "Pass title naming the palette, items=[{ id, label, description, group, keywords, shortcut, disabled }] and onSelect(item) (Vue @select); open/defaultOpen + onOpenChange (Vue v-model:open) or triggerLabel for a built-in trigger button.",
     "Labels are verbs naming the outcome (\"Create project\", not \"Project\"); destructive commands say so in the label. Every command must also be reachable outside the palette.",
     "shortcut enables Cmd/Ctrl+K — check it does not clash with the host app before enabling.",
     "React Native: Modal palette with TextInput filter and >=44dp command Pressables (button role, disabled state); Android back closes without selecting.",
-    "Style only through semantic tokens (--wc-surface-raised, --wc-text, --wc-border, --wc-focus); never hard-code colours.",
+    "Style only through semantic tokens (--sb-surface-raised, --sb-text, --sb-border, --sb-focus); never hard-code colours.",
   ],
 };
 
 export function commandClassName(extra?: string): string {
-  return ["wc-command", extra].filter(Boolean).join(" ");
+  return ["sb-command", extra].filter(Boolean).join(" ");
 }
 export function commandItemClassName(extra?: string): string {
-  return ["wc-command__item", extra].filter(Boolean).join(" ");
+  return ["sb-command__item", extra].filter(Boolean).join(" ");
 }

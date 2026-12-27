@@ -28,25 +28,25 @@ export const itemSpec: ComponentSpec = {
     "Static items add no Tab stops; long lists keep natural Tab order — use Table/Select patterns when arrow-key navigation is required",
   ],
   agentRules: [
-    'Import from the framework package root: import { Item, ItemGroup } from "@wrapcraft/react" (or "@wrapcraft/vue", "@wrapcraft/react-native").',
+    'Import from the framework package root: import { Item, ItemGroup } from "@steadyblocks/react" (or "@steadyblocks/vue", "@steadyblocks/react-native").',
     "Wrap items in ItemGroup (label naming the collection when the context is not obvious); title is required unless composing ItemTitle children.",
     "Static by default: pass href for navigation (real link) or onClick/@click/onPress for an action (real button) — never both, never a clickable li/div.",
     "Parts ItemMedia/ItemContent/ItemTitle/ItemDescription/ItemActions compose custom rows; secondary action buttons live in ItemActions, outside the main link/button.",
     "Variants default/outline/muted, sizes sm/md/lg; selected needs the text cue it renders automatically, disabled needs a reason in text.",
     "React Native: ItemGroup is a labelled View, interactive items are >=44dp Pressables (link/button role, selected/disabled state), static items are plain Views.",
-    "Style only through semantic tokens (--wc-surface-raised, --wc-border, --wc-muted, --wc-accent, --wc-focus); never hard-code colours.",
+    "Style only through semantic tokens (--sb-surface-raised, --sb-border, --sb-muted, --sb-accent, --sb-focus); never hard-code colours.",
   ],
 };
 
 export function itemGroupClassName(extra?: string): string {
-  return ["wc-item-group", extra].filter(Boolean).join(" ");
+  return ["sb-item-group", extra].filter(Boolean).join(" ");
 }
 export function itemClassName(
   variant: ItemVariant = "default", size: ItemSize = "md", extra?: string,
 ): string {
-  return ["wc-item", `wc-item--${variant}`, `wc-item--${size}`, extra]
+  return ["sb-item", `sb-item--${variant}`, `sb-item--${size}`, extra]
     .filter(Boolean).join(" ");
 }
 export function itemMainClassName(kind: ItemKind, extra?: string): string {
-  return ["wc-item__main", `wc-item__main--${kind}`, extra].filter(Boolean).join(" ");
+  return ["sb-item__main", `sb-item__main--${kind}`, extra].filter(Boolean).join(" ");
 }

@@ -83,15 +83,15 @@ export const dataTableSpec: ComponentSpec = {
     "Enter/Space on a sortable header toggles ascending/descending; Space toggles row selection",
   ],
   agentRules: [
-    'Import from the framework package root: import { DataTable } from "@wrapcraft/react" (or "@wrapcraft/vue", "@wrapcraft/react-native").',
+    'Import from the framework package root: import { DataTable } from "@steadyblocks/react" (or "@steadyblocks/vue", "@steadyblocks/react-native").',
     "label (caption) is required; columns=[{ key, label, sortable, align }], rows=[{ id, cells: { key: string|number }, keywords }]; cell values are text/numbers — rich cell content belongs in Table.",
     "Sort/filter/pagination/selection are built in but simple: sort/onSortChange, selectedIds/onSelectionChange (Vue v-model:selected-ids), pageSize enables pagination, searchable enables the filter; defaultSort/defaultSelectedIds uncontrolled.",
     "Sorting is client-side over the rows given; for server data, sort before passing rows and keep aria-sort truthful via the sort prop.",
     "React Native: header/row Views in a horizontal ScrollView, sort and pagination Pressables >=44dp, checkbox-role selection Pressables with checked state.",
-    "Style only through semantic tokens (--wc-surface-raised, --wc-text, --wc-accent, --wc-focus); never hard-code colours.",
+    "Style only through semantic tokens (--sb-surface-raised, --sb-text, --sb-accent, --sb-focus); never hard-code colours.",
   ],
 };
 
 export function dataTableClassName(extra?: string): string {
-  return ["wc-data-table", extra].filter(Boolean).join(" ");
+  return ["sb-data-table", extra].filter(Boolean).join(" ");
 }

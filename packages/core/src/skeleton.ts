@@ -12,7 +12,7 @@ export const skeletonSpec: ComponentSpec = {
   },
   keyboard: ["Skeleton is not focusable and has no keyboard behaviour"],
   agentRules: [
-    'Import from the framework package root: import { Skeleton } from "@wrapcraft/react" (or "@wrapcraft/vue", "@wrapcraft/react-native").',
+    'Import from the framework package root: import { Skeleton } from "@steadyblocks/react" (or "@steadyblocks/vue", "@steadyblocks/react-native").',
     "Match the skeleton shape to the content it replaces to avoid layout shift.",
     "Announce loading once on the region (aria-busy + status text); skeletons themselves stay aria-hidden.",
     "Style only through semantic tokens; never hard-code colours.",
@@ -20,5 +20,5 @@ export const skeletonSpec: ComponentSpec = {
 };
 
 export function skeletonClassName(variant: SkeletonVariant = "rectangular", extra?: string): string {
-  return ["wc-skeleton", `wc-skeleton--${variant}`, extra].filter(Boolean).join(" ");
+  return ["sb-skeleton", `sb-skeleton--${variant}`, extra].filter(Boolean).join(" ");
 }

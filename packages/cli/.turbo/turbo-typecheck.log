@@ -1,0 +1,4 @@
+
+> @steadyblocks/cli@0.0.0 typecheck /home/hatch/workspace/steadyblocks-rn-dialog/packages/cli
+> tsc -p tsconfig.json --noEmit
+

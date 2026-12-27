@@ -3,11 +3,11 @@
 Scope: verify that the seven publishable packages would pack correctly for a
 first npm release. **Nothing was published, tagged or renamed.** Registry is
 66 of 66 components; every package and the registry are at `0.0.0`.
-Root (`wrapcraft`) and `apps/*` are `private: true` and are not publishable.
+Root (`steadyblocks`) and `apps/*` are `private: true` and are not publishable.
 
-Publishable packages: `@wrapcraft/core`, `@wrapcraft/tokens`,
-`@wrapcraft/react`, `@wrapcraft/vue`, `@wrapcraft/react-native`,
-`@wrapcraft/cli`, `@wrapcraft/mcp`.
+Publishable packages: `@steadyblocks/core`, `@steadyblocks/tokens`,
+`@steadyblocks/react`, `@steadyblocks/vue`, `@steadyblocks/react-native`,
+`@steadyblocks/cli`, `@steadyblocks/mcp`.
 
 ## Exact commands run
 
@@ -35,13 +35,13 @@ not publishable as-is:
 
 | Package | Files | Packed | Problem |
 | --- | ---: | ---: | --- |
-| `@wrapcraft/cli` | 13 | 41.7 KB | `src/`, `test/`, `scripts/` included; no README/LICENSE |
-| `@wrapcraft/core` | 220 | 127.0 KB | `src/`, `test/` included; no README/LICENSE |
-| `@wrapcraft/mcp` | 9 | 54.3 KB | `src/`, `test/`, `tsconfig.json` included; no README/LICENSE |
-| `@wrapcraft/react` | 134 | 139.3 KB | `src/`, `test/`, `stories/` included; no README/LICENSE |
-| `@wrapcraft/react-native` | 85 | 123.8 KB | `src/`, `test/`, `stories/` included; no README/LICENSE |
-| `@wrapcraft/tokens` | 33 | 28.2 KB | `src/*.ts` + `test/` included; no README/LICENSE |
-| `@wrapcraft/vue` | 134 | 130.4 KB | `src/`, `test/`, `stories/` included; no README/LICENSE |
+| `@steadyblocks/cli` | 13 | 41.7 KB | `src/`, `test/`, `scripts/` included; no README/LICENSE |
+| `@steadyblocks/core` | 220 | 127.0 KB | `src/`, `test/` included; no README/LICENSE |
+| `@steadyblocks/mcp` | 9 | 54.3 KB | `src/`, `test/`, `tsconfig.json` included; no README/LICENSE |
+| `@steadyblocks/react` | 134 | 139.3 KB | `src/`, `test/`, `stories/` included; no README/LICENSE |
+| `@steadyblocks/react-native` | 85 | 123.8 KB | `src/`, `test/`, `stories/` included; no README/LICENSE |
+| `@steadyblocks/tokens` | 33 | 28.2 KB | `src/*.ts` + `test/` included; no README/LICENSE |
+| `@steadyblocks/vue` | 134 | 130.4 KB | `src/`, `test/`, `stories/` included; no README/LICENSE |
 
 Root cause: no package declared `files`, `repository`, `homepage`, `bugs`,
 `keywords` or `publishConfig`. Without `publishConfig.access: "public"`, a
@@ -61,13 +61,13 @@ shared version everywhere.
 Per publishable package (`packages/*/package.json`):
 
 - `files: ["dist"]` — tokens additionally `src/*.css`, because its CSS
-  exports (`@wrapcraft/tokens/tokens.css` etc.) point at `src/*.css`;
+  exports (`@steadyblocks/tokens/tokens.css` etc.) point at `src/*.css`;
   `src/index.ts` is not packed.
 - `repository` (with `directory`), `homepage`, `bugs`, `keywords`.
 - `publishConfig: { "access": "public" }` — the pre-publish audit's
   `publish-config` check now PASSes instead of WARNing. Provenance is
   deliberately not set: it requires a CI OIDC publish flow (see below).
-- `engines: { "node": ">=18" }` on `@wrapcraft/cli` and `@wrapcraft/mcp`
+- `engines: { "node": ">=18" }` on `@steadyblocks/cli` and `@steadyblocks/mcp`
   (the two Node executables).
 - `prepublishOnly: "pnpm run build"` so a publish cannot ship a stale or
   missing `dist` (`dist` is gitignored). Note this guards publish, not
@@ -80,13 +80,13 @@ Plus a short honest pre-release `README.md` and a copy of the root MIT
 
 | Package | Files | Packed | Unpacked | Tarball contents |
 | --- | ---: | ---: | ---: | --- |
-| `@wrapcraft/cli` | 9 | 21.9 KB | 140.7 KB | `dist/` (6) + README + LICENSE + package.json |
-| `@wrapcraft/core` | 139 | 65.0 KB | 257.1 KB | `dist/` (136) + README + LICENSE + package.json |
-| `@wrapcraft/mcp` | 7 | 25.4 KB | 109.8 KB | `dist/` (4) + README + LICENSE + package.json |
-| `@wrapcraft/react` | 37 | 50.6 KB | 269.1 KB | `dist/` (34) + README + LICENSE + package.json |
-| `@wrapcraft/react-native` | 39 | 56.5 KB | 327.0 KB | `dist/` (36) + README + LICENSE + package.json |
-| `@wrapcraft/tokens` | 22 | 21.4 KB | 132.2 KB | `dist/` (2) + `src/*.css` (17) + README + LICENSE + package.json |
-| `@wrapcraft/vue` | 37 | 50.9 KB | 461.5 KB | `dist/` (34) + README + LICENSE + package.json |
+| `@steadyblocks/cli` | 9 | 21.9 KB | 140.7 KB | `dist/` (6) + README + LICENSE + package.json |
+| `@steadyblocks/core` | 139 | 65.0 KB | 257.1 KB | `dist/` (136) + README + LICENSE + package.json |
+| `@steadyblocks/mcp` | 7 | 25.4 KB | 109.8 KB | `dist/` (4) + README + LICENSE + package.json |
+| `@steadyblocks/react` | 37 | 50.6 KB | 269.1 KB | `dist/` (34) + README + LICENSE + package.json |
+| `@steadyblocks/react-native` | 39 | 56.5 KB | 327.0 KB | `dist/` (36) + README + LICENSE + package.json |
+| `@steadyblocks/tokens` | 22 | 21.4 KB | 132.2 KB | `dist/` (2) + `src/*.css` (17) + README + LICENSE + package.json |
+| `@steadyblocks/vue` | 37 | 50.9 KB | 461.5 KB | `dist/` (34) + README + LICENSE + package.json |
 
 No `src/` TypeScript, `test/`, `stories/`, tsconfig or secret-bearing files
 remain in any tarball. Audit still PASSes (exit 0) and the release dry-run
@@ -97,7 +97,7 @@ always build first.
 
 ## Remaining manual publish steps (Suraj only)
 
-1. **Name/scope decision first.** Publishing under `@wrapcraft/*` while a
+1. **Name/scope decision first.** Publishing under `@steadyblocks/*` while a
    rename is still open would make the rename a breaking migration for
    consumers. Confirm the final name and that the npm scope/organisation is
    owned by your account (with 2FA) before any publish; scope ownership and
@@ -117,7 +117,7 @@ always build first.
    those to the real version at publish/pack time, plain `npm publish`
    does not and would ship broken `workspace:*` ranges. Publish in
    dependency order — core, tokens, then react/vue/react-native/cli, then
-   mcp — e.g. `pnpm --filter @wrapcraft/core publish` per package, or
+   mcp — e.g. `pnpm --filter @steadyblocks/core publish` per package, or
    `pnpm publish -r` once the order and access are confirmed.
 5. **Provenance decision:** `publishConfig.provenance` is not set. Enabling
    npm provenance requires publishing from a supported CI with OIDC; decide

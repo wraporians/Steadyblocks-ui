@@ -12,7 +12,7 @@ export const avatarSpec: ComponentSpec = {
   },
   keyboard: ["Avatar is not focusable; wrap in a real link/button if it navigates"],
   agentRules: [
-    'Import from the framework package root: import { Avatar } from "@wrapcraft/react" (or "@wrapcraft/vue", "@wrapcraft/react-native").',
+    'Import from the framework package root: import { Avatar } from "@steadyblocks/react" (or "@steadyblocks/vue", "@steadyblocks/react-native").',
     "Always pass name so the initials fallback and accessible label work when the image is missing or fails.",
     "Do not rely on the image loading; the fallback is part of the contract.",
     "Style only through semantic tokens; never hard-code colours.",
@@ -27,5 +27,5 @@ export function avatarInitials(name?: string): string {
 }
 
 export function avatarClassName(size: AvatarSize = "md", extra?: string): string {
-  return ["wc-avatar", `wc-avatar--${size}`, extra].filter(Boolean).join(" ");
+  return ["sb-avatar", `sb-avatar--${size}`, extra].filter(Boolean).join(" ");
 }
