@@ -18,7 +18,7 @@ import { Button } from "@wrapcraft/react";
 | `@wrapcraft/cli` | `wrapcraft init/add/list` — framework detection, `wrapcraft.json`, exact install/import steps |
 | `@wrapcraft/mcp` | MCP server (stdio) for AI coding agents: detect/list/get/install-plan/a11y-check tools |
 
-Status: pre-release. Nothing is published to npm yet, so `npx wrapcraft` does not resolve until the first publish; in-repo, use the built bins (`node packages/cli/dist/index.js`, `node packages/mcp/dist/index.js`).
+Status: pre-release. Nothing is published to npm yet, so `npx @wrapcraft/cli` does not resolve until the first publish; in-repo, use the built bins (`node packages/cli/dist/index.js`, `node packages/mcp/dist/index.js`).
 
 ## CLI + MCP
 
@@ -28,6 +28,8 @@ $ wrapcraft add button                               # prints install/import/CSS
 $ wrapcraft list                                     # components × framework availability
 ```
 
+Once published, run it as `npx @wrapcraft/cli …` (scoped name only —
+never `npx wrapcraft`; `wrapcraft` is the bin inside `@wrapcraft/cli`).
 The CLI prints steps instead of running installs or editing source; the MCP
 server returns the same plans to coding agents (`detect_framework`,
 `list_components`, `get_component`, `get_tokens`, `install_component`,

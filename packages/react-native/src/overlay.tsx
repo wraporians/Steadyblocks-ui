@@ -64,11 +64,11 @@ function makeRoot(
   };
 }
 
-const PopoverContext = createContext<OverlayContextValue | null>(null);
-const TooltipContext = createContext<OverlayContextValue | null>(null);
-const HoverCardContext = createContext<OverlayContextValue | null>(null);
-const SheetContext = createContext<OverlayContextValue | null>(null);
-const DrawerContext = createContext<OverlayContextValue | null>(null);
+const PopoverContext = /*#__PURE__*/ createContext<OverlayContextValue | null>(null);
+const TooltipContext = /*#__PURE__*/ createContext<OverlayContextValue | null>(null);
+const HoverCardContext = /*#__PURE__*/ createContext<OverlayContextValue | null>(null);
+const SheetContext = /*#__PURE__*/ createContext<OverlayContextValue | null>(null);
+const DrawerContext = /*#__PURE__*/ createContext<OverlayContextValue | null>(null);
 
 export type PopoverProps = OverlayRootProps;
 export const Popover = makeRoot(PopoverContext, "bottom");
@@ -130,26 +130,26 @@ function Trigger(
 }
 
 export type PopoverTriggerProps = OverlayTriggerProps;
-export const PopoverTrigger = forwardRef<View, PopoverTriggerProps>(function PopoverTrigger(props, ref) {
+export const PopoverTrigger = /*#__PURE__*/ forwardRef<View, PopoverTriggerProps>(function PopoverTrigger(props, ref) {
   return Trigger(useContext(PopoverContext), "toggle", props, ref);
 });
 export type TooltipTriggerProps = OverlayTriggerProps;
-export const TooltipTrigger = forwardRef<View, TooltipTriggerProps>(function TooltipTrigger(props, ref) {
+export const TooltipTrigger = /*#__PURE__*/ forwardRef<View, TooltipTriggerProps>(function TooltipTrigger(props, ref) {
   return Trigger(useContext(TooltipContext), "toggle", props, ref);
 });
 export type HoverCardTriggerProps = OverlayTriggerProps & { href?: string };
-export const HoverCardTrigger = forwardRef<View, HoverCardTriggerProps>(function HoverCardTrigger(
+export const HoverCardTrigger = /*#__PURE__*/ forwardRef<View, HoverCardTriggerProps>(function HoverCardTrigger(
   { href: _href, ...props }, ref,
 ) {
   // href is web parity only: navigation stays the app's job via onPress in children.
   return Trigger(useContext(HoverCardContext), "toggle", props, ref);
 });
 export type SheetTriggerProps = OverlayTriggerProps;
-export const SheetTrigger = forwardRef<View, SheetTriggerProps>(function SheetTrigger(props, ref) {
+export const SheetTrigger = /*#__PURE__*/ forwardRef<View, SheetTriggerProps>(function SheetTrigger(props, ref) {
   return Trigger(useContext(SheetContext), "open", props, ref);
 });
 export type DrawerTriggerProps = OverlayTriggerProps;
-export const DrawerTrigger = forwardRef<View, DrawerTriggerProps>(function DrawerTrigger(props, ref) {
+export const DrawerTrigger = /*#__PURE__*/ forwardRef<View, DrawerTriggerProps>(function DrawerTrigger(props, ref) {
   return Trigger(useContext(DrawerContext), "open", props, ref);
 });
 
@@ -298,19 +298,19 @@ function Close(
 }
 
 export type PopoverCloseProps = OverlayCloseProps;
-export const PopoverClose = forwardRef<View, PopoverCloseProps>(function PopoverClose(props, ref) {
+export const PopoverClose = /*#__PURE__*/ forwardRef<View, PopoverCloseProps>(function PopoverClose(props, ref) {
   return Close(useContext(PopoverContext), props, ref);
 });
 export type SheetCloseProps = OverlayCloseProps;
-export const SheetClose = forwardRef<View, SheetCloseProps>(function SheetClose(props, ref) {
+export const SheetClose = /*#__PURE__*/ forwardRef<View, SheetCloseProps>(function SheetClose(props, ref) {
   return Close(useContext(SheetContext), props, ref);
 });
 export type DrawerCloseProps = OverlayCloseProps;
-export const DrawerClose = forwardRef<View, DrawerCloseProps>(function DrawerClose(props, ref) {
+export const DrawerClose = /*#__PURE__*/ forwardRef<View, DrawerCloseProps>(function DrawerClose(props, ref) {
   return Close(useContext(DrawerContext), props, ref);
 });
 
-const styles = StyleSheet.create({
+const styles = /*#__PURE__*/ StyleSheet.create({
   trigger: {
     flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 8,
     minHeight: overlayMetrics.triggerMinHeight,

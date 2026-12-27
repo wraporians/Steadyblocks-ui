@@ -47,7 +47,7 @@ export interface EmptyProps extends Omit<ViewProps, "style"> {
   style?: StyleProp<ViewStyle>;
   children?: ReactNode;
 }
-export const Empty = forwardRef<View, EmptyProps>(function Empty(
+export const Empty = /*#__PURE__*/ forwardRef<View, EmptyProps>(function Empty(
   { title, description, variant = "default", headingLevel: _headingLevel,
     icon, actionLabel, onAction, href, accessibilityLabel, style, children,
     ...props }, ref,
@@ -128,7 +128,7 @@ export interface ItemProps extends Omit<ViewProps, "style"> {
   style?: StyleProp<ViewStyle>;
   children?: ReactNode;
 }
-export const Item = forwardRef<View, ItemProps>(function Item(
+export const Item = /*#__PURE__*/ forwardRef<View, ItemProps>(function Item(
   { title, description, meta, media, variant = "default", size = "md", href,
     onPress, selected, disabled, actions, accessibilityLabel, style, children,
     ...props }, ref,
@@ -240,7 +240,7 @@ export interface MarkerProps extends Omit<ViewProps, "style"> {
   style?: StyleProp<ViewStyle>;
   children?: ReactNode;
 }
-export const Marker = forwardRef<View, MarkerProps>(function Marker(
+export const Marker = /*#__PURE__*/ forwardRef<View, MarkerProps>(function Marker(
   { label, variant = "default", size = "md", accessibilityLabel, style,
     children, ...props }, ref,
 ) {
@@ -267,7 +267,7 @@ export const Marker = forwardRef<View, MarkerProps>(function Marker(
 /* --------------------------------- Direction --------------------------------- */
 
 export interface DirectionContextValue { dir: DirectionValue; isRTL: boolean }
-const DirectionContext = createContext<DirectionContextValue | null>(null);
+const DirectionContext = /*#__PURE__*/ createContext<DirectionContextValue | null>(null);
 
 export interface DirectionProviderProps extends Omit<ViewProps, "style"> {
   /**
@@ -319,7 +319,7 @@ export interface ToastProps extends Omit<ViewProps, "style"> {
  * Live-region toast. No hover on native: the timer pauses while the
  * action/dismiss control is focused or pressed, then resumes.
  */
-export const Toast = forwardRef<View, ToastProps>(function Toast(
+export const Toast = /*#__PURE__*/ forwardRef<View, ToastProps>(function Toast(
   { title, description, variant = "info", duration, dismissLabel, onDismiss,
     actionLabel, onAction, accessibilityLabel, style, children, ...props }, ref,
 ) {
@@ -439,7 +439,7 @@ export interface ToastContextValue {
   toasts: ToastData[];
   queuedCount: number;
 }
-const ToastContext = createContext<ToastContextValue | null>(null);
+const ToastContext = /*#__PURE__*/ createContext<ToastContextValue | null>(null);
 
 export interface ToastProviderProps {
   position?: ToastPosition;
@@ -495,7 +495,7 @@ export function useToast(): ToastContextValue {
   return ctx;
 }
 
-const styles = StyleSheet.create({
+const styles = /*#__PURE__*/ StyleSheet.create({
   bold: { fontWeight: "700" },
   empty: {
     alignItems: "center", gap: 8, paddingVertical: 32, paddingHorizontal: 24,

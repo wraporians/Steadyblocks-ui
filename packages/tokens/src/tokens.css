@@ -14,7 +14,7 @@
 [data-wc-palette="amber-sand"][data-wc-mode="light"]{--wc-surface:#fbf9f6;--wc-surface-raised:#ffffff;--wc-text:#2a2418;--wc-muted:#6c604b;--wc-border:#e0d9cc;--wc-accent:#926c2a;--wc-on-accent:#ffffff;--wc-focus:#926c2a}
 [data-wc-palette="amber-sand"][data-wc-mode="dark"]{--wc-surface:#1e1910;--wc-surface-raised:#2a2319;--wc-text:#e8e2d9;--wc-muted:#bcb19f;--wc-border:#4b4130;--wc-accent:#cb9d4d;--wc-on-accent:#10151c;--wc-focus:#cb9d4d}
 [data-wc-palette="slate-mono"][data-wc-mode="light"]{--wc-surface:#f6f8fb;--wc-surface-raised:#ffffff;--wc-text:#18202a;--wc-muted:#4b596c;--wc-border:#ccd4e0;--wc-accent:#5e6978;--wc-on-accent:#ffffff;--wc-focus:#5e6978}
-[data-wc-palette="slate-mono"][data-wc-mode="dark"]{--wc-surface:#10161e;--wc-surface-raised:#19202a;--wc-text:#d9dfe8;--wc-muted:#9fabbc;--wc-border:#303b4b;--wc-accent:#7087a9;--wc-on-accent:#10151c;--wc-focus:#7087a9}
+[data-wc-palette="slate-mono"][data-wc-mode="dark"]{--wc-surface:#10161e;--wc-surface-raised:#19202a;--wc-text:#d9dfe8;--wc-muted:#9fabbc;--wc-border:#303b4b;--wc-accent:#748cae;--wc-on-accent:#10151c;--wc-focus:#748cae}
 [data-wc-palette="teal-lagoon"][data-wc-mode="light"]{--wc-surface:#f6fbfb;--wc-surface-raised:#ffffff;--wc-text:#182a2a;--wc-muted:#4b6c6b;--wc-border:#cce0e0;--wc-accent:#257e7b;--wc-on-accent:#ffffff;--wc-focus:#257e7b}
 [data-wc-palette="teal-lagoon"][data-wc-mode="dark"]{--wc-surface:#101e1d;--wc-surface-raised:#192a29;--wc-text:#d9e8e8;--wc-muted:#9fbcbb;--wc-border:#304b4a;--wc-accent:#4dcbc7;--wc-on-accent:#10151c;--wc-focus:#4dcbc7}
 [data-wc-palette="crimson-signal"][data-wc-mode="light"]{--wc-surface:#fbf6f7;--wc-surface-raised:#ffffff;--wc-text:#2a1819;--wc-muted:#6c4b4e;--wc-border:#e0ccce;--wc-accent:#a6303a;--wc-on-accent:#ffffff;--wc-focus:#a6303a}
@@ -32,7 +32,7 @@
 [data-wc-motion="full"]{--wc-motion-duration:200ms;--wc-motion-duration-fast:120ms}
 [data-wc-motion="reduced"]{--wc-motion-duration:80ms;--wc-motion-duration-fast:0ms}
 [data-wc-motion="none"]{--wc-motion-duration:0ms;--wc-motion-duration-fast:0ms}
-@media (prefers-reduced-motion:reduce){:root{--wc-motion-duration:0ms;--wc-motion-duration-fast:0ms}}
+@media (prefers-reduced-motion:reduce){:root,[data-wc-motion]{--wc-motion-duration:0ms;--wc-motion-duration-fast:0ms}}
 [data-wc-text-size="standard"]{--wc-font-scale:1;--wc-base-font-size:16px}
 [data-wc-text-size="large"]{--wc-font-scale:1.125;--wc-base-font-size:18px}
 [data-wc-text-size="larger"]{--wc-font-scale:1.25;--wc-base-font-size:20px}

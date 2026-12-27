@@ -184,9 +184,9 @@ export const palettes = {
       "text": "#d9dfe8",
       "muted": "#9fabbc",
       "border": "#303b4b",
-      "accent": "#7087a9",
+      "accent": "#748cae",
       "onAccent": "#10151c",
-      "focus": "#7087a9"
+      "focus": "#748cae"
     }
   },
   "teal-lagoon": {

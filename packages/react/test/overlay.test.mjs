@@ -60,7 +60,7 @@ test("sheet modal dialog semantics, side variant, title/description/footer/close
     }, h("p", null, "Filter body"))));
   assert.match(out, /aria-haspopup="dialog" aria-expanded="false" aria-controls="[^"]+-content"/);
   assert.match(out, /<dialog[^>]*class="wc-sheet__content wc-sheet__content--left"[^>]*data-side="left"/);
-  assert.match(out, /aria-modal="true" aria-labelledby="[^"]+-content-title" aria-describedby="[^"]+-content-description"/);
+  assert.match(out, /aria-modal="true" tabindex="-1" aria-labelledby="[^"]+-content-title" aria-describedby="[^"]+-content-description"/);
   assert.match(out, /<h2 class="wc-sheet__title"[^>]*>Filters<\/h2>/);
   assert.match(out, /aria-label="Close sheet"/);
   assert.match(out, /wc-sheet__footer/);

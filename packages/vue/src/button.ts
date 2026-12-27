@@ -3,7 +3,7 @@ import type { PropType } from "vue";
 import { buttonClassName, buttonSizes, buttonVariants } from "@wrapcraft/core";
 import type { ButtonSize, ButtonVariant } from "@wrapcraft/core";
 
-export const Button = defineComponent({
+export const Button = /*#__PURE__*/ defineComponent({
   name: "WcButton",
   inheritAttrs: false,
   props: {

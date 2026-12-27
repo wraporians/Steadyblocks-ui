@@ -13,7 +13,7 @@ export interface WrapcraftTheme {
   /** Comfort axes (density/motion/text-size) as JS token values. */
   comfort: ComfortTokens;
 }
-const ThemeContext = createContext<WrapcraftTheme | null>(null);
+const ThemeContext = /*#__PURE__*/ createContext<WrapcraftTheme | null>(null);
 
 export interface WrapcraftProviderProps {
   palette?: PaletteName;

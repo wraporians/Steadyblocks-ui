@@ -1,12 +1,12 @@
 /* Wrapcraft Button styles — driven only by semantic tokens. */
-.wc-button{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;font:inherit;font-weight:600;border:1px solid transparent;border-radius:.625rem;cursor:pointer;background:var(--wc-accent);color:var(--wc-on-accent);transition:filter .15s ease,background .15s ease}
-.wc-button:hover:not(:disabled){filter:brightness(1.07)}
-.wc-button:active:not(:disabled){filter:brightness(.95)}
+.wc-button{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;font:inherit;font-weight:600;border:1px solid transparent;border-radius:.625rem;cursor:pointer;background:var(--wc-accent);color:var(--wc-on-accent);transition:box-shadow .15s ease,background .15s ease}
+.wc-button:hover:not(:disabled){box-shadow:inset 0 0 0 1px currentColor}
+.wc-button:active:not(:disabled){box-shadow:inset 0 0 0 2px currentColor}
 .wc-button:focus-visible{outline:2px solid var(--wc-focus);outline-offset:2px}
 .wc-button:disabled{cursor:not-allowed;opacity:.55}
 .wc-button--secondary{background:var(--wc-surface-raised);color:var(--wc-text);border-color:var(--wc-border)}
 .wc-button--ghost{background:transparent;color:var(--wc-accent)}
-.wc-button--danger{background:#b3261e;color:#fff}
+.wc-button--danger{background:var(--wc-danger,#b3261e);color:var(--wc-on-danger,#fff)}
 .wc-button--sm{min-height:2.25rem;padding:.375rem .75rem;font-size:.875rem}
 .wc-button--md{min-height:2.75rem;padding:.625rem 1rem}
 .wc-button--lg{min-height:3.25rem;padding:.75rem 1.375rem;font-size:1.0625rem}

@@ -13,7 +13,7 @@ export interface BadgeProps extends HTMLAttributes<HTMLSpanElement> {
   children?: ReactNode;
 }
 /** Plain text status label — never clickable; meaning must be in the text. */
-export const Badge = forwardRef<HTMLSpanElement, BadgeProps>(function Badge(
+export const Badge = /*#__PURE__*/ forwardRef<HTMLSpanElement, BadgeProps>(function Badge(
   { variant = "default", className, ...props }, ref,
 ) {
   return <span {...props} ref={ref} className={badgeClassName(variant, className)} data-variant={variant} />;
@@ -27,23 +27,26 @@ export interface AvatarProps extends HTMLAttributes<HTMLSpanElement> {
   alt?: string;
   size?: AvatarSize;
 }
-export const Avatar = forwardRef<HTMLSpanElement, AvatarProps>(function Avatar(
-  { src, name, alt, size = "md", className, ...props }, ref,
+export const Avatar = /*#__PURE__*/ forwardRef<HTMLSpanElement, AvatarProps>(function Avatar(
+  { src, name, alt, size = "md", className, "aria-label": ariaLabel, ...props }, ref,
 ) {
   const [failed, setFailed] = useState(false);
   const showImage = Boolean(src) && !failed;
+  const fallbackLabel = ariaLabel ?? name;
   return (
     <span
       {...props}
       ref={ref}
       className={avatarClassName(size, className)}
       data-size={size}
-      role={showImage ? undefined : "img"}
-      aria-label={showImage ? undefined : name}
+      role={showImage || !fallbackLabel ? undefined : "img"}
+      aria-label={showImage ? undefined : fallbackLabel}
+      aria-hidden={!showImage && !fallbackLabel ? true : undefined}
     >
       <span aria-hidden="true">{avatarInitials(name)}</span>
       {showImage ? (
-        <img className="wc-avatar__img" src={src} alt={alt ?? name ?? ""} onError={() => setFailed(true)} />
+        <img className="wc-avatar__img" src={src} alt={alt ?? name ?? ""}
+          referrerPolicy="no-referrer" onError={() => setFailed(true)} />
       ) : null}
     </span>
   );
@@ -54,7 +57,7 @@ export interface SeparatorProps extends HTMLAttributes<HTMLElement> {
   /** Default true: hidden from assistive tech. Set false for a semantic divider. */
   decorative?: boolean;
 }
-export const Separator = forwardRef<HTMLElement, SeparatorProps>(function Separator(
+export const Separator = /*#__PURE__*/ forwardRef<HTMLElement, SeparatorProps>(function Separator(
   { orientation = "horizontal", decorative = true, className, ...props }, ref,
 ) {
   const cls = separatorClassName(orientation, className);
@@ -79,7 +82,7 @@ export interface SkeletonProps extends HTMLAttributes<HTMLSpanElement> {
   height?: number | string;
 }
 /** Decorative loading placeholder; announce loading on the region, not here. */
-export const Skeleton = forwardRef<HTMLSpanElement, SkeletonProps>(function Skeleton(
+export const Skeleton = /*#__PURE__*/ forwardRef<HTMLSpanElement, SkeletonProps>(function Skeleton(
   { variant = "rectangular", width, height, className, style, ...props }, ref,
 ) {
   return (
@@ -98,7 +101,7 @@ export interface SpinnerProps extends HTMLAttributes<HTMLSpanElement> {
   /** Accessible status label; name the actual task. */
   label?: string;
 }
-export const Spinner = forwardRef<HTMLSpanElement, SpinnerProps>(function Spinner(
+export const Spinner = /*#__PURE__*/ forwardRef<HTMLSpanElement, SpinnerProps>(function Spinner(
   { size = "md", label = "Loading", className, ...props }, ref,
 ) {
   const decorative = props["aria-hidden"] === true || props["aria-hidden"] === "true";
@@ -120,7 +123,7 @@ export interface ProgressProps extends HTMLAttributes<HTMLDivElement> {
   /** Required accessible name, e.g. "Upload progress". */
   label: string;
 }
-export const Progress = forwardRef<HTMLDivElement, ProgressProps>(function Progress(
+export const Progress = /*#__PURE__*/ forwardRef<HTMLDivElement, ProgressProps>(function Progress(
   { value, max = 100, label, className, ...props }, ref,
 ) {
   const percent = progressPercent(value, max);

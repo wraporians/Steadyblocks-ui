@@ -3,7 +3,7 @@ import type { PropType } from "vue";
 import { cardClassName, cardPartClassNames, cardVariants } from "@wrapcraft/core";
 import type { CardVariant } from "@wrapcraft/core";
 
-export const Card = defineComponent({
+export const Card = /*#__PURE__*/ defineComponent({
   name: "WcCard",
   inheritAttrs: false,
   props: {
@@ -44,7 +44,7 @@ export const CardContent = part("content");
 export const CardFooter = part("footer");
 export const CardDescription = part("description", "p");
 
-export const CardTitle = defineComponent({
+export const CardTitle = /*#__PURE__*/ defineComponent({
   name: "WcCardTitle",
   inheritAttrs: false,
   props: {

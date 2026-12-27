@@ -5,7 +5,8 @@ import {
   breadcrumbItemClassName, breadcrumbLinkClassName, breadcrumbListClassName, breadcrumbPageClassName,
   breadcrumbSeparatorClassName, buttonGroupClassName, buttonGroupOrientations,
   buttonGroupSeparatorClassName, collapseBreadcrumbItems, isBreadcrumbEllipsis, kbdClassName,
-  kbdGroupClassName, kbdSizes, typographyClassName, typographyElement, typographyElements,
+  kbdGroupClassName, kbdSizes, safeHref, safeTargetRel, typographyClassName,
+  typographyElement, typographyElements,
   typographyVariants,
 } from "@wrapcraft/core";
 import type {
@@ -18,7 +19,7 @@ const validator = (values: readonly string[]) => (v: string) => values.includes(
 
 /* ------------------------------- AspectRatio ------------------------------ */
 
-export const AspectRatio = defineComponent({
+export const AspectRatio = /*#__PURE__*/ defineComponent({
   name: "WcAspectRatio",
   inheritAttrs: false,
   props: {
@@ -44,7 +45,7 @@ export const AspectRatio = defineComponent({
 
 /* ------------------------------- Breadcrumb ------------------------------- */
 
-export const BreadcrumbList = defineComponent({
+export const BreadcrumbList = /*#__PURE__*/ defineComponent({
   name: "WcBreadcrumbList",
   inheritAttrs: false,
   setup(_props, { attrs, slots }) {
@@ -53,7 +54,7 @@ export const BreadcrumbList = defineComponent({
   },
 });
 
-export const BreadcrumbItem = defineComponent({
+export const BreadcrumbItem = /*#__PURE__*/ defineComponent({
   name: "WcBreadcrumbItem",
   inheritAttrs: false,
   setup(_props, { attrs, slots }) {
@@ -62,7 +63,7 @@ export const BreadcrumbItem = defineComponent({
   },
 });
 
-export const BreadcrumbLink = defineComponent({
+export const BreadcrumbLink = /*#__PURE__*/ defineComponent({
   name: "WcBreadcrumbLink",
   inheritAttrs: false,
   props: {
@@ -71,11 +72,15 @@ export const BreadcrumbLink = defineComponent({
   setup(props, { attrs, slots }) {
     const { class: _class, ...rest } = attrs;
     return () =>
-      h("a", { ...rest, href: props.href, class: breadcrumbLinkClassName(attrClass(attrs)) }, slots.default?.());
+      h("a", {
+        ...rest, href: safeHref(props.href),
+        rel: safeTargetRel(rest.target as string | undefined, rest.rel as string | undefined),
+        class: breadcrumbLinkClassName(attrClass(attrs)),
+      }, slots.default?.());
   },
 });
 
-export const BreadcrumbPage = defineComponent({
+export const BreadcrumbPage = /*#__PURE__*/ defineComponent({
   name: "WcBreadcrumbPage",
   inheritAttrs: false,
   setup(_props, { attrs, slots }) {
@@ -89,7 +94,7 @@ export const BreadcrumbPage = defineComponent({
   },
 });
 
-export const BreadcrumbSeparator = defineComponent({
+export const BreadcrumbSeparator = /*#__PURE__*/ defineComponent({
   name: "WcBreadcrumbSeparator",
   inheritAttrs: false,
   setup(_props, { attrs, slots }) {
@@ -103,7 +108,7 @@ export const BreadcrumbSeparator = defineComponent({
   },
 });
 
-export const BreadcrumbEllipsis = defineComponent({
+export const BreadcrumbEllipsis = /*#__PURE__*/ defineComponent({
   name: "WcBreadcrumbEllipsis",
   inheritAttrs: false,
   setup(_props, { attrs, slots }) {
@@ -116,7 +121,7 @@ export const BreadcrumbEllipsis = defineComponent({
   },
 });
 
-export const Breadcrumb = defineComponent({
+export const Breadcrumb = /*#__PURE__*/ defineComponent({
   name: "WcBreadcrumb",
   inheritAttrs: false,
   props: {
@@ -167,7 +172,7 @@ export const Breadcrumb = defineComponent({
 
 /* ------------------------------- ButtonGroup ------------------------------ */
 
-export const ButtonGroup = defineComponent({
+export const ButtonGroup = /*#__PURE__*/ defineComponent({
   name: "WcButtonGroup",
   inheritAttrs: false,
   props: {
@@ -197,7 +202,7 @@ export const ButtonGroup = defineComponent({
   },
 });
 
-export const ButtonGroupSeparator = defineComponent({
+export const ButtonGroupSeparator = /*#__PURE__*/ defineComponent({
   name: "WcButtonGroupSeparator",
   inheritAttrs: false,
   setup(_props, { attrs }) {
@@ -209,7 +214,7 @@ export const ButtonGroupSeparator = defineComponent({
 
 /* ----------------------------------- Kbd ---------------------------------- */
 
-export const Kbd = defineComponent({
+export const Kbd = /*#__PURE__*/ defineComponent({
   name: "WcKbd",
   inheritAttrs: false,
   props: {
@@ -226,7 +231,7 @@ export const Kbd = defineComponent({
   },
 });
 
-export const KbdGroup = defineComponent({
+export const KbdGroup = /*#__PURE__*/ defineComponent({
   name: "WcKbdGroup",
   inheritAttrs: false,
   setup(_props, { attrs, slots }) {
@@ -237,7 +242,7 @@ export const KbdGroup = defineComponent({
 
 /* ------------------------------- Typography ------------------------------- */
 
-export const Typography = defineComponent({
+export const Typography = /*#__PURE__*/ defineComponent({
   name: "WcTypography",
   inheritAttrs: false,
   props: {

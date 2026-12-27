@@ -8,6 +8,7 @@ import {
   dataTableStatusText, datePickerClassName, datePickerError,
   datePickerValueText, filterDataTableRows, questionnaireClassName,
   questionnaireProgress, questionnaireQuestionError, questionnaireStepText,
+  safeHref,
   sidebarClassName, sidebarItemLabel, sidebarToggleLabel, sortDataTableRows,
   toggleDataTableSelection, toggleQuestionnaireOption,
 } from "@wrapcraft/core";
@@ -23,7 +24,7 @@ const validator = (values: readonly string[]) => (v: string) => values.includes(
 
 /* ---------------------------------- Chart ---------------------------------- */
 
-export const Chart = defineComponent({
+export const Chart = /*#__PURE__*/ defineComponent({
   name: "WcChart",
   inheritAttrs: false,
   props: {
@@ -86,7 +87,7 @@ export const Chart = defineComponent({
 
 /* -------------------------------- CodeBlock -------------------------------- */
 
-export const CodeBlock = defineComponent({
+export const CodeBlock = /*#__PURE__*/ defineComponent({
   name: "WcCodeBlock",
   inheritAttrs: false,
   props: {
@@ -150,7 +151,7 @@ export const CodeBlock = defineComponent({
 
 /* -------------------------------- DataTable -------------------------------- */
 
-export const DataTable = defineComponent({
+export const DataTable = /*#__PURE__*/ defineComponent({
   name: "WcDataTable",
   inheritAttrs: false,
   props: {
@@ -318,7 +319,7 @@ export const DataTable = defineComponent({
 
 /* -------------------------------- DatePicker ------------------------------- */
 
-export const DatePicker = defineComponent({
+export const DatePicker = /*#__PURE__*/ defineComponent({
   name: "WcDatePicker",
   inheritAttrs: false,
   props: {
@@ -422,7 +423,7 @@ export const DatePicker = defineComponent({
 
 /* ------------------------------- Questionnaire ------------------------------ */
 
-export const Questionnaire = defineComponent({
+export const Questionnaire = /*#__PURE__*/ defineComponent({
   name: "WcQuestionnaire",
   inheritAttrs: false,
   props: {
@@ -563,7 +564,7 @@ export const Questionnaire = defineComponent({
 
 /* --------------------------------- Sidebar --------------------------------- */
 
-export const Sidebar = defineComponent({
+export const Sidebar = /*#__PURE__*/ defineComponent({
   name: "WcSidebar",
   inheritAttrs: false,
   props: {
@@ -613,7 +614,7 @@ export const Sidebar = defineComponent({
               h("li", { key: item.id }, [
                 item.href && !item.disabled
                   ? h("a", {
-                    class: "wc-sidebar__item", href: item.href,
+                    class: "wc-sidebar__item", href: safeHref(item.href),
                     "aria-current": item.current ? "page" : undefined,
                     "aria-label": isCollapsed.value
                       ? sidebarItemLabel(item, true) : undefined,

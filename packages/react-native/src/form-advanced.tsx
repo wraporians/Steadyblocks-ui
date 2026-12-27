@@ -145,7 +145,7 @@ export interface InputGroupProps extends Omit<TextInputProps, "style">, ChromePr
 }
 
 /** TextInput with start/end addons; decorative addons are hidden from assistive tech. */
-export const InputGroup = forwardRef<TextInput, InputGroupProps>(function InputGroup(
+export const InputGroup = /*#__PURE__*/ forwardRef<TextInput, InputGroupProps>(function InputGroup(
   {
     label, description, error, required, disabled, size = "md", prefix, suffix,
     prefixLabel, suffixLabel, groupLabel, accessibilityLabel, accessibilityHint,
@@ -257,7 +257,7 @@ export interface InputOTPProps
  * One-time code as ONE TextInput (textContentType=oneTimeCode, number pad,
  * paste fills all) over accessibility-hidden segment boxes. Never traps.
  */
-export const InputOTP = forwardRef<TextInput, InputOTPProps>(function InputOTP(
+export const InputOTP = /*#__PURE__*/ forwardRef<TextInput, InputOTPProps>(function InputOTP(
   {
     label, description, error, required, disabled, length: lengthProp = 6,
     value, defaultValue, onValueChange, onComplete, accessibilityLabel,
@@ -476,7 +476,7 @@ export interface SliderProps extends Omit<ViewProps, "style"> {
  * Adjustable slider: VoiceOver/TalkBack increment/decrement actions plus
  * tap-on-track. No native slider is bundled, so this is the honest mapping.
  */
-export const Slider = forwardRef<View, SliderProps>(function Slider(
+export const Slider = /*#__PURE__*/ forwardRef<View, SliderProps>(function Slider(
   {
     label, description, error, size = "md", min, max, step, value, defaultValue,
     onValueChange, unit, valueText, showValue = true, disabled,
@@ -557,7 +557,7 @@ export const Slider = forwardRef<View, SliderProps>(function Slider(
   );
 });
 
-const styles = StyleSheet.create({
+const styles = /*#__PURE__*/ StyleSheet.create({
   field: { gap: 6 },
   fieldHorizontal: { flexDirection: "row", gap: 16, alignItems: "flex-start" },
   fieldHorizontalLabel: { width: 120, paddingTop: 10 },

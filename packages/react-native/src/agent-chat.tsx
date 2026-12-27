@@ -50,7 +50,7 @@ export interface AttachmentProps extends Omit<ViewProps, "style"> {
   style?: StyleProp<ViewStyle>;
   children?: ReactNode;
 }
-export const Attachment = forwardRef<View, AttachmentProps>(function Attachment(
+export const Attachment = /*#__PURE__*/ forwardRef<View, AttachmentProps>(function Attachment(
   { name, sizeBytes, mimeType, status = "ready", progress, href: _href, onPress,
     onRemove, removeLabel, disabled, accessibilityLabel, style, children, ...props }, ref,
 ) {
@@ -125,7 +125,7 @@ export interface BubbleProps extends Omit<ViewProps, "style"> {
   style?: StyleProp<ViewStyle>;
   children?: ReactNode;
 }
-export const Bubble = forwardRef<View, BubbleProps>(function Bubble(
+export const Bubble = /*#__PURE__*/ forwardRef<View, BubbleProps>(function Bubble(
   { variant = "assistant", align, position = "single", label,
     accessibilityLabel, style, children, ...props }, ref,
 ) {
@@ -156,7 +156,7 @@ export interface MessageProps extends Omit<ViewProps, "style"> {
   style?: StyleProp<ViewStyle>;
   children?: ReactNode;
 }
-export const Message = forwardRef<View, MessageProps>(function Message(
+export const Message = /*#__PURE__*/ forwardRef<View, MessageProps>(function Message(
   { author, kind = "assistant", time, dateTime: _dateTime, status,
     accessibilityLabel, style, children, ...props }, ref,
 ) {
@@ -257,7 +257,7 @@ export interface TraceProps extends Omit<ViewProps, "style"> {
   onExpandedChange?: (expandedIds: string[]) => void;
   style?: StyleProp<ViewStyle>;
 }
-export const Trace = forwardRef<View, TraceProps>(function Trace(
+export const Trace = /*#__PURE__*/ forwardRef<View, TraceProps>(function Trace(
   { label = "Agent trace", steps, expandedIds, defaultExpandedIds,
     onExpandedChange, accessibilityLabel, style, ...props }, ref,
 ) {
@@ -331,7 +331,7 @@ export const Trace = forwardRef<View, TraceProps>(function Trace(
   );
 });
 
-const styles = StyleSheet.create({
+const styles = /*#__PURE__*/ StyleSheet.create({
   bold: { fontWeight: "700" },
   attachment: {
     flexDirection: "row", alignItems: "center", gap: 10, borderWidth: 1,

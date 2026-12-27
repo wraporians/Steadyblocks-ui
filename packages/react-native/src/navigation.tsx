@@ -53,7 +53,7 @@ interface AlertDialogContextValue {
   disabled?: boolean;
   setOpen: (open: boolean) => void;
 }
-const AlertDialogContext = createContext<AlertDialogContextValue | null>(null);
+const AlertDialogContext = /*#__PURE__*/ createContext<AlertDialogContextValue | null>(null);
 
 export interface AlertDialogProps extends Omit<ViewProps, "style"> {
   open?: boolean;
@@ -80,7 +80,7 @@ export interface AlertDialogTriggerProps extends Omit<ViewProps, "style"> {
   style?: StyleProp<ViewStyle>;
   children?: ReactNode;
 }
-export const AlertDialogTrigger = forwardRef<View, AlertDialogTriggerProps>(
+export const AlertDialogTrigger = /*#__PURE__*/ forwardRef<View, AlertDialogTriggerProps>(
   function AlertDialogTrigger({ disabled, accessibilityLabel, style, children, ...props }, ref) {
     const ctx = useContext(AlertDialogContext);
     const { tokens } = useWrapcraftTheme();
@@ -173,7 +173,7 @@ interface ContextMenuContextValue {
   label: string;
   setOpen: (open: boolean) => void;
 }
-const ContextMenuContext = createContext<ContextMenuContextValue | null>(null);
+const ContextMenuContext = /*#__PURE__*/ createContext<ContextMenuContextValue | null>(null);
 
 export interface ContextMenuProps extends Omit<ViewProps, "style"> {
   open?: boolean;
@@ -203,7 +203,7 @@ export interface ContextMenuTriggerProps extends Omit<ViewProps, "style"> {
   style?: StyleProp<ViewStyle>;
   children?: ReactNode;
 }
-export const ContextMenuTrigger = forwardRef<View, ContextMenuTriggerProps>(
+export const ContextMenuTrigger = /*#__PURE__*/ forwardRef<View, ContextMenuTriggerProps>(
   function ContextMenuTrigger({ disabled, accessibilityLabel, style, children, ...props }, ref) {
     const ctx = useContext(ContextMenuContext);
     const { tokens } = useWrapcraftTheme();
@@ -264,7 +264,7 @@ export interface ContextMenuItemProps extends Omit<ViewProps, "style"> {
   style?: StyleProp<ViewStyle>;
   children?: ReactNode;
 }
-export const ContextMenuItem = forwardRef<View, ContextMenuItemProps>(
+export const ContextMenuItem = /*#__PURE__*/ forwardRef<View, ContextMenuItemProps>(
   function ContextMenuItem(
     { variant = "default", disabled, onSelect, onPress, accessibilityLabel, style, children, ...props },
     ref,
@@ -335,8 +335,8 @@ interface MenubarContextValue {
   size: MenubarSize;
   setOpenValue: (value: string | null) => void;
 }
-const MenubarContext = createContext<MenubarContextValue | null>(null);
-const MenubarMenuContext = createContext<{ value: string } | null>(null);
+const MenubarContext = /*#__PURE__*/ createContext<MenubarContextValue | null>(null);
+const MenubarMenuContext = /*#__PURE__*/ createContext<{ value: string } | null>(null);
 
 export interface MenubarProps extends Omit<ViewProps, "style"> {
   label?: string;
@@ -382,7 +382,7 @@ export interface MenubarTriggerProps extends Omit<ViewProps, "style"> {
   style?: StyleProp<ViewStyle>;
   children?: ReactNode;
 }
-export const MenubarTrigger = forwardRef<View, MenubarTriggerProps>(
+export const MenubarTrigger = /*#__PURE__*/ forwardRef<View, MenubarTriggerProps>(
   function MenubarTrigger({ disabled, accessibilityLabel, style, children, ...props }, ref) {
     const bar = useContext(MenubarContext);
     const menu = useContext(MenubarMenuContext);
@@ -452,7 +452,7 @@ export interface MenubarItemProps extends Omit<ViewProps, "style"> {
   style?: StyleProp<ViewStyle>;
   children?: ReactNode;
 }
-export const MenubarItem = forwardRef<View, MenubarItemProps>(
+export const MenubarItem = /*#__PURE__*/ forwardRef<View, MenubarItemProps>(
   function MenubarItem(
     { variant = "default", disabled, onSelect, onPress, accessibilityLabel, style, children, ...props },
     ref,
@@ -523,8 +523,8 @@ interface NavigationMenuContextValue {
   orientation: NavigationMenuOrientation;
   setOpenValue: (value: string | null) => void;
 }
-const NavigationMenuContext = createContext<NavigationMenuContextValue | null>(null);
-const NavigationMenuItemContext = createContext<{ value: string } | null>(null);
+const NavigationMenuContext = /*#__PURE__*/ createContext<NavigationMenuContextValue | null>(null);
+const NavigationMenuItemContext = /*#__PURE__*/ createContext<{ value: string } | null>(null);
 
 export interface NavigationMenuProps extends Omit<ViewProps, "style"> {
   label?: string;
@@ -558,7 +558,7 @@ export interface NavigationMenuListProps extends Omit<ViewProps, "style"> {
   style?: StyleProp<ViewStyle>;
   children?: ReactNode;
 }
-export const NavigationMenuList = forwardRef<View, NavigationMenuListProps>(
+export const NavigationMenuList = /*#__PURE__*/ forwardRef<View, NavigationMenuListProps>(
   function NavigationMenuList({ style, children, ...props }, ref) {
     const nav = useContext(NavigationMenuContext);
     return (
@@ -590,7 +590,7 @@ export interface NavigationMenuTriggerProps extends Omit<ViewProps, "style"> {
   style?: StyleProp<ViewStyle>;
   children?: ReactNode;
 }
-export const NavigationMenuTrigger = forwardRef<View, NavigationMenuTriggerProps>(
+export const NavigationMenuTrigger = /*#__PURE__*/ forwardRef<View, NavigationMenuTriggerProps>(
   function NavigationMenuTrigger({ disabled, accessibilityLabel, style, children, ...props }, ref) {
     const nav = useContext(NavigationMenuContext);
     const item = useContext(NavigationMenuItemContext);
@@ -645,7 +645,7 @@ export interface NavigationMenuLinkProps extends Omit<ViewProps, "style"> {
   style?: StyleProp<ViewStyle>;
   children?: ReactNode;
 }
-export const NavigationMenuLink = forwardRef<View, NavigationMenuLinkProps>(
+export const NavigationMenuLink = /*#__PURE__*/ forwardRef<View, NavigationMenuLinkProps>(
   function NavigationMenuLink(
     { href: _href, active, disabled, onPress, accessibilityLabel, style, children, ...props },
     ref,
@@ -681,7 +681,7 @@ interface ToggleGroupContextValue {
   disabled?: boolean;
   toggle: (value: string) => void;
 }
-const ToggleGroupContext = createContext<ToggleGroupContextValue | null>(null);
+const ToggleGroupContext = /*#__PURE__*/ createContext<ToggleGroupContextValue | null>(null);
 
 interface ToggleGroupBaseProps extends Omit<ViewProps, "style"> {
   /** Accessible label naming the set, e.g. "Text alignment". Required. */
@@ -742,7 +742,7 @@ export interface ToggleGroupItemProps extends Omit<ViewProps, "style"> {
   style?: StyleProp<ViewStyle>;
   children?: ReactNode;
 }
-export const ToggleGroupItem = forwardRef<View, ToggleGroupItemProps>(
+export const ToggleGroupItem = /*#__PURE__*/ forwardRef<View, ToggleGroupItemProps>(
   function ToggleGroupItem(
     { value, disabled, accessibilityLabel, style, children, ...props }, ref,
   ) {
@@ -772,7 +772,7 @@ export const ToggleGroupItem = forwardRef<View, ToggleGroupItemProps>(
   },
 );
 
-const styles = StyleSheet.create({
+const styles = /*#__PURE__*/ StyleSheet.create({
   trigger: {
     flexDirection: "row", alignItems: "center", gap: 8,
     minHeight: navigationMetrics.triggerMinHeight,

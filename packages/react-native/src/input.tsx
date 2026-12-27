@@ -18,7 +18,7 @@ export interface InputProps extends Omit<TextInputProps, "style"> {
   inputStyle?: StyleProp<TextStyle>;
 }
 
-export const Input = forwardRef<TextInput, InputProps>(function Input(
+export const Input = /*#__PURE__*/ forwardRef<TextInput, InputProps>(function Input(
   { label, description, error, size = "md", required, disabled, readOnly, accessibilityLabel, accessibilityHint, style, inputStyle, onFocus, onBlur, ...props },
   ref,
 ) {
@@ -70,7 +70,7 @@ export const Input = forwardRef<TextInput, InputProps>(function Input(
   );
 });
 
-const styles = StyleSheet.create({
+const styles = /*#__PURE__*/ StyleSheet.create({
   field: { gap: 6 },
   label: { fontWeight: "600", fontSize: 15 },
   description: { fontSize: 14 },

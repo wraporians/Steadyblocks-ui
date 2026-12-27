@@ -159,7 +159,7 @@ export interface InputGroupProps
 }
 
 /** Input with start/end addons as one labelled group; the input keeps its name. */
-export const InputGroup = forwardRef<HTMLInputElement, InputGroupProps>(function InputGroup(
+export const InputGroup = /*#__PURE__*/ forwardRef<HTMLInputElement, InputGroupProps>(function InputGroup(
   {
     label, description, error, required, disabled, size = "md", prefix, suffix,
     prefixLabel, suffixLabel, groupLabel, id, className, children,
@@ -258,7 +258,7 @@ export interface InputOTPProps
  * One-time code as ONE native input (autocomplete=one-time-code, numeric
  * keyboard, paste fills all) over aria-hidden segment boxes. Never traps.
  */
-export const InputOTP = forwardRef<HTMLInputElement, InputOTPProps>(function InputOTP(
+export const InputOTP = /*#__PURE__*/ forwardRef<HTMLInputElement, InputOTPProps>(function InputOTP(
   {
     label, description, error, required, disabled, length: lengthProp = 6,
     value, defaultValue, onValueChange, onComplete, onChange, onPaste, onFocus, onBlur,
@@ -357,7 +357,7 @@ export interface NativeSelectProps
 }
 
 /** Real native <select>: platform picker, type-ahead and keyboard behaviour. */
-export const NativeSelect = forwardRef<HTMLSelectElement, NativeSelectProps>(function NativeSelect(
+export const NativeSelect = /*#__PURE__*/ forwardRef<HTMLSelectElement, NativeSelectProps>(function NativeSelect(
   {
     label, description, error, required, disabled, size = "md", options, placeholder,
     value, defaultValue, onValueChange, onChange, id, className, children,
@@ -434,7 +434,7 @@ export interface SliderProps
 }
 
 /** Native input[type=range]: arrows/Home/End/PageUp/PageDown come from the platform. */
-export const Slider = forwardRef<HTMLInputElement, SliderProps>(function Slider(
+export const Slider = /*#__PURE__*/ forwardRef<HTMLInputElement, SliderProps>(function Slider(
   {
     label, description, error, size = "md", min, max, step, value, defaultValue,
     onValueChange, onChange, unit, valueText, showValue = true, disabled,

@@ -9,7 +9,8 @@ import {
   dropdownMenuSeparatorClassName, dropdownMenuShortcutClassName,
   dropdownMenuTriggerClassName, dropdownMenuTypeaheadIndex, paginationClassName,
   paginationContentClassName, paginationEllipsisClassName, paginationItemClassName,
-  paginationLinkClassName, paginationPageLabel, scrollAreaClassName,
+  paginationLinkClassName, paginationPageLabel, safeHref, safeTargetRel,
+  scrollAreaClassName,
   scrollAreaViewportClassName, selectClassName, selectContentClassName,
   selectGroupClassName, selectNextIndex, selectOptionClassName, selectSelectedOption,
   selectTriggerClassName, selectTriggerText, tableAriaSort, tableBodyClassName,
@@ -41,7 +42,7 @@ interface DropdownMenuContextValue {
   focusTrigger: () => void;
   focusItem: (position: "first" | "last") => void;
 }
-const DropdownMenuContext = createContext<DropdownMenuContextValue | null>(null);
+const DropdownMenuContext = /*#__PURE__*/ createContext<DropdownMenuContextValue | null>(null);
 
 export interface DropdownMenuProps extends Omit<HTMLAttributes<HTMLDivElement>, "onChange"> {
   open?: boolean;
@@ -77,7 +78,10 @@ export function DropdownMenu({
   useEffect(() => {
     if (!isOpen) return;
     const onPointerDown = (event: PointerEvent) => {
-      if (rootRef.current && !rootRef.current.contains(event.target as Node)) setOpen(false);
+      if (rootRef.current && !rootRef.current.contains(event.target as Node)) {
+        if (rootRef.current.contains(document.activeElement)) triggerRef.current?.focus();
+        setOpen(false);
+      }
     };
     document.addEventListener("pointerdown", onPointerDown);
     return () => document.removeEventListener("pointerdown", onPointerDown);
@@ -105,7 +109,7 @@ export function DropdownMenu({
 export interface DropdownMenuTriggerProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   children?: ReactNode;
 }
-export const DropdownMenuTrigger = forwardRef<HTMLButtonElement, DropdownMenuTriggerProps>(
+export const DropdownMenuTrigger = /*#__PURE__*/ forwardRef<HTMLButtonElement, DropdownMenuTriggerProps>(
   function DropdownMenuTrigger({ className, disabled, onClick, onKeyDown, children, ...props }, ref) {
     const ctx = useContext(DropdownMenuContext);
     const triggerDisabled = disabled ?? ctx?.disabled;
@@ -135,7 +139,7 @@ export const DropdownMenuTrigger = forwardRef<HTMLButtonElement, DropdownMenuTri
 export interface DropdownMenuContentProps extends HTMLAttributes<HTMLDivElement> {
   children?: ReactNode;
 }
-export const DropdownMenuContent = forwardRef<HTMLDivElement, DropdownMenuContentProps>(
+export const DropdownMenuContent = /*#__PURE__*/ forwardRef<HTMLDivElement, DropdownMenuContentProps>(
   function DropdownMenuContent({ className, children, onKeyDown, ...props }, ref) {
     const ctx = useContext(DropdownMenuContext);
     const typeahead = useRef<{ query: string; at: number }>({ query: "", at: 0 });
@@ -184,7 +188,7 @@ export interface DropdownMenuItemProps extends ButtonHTMLAttributes<HTMLButtonEl
   onSelect?: () => void;
   children?: ReactNode;
 }
-export const DropdownMenuItem = forwardRef<HTMLButtonElement, DropdownMenuItemProps>(
+export const DropdownMenuItem = /*#__PURE__*/ forwardRef<HTMLButtonElement, DropdownMenuItemProps>(
   function DropdownMenuItem(
     { className, variant = "default", disabled, onSelect, onClick, children, ...props }, ref,
   ) {
@@ -206,21 +210,21 @@ export const DropdownMenuItem = forwardRef<HTMLButtonElement, DropdownMenuItemPr
 );
 
 export interface DropdownMenuLabelProps extends HTMLAttributes<HTMLDivElement> { children?: ReactNode }
-export const DropdownMenuLabel = forwardRef<HTMLDivElement, DropdownMenuLabelProps>(
+export const DropdownMenuLabel = /*#__PURE__*/ forwardRef<HTMLDivElement, DropdownMenuLabelProps>(
   function DropdownMenuLabel({ className, children, ...props }, ref) {
-    return <div {...props} ref={ref} className={dropdownMenuLabelClassName(className)}>{children}</div>;
+    return <div {...props} ref={ref} role="presentation" className={dropdownMenuLabelClassName(className)}>{children}</div>;
   },
 );
 
 export type DropdownMenuSeparatorProps = HTMLAttributes<HTMLHRElement>;
-export const DropdownMenuSeparator = forwardRef<HTMLHRElement, DropdownMenuSeparatorProps>(
+export const DropdownMenuSeparator = /*#__PURE__*/ forwardRef<HTMLHRElement, DropdownMenuSeparatorProps>(
   function DropdownMenuSeparator({ className, ...props }, ref) {
     return <hr {...props} ref={ref} aria-hidden="true" className={dropdownMenuSeparatorClassName(className)} />;
   },
 );
 
 export interface DropdownMenuShortcutProps extends HTMLAttributes<HTMLSpanElement> { children?: ReactNode }
-export const DropdownMenuShortcut = forwardRef<HTMLSpanElement, DropdownMenuShortcutProps>(
+export const DropdownMenuShortcut = /*#__PURE__*/ forwardRef<HTMLSpanElement, DropdownMenuShortcutProps>(
   function DropdownMenuShortcut({ className, children, ...props }, ref) {
     return <span {...props} ref={ref} aria-hidden="true" className={dropdownMenuShortcutClassName(className)}>{children}</span>;
   },
@@ -280,6 +284,11 @@ export function Select({
     setOpenState(false);
   };
   useEffect(() => {
+    if (!open || highlighted < 0) return;
+    rootRef.current?.querySelector(`#${CSS.escape(`${baseId}-option-${highlighted}`)}`)
+      ?.scrollIntoView({ block: "nearest" });
+  }, [open, highlighted, baseId]);
+  useEffect(() => {
     if (!open) return;
     const onPointerDown = (event: PointerEvent) => {
       if (rootRef.current && !rootRef.current.contains(event.target as Node)) setOpenState(false);
@@ -331,10 +340,10 @@ export function Select({
         role="combobox" aria-haspopup="listbox" aria-expanded={open}
         aria-controls={listboxId}
         aria-activedescendant={open && highlighted >= 0 ? `${baseId}-option-${highlighted}` : undefined}
-        aria-labelledby={labelId} aria-describedby={describedBy}
+        aria-labelledby={labelId ? `${labelId} ${baseId}-value` : `${baseId}-value`} aria-describedby={describedBy}
         aria-invalid={error ? true : undefined} aria-required={required || undefined}
         disabled={disabled} onClick={() => setOpen(!open)} onKeyDown={onTriggerKeyDown}>
-        <span className="wc-select__value"
+        <span id={`${baseId}-value`} className="wc-select__value"
           data-placeholder={selectSelectedOption(options, currentValue) ? undefined : true}>
           {selectTriggerText(options, currentValue, placeholder)}
         </span>
@@ -348,7 +357,7 @@ export function Select({
           lastGroup = option.group;
           return (
             <div key={option.value} className={option.group ? selectGroupClassName() : undefined}
-              role={option.group ? "group" : undefined} aria-label={option.group}>
+              role={option.group ? "group" : "presentation"} aria-label={option.group}>
               {group ? <div className="wc-select__group-label" aria-hidden="true">{group}</div> : null}
               <div id={`${baseId}-option-${index}`} role="option"
                 aria-selected={option.value === currentValue}
@@ -380,11 +389,14 @@ export interface TableProps extends HTMLAttributes<HTMLTableElement> {
   children?: ReactNode;
 }
 /** Native table in a horizontal-scroll wrapper; caption names the data. */
-export const Table = forwardRef<HTMLTableElement, TableProps>(function Table(
+export const Table = /*#__PURE__*/ forwardRef<HTMLTableElement, TableProps>(function Table(
   { size = "md", striped, caption, className, children, ...props }, ref,
 ) {
   return (
-    <div className={tableWrapperClassName()}>
+    <div className={tableWrapperClassName()}
+      role={typeof caption === "string" ? "region" : undefined}
+      aria-label={typeof caption === "string" ? caption : undefined}
+      tabIndex={typeof caption === "string" ? 0 : undefined}>
       <table {...props} ref={ref} className={tableClassName(size, striped, className)}
         data-size={size} data-striped={striped || undefined}>
         {caption ? <caption className={tableCaptionClassName()}>{caption}</caption> : null}
@@ -395,28 +407,28 @@ export const Table = forwardRef<HTMLTableElement, TableProps>(function Table(
 });
 
 export interface TableCaptionProps extends HTMLAttributes<HTMLTableCaptionElement> { children?: ReactNode }
-export const TableCaption = forwardRef<HTMLTableCaptionElement, TableCaptionProps>(
+export const TableCaption = /*#__PURE__*/ forwardRef<HTMLTableCaptionElement, TableCaptionProps>(
   function TableCaption({ className, children, ...props }, ref) {
     return <caption {...props} ref={ref} className={tableCaptionClassName(className)}>{children}</caption>;
   },
 );
 
 export interface TableHeaderProps extends HTMLAttributes<HTMLTableSectionElement> { children?: ReactNode }
-export const TableHeader = forwardRef<HTMLTableSectionElement, TableHeaderProps>(
+export const TableHeader = /*#__PURE__*/ forwardRef<HTMLTableSectionElement, TableHeaderProps>(
   function TableHeader({ className, children, ...props }, ref) {
     return <thead {...props} ref={ref} className={tableHeaderClassName(className)}>{children}</thead>;
   },
 );
 
 export interface TableBodyProps extends HTMLAttributes<HTMLTableSectionElement> { children?: ReactNode }
-export const TableBody = forwardRef<HTMLTableSectionElement, TableBodyProps>(
+export const TableBody = /*#__PURE__*/ forwardRef<HTMLTableSectionElement, TableBodyProps>(
   function TableBody({ className, children, ...props }, ref) {
     return <tbody {...props} ref={ref} className={tableBodyClassName(className)}>{children}</tbody>;
   },
 );
 
 export interface TableFooterProps extends HTMLAttributes<HTMLTableSectionElement> { children?: ReactNode }
-export const TableFooter = forwardRef<HTMLTableSectionElement, TableFooterProps>(
+export const TableFooter = /*#__PURE__*/ forwardRef<HTMLTableSectionElement, TableFooterProps>(
   function TableFooter({ className, children, ...props }, ref) {
     return <tfoot {...props} ref={ref} className={tableFooterClassName(className)}>{children}</tfoot>;
   },
@@ -426,12 +438,12 @@ export interface TableRowProps extends HTMLAttributes<HTMLTableRowElement> {
   selected?: boolean;
   children?: ReactNode;
 }
-export const TableRow = forwardRef<HTMLTableRowElement, TableRowProps>(function TableRow(
+export const TableRow = /*#__PURE__*/ forwardRef<HTMLTableRowElement, TableRowProps>(function TableRow(
   { selected, className, children, ...props }, ref,
 ) {
   return (
     <tr {...props} ref={ref} className={tableRowClassName(className)}
-      data-selected={selected || undefined} aria-selected={selected || undefined}>
+      data-selected={selected || undefined}>
       {children}
     </tr>
   );
@@ -443,7 +455,7 @@ export interface TableHeadProps extends ThHTMLAttributes<HTMLTableCellElement> {
   onSortChange?: (direction: TableSortDirection) => void;
   children?: ReactNode;
 }
-export const TableHead = forwardRef<HTMLTableCellElement, TableHeadProps>(function TableHead(
+export const TableHead = /*#__PURE__*/ forwardRef<HTMLTableCellElement, TableHeadProps>(function TableHead(
   { sortDirection, onSortChange, scope = "col", className, children, ...props }, ref,
 ) {
   const sortable = sortDirection !== undefined || onSortChange !== undefined;
@@ -467,7 +479,7 @@ export const TableHead = forwardRef<HTMLTableCellElement, TableHeadProps>(functi
 });
 
 export interface TableCellProps extends TdHTMLAttributes<HTMLTableCellElement> { children?: ReactNode }
-export const TableCell = forwardRef<HTMLTableCellElement, TableCellProps>(function TableCell(
+export const TableCell = /*#__PURE__*/ forwardRef<HTMLTableCellElement, TableCellProps>(function TableCell(
   { className, children, ...props }, ref,
 ) {
   return <td {...props} ref={ref} className={tableCellClassName(className)}>{children}</td>;
@@ -480,7 +492,7 @@ export interface PaginationProps extends HTMLAttributes<HTMLElement> {
   children?: ReactNode;
 }
 /** Nav landmark of page controls; build items from paginationRange. */
-export const Pagination = forwardRef<HTMLElement, PaginationProps>(function Pagination(
+export const Pagination = /*#__PURE__*/ forwardRef<HTMLElement, PaginationProps>(function Pagination(
   { size = "md", className, children, "aria-label": ariaLabel = "Pagination", ...props }, ref,
 ) {
   return (
@@ -492,14 +504,14 @@ export const Pagination = forwardRef<HTMLElement, PaginationProps>(function Pagi
 });
 
 export interface PaginationContentProps extends HTMLAttributes<HTMLUListElement> { children?: ReactNode }
-export const PaginationContent = forwardRef<HTMLUListElement, PaginationContentProps>(
+export const PaginationContent = /*#__PURE__*/ forwardRef<HTMLUListElement, PaginationContentProps>(
   function PaginationContent({ className, children, ...props }, ref) {
     return <ul {...props} ref={ref} className={paginationContentClassName(className)}>{children}</ul>;
   },
 );
 
 export interface PaginationItemProps extends HTMLAttributes<HTMLLIElement> { children?: ReactNode }
-export const PaginationItem = forwardRef<HTMLLIElement, PaginationItemProps>(
+export const PaginationItem = /*#__PURE__*/ forwardRef<HTMLLIElement, PaginationItemProps>(
   function PaginationItem({ className, children, ...props }, ref) {
     return <li {...props} ref={ref} className={paginationItemClassName(className)}>{children}</li>;
   },
@@ -516,19 +528,20 @@ export interface PaginationLinkProps
 /** Page control: a link when href is given, otherwise a button firing onPageChange. */
 export function PaginationLink({
   page, current, disabled, onPageChange, href, className, children,
-  "aria-label": ariaLabel, ...props
+  "aria-label": ariaLabel, target, rel, ...props
 }: PaginationLinkProps) {
   const label = ariaLabel ?? (page !== undefined ? paginationPageLabel(page, current) : undefined);
   if (href && !disabled) {
     return (
-      <a {...props} href={href} className={paginationLinkClassName(className)}
+      <a {...props} href={safeHref(href)} target={target} rel={safeTargetRel(target, rel)}
+        className={paginationLinkClassName(className)}
         aria-label={label} aria-current={current ? "page" : undefined}>
         {children ?? page}
       </a>
     );
   }
   return (
-    <button type="button" className={paginationLinkClassName(className)}
+    <button {...(props as ButtonHTMLAttributes<HTMLButtonElement>)} type="button" className={paginationLinkClassName(className)}
       aria-label={label} aria-current={current ? "page" : undefined} disabled={disabled}
       onClick={() => { if (page !== undefined && !disabled) onPageChange?.(page); }}>
       {children ?? page}
@@ -571,7 +584,7 @@ export function PaginationNext({
 }
 
 export type PaginationEllipsisProps = HTMLAttributes<HTMLSpanElement>;
-export const PaginationEllipsis = forwardRef<HTMLSpanElement, PaginationEllipsisProps>(
+export const PaginationEllipsis = /*#__PURE__*/ forwardRef<HTMLSpanElement, PaginationEllipsisProps>(
   function PaginationEllipsis({ className, ...props }, ref) {
     return (
       <span {...props} ref={ref} aria-hidden="true"
@@ -591,7 +604,7 @@ export interface ScrollAreaProps extends HTMLAttributes<HTMLDivElement> {
   children?: ReactNode;
 }
 /** Labelled, keyboard-focusable native scroll region with a styled scrollbar. */
-export const ScrollArea = forwardRef<HTMLDivElement, ScrollAreaProps>(function ScrollArea(
+export const ScrollArea = /*#__PURE__*/ forwardRef<HTMLDivElement, ScrollAreaProps>(function ScrollArea(
   { label, orientation = "vertical", maxHeight, maxWidth, className, style, children, ...props }, ref,
 ) {
   return (

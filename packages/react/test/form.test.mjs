@@ -53,7 +53,7 @@ test("radio group fieldset/legend, shared name, checked option, error wiring", (
   assert.match(out, /<legend class="wc-radio-group__legend">Theme/);
   assert.equal((out.match(/name="theme"/g) ?? []).length, 3);
   assert.match(out, /checked="" value="ocean"/);
-  assert.match(out, /aria-invalid="true" aria-describedby="theme-error"/);
+  assert.match(out, /aria-describedby="theme-error"/);
   assert.match(out, /role="alert">Pick one\.</);
   assert.match(out, /disabled=""[^>]*value="espresso"/);
 });

@@ -49,7 +49,7 @@ export interface CalendarProps extends Omit<HTMLAttributes<HTMLDivElement>, "onC
   disabled?: boolean;
 }
 /** Month grid date picker: role=grid, roving tabindex, full keyboard model. */
-export const Calendar = forwardRef<HTMLDivElement, CalendarProps>(function Calendar(
+export const Calendar = /*#__PURE__*/ forwardRef<HTMLDivElement, CalendarProps>(function Calendar(
   { label = "Choose a date", value, defaultValue, onValueChange, month, defaultMonth,
     onMonthChange, min, max, disabledDates, weekStartsOn = 1, locale = "en",
     disabled, id, className, ...props }, ref,
@@ -133,12 +133,15 @@ export const Calendar = forwardRef<HTMLDivElement, CalendarProps>(function Calen
                       else dayRefs.current.delete(day.date);
                     }}
                     className={calendarDayClassName()}
-                    aria-label={calendarDateLabel(day.date, locale)}
-                    aria-pressed={isSelected}
+                    aria-label={isDisabled && !disabled
+                      ? `${calendarDateLabel(day.date, locale)}, unavailable`
+                      : calendarDateLabel(day.date, locale)}
+                    aria-disabled={isDisabled && !disabled ? true : undefined}
                     aria-current={day.date === today ? "date" : undefined}
+                    data-selected={isSelected || undefined}
                     data-outside-month={!day.inMonth || undefined}
                     data-today={day.date === today || undefined}
-                    disabled={isDisabled}
+                    disabled={disabled}
                     tabIndex={day.date === tabbable ? 0 : -1}
                     onFocus={() => setFocused(day.date)}
                     onKeyDown={(event) => onDayKeyDown(event, day.date)}
@@ -175,7 +178,7 @@ export interface CarouselProps extends Omit<HTMLAttributes<HTMLDivElement>, "onC
   children?: ReactNode;
 }
 /** One visible slide, prev/next + roving dot controls, polite status. */
-export const Carousel = forwardRef<HTMLDivElement, CarouselProps>(function Carousel(
+export const Carousel = /*#__PURE__*/ forwardRef<HTMLDivElement, CarouselProps>(function Carousel(
   { label, items, index, defaultIndex = 0, onIndexChange, loop = false, autoPlay,
     renderItem, id, className, children, ...props }, ref,
 ) {
@@ -215,16 +218,13 @@ export const Carousel = forwardRef<HTMLDivElement, CarouselProps>(function Carou
     <div {...props} ref={ref} id={id} role="region" aria-roledescription="carousel"
       aria-label={label} data-index={current} className={carouselClassName(className)}
       onMouseEnter={() => setHoverFocusPaused(true)}
-      onMouseLeave={() => setHoverFocusPaused(false)}
+      onMouseLeave={(event) => {
+        if (!event.currentTarget.contains(document.activeElement)) setHoverFocusPaused(false);
+      }}
       onFocus={() => setHoverFocusPaused(true)}
-      onBlur={() => setHoverFocusPaused(false)}
-      onKeyDown={(event) => {
-        const target = event.target as HTMLElement;
-        if (target.tagName === "INPUT" || target.tagName === "TEXTAREA") return;
-        if (event.key === "ArrowRight" && target.dataset.carouselDot === undefined) {
-          goTo(carouselNextIndex(current, count, loop));
-        } else if (event.key === "ArrowLeft" && target.dataset.carouselDot === undefined) {
-          goTo(carouselPreviousIndex(current, count, loop));
+      onBlur={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget as Node | null)) {
+          setHoverFocusPaused(false);
         }
       }}>
       <div className="wc-carousel__viewport">
@@ -301,7 +301,7 @@ export interface ComboboxProps extends Omit<HTMLAttributes<HTMLDivElement>, "onC
   name?: string;
 }
 /** Filterable single-select: combobox input + listbox, aria-activedescendant. */
-export const Combobox = forwardRef<HTMLDivElement, ComboboxProps>(function Combobox(
+export const Combobox = /*#__PURE__*/ forwardRef<HTMLDivElement, ComboboxProps>(function Combobox(
   { label, options, value, defaultValue, onValueChange, placeholder = "Type to search",
     description, error, required, disabled, emptyText = "No options match",
     name, id, className, ...props }, ref,
@@ -334,6 +334,11 @@ export const Combobox = forwardRef<HTMLDivElement, ComboboxProps>(function Combo
     setHighlighted(comboboxNextIndex(next, -1, "ArrowDown"));
     setOpen(true);
   };
+  useEffect(() => {
+    if (!open || highlighted < 0) return;
+    rootRef.current?.querySelector(`#${CSS.escape(`${baseId}-option-${highlighted}`)}`)
+      ?.scrollIntoView({ block: "nearest" });
+  }, [open, highlighted, baseId]);
   useEffect(() => {
     if (!open) return undefined;
     const onPointerDown = (event: globalThis.PointerEvent) => {
@@ -395,6 +400,8 @@ export const Combobox = forwardRef<HTMLDivElement, ComboboxProps>(function Combo
               if (value === undefined) setInternal("");
               onValueChange?.("");
               setQuery(null);
+              // Clear unmounts itself; keep focus on the combobox input.
+              document.getElementById(inputId)?.focus();
             }}>Clear</button>
         ) : null}
       </div>
@@ -451,7 +458,7 @@ export interface CommandProps extends Omit<HTMLAttributes<HTMLDivElement>, "onSe
   shortcut?: boolean;
 }
 /** Command palette: modal dialog + combobox search + listbox of commands. */
-export const Command = forwardRef<HTMLDivElement, CommandProps>(function Command(
+export const Command = /*#__PURE__*/ forwardRef<HTMLDivElement, CommandProps>(function Command(
   { title, items, open, defaultOpen = false, onOpenChange, onSelect, triggerLabel,
     placeholder = "Type a command or search", emptyText = "No commands match",
     shortcut = false, id, className, ...props }, ref,
@@ -490,6 +497,11 @@ export const Command = forwardRef<HTMLDivElement, CommandProps>(function Command
     document.addEventListener("keydown", onKey);
     return () => document.removeEventListener("keydown", onKey);
   }, [shortcut, setOpen]);
+  useEffect(() => {
+    if (!isOpen || highlighted < 0) return;
+    dialogRef.current?.querySelector(`#${CSS.escape(`${baseId}-item-${highlighted}`)}`)
+      ?.scrollIntoView({ block: "nearest" });
+  }, [isOpen, highlighted, baseId]);
   const choose = (item: CommandItemData | undefined) => {
     if (!item || item.disabled) return;
     onSelect?.(item);
@@ -501,6 +513,7 @@ export const Command = forwardRef<HTMLDivElement, CommandProps>(function Command
       {triggerLabel ? (
         <button type="button" ref={triggerRef} className="wc-command-trigger"
           aria-haspopup="dialog" aria-expanded={isOpen}
+          aria-keyshortcuts={shortcut ? "Meta+K Control+K" : undefined}
           onClick={() => setOpen(true)}>
           {triggerLabel}{shortcut ? <span aria-hidden="true"> ⌘K</span> : null}
         </button>
@@ -515,7 +528,7 @@ export const Command = forwardRef<HTMLDivElement, CommandProps>(function Command
           <p id={`${baseId}-title`} className="wc-command__title">{title}</p>
           <input ref={inputRef} className="wc-command__input" type="text"
             role="combobox" aria-expanded={isOpen} aria-controls={`${baseId}-listbox`}
-            aria-autocomplete="list" aria-label={placeholder}
+            aria-autocomplete="list" aria-label={title}
             aria-activedescendant={highlighted >= 0
               ? `${baseId}-item-${highlighted}` : undefined}
             placeholder={placeholder} value={query} autoComplete="off"
@@ -592,7 +605,7 @@ export interface ResizableProps extends Omit<HTMLAttributes<HTMLDivElement>, "on
   renderPanel?: (panel: ResizablePanelData, index: number) => ReactNode;
 }
 /** Split panels with focusable separator handles (drag + keyboard, aria-valuenow). */
-export const Resizable = forwardRef<HTMLDivElement, ResizableProps>(function Resizable(
+export const Resizable = /*#__PURE__*/ forwardRef<HTMLDivElement, ResizableProps>(function Resizable(
   { label, panels, direction = "horizontal", sizes, defaultSizes, onSizesChange,
     renderPanel, id, className, style, ...props }, ref,
 ) {
