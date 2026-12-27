@@ -2,12 +2,12 @@ import { View } from "react-native";
 import {
   Accordion, AccordionContent, AccordionItem, AccordionTrigger, Alert,
   Collapsible, CollapsibleContent, CollapsibleTrigger, Tabs, TabsContent,
-  TabsList, TabsTrigger, Toggle, WrapcraftProvider,
+  TabsList, TabsTrigger, Toggle, SteadyblocksProvider,
 } from "../src/index.js";
 
 export default { title: "Components/Disclosure" };
 export const All = () => (
-  <WrapcraftProvider>
+  <SteadyblocksProvider>
     <View style={{ padding: 16, gap: 16 }}>
       <Alert variant="danger" title="Payment failed" description="Your card was declined." />
       <Alert variant="success" title="Saved" description="Your changes are live." />
@@ -45,10 +45,10 @@ export const All = () => (
         <Toggle variant="ghost" disabled>Mute</Toggle>
       </View>
     </View>
-  </WrapcraftProvider>
+  </SteadyblocksProvider>
 );
 export const States = () => (
-  <WrapcraftProvider>
+  <SteadyblocksProvider>
     <View style={{ padding: 16, gap: 16 }}>
       <Alert variant="info" title="Heads up" description="Your trial ends in 3 days." />
       <Alert variant="warning" title="Storage almost full" description="You have used 92% of your storage." />
@@ -76,10 +76,10 @@ export const States = () => (
       </Tabs>
       <Toggle size="lg" defaultPressed>Large pressed</Toggle>
     </View>
-  </WrapcraftProvider>
+  </SteadyblocksProvider>
 );
 export const Dark = () => (
-  <WrapcraftProvider palette="ocean-depth" mode="dark">
+  <SteadyblocksProvider palette="ocean-depth" mode="dark">
     <View style={{ padding: 16, gap: 16 }}>
       <Alert variant="warning" title="Storage almost full" description="You have used 92% of your storage." />
       <Accordion defaultValue="shipping">
@@ -90,5 +90,5 @@ export const Dark = () => (
       </Accordion>
       <Toggle variant="outline" defaultPressed>Bold</Toggle>
     </View>
-  </WrapcraftProvider>
+  </SteadyblocksProvider>
 );

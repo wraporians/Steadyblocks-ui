@@ -1,11 +1,11 @@
 import { View } from "react-native";
 import {
-  Checkbox, Label, RadioGroup, RadioGroupItem, Switch, Textarea, WrapcraftProvider,
+  Checkbox, Label, RadioGroup, RadioGroupItem, Switch, Textarea, SteadyblocksProvider,
 } from "../src/index.js";
 
 export default { title: "Components/Form" };
 export const All = () => (
-  <WrapcraftProvider>
+  <SteadyblocksProvider>
     <View style={{ padding: 16, gap: 16 }}>
       <Label required>Feedback</Label>
       <Textarea label="Feedback" description="What worked, what did not?" rows={3} />
@@ -18,10 +18,10 @@ export const All = () => (
         <RadioGroupItem value="espresso" label="Espresso" disabled />
       </RadioGroup>
     </View>
-  </WrapcraftProvider>
+  </SteadyblocksProvider>
 );
 export const States = () => (
-  <WrapcraftProvider>
+  <SteadyblocksProvider>
     <View style={{ padding: 16, gap: 16 }}>
       <Textarea label="Feedback" error="Tell us a little more." required />
       <Checkbox label="I agree to the terms" required error="You must agree before continuing." />
@@ -32,10 +32,10 @@ export const States = () => (
         <RadioGroupItem value="team" label="Team" />
       </RadioGroup>
     </View>
-  </WrapcraftProvider>
+  </SteadyblocksProvider>
 );
 export const Dark = () => (
-  <WrapcraftProvider palette="ocean-depth" mode="dark">
+  <SteadyblocksProvider palette="ocean-depth" mode="dark">
     <View style={{ padding: 16, gap: 16 }}>
       <Textarea label="Notes" rows={2} />
       <Checkbox label="Remember this device" defaultChecked />
@@ -45,5 +45,5 @@ export const Dark = () => (
         <RadioGroupItem value="comfortable" label="Comfortable" />
       </RadioGroup>
     </View>
-  </WrapcraftProvider>
+  </SteadyblocksProvider>
 );

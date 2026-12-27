@@ -4,12 +4,12 @@ import {
   HoverCard, HoverCardContent, HoverCardTrigger,
   Popover, PopoverClose, PopoverContent, PopoverTrigger,
   Sheet, SheetClose, SheetContent, SheetTrigger,
-  Tooltip, TooltipContent, TooltipTrigger, WrapcraftProvider,
+  Tooltip, TooltipContent, TooltipTrigger, SteadyblocksProvider,
 } from "../src/index.js";
 
 export default { title: "Components/Overlay" };
 export const All = () => (
-  <WrapcraftProvider>
+  <SteadyblocksProvider>
     <View style={{ padding: 16, gap: 16 }}>
       <Popover>
         <PopoverTrigger>Filters</PopoverTrigger>
@@ -45,10 +45,10 @@ export const All = () => (
         </DrawerContent>
       </Drawer>
     </View>
-  </WrapcraftProvider>
+  </SteadyblocksProvider>
 );
 export const States = () => (
-  <WrapcraftProvider>
+  <SteadyblocksProvider>
     <View style={{ padding: 16, gap: 16 }}>
       <Popover disabled>
         <PopoverTrigger>Filters (disabled)</PopoverTrigger>
@@ -67,10 +67,10 @@ export const States = () => (
         <DrawerContent title="Top drawer" footer={<DrawerClose>Close</DrawerClose>}>Anchored top.</DrawerContent>
       </Drawer>
     </View>
-  </WrapcraftProvider>
+  </SteadyblocksProvider>
 );
 export const Dark = () => (
-  <WrapcraftProvider palette="ocean-depth" mode="dark">
+  <SteadyblocksProvider palette="ocean-depth" mode="dark">
     <View style={{ padding: 16, gap: 16 }}>
       <Popover>
         <PopoverTrigger>Filters</PopoverTrigger>
@@ -81,5 +81,5 @@ export const Dark = () => (
         <DrawerContent title="Actions" footer={<DrawerClose>Cancel</DrawerClose>}>Dark drawer.</DrawerContent>
       </Drawer>
     </View>
-  </WrapcraftProvider>
+  </SteadyblocksProvider>
 );
