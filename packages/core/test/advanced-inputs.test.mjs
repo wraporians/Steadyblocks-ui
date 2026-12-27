@@ -19,8 +19,8 @@ import {
 
 test("advanced-input specs carry agent rules with package-root imports", () => {
   for (const spec of [calendarSpec, carouselSpec, comboboxSpec, commandSpec, resizableSpec]) {
-    assert.ok(spec.agentRules.some((r) => r.includes("@wrapcraft/react")), spec.name);
-    assert.ok(spec.agentRules.some((r) => r.includes("@wrapcraft/react-native")), spec.name);
+    assert.ok(spec.agentRules.some((r) => r.includes("@steadyblocks/react")), spec.name);
+    assert.ok(spec.agentRules.some((r) => r.includes("@steadyblocks/react-native")), spec.name);
     assert.ok(spec.keyboard.length >= 2, spec.name);
     assert.ok(spec.states.length >= 2, spec.name);
   }
@@ -59,7 +59,7 @@ test("calendar grid, labels, constraints and keyboard targets", () => {
   assert.equal(calendarKeyboardTarget("2026-01-31", "PageDown"), "2026-02-28");
   assert.equal(calendarKeyboardTarget("2026-12-21", "PageDown", true), "2027-12-21");
   assert.equal(calendarKeyboardTarget("2026-12-21", "x"), null);
-  assert.equal(calendarClassName(), "wc-calendar");
+  assert.equal(calendarClassName(), "sb-calendar");
 });
 
 test("carousel index, ends, labels and autoplay sanitising", () => {
@@ -76,7 +76,7 @@ test("carousel index, ends, labels and autoplay sanitising", () => {
   assert.equal(sanitizeCarouselAutoPlay(), 0);
   assert.equal(sanitizeCarouselAutoPlay(100), 3000);
   assert.equal(sanitizeCarouselAutoPlay(999999), 30000);
-  assert.equal(carouselClassName(), "wc-carousel");
+  assert.equal(carouselClassName(), "sb-carousel");
 });
 
 const options = [
@@ -97,7 +97,7 @@ test("combobox filtering, highlight movement and status text", () => {
   assert.equal(comboboxStatusText(0), "No options match");
   assert.equal(comboboxStatusText(1), "1 option available");
   assert.equal(comboboxStatusText(3), "3 options available");
-  assert.equal(comboboxClassName(), "wc-combobox");
+  assert.equal(comboboxClassName(), "sb-combobox");
 });
 
 test("command filtering, groups and highlight movement", () => {
@@ -109,7 +109,7 @@ test("command filtering, groups and highlight movement", () => {
   assert.deepEqual(filterCommandItems(items, "add").map((i) => i.id), ["new"]);
   assert.deepEqual(commandGroups(items).map((g) => g.group), ["Actions", "View"]);
   assert.equal(commandNextIndex(items, 0, "ArrowDown"), 2);
-  assert.equal(commandClassName(), "wc-command");
+  assert.equal(commandClassName(), "sb-command");
 });
 
 test("resizable sizes, pair resizing, keyboard deltas and labels", () => {
@@ -131,5 +131,5 @@ test("resizable sizes, pair resizing, keyboard deltas and labels", () => {
   assert.equal(resizableKeyboardDelta("Home"), "min");
   assert.equal(resizableHandleLabel(panels[0]), "Resize Sidebar");
   assert.equal(resizableValueText(panels[0], 30.4), "Sidebar size 30 percent");
-  assert.equal(resizableClassName(), "wc-resizable wc-resizable--horizontal");
+  assert.equal(resizableClassName(), "sb-resizable sb-resizable--horizontal");
 });

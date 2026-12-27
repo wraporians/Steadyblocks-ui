@@ -1,12 +1,12 @@
 import { Text, View } from "react-native";
 import {
   AspectRatio, Breadcrumb, Button, ButtonGroup, ButtonGroupSeparator, Kbd, KbdGroup,
-  Toggle, Typography, WrapcraftProvider,
+  Toggle, Typography, SteadyblocksProvider,
 } from "../src/index.js";
 
 export default { title: "Components/Layout" };
 export const All = () => (
-  <WrapcraftProvider>
+  <SteadyblocksProvider>
     <View style={{ padding: 16, gap: 16 }}>
       <Breadcrumb
         items={[
@@ -38,20 +38,20 @@ export const All = () => (
         </KbdGroup>
       </View>
       <Typography variant="muted">Muted supporting text, still AA contrast.</Typography>
-      <Typography variant="code">import {"{ Breadcrumb }"} from "@wrapcraft/react-native"</Typography>
+      <Typography variant="code">import {"{ Breadcrumb }"} from "@steadyblocks/react-native"</Typography>
     </View>
-  </WrapcraftProvider>
+  </SteadyblocksProvider>
 );
 export const States = () => (
-  <WrapcraftProvider>
+  <SteadyblocksProvider>
     <View style={{ padding: 16, gap: 16 }}>
       <Breadcrumb
         maxItems={4}
         items={[
           { label: "Home", href: "/" }, { label: "Projects", href: "/projects" },
-          { label: "Wrapcraft", href: "/projects/wrapcraft" },
-          { label: "Settings", href: "/projects/wrapcraft/settings" },
-          { label: "Billing", href: "/projects/wrapcraft/settings/billing" },
+          { label: "Steadyblocks", href: "/projects/steadyblocks" },
+          { label: "Settings", href: "/projects/steadyblocks/settings" },
+          { label: "Billing", href: "/projects/steadyblocks/settings/billing" },
           { label: "Invoices", current: true },
         ]}
         onNavigate={() => {}}
@@ -81,10 +81,10 @@ export const States = () => (
         </View>
       </AspectRatio>
     </View>
-  </WrapcraftProvider>
+  </SteadyblocksProvider>
 );
 export const Dark = () => (
-  <WrapcraftProvider palette="ocean-depth" mode="dark">
+  <SteadyblocksProvider palette="ocean-depth" mode="dark">
     <View style={{ padding: 16, gap: 16 }}>
       <Breadcrumb items={[{ label: "Home", href: "/" }, { label: "Profile", current: true }]} onNavigate={() => {}} />
       <Typography variant="h2">Dark palette</Typography>
@@ -95,5 +95,5 @@ export const Dark = () => (
       </ButtonGroup>
       <Kbd>Ctrl</Kbd>
     </View>
-  </WrapcraftProvider>
+  </SteadyblocksProvider>
 );

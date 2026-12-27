@@ -14,48 +14,48 @@ test("empty: status region, heading, description, action button/link", () => {
     actionLabel: "Create project", onAction: () => {},
   }));
   assert.match(out, /role="status" aria-labelledby="[^"]+-title" aria-describedby="[^"]+-description"/);
-  assert.match(out, /<h2 id="[^"]+-title" class="wc-empty__title">No projects yet<\/h2>/);
-  assert.match(out, /wc-empty__icon" aria-hidden="true"/);
-  assert.match(out, /<button type="button" class="wc-empty__action-button">Create project<\/button>/);
+  assert.match(out, /<h2 id="[^"]+-title" class="sb-empty__title">No projects yet<\/h2>/);
+  assert.match(out, /sb-empty__icon" aria-hidden="true"/);
+  assert.match(out, /<button type="button" class="sb-empty__action-button">Create project<\/button>/);
   const link = renderToStaticMarkup(h(Empty, {
     headingLevel: 3, title: "No results", actionLabel: "Clear filters", href: "#clear",
   }));
   assert.match(link, /<h3 /);
-  assert.match(link, /<a class="wc-empty__action-button" href="#clear">Clear filters<\/a>/);
+  assert.match(link, /<a class="sb-empty__action-button" href="#clear">Clear filters<\/a>/);
 });
 
 test("item: list semantics, link/button/static, selected text cue", () => {
   const out = renderToStaticMarkup(h(ItemGroup, { label: "Projects" },
     h(Item, {
-      variant: "outline", title: "Wrapcraft", description: "Components",
-      href: "/wrapcraft", selected: true,
+      variant: "outline", title: "Steadyblocks", description: "Components",
+      href: "/steadyblocks", selected: true,
       actions: h("button", { type: "button" }, "Select"),
     }),
     h(Item, { title: "Orbit Forge", onClick: () => {}, selected: false }),
     h(Item, { title: "Archived", description: "Static" }),
     h(Item, { title: "Locked", href: "/locked", disabled: true })));
-  assert.match(out, /<ul aria-label="Projects" class="wc-item-group">/);
+  assert.match(out, /<ul aria-label="Projects" class="sb-item-group">/);
   assert.match(out, /<li data-variant="outline" data-size="md" data-selected="true"/);
-  assert.match(out, /<a class="wc-item__main wc-item__main--link" href="\/wrapcraft" aria-current="true">/);
+  assert.match(out, /<a class="sb-item__main sb-item__main--link" href="\/steadyblocks" aria-current="true">/);
   assert.match(out, /✓ Selected/);
-  assert.match(out, /<div class="wc-item__actions"><button type="button">Select<\/button><\/div>/);
-  assert.match(out, /<button type="button" class="wc-item__main wc-item__main--button" aria-pressed="false">/);
-  assert.match(out, /<div class="wc-item__main wc-item__main--static">/);
+  assert.match(out, /<div class="sb-item__actions"><button type="button">Select<\/button><\/div>/);
+  assert.match(out, /<button type="button" class="sb-item__main sb-item__main--button" aria-pressed="false">/);
+  assert.match(out, /<div class="sb-item__main sb-item__main--static">/);
   assert.match(out, /aria-disabled="true"/);
   assert.doesNotMatch(out, /href="\/locked"/);
 });
 
 test("marker: label text visible, glyph hidden", () => {
   const out = renderToStaticMarkup(h(Marker, { variant: "warning", label: "Overdue" }));
-  assert.match(out, /class="wc-marker wc-marker--warning wc-marker--md"/);
-  assert.match(out, /wc-marker__icon" aria-hidden="true">!/);
-  assert.match(out, /wc-marker__label">Overdue<\/span>/);
+  assert.match(out, /class="sb-marker sb-marker--warning sb-marker--md"/);
+  assert.match(out, /sb-marker__icon" aria-hidden="true">!/);
+  assert.match(out, /sb-marker__label">Overdue<\/span>/);
 });
 
 test("direction: dir attribute, data-direction, alias", () => {
   const out = renderToStaticMarkup(h(DirectionProvider, { dir: "rtl", lang: "ar" },
     h("p", null, "مرحبا")));
-  assert.match(out, /dir="rtl" data-direction="rtl" class="wc-direction wc-direction--rtl"/);
+  assert.match(out, /dir="rtl" data-direction="rtl" class="sb-direction sb-direction--rtl"/);
   assert.match(out, /lang="ar"/);
   const alias = renderToStaticMarkup(h(Direction, { dir: "ltr" }, "Hello"));
   assert.match(alias, /dir="ltr"/);
@@ -75,9 +75,9 @@ test("toast: live roles, dismiss label, action, persistent, viewport", () => {
   assert.match(out, /role="alert" aria-live="assertive" aria-atomic="true" data-variant="danger" data-persistent="true"/);
   assert.match(out, /aria-label="Dismiss notification: Project saved"/);
   assert.match(out, /aria-label="Dismiss notification: Upload failed"/);
-  assert.match(out, /<button type="button" class="wc-toast__action">Retry<\/button>/);
+  assert.match(out, /<button type="button" class="sb-toast__action">Retry<\/button>/);
   const provider = renderToStaticMarkup(h(ToastProvider, { maxToasts: 2 },
     h("p", null, "App")));
   assert.match(provider, /data-queued-count="0"/);
-  assert.match(provider, /wc-toast-viewport--bottom-end/);
+  assert.match(provider, /sb-toast-viewport--bottom-end/);
 });

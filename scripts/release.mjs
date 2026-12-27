@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Wrapcraft release script — zero dependencies, Node stdlib only.
+ * Steadyblocks release script — zero dependencies, Node stdlib only.
  *
  * There is no changesets setup in this repo and every package shares one
  * version (registry/registry.json + packages/*\/package.json, all 0.0.0
@@ -132,7 +132,7 @@ export function buildReleasePlan(root, { bump = "minor", date } = {}) {
     files,
     changelogEntry: entry,
     releaseDoc: [
-      `# Wrapcraft v${nextVersion}`,
+      `# Steadyblocks v${nextVersion}`,
       "",
       `Released: ${releaseDate} (tag \`v${nextVersion}\`, created locally by scripts/release.mjs; not pushed or published automatically).`,
       "",
@@ -150,7 +150,7 @@ export function buildReleasePlan(root, { bump = "minor", date } = {}) {
 
 export function formatPlan(plan, { dryRun }) {
   const lines = [
-    `Wrapcraft release plan (${dryRun ? "DRY-RUN — nothing will change" : "EXECUTE"})`,
+    `Steadyblocks release plan (${dryRun ? "DRY-RUN — nothing will change" : "EXECUTE"})`,
     `Bump: ${plan.bump}  ${plan.currentVersion} -> ${plan.nextVersion}  tag: ${plan.tag}`,
     `Registry: ${plan.components} of ${plan.target} components`,
     plan.git.isRepo
@@ -161,7 +161,7 @@ export function formatPlan(plan, { dryRun }) {
     ...plan.files.map((file) => `  - ${file}`),
     "",
     "Version changes:",
-    ...plan.versions.map((entry) => `  - @wrapcraft/${entry.name}: ${entry.version} -> ${plan.nextVersion}`),
+    ...plan.versions.map((entry) => `  - @steadyblocks/${entry.name}: ${entry.version} -> ${plan.nextVersion}`),
     `  - registry: ${plan.currentVersion} -> ${plan.nextVersion}`,
     "",
     "Changelog draft (CHANGELOG.md + docs/releases/" + plan.nextVersion + ".md):",
@@ -215,7 +215,7 @@ export function executeRelease(root, plan, { waivers = [] } = {}) {
   git(root, ["add", ...plan.files]);
   const waiverNote = waivers.length ? ` Audit waivers: ${waivers.join(", ")}.` : "";
   git(root, ["commit", "-m", `release: v${plan.nextVersion}.${waiverNote}`]);
-  git(root, ["tag", "-a", plan.tag, "-m", `Wrapcraft v${plan.nextVersion}`]);
+  git(root, ["tag", "-a", plan.tag, "-m", `Steadyblocks v${plan.nextVersion}`]);
   return { tag: plan.tag, version: plan.nextVersion };
 }
 

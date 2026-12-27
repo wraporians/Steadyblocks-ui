@@ -11,16 +11,16 @@ export const aspectRatioSpec: ComponentSpec = {
   },
   keyboard: ["AspectRatio is not focusable and has no keyboard behaviour; interactive children keep their own"],
   agentRules: [
-    'Import from the framework package root: import { AspectRatio } from "@wrapcraft/react" (or "@wrapcraft/vue", "@wrapcraft/react-native").',
+    'Import from the framework package root: import { AspectRatio } from "@steadyblocks/react" (or "@steadyblocks/vue", "@steadyblocks/react-native").',
     "Pass ratio as width/height (16/9, 4/3, 1); invalid or non-positive ratios fall back to 16/9.",
     "Use it to reserve space before media loads so the page does not shift; the child fills the box (object-fit: cover on web).",
     "Give the child its own accessible name: alt text on images, a title/label on embeds and videos.",
-    "Style only through semantic tokens (--wc-surface, --wc-border); never hard-code colours.",
+    "Style only through semantic tokens (--sb-surface, --sb-border); never hard-code colours.",
   ],
 };
 
 export function aspectRatioClassName(extra?: string): string {
-  return ["wc-aspect-ratio", extra].filter(Boolean).join(" ");
+  return ["sb-aspect-ratio", extra].filter(Boolean).join(" ");
 }
 
 /** Sanitised ratio: finite and positive, else the 16/9 default. */

@@ -31,13 +31,13 @@ export const bubbleSpec: ComponentSpec = {
     "Do not put essential actions only on hover over a bubble; render real buttons in the Message footer",
   ],
   agentRules: [
-    'Import from the framework package root: import { Bubble } from "@wrapcraft/react" (or "@wrapcraft/vue", "@wrapcraft/react-native").',
+    'Import from the framework package root: import { Bubble } from "@steadyblocks/react" (or "@steadyblocks/vue", "@steadyblocks/react-native").',
     "Bubble is the visual surface inside Message; author/time/status belong to Message, not repeated inside every grouped bubble.",
     "variant user/assistant/system/tool picks fill and default alignment (user=end, others=start); align overrides for RTL or mirrored layouts.",
     "Consecutive messages from one author: position first/middle/last groups them visually; keep one Message per message for screen readers.",
     "Long content wraps (overflow-wrap anywhere); code/tables inside a bubble scroll in their own region, never widen the page.",
     "React Native: Bubble is a View with token colours; alignment is alignSelf, grouping is corner radius — same props.",
-    "Style only through semantic tokens (--wc-accent, --wc-on-accent, --wc-surface-raised, --wc-border, --wc-text); never hard-code colours.",
+    "Style only through semantic tokens (--sb-accent, --sb-on-accent, --sb-surface-raised, --sb-border, --sb-text); never hard-code colours.",
   ],
 };
 
@@ -45,7 +45,7 @@ export function bubbleClassName(
   variant: BubbleVariant = "assistant", align?: BubbleAlignment,
   position: BubblePosition = "single", extra?: string,
 ): string {
-  return ["wc-bubble", `wc-bubble--${variant}`,
-    `wc-bubble--${align ?? bubbleAlignForVariant(variant)}`,
-    `wc-bubble--${position}`, extra].filter(Boolean).join(" ");
+  return ["sb-bubble", `sb-bubble--${variant}`,
+    `sb-bubble--${align ?? bubbleAlignForVariant(variant)}`,
+    `sb-bubble--${position}`, extra].filter(Boolean).join(" ");
 }

@@ -8,11 +8,11 @@ export const WithCopy = () => defineComponent({
       h(CodeBlock, {
         title: "install.ts", language: "ts", showLineNumbers: true,
         onCopy: () => { copied.value = "Copy callback fired."; },
-        code: 'import { Button } from "@wrapcraft/vue";',
+        code: 'import { Button } from "@steadyblocks/vue";',
       }),
       h("p", null, copied.value || "Copy announces Copied/failed in a live region."),
     ]);
   },
 });
 export const PlainShell = () => h(CodeBlock,
-  { language: "sh", code: "pnpm add @wrapcraft/vue @wrapcraft/tokens" });
+  { language: "sh", code: "pnpm add @steadyblocks/vue @steadyblocks/tokens" });

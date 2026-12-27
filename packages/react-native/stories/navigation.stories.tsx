@@ -7,7 +7,7 @@ import {
   Menubar, MenubarContent, MenubarItem, MenubarMenu, MenubarTrigger,
   NavigationMenu, NavigationMenuContent, NavigationMenuItem, NavigationMenuLink,
   NavigationMenuList, NavigationMenuTrigger,
-  ToggleGroup, ToggleGroupItem, WrapcraftProvider,
+  ToggleGroup, ToggleGroupItem, SteadyblocksProvider,
 } from "../src/index.js";
 
 export default { title: "Components/Navigation" };
@@ -16,7 +16,7 @@ export const All = () => {
   const [align, setAlign] = useState("center");
   const [format, setFormat] = useState<string[]>(["bold"]);
   return (
-    <WrapcraftProvider>
+    <SteadyblocksProvider>
       <View style={{ padding: 16, gap: 16 }}>
         <AlertDialog>
           <AlertDialogTrigger>Delete project</AlertDialogTrigger>
@@ -60,8 +60,8 @@ export const All = () => {
             <NavigationMenuItem value="products">
               <NavigationMenuTrigger>Products</NavigationMenuTrigger>
               <NavigationMenuContent>
-                <NavigationMenuLink active onPress={() => setLast("Wrapcraft")}>
-                  Wrapcraft (current)
+                <NavigationMenuLink active onPress={() => setLast("Steadyblocks")}>
+                  Steadyblocks (current)
                 </NavigationMenuLink>
                 <NavigationMenuLink onPress={() => setLast("Orbit")}>
                   Orbit Forge
@@ -86,6 +86,6 @@ export const All = () => {
         </ToggleGroup>
         <Text>Last: {last} · Align: {align || "none"} · Format: {format.join(", ") || "none"}</Text>
       </View>
-    </WrapcraftProvider>
+    </SteadyblocksProvider>
   );
 };

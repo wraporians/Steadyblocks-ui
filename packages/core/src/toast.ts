@@ -104,22 +104,22 @@ export const toastSpec: ComponentSpec = {
     "Focus inside a toast pauses its timer, so keyboard users are never raced; Escape while focus is inside dismisses that toast",
   ],
   agentRules: [
-    'Import from the framework package root: import { ToastProvider, useToast } from "@wrapcraft/react" (or "@wrapcraft/vue", "@wrapcraft/react-native"); Toast/ToastViewport compose manual stacks from the same root.',
+    'Import from the framework package root: import { ToastProvider, useToast } from "@steadyblocks/react" (or "@steadyblocks/vue", "@steadyblocks/react-native"); Toast/ToastViewport compose manual stacks from the same root.',
     "Mount one ToastProvider at the app root (position, maxToasts) and call toast({ title, description, variant, duration, actionLabel, onAction }) from useToast(); dismiss(id) removes one, same id replaces instead of duplicating.",
     "title names what happened in text; variant info/success announce politely, warning/danger assertively — reserve assertive for things that truly interrupt.",
     "duration defaults to 5000ms and pauses on hover/focus; use duration 0 (persistent, dismiss button required) for anything the user must act on, and Alert/Dialog for blocking decisions.",
     "Queue limits are part of the contract: maxToasts visible (default 3), FIFO queue behind them — coalesce bursts into one summary toast instead of firing ten.",
     "React Native: polite/assertive live-region Views, >=44dp dismiss/action Pressables, timer pauses while a control is focused/pressed (no hover on native); viewport anchors with logical start/end.",
-    "Style only through semantic tokens (--wc-surface-raised, --wc-border, --wc-success, --wc-warning, --wc-danger, --wc-focus); never hard-code colours.",
+    "Style only through semantic tokens (--sb-surface-raised, --sb-border, --sb-success, --sb-warning, --sb-danger, --sb-focus); never hard-code colours.",
   ],
 };
 
 export function toastClassName(variant: ToastVariant = "info", extra?: string): string {
-  return ["wc-toast", `wc-toast--${variant}`, extra].filter(Boolean).join(" ");
+  return ["sb-toast", `sb-toast--${variant}`, extra].filter(Boolean).join(" ");
 }
 export function toastViewportClassName(
   position: ToastPosition = "bottom-end", extra?: string,
 ): string {
-  return ["wc-toast-viewport", `wc-toast-viewport--${position}`, extra]
+  return ["sb-toast-viewport", `sb-toast-viewport--${position}`, extra]
     .filter(Boolean).join(" ");
 }

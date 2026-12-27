@@ -20,26 +20,26 @@ export const tabsSpec: ComponentSpec = {
     "Automatic activation selects on arrow move; manual activation selects with Enter or Space",
   ],
   agentRules: [
-    'Import from the framework package root: import { Tabs, TabsList, TabsTrigger, TabsContent } from "@wrapcraft/react" (or "@wrapcraft/vue", "@wrapcraft/react-native").',
+    'Import from the framework package root: import { Tabs, TabsList, TabsTrigger, TabsContent } from "@steadyblocks/react" (or "@steadyblocks/vue", "@steadyblocks/react-native").',
     "Give every tab a stable value and a short visible label; label the tablist (label prop) naming the set.",
     "Control with value/onValueChange (React/RN) or v-model (Vue), or defaultValue uncontrolled; without either the first enabled tab is selected.",
     "Tabs switch views in place — never use tabs for page navigation (use links) or for steps that must be completed in order.",
     "Keep panels mounted only as hidden; do not put required form fields in an unselected panel.",
-    "Style only through semantic tokens (--wc-accent, --wc-text, --wc-muted, --wc-border, --wc-focus); selected state is weight + underline, never colour alone.",
+    "Style only through semantic tokens (--sb-accent, --sb-text, --sb-muted, --sb-border, --sb-focus); selected state is weight + underline, never colour alone.",
   ],
 };
 
 export function tabsClassName(orientation: TabsOrientation = "horizontal", extra?: string): string {
-  return ["wc-tabs", `wc-tabs--${orientation}`, extra].filter(Boolean).join(" ");
+  return ["sb-tabs", `sb-tabs--${orientation}`, extra].filter(Boolean).join(" ");
 }
 export function tabsListClassName(extra?: string): string {
-  return ["wc-tabs__list", extra].filter(Boolean).join(" ");
+  return ["sb-tabs__list", extra].filter(Boolean).join(" ");
 }
 export function tabsTriggerClassName(extra?: string): string {
-  return ["wc-tabs__trigger", extra].filter(Boolean).join(" ");
+  return ["sb-tabs__trigger", extra].filter(Boolean).join(" ");
 }
 export function tabsContentClassName(extra?: string): string {
-  return ["wc-tabs__content", extra].filter(Boolean).join(" ");
+  return ["sb-tabs__content", extra].filter(Boolean).join(" ");
 }
 
 export interface TabLike { value: string; disabled?: boolean }

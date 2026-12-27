@@ -8,15 +8,15 @@ import {
   emptyHeadingTag, emptyVariants, enqueueToast, isRtl, itemClassName,
   itemGroupClassName, itemKind, itemMainClassName, itemSizes, itemVariants,
   markerClassName, markerIcon, markerSizes, markerVariants, resolveDirection,
-  safeHref,
   sanitizeToastDuration, toastClassName, toastDismissLabel, toastIcon,
   toastLive, toastPositions, toastQueueState, toastRole, toastVariants,
   toastViewportClassName,
-} from "@wrapcraft/core";
+  safeHref,
+} from "@steadyblocks/core";
 import type {
   DirectionValue, EmptyHeadingLevel, EmptyVariant, ItemSize, ItemVariant,
   MarkerSize, MarkerVariant, ToastData, ToastPosition, ToastVariant,
-} from "@wrapcraft/core";
+} from "@steadyblocks/core";
 
 const attrClass = (attrs: Record<string, unknown>) =>
   typeof attrs.class === "string" ? attrs.class : undefined;
@@ -24,8 +24,8 @@ const validator = (values: readonly string[]) => (v: string) => values.includes(
 
 /* ---------------------------------- Empty ---------------------------------- */
 
-export const Empty = /*#__PURE__*/ defineComponent({
-  name: "WcEmpty",
+export const Empty = defineComponent({
+  name: "SbEmpty",
   inheritAttrs: false,
   props: {
     title: { type: String, required: true },
@@ -44,13 +44,13 @@ export const Empty = /*#__PURE__*/ defineComponent({
     const generated = useId().replace(/[^a-zA-Z0-9_-]/g, "");
     return () => {
       const { class: _class, ...rest } = attrs;
-      const baseId = props.id ?? `wc-empty-${generated}`;
+      const baseId = props.id ?? `sb-empty-${generated}`;
       const action = props.actionLabel
         ? props.href
-          ? h("a", { class: "wc-empty__action-button", href: safeHref(props.href) },
+          ? h("a", { class: "sb-empty__action-button", href: safeHref(props.href) },
             props.actionLabel)
           : h("button", {
-            type: "button", class: "wc-empty__action-button",
+            type: "button", class: "sb-empty__action-button",
             onClick: () => emit("action"),
           }, props.actionLabel)
         : null;
@@ -65,12 +65,12 @@ export const Empty = /*#__PURE__*/ defineComponent({
         class: emptyClassName(props.variant, attrClass(attrs)),
       }, [
         slots.icon
-          ? h("span", { class: "wc-empty__icon", "aria-hidden": "true" }, slots.icon())
+          ? h("span", { class: "sb-empty__icon", "aria-hidden": "true" }, slots.icon())
           : null,
         h(emptyHeadingTag(props.headingLevel),
-          { id: `${baseId}-title`, class: "wc-empty__title" }, props.title),
+          { id: `${baseId}-title`, class: "sb-empty__title" }, props.title),
         props.description
-          ? h("p", { id: `${baseId}-description`, class: "wc-empty__description" },
+          ? h("p", { id: `${baseId}-description`, class: "sb-empty__description" },
             props.description)
           : null,
         action || extra.length
@@ -81,8 +81,8 @@ export const Empty = /*#__PURE__*/ defineComponent({
   },
 });
 
-export const EmptyAction = /*#__PURE__*/ defineComponent({
-  name: "WcEmptyAction",
+export const EmptyAction = defineComponent({
+  name: "SbEmptyAction",
   inheritAttrs: false,
   setup(_props, { attrs, slots }) {
     return () => {
@@ -95,8 +95,8 @@ export const EmptyAction = /*#__PURE__*/ defineComponent({
 
 /* ----------------------------------- Item ----------------------------------- */
 
-export const ItemGroup = /*#__PURE__*/ defineComponent({
-  name: "WcItemGroup",
+export const ItemGroup = defineComponent({
+  name: "SbItemGroup",
   inheritAttrs: false,
   props: { label: { type: String, default: undefined } },
   setup(props, { attrs, slots }) {
@@ -110,8 +110,8 @@ export const ItemGroup = /*#__PURE__*/ defineComponent({
   },
 });
 
-export const Item = /*#__PURE__*/ defineComponent({
-  name: "WcItem",
+export const Item = defineComponent({
+  name: "SbItem",
   inheritAttrs: false,
   props: {
     title: { type: String, default: undefined },
@@ -137,15 +137,15 @@ export const Item = /*#__PURE__*/ defineComponent({
       const kind = itemKind(props.href, props.interactive);
       const body = [
         slots.media
-          ? h("span", { class: "wc-item__media", "aria-hidden": "true" }, slots.media())
+          ? h("span", { class: "sb-item__media", "aria-hidden": "true" }, slots.media())
           : null,
-        h("span", { class: "wc-item__content" }, [
-          props.title ? h("span", { class: "wc-item__title" }, props.title) : null,
+        h("span", { class: "sb-item__content" }, [
+          props.title ? h("span", { class: "sb-item__title" }, props.title) : null,
           props.description
-            ? h("span", { class: "wc-item__description" }, props.description) : null,
-          props.meta ? h("span", { class: "wc-item__meta" }, props.meta) : null,
+            ? h("span", { class: "sb-item__description" }, props.description) : null,
+          props.meta ? h("span", { class: "sb-item__meta" }, props.meta) : null,
           props.selected
-            ? h("span", { class: "wc-item__selected" }, "✓ Selected") : null,
+            ? h("span", { class: "sb-item__selected" }, "✓ Selected") : null,
           ...(slots.default?.() ?? []),
         ]),
       ];
@@ -174,10 +174,10 @@ export const Item = /*#__PURE__*/ defineComponent({
         "data-disabled": props.disabled ? "true" : undefined,
         class: itemClassName(props.variant, props.size, attrClass(attrs)),
       }, [
-        h("div", { class: "wc-item__row" }, [
+        h("div", { class: "sb-item__row" }, [
           main,
           slots.actions
-            ? h("div", { class: "wc-item__actions" }, slots.actions()) : null,
+            ? h("div", { class: "sb-item__actions" }, slots.actions()) : null,
         ]),
       ]);
     };
@@ -199,19 +199,19 @@ function itemPart(name: string, className: string) {
     },
   });
 }
-export const ItemMedia = itemPart("WcItemMedia", "wc-item__media");
-export const ItemContent = itemPart("WcItemContent", "wc-item__content");
-export const ItemTitle = itemPart("WcItemTitle", "wc-item__title");
-export const ItemDescription = itemPart("WcItemDescription", "wc-item__description");
-export const ItemActions = /*#__PURE__*/ defineComponent({
-  name: "WcItemActions",
+export const ItemMedia = itemPart("SbItemMedia", "sb-item__media");
+export const ItemContent = itemPart("SbItemContent", "sb-item__content");
+export const ItemTitle = itemPart("SbItemTitle", "sb-item__title");
+export const ItemDescription = itemPart("SbItemDescription", "sb-item__description");
+export const ItemActions = defineComponent({
+  name: "SbItemActions",
   inheritAttrs: false,
   setup(_props, { attrs, slots }) {
     return () => {
       const { class: _class, ...rest } = attrs;
       return h("div", {
         ...rest,
-        class: ["wc-item__actions", attrClass(attrs)].filter(Boolean).join(" "),
+        class: ["sb-item__actions", attrClass(attrs)].filter(Boolean).join(" "),
       }, slots.default?.());
     };
   },
@@ -219,8 +219,8 @@ export const ItemActions = /*#__PURE__*/ defineComponent({
 
 /* ---------------------------------- Marker ---------------------------------- */
 
-export const Marker = /*#__PURE__*/ defineComponent({
-  name: "WcMarker",
+export const Marker = defineComponent({
+  name: "SbMarker",
   inheritAttrs: false,
   props: {
     label: { type: String, default: undefined },
@@ -240,9 +240,9 @@ export const Marker = /*#__PURE__*/ defineComponent({
         ...rest, "data-variant": props.variant,
         class: markerClassName(props.variant, props.size, attrClass(attrs)),
       }, [
-        h("span", { class: "wc-marker__icon", "aria-hidden": "true" },
+        h("span", { class: "sb-marker__icon", "aria-hidden": "true" },
           markerIcon(props.variant)),
-        h("span", { class: "wc-marker__label" },
+        h("span", { class: "sb-marker__label" },
           props.label ?? slots.default?.()),
       ]);
     };
@@ -253,10 +253,10 @@ export const Marker = /*#__PURE__*/ defineComponent({
 
 export interface DirectionContextValue { dir: DirectionValue; isRTL: boolean }
 const directionKey: InjectionKey<Ref<DirectionContextValue>> =
-  Symbol("wc-direction");
+  Symbol("sb-direction");
 
-export const DirectionProvider = /*#__PURE__*/ defineComponent({
-  name: "WcDirectionProvider",
+export const DirectionProvider = defineComponent({
+  name: "SbDirectionProvider",
   inheritAttrs: false,
   props: {
     dir: {
@@ -288,8 +288,8 @@ export function useDirection(): Ref<DirectionContextValue> {
 
 /* ----------------------------------- Toast ----------------------------------- */
 
-export const Toast = /*#__PURE__*/ defineComponent({
-  name: "WcToast",
+export const Toast = defineComponent({
+  name: "SbToast",
   inheritAttrs: false,
   props: {
     title: { type: String, required: true },
@@ -360,24 +360,24 @@ export const Toast = /*#__PURE__*/ defineComponent({
           }
         },
       }, [
-        h("span", { class: "wc-toast__icon", "aria-hidden": "true" },
+        h("span", { class: "sb-toast__icon", "aria-hidden": "true" },
           toastIcon(props.variant)),
-        h("span", { class: "wc-toast__body" }, [
-          h("span", { class: "wc-toast__title" }, props.title),
+        h("span", { class: "sb-toast__body" }, [
+          h("span", { class: "sb-toast__title" }, props.title),
           props.description
-            ? h("span", { class: "wc-toast__description" }, props.description)
+            ? h("span", { class: "sb-toast__description" }, props.description)
             : null,
           ...(slots.default?.() ?? []),
           props.actionLabel
             ? h("button", {
-              type: "button", class: "wc-toast__action",
+              type: "button", class: "sb-toast__action",
               onClick: () => emit("action"),
             }, props.actionLabel)
             : null,
         ]),
         props.dismissible
           ? h("button", {
-            type: "button", class: "wc-toast__dismiss",
+            type: "button", class: "sb-toast__dismiss",
             "aria-label": props.dismissLabel ?? toastDismissLabel(props.title),
             onClick: () => emit("dismiss"),
           }, [h("span", { "aria-hidden": "true" }, "×")])
@@ -387,8 +387,8 @@ export const Toast = /*#__PURE__*/ defineComponent({
   },
 });
 
-export const ToastViewport = /*#__PURE__*/ defineComponent({
-  name: "WcToastViewport",
+export const ToastViewport = defineComponent({
+  name: "SbToastViewport",
   inheritAttrs: false,
   props: {
     label: { type: String, default: "Notifications" },
@@ -420,10 +420,10 @@ export interface ToastContextValue {
   toasts: Ref<ToastData[]>;
   queuedCount: Ref<number>;
 }
-const toastKey: InjectionKey<ToastContextValue> = Symbol("wc-toast");
+const toastKey: InjectionKey<ToastContextValue> = Symbol("sb-toast");
 
-export const ToastProvider = /*#__PURE__*/ defineComponent({
-  name: "WcToastProvider",
+export const ToastProvider = defineComponent({
+  name: "SbToastProvider",
   props: {
     position: {
       type: String as PropType<ToastPosition>, default: "bottom-end",
@@ -443,7 +443,7 @@ export const ToastProvider = /*#__PURE__*/ defineComponent({
     };
     const toast = (input: ToastInput): string => {
       counter += 1;
-      const id = input.id ?? `wc-toast-${counter}`;
+      const id = input.id ?? `sb-toast-${counter}`;
       const { onAction, onDismiss, ...data } = input;
       callbacks.set(id, { onAction, onDismiss });
       toasts.value = enqueueToast(toasts.value, { ...data, id });

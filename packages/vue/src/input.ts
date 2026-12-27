@@ -1,10 +1,10 @@
 import { defineComponent, h, useId } from "vue";
 import type { PropType } from "vue";
-import { describedByIds, inputClassName, inputSizes } from "@wrapcraft/core";
-import type { InputSize } from "@wrapcraft/core";
+import { describedByIds, inputClassName, inputSizes } from "@steadyblocks/core";
+import type { InputSize } from "@steadyblocks/core";
 
-export const Input = /*#__PURE__*/ defineComponent({
-  name: "WcInput",
+export const Input = defineComponent({
+  name: "SbInput",
   inheritAttrs: false,
   props: {
     modelValue: { type: [String, Number], default: undefined },
@@ -22,21 +22,21 @@ export const Input = /*#__PURE__*/ defineComponent({
   setup(props, { attrs, emit, slots }) {
     const generatedId = useId().replace(/[^a-zA-Z0-9_-]/g, "");
     return () => {
-      const inputId = props.id ?? `wc-input-${generatedId}`;
+      const inputId = props.id ?? `sb-input-${generatedId}`;
       const hasDescription = Boolean(props.description || slots.description);
       const hasError = Boolean(props.error || slots.error);
       const descriptionId = hasDescription ? `${inputId}-description` : undefined;
       const errorId = hasError ? `${inputId}-error` : undefined;
       const { class: attrClass, "aria-describedby": ariaDescribedBy, "aria-invalid": ariaInvalid, ...rest } = attrs;
-      return h("div", { class: "wc-field" }, [
+      return h("div", { class: "sb-field" }, [
         props.label || slots.label
-          ? h("label", { class: "wc-field__label", for: inputId }, [
+          ? h("label", { class: "sb-field__label", for: inputId }, [
               ...(slots.label?.() ?? [props.label]),
-              props.required ? h("span", { class: "wc-field__required", "aria-hidden": "true" }, " *") : null,
+              props.required ? h("span", { class: "sb-field__required", "aria-hidden": "true" }, " *") : null,
             ])
           : null,
         hasDescription
-          ? h("p", { class: "wc-field__description", id: descriptionId }, slots.description?.() ?? props.description)
+          ? h("p", { class: "sb-field__description", id: descriptionId }, slots.description?.() ?? props.description)
           : null,
         h("input", {
           ...rest,
@@ -56,7 +56,7 @@ export const Input = /*#__PURE__*/ defineComponent({
           ),
           onInput: (event: Event) => emit("update:modelValue", (event.target as HTMLInputElement).value),
         }),
-        hasError ? h("p", { class: "wc-field__error", id: errorId, role: "alert" }, slots.error?.() ?? props.error) : null,
+        hasError ? h("p", { class: "sb-field__error", id: errorId, role: "alert" }, slots.error?.() ?? props.error) : null,
       ]);
     };
   },

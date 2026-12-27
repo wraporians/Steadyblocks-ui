@@ -321,8 +321,8 @@ export const radius = { sm: 6, md: 10, lg: 16, full: 999 } as const;
 export const fontSize = { sm: 14, md: 16, lg: 17, title: 18 } as const;
 
 /**
- * Comfort axes: independent of palette/mode. Set data-wc-density,
- * data-wc-motion and data-wc-text-size on the same root as palette/mode,
+ * Comfort axes: independent of palette/mode. Set data-sb-density,
+ * data-sb-motion and data-sb-text-size on the same root as palette/mode,
  * or read the JS values with getComfortTokens (React Native).
  * Compact density is for dense desktop surfaces; touch targets stay at
  * comfortable (44px) or spacious.
@@ -361,37 +361,37 @@ export function getComfortTokens(axes: ComfortAxes = {}): ComfortTokens {
 }
 export function comfortAttributes(axes: ComfortAxes = {}): Record<string, string> {
   const c = getComfortTokens(axes);
-  return { "data-wc-density": c.density, "data-wc-motion": c.motion, "data-wc-text-size": c.textSize };
+  return { "data-sb-density": c.density, "data-sb-motion": c.motion, "data-sb-text-size": c.textSize };
 }
 
 const cssVar: Record<keyof ThemeTokens, string> = {
-  surface: "--wc-surface", surfaceRaised: "--wc-surface-raised", text: "--wc-text", muted: "--wc-muted",
-  border: "--wc-border", accent: "--wc-accent", onAccent: "--wc-on-accent", focus: "--wc-focus",
-  danger: "--wc-danger", onDanger: "--wc-on-danger", success: "--wc-success", onSuccess: "--wc-on-success",
-  warning: "--wc-warning", onWarning: "--wc-on-warning",
+  surface: "--sb-surface", surfaceRaised: "--sb-surface-raised", text: "--sb-text", muted: "--sb-muted",
+  border: "--sb-border", accent: "--sb-accent", onAccent: "--sb-on-accent", focus: "--sb-focus",
+  danger: "--sb-danger", onDanger: "--sb-on-danger", success: "--sb-success", onSuccess: "--sb-on-success",
+  warning: "--sb-warning", onWarning: "--sb-on-warning",
 };
 /** Spacing/radius/font-size scales as CSS variables, mirroring tokens.css :root. */
 export function scalesToCssVariables(): Record<string, string> {
   const vars: Record<string, string> = {};
-  for (const [k, v] of Object.entries(spacing)) vars[`--wc-spacing-${k}`] = `${v}px`;
-  for (const [k, v] of Object.entries(radius)) vars[`--wc-radius-${k}`] = `${v}px`;
-  for (const [k, v] of Object.entries(fontSize)) vars[`--wc-font-size-${k}`] = `${v}px`;
+  for (const [k, v] of Object.entries(spacing)) vars[`--sb-spacing-${k}`] = `${v}px`;
+  for (const [k, v] of Object.entries(radius)) vars[`--sb-radius-${k}`] = `${v}px`;
+  for (const [k, v] of Object.entries(fontSize)) vars[`--sb-font-size-${k}`] = `${v}px`;
   return vars;
 }
 export function comfortToCssVariables(axes: ComfortAxes = {}): Record<string, string> {
   const c = getComfortTokens(axes);
   return {
-    "--wc-control-height": `${c.controlHeight}px`,
-    "--wc-control-padding-inline": `${c.controlPaddingInline}px`,
-    "--wc-gap": `${c.gap}px`,
-    "--wc-motion-duration": `${c.motionDuration}ms`,
-    "--wc-motion-duration-fast": `${c.motionDurationFast}ms`,
-    "--wc-font-scale": String(c.fontScale),
-    "--wc-base-font-size": `${c.baseFontSize}px`,
+    "--sb-control-height": `${c.controlHeight}px`,
+    "--sb-control-padding-inline": `${c.controlPaddingInline}px`,
+    "--sb-gap": `${c.gap}px`,
+    "--sb-motion-duration": `${c.motionDuration}ms`,
+    "--sb-motion-duration-fast": `${c.motionDurationFast}ms`,
+    "--sb-font-scale": String(c.fontScale),
+    "--sb-base-font-size": `${c.baseFontSize}px`,
   };
 }
 export function tokensToCssVariables(tokens: ThemeTokens, comfort?: ComfortAxes): Record<string, string> {
   const vars = Object.fromEntries(Object.entries(tokens).map(([k, v]) => [cssVar[k as keyof ThemeTokens], v]));
   return comfort ? { ...vars, ...comfortToCssVariables(comfort) } : vars;
 }
-export function themeSelector(palette: PaletteName, mode: ThemeMode): string { return `[data-wc-palette="${palette}"][data-wc-mode="${mode}"]`; }
+export function themeSelector(palette: PaletteName, mode: ThemeMode): string { return `[data-sb-palette="${palette}"][data-sb-mode="${mode}"]`; }

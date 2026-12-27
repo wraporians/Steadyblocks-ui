@@ -16,22 +16,22 @@ export const cardSpec: ComponentSpec = {
     "Links and buttons inside the card keep their native Tab order",
   ],
   agentRules: [
-    'Import from the framework package root: import { Card, CardHeader, CardTitle, CardContent } from "@wrapcraft/react" (or "@wrapcraft/vue", "@wrapcraft/react-native").',
+    'Import from the framework package root: import { Card, CardHeader, CardTitle, CardContent } from "@steadyblocks/react" (or "@steadyblocks/vue", "@steadyblocks/react-native").',
     "Never make the whole card a click target or add onClick to the card; put one real link/button inside.",
     "CardTitle must use the heading level that fits the surrounding page outline.",
     "Do not nest interactive elements inside a stretched link.",
-    "Style only through semantic tokens (--wc-surface-raised, --wc-text, --wc-muted, --wc-border); never hard-code colours.",
+    "Style only through semantic tokens (--sb-surface-raised, --sb-text, --sb-muted, --sb-border); never hard-code colours.",
   ],
 };
 
 export function cardClassName(variant: CardVariant = "elevated", extra?: string): string {
-  return ["wc-card", `wc-card--${variant}`, extra].filter(Boolean).join(" ");
+  return ["sb-card", `sb-card--${variant}`, extra].filter(Boolean).join(" ");
 }
 
 export const cardPartClassNames = {
-  header: "wc-card__header",
-  title: "wc-card__title",
-  description: "wc-card__description",
-  content: "wc-card__content",
-  footer: "wc-card__footer",
+  header: "sb-card__header",
+  title: "sb-card__title",
+  description: "sb-card__description",
+  content: "sb-card__content",
+  footer: "sb-card__footer",
 } as const;

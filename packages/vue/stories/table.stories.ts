@@ -2,9 +2,9 @@ import { h, ref } from "vue";
 import {
   Table, TableBody, TableCell, TableFooter, TableHead, TableHeader, TableRow,
 } from "../src/index.js";
-import type { TableSortDirection } from "@wrapcraft/core";
+import type { TableSortDirection } from "@steadyblocks/core";
 const rows = [
-  { name: "Wrapcraft", status: "Active" },
+  { name: "Steadyblocks", status: "Active" },
   { name: "Orbit Forge", status: "Paused" },
   { name: "Asphalt Rivals", status: "Prototype" },
 ];
@@ -45,6 +45,6 @@ export const Sortable = () => {
 export const Empty = () => h(Table, { caption: "Projects" }, () => [
   head(),
   h(TableBody, null, () => [h(TableRow, null, () => [
-    h(TableCell, { colspan: 2, class: "wc-table__empty" }, () => ["No projects yet."]),
+    h(TableCell, { colspan: 2, class: "sb-table__empty" }, () => ["No projects yet."]),
   ])]),
 ]);

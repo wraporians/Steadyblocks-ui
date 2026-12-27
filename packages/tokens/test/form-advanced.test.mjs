@@ -10,14 +10,14 @@ const pkg = JSON.parse(readFileSync(join(here, "..", "package.json"), "utf8"));
 
 test("form-advanced.css covers every component class contract and is exported", () => {
   for (const cls of [
-    ".wc-field", ".wc-field--horizontal", ".wc-field__label", ".wc-field__description",
-    ".wc-field__error", ".wc-sr-only",
-    ".wc-input-group", ".wc-input-group--sm", ".wc-input-group--lg",
-    ".wc-input-group__addon", ".wc-input-group__addon--end", ".wc-input-group__input",
-    ".wc-input-otp", ".wc-input-otp__segments", ".wc-input-otp__segment",
-    ".wc-input-otp__segment--filled", ".wc-input-otp__segment--active", ".wc-input-otp__input",
-    ".wc-native-select-wrap", ".wc-native-select", ".wc-native-select--sm", ".wc-native-select--lg",
-    ".wc-slider", ".wc-slider__header", ".wc-slider__value", ".wc-slider__input",
+    ".sb-field", ".sb-field--horizontal", ".sb-field__label", ".sb-field__description",
+    ".sb-field__error", ".sb-sr-only",
+    ".sb-input-group", ".sb-input-group--sm", ".sb-input-group--lg",
+    ".sb-input-group__addon", ".sb-input-group__addon--end", ".sb-input-group__input",
+    ".sb-input-otp", ".sb-input-otp__segments", ".sb-input-otp__segment",
+    ".sb-input-otp__segment--filled", ".sb-input-otp__segment--active", ".sb-input-otp__input",
+    ".sb-native-select-wrap", ".sb-native-select", ".sb-native-select--sm", ".sb-native-select--lg",
+    ".sb-slider", ".sb-slider__header", ".sb-slider__value", ".sb-slider__input",
   ]) assert.ok(css.includes(cls), cls);
   assert.equal(pkg.exports["./form-advanced.css"], "./src/form-advanced.css");
   assert.match(css, /min-height:2\.75rem/);
@@ -26,11 +26,11 @@ test("form-advanced.css covers every component class contract and is exported", 
 });
 
 test("form-advanced.css: semantic tokens, focus ring, reduced motion, forced colours", () => {
-  assert.match(css, /var\(--wc-focus\)/);
-  assert.match(css, /:focus-visible\{outline:2px solid var\(--wc-focus\)/);
-  assert.match(css, /:focus-within\{outline:2px solid var\(--wc-focus\)/);
+  assert.match(css, /var\(--sb-focus\)/);
+  assert.match(css, /:focus-visible\{outline:2px solid var\(--sb-focus\)/);
+  assert.match(css, /:focus-within\{outline:2px solid var\(--sb-focus\)/);
   assert.match(css, /prefers-reduced-motion:reduce/);
   assert.match(css, /forced-colors:active/);
-  const withoutFallbacks = css.replace(/var\(--wc-[a-z-]+,#[0-9a-f]{3,8}\)/gi, "");
+  const withoutFallbacks = css.replace(/var\(--sb-[a-z-]+,#[0-9a-f]{3,8}\)/gi, "");
   assert.doesNotMatch(withoutFallbacks, /#[0-9a-f]{3,8}\b/i);
 });

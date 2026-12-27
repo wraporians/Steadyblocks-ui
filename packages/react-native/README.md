@@ -1,14 +1,14 @@
-# @wrapcraft/react-native
+# @steadyblocks/react-native
 
-Wrapcraft React Native adapter: 65 of 66 components (Dialog is not in React Native yet; AlertDialog is, via Modal), native accessibility props, JS token values instead of CSS.
+Steadyblocks React Native adapter: 65 of 66 components (Dialog is not in React Native yet; AlertDialog is, via Modal), native accessibility props, JS token values instead of CSS.
 
 Status: pre-release. This package is not published to npm yet; the install
 and import shapes below are the intended first-release API. See the
-[Wrapcraft repository](https://github.com/wraporians/Wrapcraft) for the
+[Steadyblocks repository](https://github.com/wraporians/Wrapcraft) for the
 full component list (66 of 66), theming and release docs.
 
 ```tsx
-import { Button, WrapcraftProvider } from "@wrapcraft/react-native";
+import { Button, SteadyblocksProvider } from "@steadyblocks/react-native";
 ```
 
 Peer dependencies: `react` ^18 or ^19, `react-native` >=0.73.

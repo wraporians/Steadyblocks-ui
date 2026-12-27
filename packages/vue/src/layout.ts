@@ -5,13 +5,13 @@ import {
   breadcrumbItemClassName, breadcrumbLinkClassName, breadcrumbListClassName, breadcrumbPageClassName,
   breadcrumbSeparatorClassName, buttonGroupClassName, buttonGroupOrientations,
   buttonGroupSeparatorClassName, collapseBreadcrumbItems, isBreadcrumbEllipsis, kbdClassName,
-  kbdGroupClassName, kbdSizes, safeHref, safeTargetRel, typographyClassName,
-  typographyElement, typographyElements,
+  kbdGroupClassName, kbdSizes, typographyClassName, typographyElement, typographyElements,
   typographyVariants,
-} from "@wrapcraft/core";
+  safeHref, safeTargetRel,
+} from "@steadyblocks/core";
 import type {
   BreadcrumbItemLike, ButtonGroupOrientation, KbdSize, TypographyElement, TypographyVariant,
-} from "@wrapcraft/core";
+} from "@steadyblocks/core";
 
 const attrClass = (attrs: Record<string, unknown>) =>
   typeof attrs.class === "string" ? attrs.class : undefined;
@@ -19,8 +19,8 @@ const validator = (values: readonly string[]) => (v: string) => values.includes(
 
 /* ------------------------------- AspectRatio ------------------------------ */
 
-export const AspectRatio = /*#__PURE__*/ defineComponent({
-  name: "WcAspectRatio",
+export const AspectRatio = defineComponent({
+  name: "SbAspectRatio",
   inheritAttrs: false,
   props: {
     ratio: { type: Number, default: undefined },
@@ -45,8 +45,8 @@ export const AspectRatio = /*#__PURE__*/ defineComponent({
 
 /* ------------------------------- Breadcrumb ------------------------------- */
 
-export const BreadcrumbList = /*#__PURE__*/ defineComponent({
-  name: "WcBreadcrumbList",
+export const BreadcrumbList = defineComponent({
+  name: "SbBreadcrumbList",
   inheritAttrs: false,
   setup(_props, { attrs, slots }) {
     const { class: _class, ...rest } = attrs;
@@ -54,8 +54,8 @@ export const BreadcrumbList = /*#__PURE__*/ defineComponent({
   },
 });
 
-export const BreadcrumbItem = /*#__PURE__*/ defineComponent({
-  name: "WcBreadcrumbItem",
+export const BreadcrumbItem = defineComponent({
+  name: "SbBreadcrumbItem",
   inheritAttrs: false,
   setup(_props, { attrs, slots }) {
     const { class: _class, ...rest } = attrs;
@@ -63,8 +63,8 @@ export const BreadcrumbItem = /*#__PURE__*/ defineComponent({
   },
 });
 
-export const BreadcrumbLink = /*#__PURE__*/ defineComponent({
-  name: "WcBreadcrumbLink",
+export const BreadcrumbLink = defineComponent({
+  name: "SbBreadcrumbLink",
   inheritAttrs: false,
   props: {
     href: { type: String, default: undefined },
@@ -72,16 +72,12 @@ export const BreadcrumbLink = /*#__PURE__*/ defineComponent({
   setup(props, { attrs, slots }) {
     const { class: _class, ...rest } = attrs;
     return () =>
-      h("a", {
-        ...rest, href: safeHref(props.href),
-        rel: safeTargetRel(rest.target as string | undefined, rest.rel as string | undefined),
-        class: breadcrumbLinkClassName(attrClass(attrs)),
-      }, slots.default?.());
+      h("a", { ...rest, href: safeHref(props.href), rel: safeTargetRel(attrs.target as string, attrs.rel as string), class: breadcrumbLinkClassName(attrClass(attrs)) }, slots.default?.());
   },
 });
 
-export const BreadcrumbPage = /*#__PURE__*/ defineComponent({
-  name: "WcBreadcrumbPage",
+export const BreadcrumbPage = defineComponent({
+  name: "SbBreadcrumbPage",
   inheritAttrs: false,
   setup(_props, { attrs, slots }) {
     const { class: _class, ...rest } = attrs;
@@ -94,8 +90,8 @@ export const BreadcrumbPage = /*#__PURE__*/ defineComponent({
   },
 });
 
-export const BreadcrumbSeparator = /*#__PURE__*/ defineComponent({
-  name: "WcBreadcrumbSeparator",
+export const BreadcrumbSeparator = defineComponent({
+  name: "SbBreadcrumbSeparator",
   inheritAttrs: false,
   setup(_props, { attrs, slots }) {
     const { class: _class, ...rest } = attrs;
@@ -108,21 +104,21 @@ export const BreadcrumbSeparator = /*#__PURE__*/ defineComponent({
   },
 });
 
-export const BreadcrumbEllipsis = /*#__PURE__*/ defineComponent({
-  name: "WcBreadcrumbEllipsis",
+export const BreadcrumbEllipsis = defineComponent({
+  name: "SbBreadcrumbEllipsis",
   inheritAttrs: false,
   setup(_props, { attrs, slots }) {
     const { class: _class, ...rest } = attrs;
     return () =>
       h("span", { ...rest, class: breadcrumbEllipsisClassName(attrClass(attrs)) }, [
         h("span", { "aria-hidden": "true" }, slots.default?.() ?? "…"),
-        h("span", { class: "wc-sr-only" }, "More pages"),
+        h("span", { class: "sb-sr-only" }, "More pages"),
       ]);
   },
 });
 
-export const Breadcrumb = /*#__PURE__*/ defineComponent({
-  name: "WcBreadcrumb",
+export const Breadcrumb = defineComponent({
+  name: "SbBreadcrumb",
   inheritAttrs: false,
   props: {
     label: { type: String, default: "Breadcrumb" },
@@ -172,8 +168,8 @@ export const Breadcrumb = /*#__PURE__*/ defineComponent({
 
 /* ------------------------------- ButtonGroup ------------------------------ */
 
-export const ButtonGroup = /*#__PURE__*/ defineComponent({
-  name: "WcButtonGroup",
+export const ButtonGroup = defineComponent({
+  name: "SbButtonGroup",
   inheritAttrs: false,
   props: {
     orientation: {
@@ -202,8 +198,8 @@ export const ButtonGroup = /*#__PURE__*/ defineComponent({
   },
 });
 
-export const ButtonGroupSeparator = /*#__PURE__*/ defineComponent({
-  name: "WcButtonGroupSeparator",
+export const ButtonGroupSeparator = defineComponent({
+  name: "SbButtonGroupSeparator",
   inheritAttrs: false,
   setup(_props, { attrs }) {
     const { class: _class, ...rest } = attrs;
@@ -214,8 +210,8 @@ export const ButtonGroupSeparator = /*#__PURE__*/ defineComponent({
 
 /* ----------------------------------- Kbd ---------------------------------- */
 
-export const Kbd = /*#__PURE__*/ defineComponent({
-  name: "WcKbd",
+export const Kbd = defineComponent({
+  name: "SbKbd",
   inheritAttrs: false,
   props: {
     size: { type: String as PropType<KbdSize>, default: "md", validator: validator(kbdSizes) },
@@ -231,8 +227,8 @@ export const Kbd = /*#__PURE__*/ defineComponent({
   },
 });
 
-export const KbdGroup = /*#__PURE__*/ defineComponent({
-  name: "WcKbdGroup",
+export const KbdGroup = defineComponent({
+  name: "SbKbdGroup",
   inheritAttrs: false,
   setup(_props, { attrs, slots }) {
     const { class: _class, ...rest } = attrs;
@@ -242,8 +238,8 @@ export const KbdGroup = /*#__PURE__*/ defineComponent({
 
 /* ------------------------------- Typography ------------------------------- */
 
-export const Typography = /*#__PURE__*/ defineComponent({
-  name: "WcTypography",
+export const Typography = defineComponent({
+  name: "SbTypography",
   inheritAttrs: false,
   props: {
     variant: {

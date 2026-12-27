@@ -4,7 +4,7 @@ import tseslint from "typescript-eslint";
 import reactHooks from "eslint-plugin-react-hooks";
 
 /**
- * Wrapcraft flat ESLint config.
+ * Steadyblocks flat ESLint config.
  *
  * One config for the whole workspace: package/app lint scripts run ESLint
  * against their own sources with `--config ../../eslint.config.mjs`, and

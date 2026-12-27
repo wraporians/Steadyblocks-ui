@@ -29,18 +29,18 @@ export const markerSpec: ComponentSpec = {
     "When the marked state changes and must announce, put the Marker inside a polite live region owned by the surrounding status area",
   ],
   agentRules: [
-    'Import from the framework package root: import { Marker } from "@wrapcraft/react" (or "@wrapcraft/vue", "@wrapcraft/react-native").',
+    'Import from the framework package root: import { Marker } from "@steadyblocks/react" (or "@steadyblocks/vue", "@steadyblocks/react-native").',
     "Always pass label text naming the state; variant default/info/success/warning/danger only tints it — never ship a colour-only dot.",
     "Sizes sm/md match surrounding text; keep the Marker next to the thing it describes so the association reads in order.",
     "Use Badge for a standalone status pill and Alert/Toast for messages; Marker is the inline annotation beside a label, row or field.",
     "React Native: inline View + Text with the label as its accessibilityLabel; the glyph is hidden from assistive tech.",
-    "Style only through semantic tokens (--wc-accent, --wc-success, --wc-warning, --wc-danger, --wc-muted); never hard-code colours.",
+    "Style only through semantic tokens (--sb-accent, --sb-success, --sb-warning, --sb-danger, --sb-muted); never hard-code colours.",
   ],
 };
 
 export function markerClassName(
   variant: MarkerVariant = "default", size: MarkerSize = "md", extra?: string,
 ): string {
-  return ["wc-marker", `wc-marker--${variant}`, `wc-marker--${size}`, extra]
+  return ["sb-marker", `sb-marker--${variant}`, `sb-marker--${size}`, extra]
     .filter(Boolean).join(" ");
 }

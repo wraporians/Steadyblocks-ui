@@ -1,7 +1,7 @@
 {
-  "name": "@wrapcraft/vue",
+  "name": "@steadyblocks/vue",
   "version": "0.0.0",
-  "description": "Wrapcraft Vue adapter",
+  "description": "Steadyblocks Vue adapter",
   "license": "MIT",
   "type": "module",
   "main": "./dist/index.js",
@@ -90,15 +90,15 @@
     "vue": "^3.5.0"
   },
   "dependencies": {
-    "@wrapcraft/core": "workspace:*",
-    "@wrapcraft/tokens": "workspace:*"
+    "@steadyblocks/core": "workspace:*",
+    "@steadyblocks/tokens": "workspace:*"
   },
   "sideEffects": false,
   "files": [
     "dist"
   ],
   "keywords": [
-    "wrapcraft",
+    "steadyblocks",
     "vue",
     "ui-components",
     "design-system"

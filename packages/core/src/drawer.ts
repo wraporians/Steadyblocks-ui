@@ -21,24 +21,24 @@ export const drawerSpec: ComponentSpec = {
     "The handle does not drag: close with Escape, the close button or the overlay (honest limit, no swipe-to-dismiss yet)",
   ],
   agentRules: [
-    'Import from the framework package root: import { Drawer, DrawerTrigger, DrawerContent, DrawerClose } from "@wrapcraft/react" (or "@wrapcraft/vue", "@wrapcraft/react-native").',
+    'Import from the framework package root: import { Drawer, DrawerTrigger, DrawerContent, DrawerClose } from "@steadyblocks/react" (or "@steadyblocks/vue", "@steadyblocks/react-native").',
     "Always pass a title to DrawerContent; it becomes the accessible name via aria-labelledby.",
     "side bottom (default)/top/left/right anchors the panel; control with open/onOpenChange (React/RN) or v-model:open (Vue), or defaultOpen uncontrolled.",
     "Drawer is modal and bottom-first for mobile-style actions; use Sheet for edge panels with forms, Dialog for centred confirmations.",
     "Do not promise swipe/drag-to-dismiss: the handle is a visual affordance only in this release, and every action must also be a real button inside.",
-    "Style only through semantic tokens (--wc-surface-raised, --wc-text, --wc-border, --wc-focus); never hard-code colours.",
+    "Style only through semantic tokens (--sb-surface-raised, --sb-text, --sb-border, --sb-focus); never hard-code colours.",
   ],
 };
 
 export function drawerClassName(extra?: string): string {
-  return ["wc-drawer", extra].filter(Boolean).join(" ");
+  return ["sb-drawer", extra].filter(Boolean).join(" ");
 }
 export function drawerTriggerClassName(extra?: string): string {
-  return ["wc-drawer__trigger", extra].filter(Boolean).join(" ");
+  return ["sb-drawer__trigger", extra].filter(Boolean).join(" ");
 }
 export function drawerContentClassName(side: DrawerSide = "bottom", extra?: string): string {
-  return ["wc-drawer__content", `wc-drawer__content--${side}`, extra].filter(Boolean).join(" ");
+  return ["sb-drawer__content", `sb-drawer__content--${side}`, extra].filter(Boolean).join(" ");
 }
 export function drawerHandleClassName(extra?: string): string {
-  return ["wc-drawer__handle", extra].filter(Boolean).join(" ");
+  return ["sb-drawer__handle", extra].filter(Boolean).join(" ");
 }

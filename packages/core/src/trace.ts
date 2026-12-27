@@ -72,19 +72,19 @@ export const traceSpec: ComponentSpec = {
     "Detail text is selectable plain text (pre-wrap); long tool output scrolls in its own bounded region",
   ],
   agentRules: [
-    'Import from the framework package root: import { Trace } from "@wrapcraft/react" (or "@wrapcraft/vue", "@wrapcraft/react-native").',
+    'Import from the framework package root: import { Trace } from "@steadyblocks/react" (or "@steadyblocks/vue", "@steadyblocks/react-native").',
     "steps is data: [{ id, label, status, durationMs?, description?, detail? }] with stable ids; status pending/running/succeeded/failed/skipped.",
     "Label names the run (e.g. \"Agent trace\"); the summary line (x of y succeeded, failures, total duration) renders automatically — do not repeat it.",
     "Put raw tool output/errors in detail (expandable), the one-line outcome in description; never dump secrets or full prompts into a trace.",
     "Controlled expansion via expandedIds/onExpandedChange (Vue v-model:expanded-ids) or defaultExpandedIds uncontrolled; failed steps are good default-expanded candidates.",
     "React Native: ordered Views, expand toggles are >=44dp Pressables with accessibilityState expanded; summary is a polite live region.",
-    "Style only through semantic tokens (--wc-surface-raised, --wc-border, --wc-muted, --wc-success, --wc-danger, --wc-focus); never hard-code colours.",
+    "Style only through semantic tokens (--sb-surface-raised, --sb-border, --sb-muted, --sb-success, --sb-danger, --sb-focus); never hard-code colours.",
   ],
 };
 
 export function traceClassName(extra?: string): string {
-  return ["wc-trace", extra].filter(Boolean).join(" ");
+  return ["sb-trace", extra].filter(Boolean).join(" ");
 }
 export function traceStepClassName(status: TraceStepStatus, extra?: string): string {
-  return ["wc-trace__step", `wc-trace__step--${status}`, extra].filter(Boolean).join(" ");
+  return ["sb-trace__step", `sb-trace__step--${status}`, extra].filter(Boolean).join(" ");
 }

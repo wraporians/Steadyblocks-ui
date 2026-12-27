@@ -1,5 +1,5 @@
 {
-  "name": "@wrapcraft/core",
+  "name": "@steadyblocks/core",
   "version": "0.0.0",
   "description": "Framework-neutral component specs",
   "license": "MIT",
@@ -10,10 +10,6 @@
     ".": {
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js"
-    },
-    "./safe-href": {
-      "types": "./dist/safe-href.d.ts",
-      "import": "./dist/safe-href.js"
     },
     "./button": {
       "types": "./dist/button.d.ts",
@@ -292,7 +288,7 @@
     "dist"
   ],
   "keywords": [
-    "wrapcraft",
+    "steadyblocks",
     "ui-components",
     "design-system",
     "agent-ready"

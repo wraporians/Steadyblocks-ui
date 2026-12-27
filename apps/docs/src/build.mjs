@@ -3,5 +3,5 @@
 import { buildSite } from "./site.mjs";
 
 const { outDir, pages } = buildSite();
-console.log(`Wrapcraft docs: built ${pages.length} pages into ${outDir}`);
+console.log(`Steadyblocks docs: built ${pages.length} pages into ${outDir}`);
 for (const page of pages) console.log(`  /${page}`);

@@ -11,7 +11,7 @@ import {
 
 test("layout specs carry agent rules with package-root imports", () => {
   for (const spec of [aspectRatioSpec, breadcrumbSpec, buttonGroupSpec, kbdSpec, typographySpec]) {
-    assert.ok(spec.agentRules.some((r) => r.includes("@wrapcraft/react")), spec.name);
+    assert.ok(spec.agentRules.some((r) => r.includes("@steadyblocks/react")), spec.name);
     assert.ok(spec.states.length >= 1, spec.name);
     assert.ok(spec.keyboard.length >= 1, spec.name);
   }
@@ -22,14 +22,14 @@ test("layout specs carry agent rules with package-root imports", () => {
 });
 
 test("class names cover variants, sizes and orientations", () => {
-  assert.equal(aspectRatioClassName(), "wc-aspect-ratio");
-  assert.equal(breadcrumbClassName(), "wc-breadcrumb");
-  assert.equal(breadcrumbListClassName("x"), "wc-breadcrumb__list x");
-  assert.equal(breadcrumbPageClassName(), "wc-breadcrumb__page");
-  for (const o of buttonGroupOrientations) assert.ok(buttonGroupClassName(o).includes(`wc-button-group--${o}`));
-  for (const s of kbdSizes) assert.ok(kbdClassName(s).includes(`wc-kbd--${s}`));
-  assert.equal(kbdGroupClassName(), "wc-kbd-group");
-  for (const v of typographyVariants) assert.ok(typographyClassName(v).includes(`wc-typography--${v}`));
+  assert.equal(aspectRatioClassName(), "sb-aspect-ratio");
+  assert.equal(breadcrumbClassName(), "sb-breadcrumb");
+  assert.equal(breadcrumbListClassName("x"), "sb-breadcrumb__list x");
+  assert.equal(breadcrumbPageClassName(), "sb-breadcrumb__page");
+  for (const o of buttonGroupOrientations) assert.ok(buttonGroupClassName(o).includes(`sb-button-group--${o}`));
+  for (const s of kbdSizes) assert.ok(kbdClassName(s).includes(`sb-kbd--${s}`));
+  assert.equal(kbdGroupClassName(), "sb-kbd-group");
+  for (const v of typographyVariants) assert.ok(typographyClassName(v).includes(`sb-typography--${v}`));
 });
 
 test("aspect ratio helpers sanitise and convert", () => {
@@ -44,7 +44,7 @@ test("aspect ratio helpers sanitise and convert", () => {
 });
 
 test("breadcrumb collapse keeps first, ellipsis and tail (current page visible)", () => {
-  const items = ["Home", "Projects", "Wrapcraft", "Settings", "Billing", "Invoices"];
+  const items = ["Home", "Projects", "Steadyblocks", "Settings", "Billing", "Invoices"];
   assert.deepEqual(collapseBreadcrumbItems(items), items);
   assert.deepEqual(collapseBreadcrumbItems(items, 6), items);
   assert.deepEqual(collapseBreadcrumbItems(items, 2), items);

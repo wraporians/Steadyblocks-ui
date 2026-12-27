@@ -69,36 +69,21 @@ export function calendarMonthGrid(month: CalendarMonth, weekStartsOn: 0 | 1 = 1)
   }
   return weeks;
 }
-// Intl.DateTimeFormat construction is comparatively expensive and
-// calendarDateLabel runs once per day cell (~42x per Calendar render),
-// so cache one formatter per locale/kind instead of rebuilding each call.
-const formatterCache = new Map<string, Intl.DateTimeFormat>();
-function cachedFormatter(
-  kind: string, locale: string, options: Intl.DateTimeFormatOptions,
-): Intl.DateTimeFormat {
-  const key = `${kind}:${locale}`;
-  let format = formatterCache.get(key);
-  if (!format) {
-    format = new Intl.DateTimeFormat(locale, options);
-    formatterCache.set(key, format);
-  }
-  return format;
-}
 export function calendarWeekdayNames(weekStartsOn: 0 | 1 = 1, locale = "en"): string[] {
-  const format = cachedFormatter("weekday", locale, { weekday: "short", timeZone: "UTC" });
+  const format = new Intl.DateTimeFormat(locale, { weekday: "short", timeZone: "UTC" });
   // 2024-01-07 was a Sunday.
   return Array.from({ length: 7 }, (_, i) =>
     format.format(new Date(Date.UTC(2024, 0, 7 + ((weekStartsOn + i) % 7)))));
 }
 export function calendarMonthLabel(month: CalendarMonth, locale = "en"): string {
   const [y, m] = month.split("-").map(Number);
-  return cachedFormatter("month", locale, { month: "long", year: "numeric", timeZone: "UTC" })
+  return new Intl.DateTimeFormat(locale, { month: "long", year: "numeric", timeZone: "UTC" })
     .format(new Date(Date.UTC(y, m - 1, 1)));
 }
 export function calendarDateLabel(value: CalendarDate, locale = "en"): string {
   const parsed = parseCalendarDate(value);
   if (!parsed) return value;
-  return cachedFormatter("date", locale, {
+  return new Intl.DateTimeFormat(locale, {
     weekday: "long", day: "numeric", month: "long", year: "numeric", timeZone: "UTC",
   }).format(new Date(Date.UTC(parsed.year, parsed.month - 1, parsed.day)));
 }
@@ -158,18 +143,18 @@ export const calendarSpec: ComponentSpec = {
     "Enter or Space selects the focused date",
   ],
   agentRules: [
-    'Import from the framework package root: import { Calendar } from "@wrapcraft/react" (or "@wrapcraft/vue", "@wrapcraft/react-native").',
+    'Import from the framework package root: import { Calendar } from "@steadyblocks/react" (or "@steadyblocks/vue", "@steadyblocks/react-native").',
     "Dates are ISO yyyy-mm-dd strings (a calendar day, not a timestamp): value/defaultValue + onValueChange (React, React Native) or v-model (Vue); month/defaultMonth + onMonthChange control the visible month.",
     "Pass min/max/disabledDates for unavailable days and label naming what is being picked; weekStartsOn 0 (Sunday) or 1 (Monday, default), locale for month/weekday names.",
     "Pair with a text input or summary showing the chosen date in words; Calendar alone is a picker, not a form field with an error state.",
     "React Native: day Pressables (>=44dp) with selected/disabled state and full-date labels; previous/next month Pressables; no grid keyboard model on native.",
-    "Style only through semantic tokens (--wc-surface-raised, --wc-text, --wc-accent, --wc-focus); never hard-code colours.",
+    "Style only through semantic tokens (--sb-surface-raised, --sb-text, --sb-accent, --sb-focus); never hard-code colours.",
   ],
 };
 
 export function calendarClassName(extra?: string): string {
-  return ["wc-calendar", extra].filter(Boolean).join(" ");
+  return ["sb-calendar", extra].filter(Boolean).join(" ");
 }
 export function calendarDayClassName(extra?: string): string {
-  return ["wc-calendar__day", extra].filter(Boolean).join(" ");
+  return ["sb-calendar__day", extra].filter(Boolean).join(" ");
 }

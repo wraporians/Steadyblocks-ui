@@ -37,7 +37,7 @@ export const navigationMenuSpec: ComponentSpec = {
     "Escape closes the open panel and returns focus to its trigger",
   ],
   agentRules: [
-    'Import from the framework package root: import { NavigationMenu, NavigationMenuList, NavigationMenuItem, NavigationMenuTrigger, NavigationMenuContent, NavigationMenuLink } from "@wrapcraft/react" (or "@wrapcraft/vue", "@wrapcraft/react-native").',
+    'Import from the framework package root: import { NavigationMenu, NavigationMenuList, NavigationMenuItem, NavigationMenuTrigger, NavigationMenuContent, NavigationMenuLink } from "@steadyblocks/react" (or "@steadyblocks/vue", "@steadyblocks/react-native").',
     "Links stay links: NavigationMenuLink renders a real anchor with href (web) / link-role Pressable with onPress (React Native); never turn navigation into menuitems — that is Menubar/DropdownMenu territory.",
     "Label the nav landmark, give each disclosure item a stable value, and mark the current page link active (aria-current=\"page\").",
     "One panel open at a time; Escape closes it and returns focus to the trigger. Panels hold links, not forms or actions.",
@@ -49,23 +49,23 @@ export const navigationMenuSpec: ComponentSpec = {
 export function navigationMenuClassName(
   orientation: NavigationMenuOrientation = "horizontal", extra?: string,
 ): string {
-  return ["wc-navigation-menu", `wc-navigation-menu--${orientation}`, extra]
+  return ["sb-navigation-menu", `sb-navigation-menu--${orientation}`, extra]
     .filter(Boolean).join(" ");
 }
 export function navigationMenuListClassName(extra?: string): string {
-  return ["wc-navigation-menu__list", extra].filter(Boolean).join(" ");
+  return ["sb-navigation-menu__list", extra].filter(Boolean).join(" ");
 }
 export function navigationMenuItemClassName(extra?: string): string {
-  return ["wc-navigation-menu__item", extra].filter(Boolean).join(" ");
+  return ["sb-navigation-menu__item", extra].filter(Boolean).join(" ");
 }
 export function navigationMenuTriggerClassName(extra?: string): string {
-  return ["wc-navigation-menu__trigger", extra].filter(Boolean).join(" ");
+  return ["sb-navigation-menu__trigger", extra].filter(Boolean).join(" ");
 }
 export function navigationMenuContentClassName(extra?: string): string {
-  return ["wc-navigation-menu__content", extra].filter(Boolean).join(" ");
+  return ["sb-navigation-menu__content", extra].filter(Boolean).join(" ");
 }
 export function navigationMenuLinkClassName(active = false, extra?: string): string {
-  return ["wc-navigation-menu__link",
-    active ? "wc-navigation-menu__link--active" : undefined, extra]
+  return ["sb-navigation-menu__link",
+    active ? "sb-navigation-menu__link--active" : undefined, extra]
     .filter(Boolean).join(" ");
 }

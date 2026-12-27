@@ -3,15 +3,15 @@
 One chat/agent message: an `article` whose accessible name carries author, time and status, composing Bubble, AttachmentList and Trace children. Kinds: `user`, `assistant` (default), `system`, `tool`. Statuses: `sending`, `sent`, `delivered`, `read`, `failed`, `streaming`.
 
 ```tsx
-import { Bubble, Message } from "@wrapcraft/react"; // or @wrapcraft/vue, @wrapcraft/react-native
-import "@wrapcraft/tokens/tokens.css";
-import "@wrapcraft/tokens/agent-chat.css"; // web only
+import { Bubble, Message } from "@steadyblocks/react"; // or @steadyblocks/vue, @steadyblocks/react-native
+import "@steadyblocks/tokens/tokens.css";
+import "@steadyblocks/tokens/agent-chat.css"; // web only
 
 <Message author="You" kind="user" time="10:42"
   dateTime="2026-12-21T10:42:00+05:30" status="read">
   <Bubble variant="user">Ship it</Bubble>
 </Message>
-<Message author="Wrapcraft agent" status="streaming">
+<Message author="Steadyblocks agent" status="streaming">
   <Bubble>Working on it</Bubble>
 </Message>
 ```
@@ -21,4 +21,4 @@ import "@wrapcraft/tokens/agent-chat.css"; // web only
 - Grouped consecutive messages may repeat the header visually only via Bubble `position`; the article name keeps the author for screen readers. One Message per message, even when bubbles group.
 - Message itself is not focusable; actions (retry, copy, react) are real buttons after the content in Tab order, reachable without hover.
 - React Native: View with the same accessible label and busy state; time/status are Text (failed/streaming announce via live region); retry is a ≥44dp Pressable. `dateTime` is web parity.
-- Semantic tokens only (`--wc-text`, `--wc-muted`, `--wc-danger`, `--wc-accent`); forced colours respected.
+- Semantic tokens only (`--sb-text`, `--sb-muted`, `--sb-danger`, `--sb-accent`); forced colours respected.

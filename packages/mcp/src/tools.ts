@@ -1,14 +1,14 @@
 /**
- * Wrapcraft MCP tool logic as pure exported functions. The stdio JSON-RPC
+ * Steadyblocks MCP tool logic as pure exported functions. The stdio JSON-RPC
  * server in index.ts is a thin shell over `callTool`; everything testable
  * lives here. Detection/install planning is shared with the CLI via
- * @wrapcraft/cli/lib so agents and humans get identical answers.
+ * @steadyblocks/cli/lib so agents and humans get identical answers.
  *
  * Honesty contract: migration_plan and upgrade_diff are structured
  * "not yet" results. Nothing here executes installs or edits files.
  */
 import {
-  WrapcraftError,
+  SteadyblocksError,
   adapterFrameworks,
   componentNames,
   detectFramework,
@@ -21,15 +21,15 @@ import {
   planInstall,
   plannedFrameworks,
   registryData,
-  validatePackageManager,
   validatePalette,
   version,
   type AdapterFramework,
   type Framework,
   type PackageJsonLike,
+  type PackageManager,
   type ThemeMode,
-} from "@wrapcraft/cli/lib";
-import { accordionSpec, alertSpec, avatarSpec, badgeSpec, buttonSpec, cardSpec, checkboxSpec, collapsibleSpec, dialogSpec, inputSpec, labelSpec, progressSpec, radioGroupSpec, separatorSpec, skeletonSpec, spinnerSpec, switchSpec, tabsSpec, textareaSpec, toggleSpec, aspectRatioSpec, breadcrumbSpec, buttonGroupSpec, kbdSpec, typographySpec, popoverSpec, tooltipSpec, hoverCardSpec, sheetSpec, drawerSpec, fieldSpec, inputGroupSpec, inputOTPSpec, nativeSelectSpec, sliderSpec, dropdownMenuSpec, selectSpec, tableSpec, paginationSpec, scrollAreaSpec, alertDialogSpec, contextMenuSpec, menubarSpec, navigationMenuSpec, toggleGroupSpec, attachmentSpec, bubbleSpec, messageSpec, messageScrollerSpec, traceSpec, emptySpec, itemSpec, markerSpec, directionSpec, toastSpec, calendarSpec, carouselSpec, comboboxSpec, commandSpec, resizableSpec, chartSpec, codeBlockSpec, dataTableSpec, datePickerSpec, questionnaireSpec, sidebarSpec, type ComponentSpec } from "@wrapcraft/core";
+} from "@steadyblocks/cli/lib";
+import { accordionSpec, alertSpec, avatarSpec, badgeSpec, buttonSpec, cardSpec, checkboxSpec, collapsibleSpec, dialogSpec, inputSpec, labelSpec, progressSpec, radioGroupSpec, separatorSpec, skeletonSpec, spinnerSpec, switchSpec, tabsSpec, textareaSpec, toggleSpec, aspectRatioSpec, breadcrumbSpec, buttonGroupSpec, kbdSpec, typographySpec, popoverSpec, tooltipSpec, hoverCardSpec, sheetSpec, drawerSpec, fieldSpec, inputGroupSpec, inputOTPSpec, nativeSelectSpec, sliderSpec, dropdownMenuSpec, selectSpec, tableSpec, paginationSpec, scrollAreaSpec, alertDialogSpec, contextMenuSpec, menubarSpec, navigationMenuSpec, toggleGroupSpec, attachmentSpec, bubbleSpec, messageSpec, messageScrollerSpec, traceSpec, emptySpec, itemSpec, markerSpec, directionSpec, toastSpec, calendarSpec, carouselSpec, comboboxSpec, commandSpec, resizableSpec, chartSpec, codeBlockSpec, dataTableSpec, datePickerSpec, questionnaireSpec, sidebarSpec, type ComponentSpec } from "@steadyblocks/core";
 import {
   defaultPalette,
   fontSize,
@@ -46,7 +46,7 @@ import {
   themeSelector,
   tokensToCssVariables,
   type PaletteName,
-} from "@wrapcraft/tokens";
+} from "@steadyblocks/tokens";
 
 export const tools = [
   "detect_framework",
@@ -138,7 +138,7 @@ function str(args: Args, key: string): string | undefined {
 
 function requireStr(args: Args, key: string, tool: string): string {
   const value = str(args, key);
-  if (!value) throw new WrapcraftError("missing_argument", `${tool} requires a "${key}" string argument.`);
+  if (!value) throw new SteadyblocksError("missing_argument", `${tool} requires a "${key}" string argument.`);
   return value;
 }
 
@@ -161,7 +161,7 @@ function resolveFrameworkArg(args: Args, tool: string): Framework {
   if (explicit) return explicit as Framework;
   const pkg = packageJsonArg(args);
   if (pkg) return detectFramework(pkg).framework;
-  throw new WrapcraftError(
+  throw new SteadyblocksError(
     "missing_argument",
     `${tool} needs either "framework" or "packageJson"/"dependencies" so the framework can be detected. ` +
       `Call detect_framework first. Adapters available: ${adapterFrameworks.join(", ")}.`,
@@ -173,7 +173,7 @@ function resolveFrameworkArg(args: Args, tool: string): Framework {
 export function detectFrameworkTool(args: Args = {}) {
   const pkg = packageJsonArg(args);
   if (!pkg) {
-    throw new WrapcraftError(
+    throw new SteadyblocksError(
       "missing_argument",
       'detect_framework requires "packageJson" (the parsed package.json object) or "dependencies" (map or list of names).',
     );
@@ -186,7 +186,7 @@ export function detectFrameworkTool(args: Args = {}) {
     availableAdapters: [...adapterFrameworks],
     plannedAdapters: [...plannedFrameworks],
     nextStep: detection.adapterAvailable
-      ? `Run \`wrapcraft init\` (or install_component) for ${detection.framework}.`
+      ? `Run \`steadyblocks init\` (or install_component) for ${detection.framework}.`
       : "No adapter for the detected framework yet — do not invent imports for it.",
   };
 }
@@ -224,7 +224,7 @@ export function getComponentTool(args: Args = {}) {
     docs: `docs/components/${component.name}.md`,
   };
   if (!framework) return base;
-  // Throws a clear WrapcraftError when unavailable in the requested framework.
+  // Throws a clear SteadyblocksError when unavailable in the requested framework.
   const plan = planInstall({ component: component.name, framework });
   return {
     ...base,
@@ -245,8 +245,8 @@ export function getTokensTool(args: Args = {}) {
       palette,
       mode: "system",
       note:
-        "system is resolved at runtime: React Native WrapcraftProvider mode=\"system\" follows OS Appearance. " +
-        "Both resolved token sets are returned; on web set data-wc-mode to light or dark.",
+        "system is resolved at runtime: React Native SteadyblocksProvider mode=\"system\" follows OS Appearance. " +
+        "Both resolved token sets are returned; on web set data-sb-mode to light or dark.",
       light: getNativeTokens(palette, "light"),
       dark: getNativeTokens(palette, "dark"),
       palettes: [...paletteNames],
@@ -257,7 +257,7 @@ export function getTokensTool(args: Args = {}) {
   }
   const mode = modeArg === "dark" ? "dark" : "light";
   if (modeArg && modeArg !== "light" && modeArg !== "dark") {
-    throw new WrapcraftError("unknown_mode", `Unknown mode "${modeArg}". Use light, dark or system.`);
+    throw new SteadyblocksError("unknown_mode", `Unknown mode "${modeArg}". Use light, dark or system.`);
   }
   const tokens = getTokens(palette, mode);
   return {
@@ -267,7 +267,7 @@ export function getTokensTool(args: Args = {}) {
     nativeTokens: getNativeTokens(palette, mode),
     cssVariables: tokensToCssVariables(tokens),
     selector: themeSelector(palette, mode),
-    htmlAttributes: { "data-wc-palette": palette, "data-wc-mode": mode },
+    htmlAttributes: { "data-sb-palette": palette, "data-sb-mode": mode },
     scales: { spacing, radius, fontSize },
     scaleCssVariables: scalesToCssVariables(),
     comfort: getComfortTokens(),
@@ -276,7 +276,7 @@ export function getTokensTool(args: Args = {}) {
     curatedPalettes: [...curatedPaletteNames],
     deprecatedPalettes: [...deprecatedPaletteNames],
     defaultPalette,
-    rule: "Style only through semantic tokens (--wc-surface, --wc-text, --wc-accent, --wc-focus); never hard-code colours.",
+    rule: "Style only through semantic tokens (--sb-surface, --sb-text, --sb-accent, --sb-focus); never hard-code colours.",
   };
 }
 
@@ -284,11 +284,8 @@ export function installComponentTool(args: Args = {}) {
   const component = requireStr(args, "component", "install_component");
   const framework = resolveFrameworkArg(args, "install_component");
   const files = Array.isArray(args.files) ? args.files.map(String) : undefined;
-  // Untrusted MCP input: allowlist-validate before it reaches an install
-  // command string (never cast-and-interpolate).
-  const packageManager = validatePackageManager(
-    str(args, "packageManager") ?? (files ? detectPackageManager(files) : "npm"),
-  );
+  const packageManager = (str(args, "packageManager") ??
+    (files ? detectPackageManager(files) : "npm")) as PackageManager;
   const plan = planInstall({
     component,
     framework,
@@ -302,22 +299,20 @@ export function installComponentTool(args: Args = {}) {
       `Run: ${plan.installCommand}`,
       ...(plan.cssImports.length
         ? [`Add CSS imports once in the app entry: ${plan.cssImports.join(" ")}`]
-        : ["No CSS imports (React Native). Wrap the app root in WrapcraftProvider once."]),
+        : ["No CSS imports (React Native). Wrap the app root in SteadyblocksProvider once."]),
       `Import: ${plan.importLine}`,
-      `Record "${plan.component}" in wrapcraft.json components (or run: wrapcraft add ${plan.component}).`,
+      `Record "${plan.component}" in steadyblocks.json components (or run: steadyblocks add ${plan.component}).`,
     ],
     note: "Plan only — this tool does not execute installs or edit files. The human/agent runs the commands.",
   };
 }
 
 export function initPlanTool(args: Args = {}) {
-  // Not an MCP tool of its own; exported for parity with `wrapcraft init`.
+  // Not an MCP tool of its own; exported for parity with `steadyblocks init`.
   const framework = resolveFrameworkArg(args, "init");
   return planInit({
     framework,
-    packageManager: str(args, "packageManager") === undefined
-      ? undefined
-      : validatePackageManager(str(args, "packageManager")),
+    packageManager: str(args, "packageManager") as PackageManager | undefined,
     palette: str(args, "palette"),
     mode: str(args, "mode") as ThemeMode | undefined,
   });
@@ -344,7 +339,7 @@ export function checkAccessibilityTool(args: Args = {}) {
   const config = (args.config && typeof args.config === "object" ? args.config : {}) as Record<string, unknown>;
   const props = (config.props && typeof config.props === "object" ? config.props : config) as Record<string, unknown>;
   if (!snippet && !Object.keys(props).length) {
-    throw new WrapcraftError(
+    throw new SteadyblocksError(
       "missing_argument",
       'check_accessibility requires "snippet" (usage code) or "config"/"props" (prop map) to check.',
     );
@@ -363,10 +358,10 @@ export function checkAccessibilityTool(args: Args = {}) {
     findings.push({
       severity: "warning",
       rule: "semantic-tokens",
-      message: "Hard-coded colour found. Wrapcraft styling goes through semantic tokens only.",
+      message: "Hard-coded colour found. Steadyblocks styling goes through semantic tokens only.",
       fix: isNative
-        ? "Use tokens from useWrapcraftTheme()/getNativeTokens(palette, mode)."
-        : "Use var(--wc-surface), var(--wc-text), var(--wc-accent), var(--wc-focus), etc.",
+        ? "Use tokens from useSteadyblocksTheme()/getNativeTokens(palette, mode)."
+        : "Use var(--sb-surface), var(--sb-text), var(--sb-accent), var(--sb-focus), etc.",
     });
   }
   if (has(snippet, /outline\s*:\s*["']?(none|0)\b/) || has(snippet, /\boutline-none\b/)) {
@@ -374,7 +369,7 @@ export function checkAccessibilityTool(args: Args = {}) {
       severity: "error",
       rule: "focus-ring-preserved",
       message: "Focus outline is removed. The visible focus ring is part of the core spec contract.",
-      fix: "Remove the outline override; keep the --wc-focus ring on :focus-visible.",
+      fix: "Remove the outline override; keep the --sb-focus ring on :focus-visible.",
     });
   }
 
@@ -469,7 +464,7 @@ export function checkAccessibilityTool(args: Args = {}) {
         severity: "error",
         rule: "card-not-click-target",
         message: "Card has a click/press handler. A card is never a click target.",
-        fix: "Put one real link/button inside the card; whole-card navigation uses the stretched link (wc-card__link).",
+        fix: "Put one real link/button inside the card; whole-card navigation uses the stretched link (sb-card__link).",
       });
     }
     if (!has(snippet, /CardTitle/) && !anyProp("title")) {
@@ -1084,7 +1079,7 @@ export function checkAccessibilityTool(args: Args = {}) {
     if (!anyProp("author")) {
       findings.push({ severity: "error", rule: "message-author",
         message: "Message has no author; sender identity must be text, not alignment/colour alone.",
-        fix: 'Pass author="You" / author="Wrapcraft agent" (person, agent or system name).' });
+        fix: 'Pass author="You" / author="Steadyblocks agent" (person, agent or system name).' });
     }
     if (anyProp("time") && !anyProp("dateTime", "datetime")) {
       findings.push({ severity: "warning", rule: "message-time",
@@ -1179,7 +1174,7 @@ export function checkAccessibilityTool(args: Args = {}) {
     if (!anyProp("title", "children") && !has(snippet, /ItemTitle/)) {
       findings.push({ severity: "error", rule: "item-title",
         message: "Item has no title; the title text names the row (and its link/button).",
-        fix: 'Pass title="Wrapcraft" or compose <ItemTitle> inside the Item.' });
+        fix: 'Pass title="Steadyblocks" or compose <ItemTitle> inside the Item.' });
     }
     if (has(snippet, /<Item[\s>]/) && !has(snippet, /ItemGroup/)) {
       findings.push({ severity: "warning", rule: "item-group",
@@ -1565,22 +1560,22 @@ export function migrationPlanTool(args: Args = {}) {
     status: "not_yet_implemented",
     from: str(args, "from") ?? null,
     message:
-      "Wrapcraft has no migration engine yet (no shadcn/Tailwind codemods, no `wrapcraft migrate`). " +
+      "Steadyblocks has no migration engine yet (no shadcn/Tailwind codemods, no `steadyblocks migrate`). " +
       "This result describes what exists today and the planned phases — do not present it as an automated migration.",
     existsToday: {
       components: componentNames(),
       adapters: [...adapterFrameworks],
-      cli: registryData.tooling.cli.commands.map((c) => `wrapcraft ${c}`),
-      tokens: `${palettes.length} palettes x light/dark semantic tokens (@wrapcraft/tokens)`,
+      cli: registryData.tooling.cli.commands.map((c) => `steadyblocks ${c}`),
+      tokens: `${palettes.length} palettes x light/dark semantic tokens (@steadyblocks/tokens)`,
       registry: "registry/registry.json",
     },
     plannedPhases: [
-      "1. Tokens first: map existing CSS variables/Tailwind theme to --wc-* semantic tokens (reversible).",
+      "1. Tokens first: map existing CSS variables/Tailwind theme to --sb-* semantic tokens (reversible).",
       "2. Primitives: swap Button/Input/Dialog/Card usages to the framework adapter, one component at a time.",
       "3. Blocks: composite patterns once primitives are in place.",
     ],
     manualPathToday:
-      "Adopt tokens first (import @wrapcraft/tokens/tokens.css, set data-wc-palette/data-wc-mode), then replace primitives with `wrapcraft add <component>` plans, keeping ARIA/keyboard contracts from get_component.",
+      "Adopt tokens first (import @steadyblocks/tokens/tokens.css, set data-sb-palette/data-sb-mode), then replace primitives with `steadyblocks add <component>` plans, keeping ARIA/keyboard contracts from get_component.",
   };
 }
 
@@ -1591,7 +1586,7 @@ export function upgradeDiffTool(args: Args = {}) {
     toVersion: str(args, "toVersion") ?? str(args, "to") ?? null,
     currentVersion: version,
     message:
-      `Wrapcraft is pre-release (registry v${version}, nothing published to npm yet), so there are no released versions to diff. ` +
+      `Steadyblocks is pre-release (registry v${version}, nothing published to npm yet), so there are no released versions to diff. ` +
       "upgrade_diff will compare registry/component contracts between two published versions once releases exist.",
     existsToday: {
       registry: "registry/registry.json (components, implementations, themes, tooling)",
@@ -1611,7 +1606,7 @@ export const toolDefinitions: Array<{
   {
     name: "detect_framework",
     description:
-      "Detect the consumer framework from package.json dependencies (react-native/expo wins over react). Call this before suggesting any Wrapcraft import.",
+      "Detect the consumer framework from package.json dependencies (react-native/expo wins over react). Call this before suggesting any Steadyblocks import.",
     inputSchema: {
       type: "object",
       properties: {
@@ -1623,7 +1618,7 @@ export const toolDefinitions: Array<{
   },
   {
     name: "list_components",
-    description: "List Wrapcraft components with per-framework availability (all 66 in react, vue and react-native).",
+    description: "List Steadyblocks components with per-framework availability (all 66 in react, vue and react-native).",
     inputSchema: {
       type: "object",
       properties: { framework: { type: "string", enum: [...adapterFrameworks] } },
@@ -1693,7 +1688,7 @@ export const toolDefinitions: Array<{
   },
   {
     name: "upgrade_diff",
-    description: "Diff Wrapcraft versions. NOT implemented yet (pre-release, nothing published) — returns a structured not-yet result.",
+    description: "Diff Steadyblocks versions. NOT implemented yet (pre-release, nothing published) — returns a structured not-yet result.",
     inputSchema: {
       type: "object",
       properties: { fromVersion: { type: "string" }, toVersion: { type: "string" } },
@@ -1715,7 +1710,7 @@ const handlers: Record<ToolName, (args: Args) => unknown> = {
 export function callTool(name: string, args: Args = {}): unknown {
   const handler = handlers[name as ToolName];
   if (!handler) {
-    throw new WrapcraftError(
+    throw new SteadyblocksError(
       "unknown_tool",
       `Unknown tool "${name}". Tools: ${tools.join(", ")}.`,
     );

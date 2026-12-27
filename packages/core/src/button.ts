@@ -10,17 +10,17 @@ export const buttonSpec: ComponentSpec = {
   aria: { role: "button (native <button>)", "aria-busy": "true while loading", "aria-label": "required for icon-only buttons" },
   keyboard: ["Enter activates", "Space activates", "Tab reaches, Shift+Tab leaves; never trap focus"],
   agentRules: [
-    'Import from the framework package root: import { Button } from "@wrapcraft/react" (or "@wrapcraft/vue", "@wrapcraft/react-native").',
+    'Import from the framework package root: import { Button } from "@steadyblocks/react" (or "@steadyblocks/vue", "@steadyblocks/react-native").',
     "Use a native button element; never a clickable div.",
     "Default type is \"button\"; set type=\"submit\" only inside a form that should submit.",
     "Icon-only buttons must have an aria-label.",
     "While loading, keep the label visible, set aria-busy, and disable activation.",
-    "Style only through semantic tokens (--wc-accent, --wc-on-accent, --wc-focus); never hard-code colours.",
+    "Style only through semantic tokens (--sb-accent, --sb-on-accent, --sb-focus); never hard-code colours.",
     "Keep the visible focus ring; do not remove outlines.",
   ],
 };
 export function buttonClassName(variant: ButtonVariant = "primary", size: ButtonSize = "md", extra?: string): string {
-  return ["wc-button", `wc-button--${variant}`, `wc-button--${size}`, extra].filter(Boolean).join(" ");
+  return ["sb-button", `sb-button--${variant}`, `sb-button--${size}`, extra].filter(Boolean).join(" ");
 }
 
 export type { ComponentSpec } from "./spec.js";

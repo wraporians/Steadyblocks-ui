@@ -17,26 +17,26 @@ export const accordionSpec: ComponentSpec = {
     "Tab reaches each trigger in order; focus is never trapped",
   ],
   agentRules: [
-    'Import from the framework package root: import { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from "@wrapcraft/react" (or "@wrapcraft/vue", "@wrapcraft/react-native").',
+    'Import from the framework package root: import { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from "@steadyblocks/react" (or "@steadyblocks/vue", "@steadyblocks/react-native").',
     "Give every AccordionItem a stable value and a trigger label that describes the panel; never use \"Click here\".",
     "type=single keeps one panel open (collapsible allows closing it); type=multiple opens any number. Control with value/onValueChange (React/RN) or v-model (Vue), or defaultValue uncontrolled.",
     "Set headingLevel so trigger headings fit the page outline.",
     "Do not hide content the user must see to complete a task inside a collapsed panel.",
-    "Style only through semantic tokens (--wc-surface-raised, --wc-text, --wc-border, --wc-focus); never hard-code colours.",
+    "Style only through semantic tokens (--sb-surface-raised, --sb-text, --sb-border, --sb-focus); never hard-code colours.",
   ],
 };
 
 export function accordionClassName(extra?: string): string {
-  return ["wc-accordion", extra].filter(Boolean).join(" ");
+  return ["sb-accordion", extra].filter(Boolean).join(" ");
 }
 export function accordionItemClassName(extra?: string): string {
-  return ["wc-accordion__item", extra].filter(Boolean).join(" ");
+  return ["sb-accordion__item", extra].filter(Boolean).join(" ");
 }
 export function accordionTriggerClassName(extra?: string): string {
-  return ["wc-accordion__trigger", extra].filter(Boolean).join(" ");
+  return ["sb-accordion__trigger", extra].filter(Boolean).join(" ");
 }
 export function accordionContentClassName(extra?: string): string {
-  return ["wc-accordion__content", extra].filter(Boolean).join(" ");
+  return ["sb-accordion__content", extra].filter(Boolean).join(" ");
 }
 
 /** Open values as a list, whichever shape the consumer passed. */

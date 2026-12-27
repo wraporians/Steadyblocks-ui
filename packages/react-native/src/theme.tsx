@@ -1,42 +1,42 @@
 import { createContext, useContext, useMemo } from "react";
 import type { ReactNode } from "react";
 import { useColorScheme } from "react-native";
-import { defaultPalette, getComfortTokens, getNativeTokens } from "@wrapcraft/tokens";
+import { defaultPalette, getComfortTokens, getNativeTokens } from "@steadyblocks/tokens";
 import type {
   ComfortAxes, ComfortTokens, NativeTokens, PaletteName, ThemeMode,
-} from "@wrapcraft/tokens";
+} from "@steadyblocks/tokens";
 
-export interface WrapcraftTheme {
+export interface SteadyblocksTheme {
   palette: PaletteName;
   mode: ThemeMode;
   tokens: NativeTokens;
   /** Comfort axes (density/motion/text-size) as JS token values. */
   comfort: ComfortTokens;
 }
-const ThemeContext = /*#__PURE__*/ createContext<WrapcraftTheme | null>(null);
+const ThemeContext = createContext<SteadyblocksTheme | null>(null);
 
-export interface WrapcraftProviderProps {
+export interface SteadyblocksProviderProps {
   palette?: PaletteName;
   /** "system" (default) follows the OS Appearance setting; or pin "light"/"dark". */
   mode?: ThemeMode | "system";
   /**
-   * Comfort axes, the native equivalent of the web data-wc-density /
-   * data-wc-motion / data-wc-text-size attributes. Defaults:
+   * Comfort axes, the native equivalent of the web data-sb-density /
+   * data-sb-motion / data-sb-text-size attributes. Defaults:
    * comfortable / full / standard.
    */
   comfort?: ComfortAxes;
   children: ReactNode;
 }
 
-export function WrapcraftProvider({
+export function SteadyblocksProvider({
   palette = defaultPalette, mode = "system", comfort, children,
-}: WrapcraftProviderProps) {
+}: SteadyblocksProviderProps) {
   const scheme = useColorScheme();
   const resolved: ThemeMode = mode === "system" ? (scheme === "dark" ? "dark" : "light") : mode;
   const density = comfort?.density;
   const motion = comfort?.motion;
   const textSize = comfort?.textSize;
-  const value = useMemo<WrapcraftTheme>(
+  const value = useMemo<SteadyblocksTheme>(
     () => ({
       palette,
       mode: resolved,
@@ -49,7 +49,7 @@ export function WrapcraftProvider({
 }
 
 /** Works without a provider too: Comfort Sage following the OS colour scheme. */
-export function useWrapcraftTheme(): WrapcraftTheme {
+export function useSteadyblocksTheme(): SteadyblocksTheme {
   const scheme = useColorScheme();
   const ctx = useContext(ThemeContext);
   if (ctx) return ctx;

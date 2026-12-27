@@ -1,5 +1,5 @@
 /**
- * Link safety for every Wrapcraft anchor (React + Vue).
+ * Link safety for every Steadyblocks anchor (React + Vue).
  *
  * Component `href` props are often fed from CMS/user data, so an unchecked
  * `javascript:`/`data:` URL would execute in the page origin on click.

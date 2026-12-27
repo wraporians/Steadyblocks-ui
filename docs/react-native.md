@@ -1,13 +1,13 @@
 # React Native adapter
 
-`@wrapcraft/react-native` — same core specs and 12 comfort palettes as web, mapped to native primitives. No DOM, no CSS: tokens are plain JS values, styling is `StyleSheet`, accessibility uses RN props (`accessibilityRole`, `accessibilityLabel`, `accessibilityState`, `accessibilityHint`) instead of ARIA.
+`@steadyblocks/react-native` — same core specs and 12 comfort palettes as web, mapped to native primitives. No DOM, no CSS: tokens are plain JS values, styling is `StyleSheet`, accessibility uses RN props (`accessibilityRole`, `accessibilityLabel`, `accessibilityState`, `accessibilityHint`) instead of ARIA.
 
 ```tsx
-import { WrapcraftProvider, Button, Input, Dialog, Card, CardHeader, CardTitle, CardContent, CardFooter, Badge, Avatar, Separator, Skeleton, Spinner, Progress, Label, Textarea, Checkbox, Switch, RadioGroup, RadioGroupItem, Alert, AlertTitle, AlertDescription, Accordion, AccordionItem, AccordionTrigger, AccordionContent, Collapsible, CollapsibleTrigger, CollapsibleContent, Tabs, TabsList, TabsTrigger, TabsContent, Toggle, AspectRatio, Breadcrumb, BreadcrumbList, BreadcrumbItem, BreadcrumbLink, BreadcrumbPage, BreadcrumbSeparator, BreadcrumbEllipsis, ButtonGroup, ButtonGroupSeparator, Kbd, KbdGroup, Typography, Popover, PopoverTrigger, PopoverContent, PopoverClose, Tooltip, TooltipTrigger, TooltipContent, HoverCard, HoverCardTrigger, HoverCardContent, Sheet, SheetTrigger, SheetContent, SheetClose, Drawer, DrawerTrigger, DrawerContent, DrawerClose, Field, InputGroup, InputOTP, NativeSelect, Slider, DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuShortcut, Select, Table, TableCaption, TableHeader, TableBody, TableFooter, TableRow, TableHead, TableCell, Pagination, PaginationContent, PaginationItem, PaginationLink, PaginationPrevious, PaginationNext, PaginationEllipsis, ScrollArea, AlertDialog, AlertDialogTrigger, AlertDialogContent, ContextMenu, ContextMenuTrigger, ContextMenuContent, ContextMenuItem, ContextMenuLabel, ContextMenuSeparator, ContextMenuShortcut, Menubar, MenubarMenu, MenubarTrigger, MenubarContent, MenubarItem, MenubarLabel, MenubarSeparator, MenubarShortcut, NavigationMenu, NavigationMenuList, NavigationMenuItem, NavigationMenuTrigger, NavigationMenuContent, NavigationMenuLink, ToggleGroup, ToggleGroupItem, Attachment, AttachmentList, Bubble, Message, MessageScroller, Trace } from "@wrapcraft/react-native";
+import { SteadyblocksProvider, Button, Input, Dialog, Card, CardHeader, CardTitle, CardContent, CardFooter, Badge, Avatar, Separator, Skeleton, Spinner, Progress, Label, Textarea, Checkbox, Switch, RadioGroup, RadioGroupItem, Alert, AlertTitle, AlertDescription, Accordion, AccordionItem, AccordionTrigger, AccordionContent, Collapsible, CollapsibleTrigger, CollapsibleContent, Tabs, TabsList, TabsTrigger, TabsContent, Toggle, AspectRatio, Breadcrumb, BreadcrumbList, BreadcrumbItem, BreadcrumbLink, BreadcrumbPage, BreadcrumbSeparator, BreadcrumbEllipsis, ButtonGroup, ButtonGroupSeparator, Kbd, KbdGroup, Typography, Popover, PopoverTrigger, PopoverContent, PopoverClose, Tooltip, TooltipTrigger, TooltipContent, HoverCard, HoverCardTrigger, HoverCardContent, Sheet, SheetTrigger, SheetContent, SheetClose, Drawer, DrawerTrigger, DrawerContent, DrawerClose, Field, InputGroup, InputOTP, NativeSelect, Slider, DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuShortcut, Select, Table, TableCaption, TableHeader, TableBody, TableFooter, TableRow, TableHead, TableCell, Pagination, PaginationContent, PaginationItem, PaginationLink, PaginationPrevious, PaginationNext, PaginationEllipsis, ScrollArea, AlertDialog, AlertDialogTrigger, AlertDialogContent, ContextMenu, ContextMenuTrigger, ContextMenuContent, ContextMenuItem, ContextMenuLabel, ContextMenuSeparator, ContextMenuShortcut, Menubar, MenubarMenu, MenubarTrigger, MenubarContent, MenubarItem, MenubarLabel, MenubarSeparator, MenubarShortcut, NavigationMenu, NavigationMenuList, NavigationMenuItem, NavigationMenuTrigger, NavigationMenuContent, NavigationMenuLink, ToggleGroup, ToggleGroupItem, Attachment, AttachmentList, Bubble, Message, MessageScroller, Trace } from "@steadyblocks/react-native";
 
 export default function App() {
   return (
-    <WrapcraftProvider palette="ocean-depth" mode="system">
+    <SteadyblocksProvider palette="ocean-depth" mode="system">
       <Card>
         <CardHeader><CardTitle>Sign in</CardTitle></CardHeader>
         <CardContent>
@@ -16,17 +16,17 @@ export default function App() {
         </CardContent>
         <CardFooter><Button loading={saving} onPress={save}>Save changes</Button></CardFooter>
       </Card>
-    </WrapcraftProvider>
+    </SteadyblocksProvider>
   );
 }
 ```
 
 ## Theming
 
-- `WrapcraftProvider` takes `palette` (4 curated, 8 deprecated still accepted, default `comfort-sage`) and `mode`: `"system"` (default, follows OS Appearance via `useColorScheme`), `"light"` or `"dark"`.
+- `SteadyblocksProvider` takes `palette` (4 curated, 8 deprecated still accepted, default `comfort-sage`) and `mode`: `"system"` (default, follows OS Appearance via `useColorScheme`), `"light"` or `"dark"`.
 - Components also work without a provider: Comfort Sage following the OS colour scheme.
-- `WrapcraftProvider` also takes `comfort={{ density, motion, textSize }}` — the native equivalent of the web `data-wc-density` / `data-wc-motion` / `data-wc-text-size` axes (defaults comfortable/full/standard).
-- `useWrapcraftTheme()` returns `{ palette, mode, tokens, comfort }`. Tokens are JS values from `@wrapcraft/tokens` (`getNativeTokens(palette, mode)`, plus `spacing`, `radius`, `fontSize`) — never hard-code colours.
+- `SteadyblocksProvider` also takes `comfort={{ density, motion, textSize }}` — the native equivalent of the web `data-sb-density` / `data-sb-motion` / `data-sb-text-size` axes (defaults comfortable/full/standard).
+- `useSteadyblocksTheme()` returns `{ palette, mode, tokens, comfort }`. Tokens are JS values from `@steadyblocks/tokens` (`getNativeTokens(palette, mode)`, plus `spacing`, `radius`, `fontSize`) — never hard-code colours.
 
 ## Components (this adapter)
 
@@ -35,7 +35,7 @@ export default function App() {
 - **Card** — `View` parts (Header/Title/Description/Content/Footer), variants elevated/outlined/flat. `CardTitle` is `accessibilityRole="header"`. The card is never a press target; put a real `Button`/`Pressable` inside.
 - **Badge** — `View`+`Text`, variants default/secondary/outline/danger/success/warning; never a press target, status in the text.
 - **Avatar** — `Image` over initials fallback (`name` required for label + initials), sizes sm/md/lg, `accessibilityRole="image"`.
-- **Separator** — 1dp `View` in `--wc-border` equivalent token; decorative by default (hidden from VoiceOver/TalkBack).
+- **Separator** — 1dp `View` in `--sb-border` equivalent token; decorative by default (hidden from VoiceOver/TalkBack).
 - **Skeleton** — animated-opacity `View`, hidden from accessibility; announce loading on the region.
 - **Spinner** — `ActivityIndicator` with `accessibilityRole="progressbar"`, busy state and task label.
 - **Progress** — track/bar `View`s, `accessibilityRole="progressbar"` + `accessibilityValue`; omit `value` for indeterminate.

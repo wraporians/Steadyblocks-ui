@@ -20,35 +20,35 @@ export const breadcrumbSpec: ComponentSpec = {
     "The current page is not focusable; never trap focus in the breadcrumb",
   ],
   agentRules: [
-    'Import from the framework package root: import { Breadcrumb, BreadcrumbList, BreadcrumbItem, BreadcrumbLink, BreadcrumbPage, BreadcrumbSeparator, BreadcrumbEllipsis } from "@wrapcraft/react" (or "@wrapcraft/vue", "@wrapcraft/react-native").',
+    'Import from the framework package root: import { Breadcrumb, BreadcrumbList, BreadcrumbItem, BreadcrumbLink, BreadcrumbPage, BreadcrumbSeparator, BreadcrumbEllipsis } from "@steadyblocks/react" (or "@steadyblocks/vue", "@steadyblocks/react-native").',
     "Either pass items=[{ label, href }, …, { label, current: true }] or compose the parts; the last item is the current page.",
     "Keep the nav label (\"Breadcrumb\" default) so the landmark is findable; rename it only when a page has more than one breadcrumb.",
     "Long trails collapse with maxItems (first item, ellipsis, tail) — the current page is always visible; never hide it.",
     "Breadcrumb links are real links with hrefs (onPress + accessibilityRole link on React Native); the current page is text with aria-current=\"page\".",
-    "Style only through semantic tokens (--wc-muted, --wc-text, --wc-focus); current page is weight + colour, never colour alone.",
+    "Style only through semantic tokens (--sb-muted, --sb-text, --sb-focus); current page is weight + colour, never colour alone.",
   ],
 };
 
 export function breadcrumbClassName(extra?: string): string {
-  return ["wc-breadcrumb", extra].filter(Boolean).join(" ");
+  return ["sb-breadcrumb", extra].filter(Boolean).join(" ");
 }
 export function breadcrumbListClassName(extra?: string): string {
-  return ["wc-breadcrumb__list", extra].filter(Boolean).join(" ");
+  return ["sb-breadcrumb__list", extra].filter(Boolean).join(" ");
 }
 export function breadcrumbItemClassName(extra?: string): string {
-  return ["wc-breadcrumb__item", extra].filter(Boolean).join(" ");
+  return ["sb-breadcrumb__item", extra].filter(Boolean).join(" ");
 }
 export function breadcrumbLinkClassName(extra?: string): string {
-  return ["wc-breadcrumb__link", extra].filter(Boolean).join(" ");
+  return ["sb-breadcrumb__link", extra].filter(Boolean).join(" ");
 }
 export function breadcrumbPageClassName(extra?: string): string {
-  return ["wc-breadcrumb__page", extra].filter(Boolean).join(" ");
+  return ["sb-breadcrumb__page", extra].filter(Boolean).join(" ");
 }
 export function breadcrumbSeparatorClassName(extra?: string): string {
-  return ["wc-breadcrumb__separator", extra].filter(Boolean).join(" ");
+  return ["sb-breadcrumb__separator", extra].filter(Boolean).join(" ");
 }
 export function breadcrumbEllipsisClassName(extra?: string): string {
-  return ["wc-breadcrumb__ellipsis", extra].filter(Boolean).join(" ");
+  return ["sb-breadcrumb__ellipsis", extra].filter(Boolean).join(" ");
 }
 
 export interface BreadcrumbEllipsisMarker {

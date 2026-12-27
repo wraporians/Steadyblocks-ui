@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Wrapcraft pre-publish audit gate — zero dependencies, Node stdlib only.
+ * Steadyblocks pre-publish audit gate — zero dependencies, Node stdlib only.
  *
  * Audits every registry component for completeness and runs the documented
  * multi-phase release gate (see docs/release.md):
@@ -104,10 +104,9 @@ function mentions(text, component) {
 // (200/200), vue by +40 KB (300, its render-function adapter is the
 // largest) and react-native by +30 KB (250). Per-component subpath
 // imports + sideEffects:false keep consumer bundles tree-shaken; revisit
-// at each batch, never silently. React 200 -> 210 KB in the a11y/perf/
-// security audit PR: measured 202.1 KB after focus-return handling, the
-// /*#__PURE__*/ annotations themselves (which improve consumer
-// tree-shaking while adding unminified bytes) and safeHref wiring.
+// at each batch, never silently. React raised 200 -> 210 KB on
+// 2026-12-27: a11y focus-return + safeHref/safeTargetRel anchor wiring
+// measured 200.2 KB; security/a11y code is not trimmed to fit a budget.
 const BUNDLE_BUDGETS_KB = {
   core: 200,
   tokens: 40,
@@ -338,8 +337,8 @@ export function auditRepo(root, options = {}) {
     // Parity: spec + core exports + adapter root exports + styles.
     if (!spec) fail("parity", `spec-${name}`, `${name}: missing core spec ${specPath}`);
     else if (!spec.includes(`name: "${name}"`)) fail("parity", `spec-${name}`, `${name}: spec name mismatch in ${specPath}`);
-    if (!coreIndex.includes(`"./${name}.js"`)) fail("parity", `core-index-${name}`, `${name}: not exported from @wrapcraft/core root`);
-    if (!packages.core?.exports?.[`./${name}`]) fail("parity", `core-export-${name}`, `${name}: missing @wrapcraft/core/${name} subpath export`);
+    if (!coreIndex.includes(`"./${name}.js"`)) fail("parity", `core-index-${name}`, `${name}: not exported from @steadyblocks/core root`);
+    if (!packages.core?.exports?.[`./${name}`]) fail("parity", `core-export-${name}`, `${name}: missing @steadyblocks/core/${name} subpath export`);
     for (const [framework, pkg] of Object.entries(component.implementations ?? {})) {
       if (!adapterIndex[framework]?.includes(exp)) {
         fail("parity", `adapter-${framework}-${name}`, `${name}: ${exp} not exported from ${pkg} root`);
@@ -360,7 +359,7 @@ export function auditRepo(root, options = {}) {
         fail("parity", `style-${name}-${cssName}`, `${name}: style ${style} has no file in packages/tokens/src`);
       }
       if (!packages.tokens?.exports?.[`./${cssName}`]) {
-        fail("parity", `style-export-${name}-${cssName}`, `${name}: @wrapcraft/tokens/${cssName} not in tokens exports`);
+        fail("parity", `style-export-${name}-${cssName}`, `${name}: @steadyblocks/tokens/${cssName} not in tokens exports`);
       }
     }
     if (!registryGenerated.includes(`"${name}"`)) {
@@ -372,7 +371,7 @@ export function auditRepo(root, options = {}) {
       for (const field of ["states:", "aria:", "keyboard:", "agentRules:"]) {
         if (!spec.includes(field)) fail("accessibility", `spec-contract-${name}`, `${name}: spec missing ${field}`);
       }
-      if (!spec.includes("@wrapcraft/react")) {
+      if (!spec.includes("@steadyblocks/react")) {
         fail("accessibility", `spec-agent-rules-${name}`, `${name}: agentRules missing package-root import`);
       }
     }
@@ -458,9 +457,9 @@ export function auditRepo(root, options = {}) {
   /* -------------------------------- 5 bundle ------------------------------- */
   for (const name of ["core", "tokens", "react", "vue", "react-native"]) {
     if (packages[name]?.sideEffects === undefined) {
-      warn("bundle", `side-effects-${name}`, `@wrapcraft/${name}: no sideEffects field; tree-shaking is undeclared.`);
+      warn("bundle", `side-effects-${name}`, `@steadyblocks/${name}: no sideEffects field; tree-shaking is undeclared.`);
     } else {
-      pass("bundle", `side-effects-${name}`, `@wrapcraft/${name}: sideEffects declared (${JSON.stringify(packages[name].sideEffects)}).`);
+      pass("bundle", `side-effects-${name}`, `@steadyblocks/${name}: sideEffects declared (${JSON.stringify(packages[name].sideEffects)}).`);
     }
   }
   let measured = 0;
@@ -479,9 +478,9 @@ export function auditRepo(root, options = {}) {
     walk(dist);
     const kb = Math.round(bytes / 102.4) / 10;
     if (kb > budgetKb) {
-      fail("bundle", `bundle-size-${name}`, `@wrapcraft/${name} dist JS ${kb} KB exceeds budget ${budgetKb} KB.`);
+      fail("bundle", `bundle-size-${name}`, `@steadyblocks/${name} dist JS ${kb} KB exceeds budget ${budgetKb} KB.`);
     } else {
-      pass("bundle", `bundle-size-${name}`, `@wrapcraft/${name} dist JS ${kb} KB within budget ${budgetKb} KB.`);
+      pass("bundle", `bundle-size-${name}`, `@steadyblocks/${name} dist JS ${kb} KB within budget ${budgetKb} KB.`);
     }
   }
   if (!measured) {
@@ -602,7 +601,7 @@ function finish(root, phases, waivers, summary) {
 
 export function formatReport(report, onlyPhase) {
   const lines = [
-    `Wrapcraft pre-publish audit — ${report.summary.components ?? "?"} of ${report.summary.target ?? TARGET_COMPONENTS} components, version ${report.summary.version ?? "?"}`,
+    `Steadyblocks pre-publish audit — ${report.summary.components ?? "?"} of ${report.summary.target ?? TARGET_COMPONENTS} components, version ${report.summary.version ?? "?"}`,
     report.waivers.length ? `Waivers: ${report.waivers.join(", ")}` : "Waivers: none",
     "",
   ];

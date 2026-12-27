@@ -1,10 +1,10 @@
 import { defineComponent, h, onMounted, ref, useId, watch } from "vue";
 import type { PropType } from "vue";
-import { dialogClassName, dialogSizes, focusableSelector, trapTabTarget } from "@wrapcraft/core";
-import type { DialogSize } from "@wrapcraft/core";
+import { dialogClassName, dialogSizes, focusableSelector, trapTabTarget } from "@steadyblocks/core";
+import type { DialogSize } from "@steadyblocks/core";
 
-export const Dialog = /*#__PURE__*/ defineComponent({
-  name: "WcDialog",
+export const Dialog = defineComponent({
+  name: "SbDialog",
   inheritAttrs: false,
   props: {
     open: { type: Boolean, default: false },
@@ -18,7 +18,7 @@ export const Dialog = /*#__PURE__*/ defineComponent({
     const dialogRef = ref<HTMLDialogElement | null>(null);
     let opener: Element | null = null;
     const generatedId = useId().replace(/[^a-zA-Z0-9_-]/g, "");
-    const titleId = `wc-dialog-${generatedId}-title`;
+    const titleId = `sb-dialog-${generatedId}-title`;
 
     function sync(open: boolean) {
       const dialog = dialogRef.value;
@@ -45,7 +45,7 @@ export const Dialog = /*#__PURE__*/ defineComponent({
     }
 
     return () => {
-      const descriptionId = props.description || slots.description ? `wc-dialog-${generatedId}-description` : undefined;
+      const descriptionId = props.description || slots.description ? `sb-dialog-${generatedId}-description` : undefined;
       return h(
         "dialog",
         {
@@ -77,21 +77,21 @@ export const Dialog = /*#__PURE__*/ defineComponent({
           },
         },
         [
-          h("div", { class: "wc-dialog__header" }, [
+          h("div", { class: "sb-dialog__header" }, [
             h("div", null, [
-              h("h2", { class: "wc-dialog__title", id: titleId }, slots.title?.() ?? props.title),
+              h("h2", { class: "sb-dialog__title", id: titleId }, slots.title?.() ?? props.title),
               descriptionId
-                ? h("p", { class: "wc-dialog__description", id: descriptionId }, slots.description?.() ?? props.description)
+                ? h("p", { class: "sb-dialog__description", id: descriptionId }, slots.description?.() ?? props.description)
                 : null,
             ]),
             h(
               "button",
-              { type: "button", class: "wc-dialog__close", "aria-label": props.closeLabel, onClick: close },
+              { type: "button", class: "sb-dialog__close", "aria-label": props.closeLabel, onClick: close },
               [h("span", { "aria-hidden": "true" }, "×")],
             ),
           ]),
-          slots.default ? h("div", { class: "wc-dialog__body" }, slots.default()) : null,
-          slots.footer ? h("div", { class: "wc-dialog__footer" }, slots.footer()) : null,
+          slots.default ? h("div", { class: "sb-dialog__body" }, slots.default()) : null,
+          slots.footer ? h("div", { class: "sb-dialog__footer" }, slots.footer()) : null,
         ],
       );
     };

@@ -1,0 +1,4 @@
+
+> @steadyblocks/react@0.0.0 build /home/hatch/workspace/steadyblocks-rn-dialog/packages/react
+> tsc -p tsconfig.build.json
+

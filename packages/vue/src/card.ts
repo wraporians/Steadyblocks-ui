@@ -1,10 +1,10 @@
 import { defineComponent, h } from "vue";
 import type { PropType } from "vue";
-import { cardClassName, cardPartClassNames, cardVariants } from "@wrapcraft/core";
-import type { CardVariant } from "@wrapcraft/core";
+import { cardClassName, cardPartClassNames, cardVariants } from "@steadyblocks/core";
+import type { CardVariant } from "@steadyblocks/core";
 
-export const Card = /*#__PURE__*/ defineComponent({
-  name: "WcCard",
+export const Card = defineComponent({
+  name: "SbCard",
   inheritAttrs: false,
   props: {
     variant: { type: String as PropType<CardVariant>, default: "elevated", validator: (v: string) => (cardVariants as readonly string[]).includes(v) },
@@ -26,7 +26,7 @@ export const Card = /*#__PURE__*/ defineComponent({
 
 function part(name: keyof typeof cardPartClassNames, tag = "div") {
   return defineComponent({
-    name: `WcCard${name[0].toUpperCase()}${name.slice(1)}`,
+    name: `SbCard${name[0].toUpperCase()}${name.slice(1)}`,
     inheritAttrs: false,
     setup(_props, { attrs, slots }) {
       return () =>
@@ -44,8 +44,8 @@ export const CardContent = part("content");
 export const CardFooter = part("footer");
 export const CardDescription = part("description", "p");
 
-export const CardTitle = /*#__PURE__*/ defineComponent({
-  name: "WcCardTitle",
+export const CardTitle = defineComponent({
+  name: "SbCardTitle",
   inheritAttrs: false,
   props: {
     as: { type: String as PropType<"h2" | "h3" | "h4" | "h5" | "h6">, default: "h3" },

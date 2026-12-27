@@ -1,21 +1,19 @@
-# CLI — `@wrapcraft/cli`
+# CLI — `@steadyblocks/cli`
 
-`wrapcraft` detects your framework, records your theme choices in
-`wrapcraft.json`, and prints the exact install/import/setup steps for each
+`steadyblocks` detects your framework, records your theme choices in
+`steadyblocks.json`, and prints the exact install/import/setup steps for each
 component. It never installs packages or edits your source for you — you (or
 your coding agent) run the printed commands. That is deliberate: the same
 plan logic powers the MCP `install_component` tool, so humans and agents get
 identical instructions.
 
-> Pre-release: nothing is published to npm yet, so `npx @wrapcraft/cli …` will not
-> resolve until the first publish. Always use the scoped package name —
-> `npx wrapcraft` would fetch an unrelated unscoped package; `wrapcraft`
-> is only the bin name inside `@wrapcraft/cli`. Inside this repo, run the built bin:
+> Pre-release: nothing is published to npm yet, so `npx steadyblocks …` will not
+> resolve until the first publish. Inside this repo, run the built bin:
 > `node packages/cli/dist/index.js <command>` after `pnpm build`.
 
 ## Commands
 
-### `wrapcraft init [--palette <name>] [--mode <light|dark|system>] [--framework <react|vue|react-native>] [--force]`
+### `steadyblocks init [--palette <name>] [--mode <light|dark|system>] [--framework <react|vue|react-native>] [--force]`
 
 Reads `package.json` in the current directory (or `--cwd <dir>`) and detects
 the framework from dependencies. Detection order matters: `react-native` /
@@ -24,93 +22,90 @@ React, `nuxt` to Vue, `@sveltejs/kit` to Svelte. Svelte, Angular and Solid
 are detected but their adapters are not implemented yet — init fails with a
 clear message instead of inventing imports. The package manager is detected
 from the lockfile (`pnpm-lock.yaml`, `yarn.lock`, `bun.lockb`,
-`package-lock.json`, default npm). Wherever a package manager is accepted
-as input (CLI/MCP), it is allowlist-validated (`pnpm`/`npm`/`yarn`/`bun`
-only, `validatePackageManager`) before it can appear in a printed install
-command — anything else is rejected, never echoed into a command.
+`package-lock.json`, default npm).
 
-Writes `wrapcraft.json` and prints setup steps. Refuses to overwrite an
+Writes `steadyblocks.json` and prints setup steps. Refuses to overwrite an
 existing config unless `--force` is passed (recorded components are kept).
 
 ```console
-$ wrapcraft init --palette ocean-depth --mode dark
-Wrapcraft init — framework: react (detected from react, next)
+$ steadyblocks init --palette ocean-depth --mode dark
+Steadyblocks init — framework: react (detected from react, next)
 Note: next is React-based.
-Wrote wrapcraft.json: {"framework":"react","palette":"ocean-depth","mode":"dark","components":[]}
+Wrote steadyblocks.json: {"framework":"react","palette":"ocean-depth","mode":"dark","components":[]}
 
 Next steps:
-  1. Install: pnpm add @wrapcraft/react @wrapcraft/tokens
-  2. Import the token CSS once in your app entry: import "@wrapcraft/tokens/tokens.css"; (each component adds its own CSS via `wrapcraft add`).
-  3. Set data-wc-palette="ocean-depth" and data-wc-mode="dark" on <html>.
-  4. Add components: wrapcraft add button   (available: button, input, dialog, card, badge, avatar, separator, skeleton, spinner, progress, label, textarea, checkbox, switch, radio-group, alert, accordion, collapsible, tabs, toggle, aspect-ratio, breadcrumb, button-group, kbd, typography, popover, tooltip, hover-card, sheet, drawer, field, input-group, input-otp, native-select, slider, dropdown-menu, select, table, pagination, scroll-area, alert-dialog, context-menu, menubar, navigation-menu, toggle-group, attachment, bubble, message, message-scroller, trace, empty, item, marker, direction, toast, calendar, carousel, combobox, command, resizable, chart, code-block, data-table, date-picker, questionnaire, sidebar)
-  5. Config written to wrapcraft.json (framework, palette, mode, components).
+  1. Install: pnpm add @steadyblocks/react @steadyblocks/tokens
+  2. Import the token CSS once in your app entry: import "@steadyblocks/tokens/tokens.css"; (each component adds its own CSS via `steadyblocks add`).
+  3. Set data-sb-palette="ocean-depth" and data-sb-mode="dark" on <html>.
+  4. Add components: steadyblocks add button   (available: button, input, dialog, card, badge, avatar, separator, skeleton, spinner, progress, label, textarea, checkbox, switch, radio-group, alert, accordion, collapsible, tabs, toggle, aspect-ratio, breadcrumb, button-group, kbd, typography, popover, tooltip, hover-card, sheet, drawer, field, input-group, input-otp, native-select, slider, dropdown-menu, select, table, pagination, scroll-area, alert-dialog, context-menu, menubar, navigation-menu, toggle-group, attachment, bubble, message, message-scroller, trace, empty, item, marker, direction, toast, calendar, carousel, combobox, command, resizable, chart, code-block, data-table, date-picker, questionnaire, sidebar)
+  5. Config written to steadyblocks.json (framework, palette, mode, components).
 
 <!-- Set palette/mode on <html> (or any subtree root): -->
-<html data-wc-palette="ocean-depth" data-wc-mode="dark">
+<html data-sb-palette="ocean-depth" data-sb-mode="dark">
 ```
 
 Defaults: palette `comfort-sage`; mode `light` on web, `system` on React
-Native (follows OS Appearance via `WrapcraftProvider`). `mode: "system"` on
-web is rejected — set `data-wc-mode` from your own `prefers-color-scheme`
+Native (follows OS Appearance via `SteadyblocksProvider`). `mode: "system"` on
+web is rejected — set `data-sb-mode` from your own `prefers-color-scheme`
 listener instead. Curated and deprecated palettes are listed in `registry/registry.json`
 under `themes.curatedPalettes` / `themes.deprecatedPalettes` (all 12 still
 accepted; see docs/theming.md).
 
 For React Native, init prints the provider snippet instead of CSS/HTML
-steps, and the install is just the adapter (`@wrapcraft/react-native` brings
+steps, and the install is just the adapter (`@steadyblocks/react-native` brings
 tokens through the provider):
 
 ```tsx
-import { WrapcraftProvider } from "@wrapcraft/react-native";
+import { SteadyblocksProvider } from "@steadyblocks/react-native";
 
 // Wrap your app root once. mode="system" follows OS Appearance.
-<WrapcraftProvider palette="comfort-sage" mode="system">
+<SteadyblocksProvider palette="comfort-sage" mode="system">
   {/* your app */}
-</WrapcraftProvider>
+</SteadyblocksProvider>
 ```
 
-### `wrapcraft add <component...>`
+### `steadyblocks add <component...>`
 
 Validates each component against the registry and the project's framework
-(from `wrapcraft.json`, or detected from `package.json` if there is no config
+(from `steadyblocks.json`, or detected from `package.json` if there is no config
 yet — one is then created with defaults). Prints the exact install command,
 package-root import line, and required CSS imports (web) or provider setup
-(React Native), then records the components in `wrapcraft.json`. All names
+(React Native), then records the components in `steadyblocks.json`. All names
 are validated before anything is written, so a typo in a multi-add records
 nothing. Adding an already-recorded component is a no-op that still prints
 the import lines.
 
 ```console
-$ wrapcraft add button
+$ steadyblocks add button
 Button (react)
-  Install:  pnpm add @wrapcraft/react @wrapcraft/tokens
-  Import:   import { Button } from "@wrapcraft/react";
-  CSS:      import "@wrapcraft/tokens/tokens.css";
-  CSS:      import "@wrapcraft/tokens/button.css";
+  Install:  pnpm add @steadyblocks/react @steadyblocks/tokens
+  Import:   import { Button } from "@steadyblocks/react";
+  CSS:      import "@steadyblocks/tokens/tokens.css";
+  CSS:      import "@steadyblocks/tokens/button.css";
   Note:     Import from the package root; never copy component source into components/ui/.
-  Note:     Style only through semantic tokens (--wc-surface, --wc-text, --wc-accent, --wc-focus); never hard-code colours.
+  Note:     Style only through semantic tokens (--sb-surface, --sb-text, --sb-accent, --sb-focus); never hard-code colours.
 
-Recorded in wrapcraft.json: button
+Recorded in steadyblocks.json: button
 ```
 
 All 66 components are available in React, Vue and React Native (Dialog
-included — `wrapcraft add dialog` in a React Native project prints the
-`@wrapcraft/react-native` import and provider setup, no CSS). Unavailable
+included — `steadyblocks add dialog` in a React Native project prints the
+`@steadyblocks/react-native` import and provider setup, no CSS). Unavailable
 combinations still fail clearly and write nothing — for example adding in a
 Svelte project, whose adapter is detected but not implemented yet:
 
 ```console
-$ wrapcraft add dialog
-wrapcraft: error: Detected svelte, but @wrapcraft/svelte is not implemented yet. Adapters available today: react, vue, react-native. Planned: svelte, angular, solid.
+$ steadyblocks add dialog
+steadyblocks: error: Detected svelte, but @steadyblocks/svelte is not implemented yet. Adapters available today: react, vue, react-native. Planned: svelte, angular, solid.
 ```
 
-(exit code 1; all user errors go to stderr prefixed `wrapcraft: error:`)
+(exit code 1; all user errors go to stderr prefixed `steadyblocks: error:`)
 
-### `wrapcraft list [--json]`
+### `steadyblocks list [--json]`
 
 ```console
-$ wrapcraft list
-Wrapcraft components (registry v0.0.0, status: implemented unless noted):
+$ steadyblocks list
+Steadyblocks components (registry v0.0.0, status: implemented unless noted):
   button   react yes  vue yes  react-native yes  (variants: primary/secondary/ghost/danger; sizes: sm/md/lg)
   input    react yes  vue yes  react-native yes  (sizes: sm/md/lg)
   dialog   react yes  vue yes  react-native yes  (sizes: sm/md/lg)
@@ -119,13 +114,13 @@ Wrapcraft components (registry v0.0.0, status: implemented unless noted):
 
 `--json` prints the same data machine-readably (for agents/scripts).
 
-### `wrapcraft migrate`
+### `steadyblocks migrate`
 
 Not implemented. There is no migration engine in this release; the command
 exits 1 and points at the MCP `migration_plan` tool, which returns what
 exists today and the planned phases. See docs/mcp.md.
 
-## `wrapcraft.json`
+## `steadyblocks.json`
 
 ```json
 {
@@ -143,12 +138,12 @@ only); `components` is the sorted list recorded by `add`.
 ## Implementation notes
 
 - Zero runtime dependencies (Node stdlib only). Pure logic lives in
-  `packages/cli/src/lib.ts` (exported as `@wrapcraft/cli/lib`) and is shared
-  with `@wrapcraft/mcp`; `src/index.ts` is the thin bin shell.
+  `packages/cli/src/lib.ts` (exported as `@steadyblocks/cli/lib`) and is shared
+  with `@steadyblocks/mcp`; `src/index.ts` is the thin bin shell.
 - Registry data is embedded from `registry/registry.json` — the single
   source of truth — by `scripts/sync-registry.mjs` at build time into
   `src/registry.generated.ts` (committed so typecheck works pre-build; a
   test asserts the two stay identical). Edit `registry/registry.json`, never
   the generated file.
-- The `WRAPCRAFT_REGISTRY` remote-registry override in `.env.example` is not
+- The `STEADYBLOCKS_REGISTRY` remote-registry override in `.env.example` is not
   implemented; the CLI always uses the embedded registry.

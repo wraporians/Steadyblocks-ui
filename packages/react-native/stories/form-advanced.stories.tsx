@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Text, TextInput, View } from "react-native";
 import {
-  Field, InputGroup, InputOTP, NativeSelect, Slider, WrapcraftProvider,
+  Field, InputGroup, InputOTP, NativeSelect, Slider, SteadyblocksProvider,
 } from "../src/index.js";
 
 const countries = [
@@ -17,7 +17,7 @@ export const All = () => {
   const [country, setCountry] = useState("");
   const [volume, setVolume] = useState(40);
   return (
-    <WrapcraftProvider>
+    <SteadyblocksProvider>
       <View style={{ padding: 16, gap: 16 }}>
         <Field label="Email" description="Work email only." required>
           <TextInput
@@ -32,11 +32,11 @@ export const All = () => {
         <Slider label="Volume" unit="%" value={volume} onValueChange={setVolume} description="Adjustable: VoiceOver/TalkBack increment and decrement." />
         <Text>Code {code || "(empty)"} · Country {country || "(none)"} · Volume {volume}%</Text>
       </View>
-    </WrapcraftProvider>
+    </SteadyblocksProvider>
   );
 };
 export const States = () => (
-  <WrapcraftProvider>
+  <SteadyblocksProvider>
     <View style={{ padding: 16, gap: 16 }}>
       <Field label="Display name" error="Enter a display name." required>
         <TextInput style={{ minHeight: 44, borderWidth: 1, borderRadius: 10, paddingHorizontal: 12 }} />
@@ -48,16 +48,16 @@ export const States = () => (
       <Slider label="Volume (disabled)" unit="%" defaultValue={40} disabled />
       <NativeSelect label="Country (disabled)" options={countries} defaultValue="in" disabled />
     </View>
-  </WrapcraftProvider>
+  </SteadyblocksProvider>
 );
 export const Dark = () => (
-  <WrapcraftProvider palette="ocean-depth" mode="dark">
+  <SteadyblocksProvider palette="ocean-depth" mode="dark">
     <View style={{ padding: 16, gap: 16 }}>
       <Field label="Workspace" orientation="horizontal">
-        <TextInput defaultValue="Wrapcraft" style={{ minHeight: 44, borderWidth: 1, borderRadius: 10, paddingHorizontal: 12 }} />
+        <TextInput defaultValue="Steadyblocks" style={{ minHeight: 44, borderWidth: 1, borderRadius: 10, paddingHorizontal: 12 }} />
       </Field>
       <InputOTP label="PIN" length={4} defaultValue="1234" />
       <Slider label="Brightness" unit="%" step={10} defaultValue={70} />
     </View>
-  </WrapcraftProvider>
+  </SteadyblocksProvider>
 );

@@ -26,19 +26,19 @@ export const emptySpec: ComponentSpec = {
     "Do not move focus to Empty when it appears — the polite status announcement is enough; focus stays where the user was",
   ],
   agentRules: [
-    'Import from the framework package root: import { Empty } from "@wrapcraft/react" (or "@wrapcraft/vue", "@wrapcraft/react-native").',
+    'Import from the framework package root: import { Empty } from "@steadyblocks/react" (or "@steadyblocks/vue", "@steadyblocks/react-native").',
     "title is required and renders as a heading: set headingLevel to fit the outline (default 2); add description explaining why it is empty and the next step.",
     "Give one clear recovery action: actionLabel with onAction (button) or href (link), or action children/slot (EmptyAction) — never a clickable container.",
     "Variant default (plain) or outline (dashed border panel); icon is decorative and hidden from assistive tech.",
     "Show Empty only once loading has finished with zero results; while loading show Skeleton/Spinner with aria-busy instead, and use Alert for errors.",
     "React Native: polite live-region View, title is an accessibility header, action is a >=44dp Pressable (button or link role).",
-    "Style only through semantic tokens (--wc-surface, --wc-border, --wc-muted, --wc-accent, --wc-focus); never hard-code colours.",
+    "Style only through semantic tokens (--sb-surface, --sb-border, --sb-muted, --sb-accent, --sb-focus); never hard-code colours.",
   ],
 };
 
 export function emptyClassName(variant: EmptyVariant = "default", extra?: string): string {
-  return ["wc-empty", `wc-empty--${variant}`, extra].filter(Boolean).join(" ");
+  return ["sb-empty", `sb-empty--${variant}`, extra].filter(Boolean).join(" ");
 }
 export function emptyActionClassName(extra?: string): string {
-  return ["wc-empty__action", extra].filter(Boolean).join(" ");
+  return ["sb-empty__action", extra].filter(Boolean).join(" ");
 }

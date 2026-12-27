@@ -8,7 +8,7 @@ const render = (vnode) => renderToString(createSSRApp({ render: () => vnode }));
 
 test("label associates via for, required asterisk hidden", async () => {
   const out = await render(h(Label, { for: "email", required: true }, () => "Email"));
-  assert.match(out, /<label[^>]*for="email"[^>]*class="wc-label"/);
+  assert.match(out, /<label[^>]*for="email"[^>]*class="sb-label"/);
   assert.match(out, /aria-hidden="true"> \*</);
 });
 
@@ -30,7 +30,7 @@ test("checkbox checked + indeterminate mixed; switch role and aria-checked", asy
   const on = await render(h(Switch, { label: "Notifications", modelValue: true }));
   assert.match(on, /role="switch"/);
   assert.match(on, /aria-checked="true"/);
-  assert.match(on, /wc-switch wc-switch--md/);
+  assert.match(on, /sb-switch sb-switch--md/);
 });
 
 test("radio group fieldset/legend, shared name, checked option", async () => {
@@ -40,8 +40,8 @@ test("radio group fieldset/legend, shared name, checked option", async () => {
       h(RadioGroupItem, { value: "ocean", label: "Ocean Depth" }),
     ]),
   );
-  assert.match(out, /<fieldset class="wc-radio-group wc-radio-group--vertical"/);
-  assert.match(out, /<legend class="wc-radio-group__legend">Theme/);
+  assert.match(out, /<fieldset class="sb-radio-group sb-radio-group--vertical"/);
+  assert.match(out, /<legend class="sb-radio-group__legend">Theme/);
   assert.equal((out.match(/name="theme"/g) ?? []).length, 2);
   assert.match(out, /value="ocean"[^>]*checked/);
 });

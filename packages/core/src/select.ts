@@ -69,27 +69,27 @@ export const selectSpec: ComponentSpec = {
     "Tab closes the listbox and moves on; focus is never trapped",
   ],
   agentRules: [
-    'Import from the framework package root: import { Select } from "@wrapcraft/react" (or "@wrapcraft/vue", "@wrapcraft/react-native").',
+    'Import from the framework package root: import { Select } from "@steadyblocks/react" (or "@steadyblocks/vue", "@steadyblocks/react-native").',
     "Always pass a visible label and options with stable values and text labels; placeholder is a prompt, not a value.",
     "Prefer NativeSelect when the platform picker is fine; use Select for grouped/described options or consistent styling.",
     "Control with value/onValueChange (React, React Native) or v-model (Vue), or defaultValue uncontrolled.",
     "Group related options with the group field; keep disabled options visible with a reason in the label when it matters.",
-    "Style only through semantic tokens (--wc-surface-raised, --wc-text, --wc-border, --wc-focus); never hard-code colours.",
+    "Style only through semantic tokens (--sb-surface-raised, --sb-text, --sb-border, --sb-focus); never hard-code colours.",
   ],
 };
 
 export function selectClassName(size: SelectSize = "md", extra?: string): string {
-  return ["wc-select", `wc-select--${size}`, extra].filter(Boolean).join(" ");
+  return ["sb-select", `sb-select--${size}`, extra].filter(Boolean).join(" ");
 }
 export function selectTriggerClassName(extra?: string): string {
-  return ["wc-select__trigger", extra].filter(Boolean).join(" ");
+  return ["sb-select__trigger", extra].filter(Boolean).join(" ");
 }
 export function selectContentClassName(extra?: string): string {
-  return ["wc-select__content", extra].filter(Boolean).join(" ");
+  return ["sb-select__content", extra].filter(Boolean).join(" ");
 }
 export function selectOptionClassName(extra?: string): string {
-  return ["wc-select__option", extra].filter(Boolean).join(" ");
+  return ["sb-select__option", extra].filter(Boolean).join(" ");
 }
 export function selectGroupClassName(extra?: string): string {
-  return ["wc-select__group", extra].filter(Boolean).join(" ");
+  return ["sb-select__group", extra].filter(Boolean).join(" ");
 }

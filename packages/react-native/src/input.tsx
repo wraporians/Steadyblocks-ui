@@ -1,8 +1,8 @@
 import { forwardRef, useState } from "react";
 import { StyleSheet, Text, TextInput, View } from "react-native";
 import type { StyleProp, TextInputProps, TextStyle, ViewStyle } from "react-native";
-import type { InputSize } from "@wrapcraft/core";
-import { useWrapcraftTheme } from "./theme.js";
+import type { InputSize } from "@steadyblocks/core";
+import { useSteadyblocksTheme } from "./theme.js";
 import { inputAccessibilityHint, inputBorderColor, inputMetrics } from "./logic.js";
 
 export interface InputProps extends Omit<TextInputProps, "style"> {
@@ -18,11 +18,11 @@ export interface InputProps extends Omit<TextInputProps, "style"> {
   inputStyle?: StyleProp<TextStyle>;
 }
 
-export const Input = /*#__PURE__*/ forwardRef<TextInput, InputProps>(function Input(
+export const Input = forwardRef<TextInput, InputProps>(function Input(
   { label, description, error, size = "md", required, disabled, readOnly, accessibilityLabel, accessibilityHint, style, inputStyle, onFocus, onBlur, ...props },
   ref,
 ) {
-  const { tokens } = useWrapcraftTheme();
+  const { tokens } = useSteadyblocksTheme();
   const [focused, setFocused] = useState(false);
   const metrics = inputMetrics[size];
   return (
@@ -70,7 +70,7 @@ export const Input = /*#__PURE__*/ forwardRef<TextInput, InputProps>(function In
   );
 });
 
-const styles = /*#__PURE__*/ StyleSheet.create({
+const styles = StyleSheet.create({
   field: { gap: 6 },
   label: { fontWeight: "600", fontSize: 15 },
   description: { fontSize: 14 },

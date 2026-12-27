@@ -31,19 +31,19 @@ export const messageScrollerSpec: ComponentSpec = {
     "Auto-scroll only when already at the bottom; reading history is never interrupted by incoming messages",
   ],
   agentRules: [
-    'Import from the framework package root: import { MessageScroller, Message, Bubble } from "@wrapcraft/react" (or "@wrapcraft/vue", "@wrapcraft/react-native").',
+    'Import from the framework package root: import { MessageScroller, Message, Bubble } from "@steadyblocks/react" (or "@steadyblocks/vue", "@steadyblocks/react-native").',
     "label names the conversation (default \"Conversation\"); set maxHeight so the log actually scrolls instead of growing the page.",
     "Children are Message articles in chronological order; append new messages at the end so the log live region announces them.",
     "Keep the scroll-to-latest button (showScrollButton) — it is how keyboard and touch users return after reading history.",
     "Streaming tokens update inside the last Message; do not append a new log entry per token or screen readers will chatter.",
     "React Native: ScrollView with accessibilityLiveRegion polite and a >=44dp scroll-to-latest Pressable; same at-bottom rule via onScroll metrics.",
-    "Style only through semantic tokens (--wc-surface, --wc-border, --wc-accent, --wc-on-accent, --wc-focus); never hard-code colours.",
+    "Style only through semantic tokens (--sb-surface, --sb-border, --sb-accent, --sb-on-accent, --sb-focus); never hard-code colours.",
   ],
 };
 
 export function messageScrollerClassName(extra?: string): string {
-  return ["wc-message-scroller", extra].filter(Boolean).join(" ");
+  return ["sb-message-scroller", extra].filter(Boolean).join(" ");
 }
 export function messageScrollerViewportClassName(extra?: string): string {
-  return ["wc-message-scroller__viewport", extra].filter(Boolean).join(" ");
+  return ["sb-message-scroller__viewport", extra].filter(Boolean).join(" ");
 }

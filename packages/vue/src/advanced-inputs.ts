@@ -15,11 +15,11 @@ import {
   resizableDirections, resizableHandleClassName, resizableHandleLabel,
   resizableKeyboardDelta, resizablePanelClassName, resizableSizes,
   resizableValueText, sanitizeCarouselAutoPlay,
-} from "@wrapcraft/core";
+} from "@steadyblocks/core";
 import type {
   CalendarDate, CalendarMonth, CarouselItemData, ComboboxOption, CommandItemData,
   ResizableDirection, ResizablePanelData,
-} from "@wrapcraft/core";
+} from "@steadyblocks/core";
 
 const attrClass = (attrs: Record<string, unknown>) =>
   typeof attrs.class === "string" ? attrs.class : undefined;
@@ -32,8 +32,8 @@ const todayString = () => {
 
 /* --------------------------------- Calendar --------------------------------- */
 
-export const Calendar = /*#__PURE__*/ defineComponent({
-  name: "WcCalendar",
+export const Calendar = defineComponent({
+  name: "SbCalendar",
   inheritAttrs: false,
   props: {
     label: { type: String, default: "Choose a date" },
@@ -74,7 +74,7 @@ export const Calendar = /*#__PURE__*/ defineComponent({
     };
     return () => {
       const { class: _class, ...rest } = attrs;
-      const baseId = props.id ?? `wc-calendar-${generated}`;
+      const baseId = props.id ?? `sb-calendar-${generated}`;
       const today = todayString();
       const weeks = calendarMonthGrid(visibleMonth.value, props.weekStartsOn);
       const monthLabel = calendarMonthLabel(visibleMonth.value, props.locale);
@@ -87,35 +87,35 @@ export const Calendar = /*#__PURE__*/ defineComponent({
         "data-disabled": props.disabled || undefined,
         class: calendarClassName(attrClass(attrs)),
       }, [
-        h("div", { class: "wc-calendar__header" }, [
+        h("div", { class: "sb-calendar__header" }, [
           h("button", {
-            type: "button", class: "wc-calendar__nav", disabled: props.disabled || undefined,
+            type: "button", class: "sb-calendar__nav", disabled: props.disabled || undefined,
             "aria-label": "Previous month",
             onClick: () => setMonth(addCalendarMonths(visibleMonth.value, -1)),
           }, "‹"),
           h("p", {
-            id: `${baseId}-month`, class: "wc-calendar__month", "aria-live": "polite",
+            id: `${baseId}-month`, class: "sb-calendar__month", "aria-live": "polite",
           }, monthLabel),
           h("button", {
-            type: "button", class: "wc-calendar__nav", disabled: props.disabled || undefined,
+            type: "button", class: "sb-calendar__nav", disabled: props.disabled || undefined,
             "aria-label": "Next month",
             onClick: () => setMonth(addCalendarMonths(visibleMonth.value, 1)),
           }, "›"),
         ]),
         h("div", {
           role: "grid", "aria-label": `${props.label}, ${monthLabel}`,
-          class: "wc-calendar__grid",
+          class: "sb-calendar__grid",
         }, [
-          h("div", { role: "row", class: "wc-calendar__row" },
+          h("div", { role: "row", class: "sb-calendar__row" },
             calendarWeekdayNames(props.weekStartsOn, props.locale).map((name) =>
-              h("span", { key: name, role: "columnheader", class: "wc-calendar__weekday" }, name))),
+              h("span", { key: name, role: "columnheader", class: "sb-calendar__weekday" }, name))),
           ...weeks.map((week) => h("div", {
-            key: week[0].date, role: "row", class: "wc-calendar__row",
+            key: week[0].date, role: "row", class: "sb-calendar__row",
           }, week.map((day) => {
             const isSelected = day.date === selected.value;
             return h("span", {
               key: day.date, role: "gridcell", "aria-selected": String(isSelected),
-              class: "wc-calendar__cell",
+              class: "sb-calendar__cell",
             }, [h("button", {
               type: "button", class: calendarDayClassName(),
               "data-date": day.date,
@@ -147,7 +147,7 @@ export const Calendar = /*#__PURE__*/ defineComponent({
           }))),
         ]),
         selected.value
-          ? h("p", { class: "wc-calendar__selected" },
+          ? h("p", { class: "sb-calendar__selected" },
             `Selected: ${calendarDateLabel(selected.value, props.locale)}`)
           : null,
       ]);
@@ -157,8 +157,8 @@ export const Calendar = /*#__PURE__*/ defineComponent({
 
 /* --------------------------------- Carousel --------------------------------- */
 
-export const Carousel = /*#__PURE__*/ defineComponent({
-  name: "WcCarousel",
+export const Carousel = defineComponent({
+  name: "SbCarousel",
   inheritAttrs: false,
   props: {
     label: { type: String, required: true },
@@ -215,38 +215,38 @@ export const Carousel = /*#__PURE__*/ defineComponent({
           if (event.key === "ArrowLeft") goTo(carouselPreviousIndex(current.value, count, props.loop));
         },
       }, [
-        h("div", { class: "wc-carousel__viewport" }, [
+        h("div", { class: "sb-carousel__viewport" }, [
           ...props.items.map((item, i) => h("div", {
             key: item.id, role: "group", "aria-roledescription": "slide",
             "aria-label": carouselSlideLabel(i, count, item.title),
             hidden: i !== current.value || undefined,
             class: carouselSlideClassName(),
           }, slots.item ? slots.item({ item, index: i }) : [
-            h("p", { class: "wc-carousel__slide-title" }, item.title),
+            h("p", { class: "sb-carousel__slide-title" }, item.title),
             item.description
-              ? h("p", { class: "wc-carousel__slide-description" }, item.description) : null,
+              ? h("p", { class: "sb-carousel__slide-description" }, item.description) : null,
           ])),
           ...(slots.default?.() ?? []),
         ]),
-        h("div", { class: "wc-carousel__controls" }, [
+        h("div", { class: "sb-carousel__controls" }, [
           h("button", {
-            type: "button", class: "wc-carousel__button", "aria-label": "Previous slide",
+            type: "button", class: "sb-carousel__button", "aria-label": "Previous slide",
             disabled: !carouselCanGoPrevious(current.value, count, props.loop) || undefined,
             onClick: () => goTo(carouselPreviousIndex(current.value, count, props.loop)),
           }, "‹ Previous"),
           h("button", {
-            type: "button", class: "wc-carousel__button", "aria-label": "Next slide",
+            type: "button", class: "sb-carousel__button", "aria-label": "Next slide",
             disabled: !carouselCanGoNext(current.value, count, props.loop) || undefined,
             onClick: () => goTo(carouselNextIndex(current.value, count, props.loop)),
           }, "Next ›"),
           interval ? h("button", {
-            type: "button", class: "wc-carousel__button",
+            type: "button", class: "sb-carousel__button",
             "aria-pressed": String(paused.value),
             onClick: () => { paused.value = !paused.value; },
           }, paused.value ? "Play" : "Pause") : null,
-          h("span", { class: "wc-carousel__dots", role: "group", "aria-label": "Choose slide" },
+          h("span", { class: "sb-carousel__dots", role: "group", "aria-label": "Choose slide" },
             props.items.map((item, i) => h("button", {
-              key: item.id, type: "button", class: "wc-carousel__dot",
+              key: item.id, type: "button", class: "sb-carousel__dot",
               "data-carousel-dot": i,
               "aria-label": `Go to ${carouselSlideLabel(i, count, item.title)}`,
               "aria-current": i === current.value ? "true" : undefined,
@@ -266,7 +266,7 @@ export const Carousel = /*#__PURE__*/ defineComponent({
               onClick: () => goTo(i),
             }, String(i + 1)))),
         ]),
-        h("p", { class: "wc-carousel__status", "aria-live": "polite" },
+        h("p", { class: "sb-carousel__status", "aria-live": "polite" },
           slide ? carouselSlideLabel(current.value, count, slide.title) : "No slides"),
       ]);
     };
@@ -275,8 +275,8 @@ export const Carousel = /*#__PURE__*/ defineComponent({
 
 /* --------------------------------- Combobox --------------------------------- */
 
-export const Combobox = /*#__PURE__*/ defineComponent({
-  name: "WcCombobox",
+export const Combobox = defineComponent({
+  name: "SbCombobox",
   inheritAttrs: false,
   props: {
     label: { type: String, required: true },
@@ -326,7 +326,7 @@ export const Combobox = /*#__PURE__*/ defineComponent({
     onBeforeUnmount(() => document.removeEventListener("pointerdown", onPointerDown));
     return () => {
       const { class: _class, ...rest } = attrs;
-      const baseId = props.id ?? `wc-combobox-${generated}`;
+      const baseId = props.id ?? `sb-combobox-${generated}`;
       const selected = comboboxSelectedOption(props.options, currentValue.value);
       const describedBy = [props.description ? `${baseId}-description` : null,
         props.error ? `${baseId}-error` : null].filter(Boolean).join(" ") || undefined;
@@ -338,14 +338,14 @@ export const Combobox = /*#__PURE__*/ defineComponent({
         "data-invalid": props.error ? true : undefined,
         class: comboboxClassName(attrClass(attrs)),
       }, [
-        h("label", { class: "wc-combobox__label", for: `${baseId}-input` }, [
+        h("label", { class: "sb-combobox__label", for: `${baseId}-input` }, [
           props.label,
           props.required ? h("span", { "aria-hidden": "true" }, " *") : null,
         ]),
         props.description
-          ? h("p", { class: "wc-combobox__description", id: `${baseId}-description` },
+          ? h("p", { class: "sb-combobox__description", id: `${baseId}-description` },
             props.description) : null,
-        h("div", { class: "wc-combobox__control" }, [
+        h("div", { class: "sb-combobox__control" }, [
           h("input", {
             id: `${baseId}-input`, class: comboboxInputClassName(), type: "text",
             role: "combobox", "aria-expanded": String(open.value),
@@ -381,7 +381,7 @@ export const Combobox = /*#__PURE__*/ defineComponent({
             },
           }),
           currentValue.value && !props.disabled ? h("button", {
-            type: "button", class: "wc-combobox__clear",
+            type: "button", class: "sb-combobox__clear",
             "aria-label": `Clear ${props.label}`,
             onClick: () => {
               if (props.modelValue === undefined) internal.value = "";
@@ -395,12 +395,12 @@ export const Combobox = /*#__PURE__*/ defineComponent({
           id: `${baseId}-listbox`, role: "listbox", "aria-label": props.label,
           hidden: !open.value || undefined, class: comboboxListboxClassName(),
         }, filtered.value.length === 0
-          ? [h("li", { class: "wc-combobox__empty", role: "presentation" }, props.emptyText)]
+          ? [h("li", { class: "sb-combobox__empty", role: "presentation" }, props.emptyText)]
           : filtered.value.map((option, i) => {
             const group = option.group && option.group !== lastGroup ? option.group : undefined;
             lastGroup = option.group;
             return h("li", { key: option.value, role: "presentation" }, [
-              group ? h("div", { class: "wc-combobox__group-label", "aria-hidden": "true" }, group) : null,
+              group ? h("div", { class: "sb-combobox__group-label", "aria-hidden": "true" }, group) : null,
               h("div", {
                 id: `${baseId}-option-${i}`, role: "option",
                 "aria-selected": String(option.value === currentValue.value),
@@ -412,15 +412,15 @@ export const Combobox = /*#__PURE__*/ defineComponent({
               }, [
                 h("span", null, `${option.value === currentValue.value ? "✓ " : ""}${option.label}`),
                 option.description
-                  ? h("span", { class: "wc-combobox__option-description" }, option.description)
+                  ? h("span", { class: "sb-combobox__option-description" }, option.description)
                   : null,
               ]),
             ]);
           })),
-        h("p", { class: "wc-combobox__status", "aria-live": "polite" },
+        h("p", { class: "sb-combobox__status", "aria-live": "polite" },
           open.value ? comboboxStatusText(filtered.value.length) : ""),
         props.error
-          ? h("p", { class: "wc-combobox__error", id: `${baseId}-error`, role: "alert" }, props.error)
+          ? h("p", { class: "sb-combobox__error", id: `${baseId}-error`, role: "alert" }, props.error)
           : null,
       ]);
     };
@@ -429,8 +429,8 @@ export const Combobox = /*#__PURE__*/ defineComponent({
 
 /* ---------------------------------- Command ---------------------------------- */
 
-export const Command = /*#__PURE__*/ defineComponent({
-  name: "WcCommand",
+export const Command = defineComponent({
+  name: "SbCommand",
   inheritAttrs: false,
   props: {
     title: { type: String, required: true },
@@ -487,10 +487,10 @@ export const Command = /*#__PURE__*/ defineComponent({
     onBeforeUnmount(() => document.removeEventListener("keydown", onShortcut));
     return () => {
       const { class: _class, ...rest } = attrs;
-      const baseId = props.id ?? `wc-command-${generated}`;
+      const baseId = props.id ?? `sb-command-${generated}`;
       return h("div", { ...rest, id: props.id, class: attrClass(attrs) }, [
         props.triggerLabel ? h("button", {
-          type: "button", ref: triggerRef, class: "wc-command-trigger",
+          type: "button", ref: triggerRef, class: "sb-command-trigger",
           "aria-haspopup": "dialog", "aria-expanded": String(isOpen.value),
           onClick: () => setOpen(true),
         }, [props.triggerLabel,
@@ -502,10 +502,10 @@ export const Command = /*#__PURE__*/ defineComponent({
           onClick: (event: MouseEvent) => {
             if (event.target === dialogRef.value) setOpen(false);
           },
-        }, [h("div", { class: "wc-command__body" }, [
-          h("p", { id: `${baseId}-title`, class: "wc-command__title" }, props.title),
+        }, [h("div", { class: "sb-command__body" }, [
+          h("p", { id: `${baseId}-title`, class: "sb-command__title" }, props.title),
           h("input", {
-            ref: inputRef, class: "wc-command__input", type: "text",
+            ref: inputRef, class: "sb-command__input", type: "text",
             role: "combobox", "aria-expanded": String(isOpen.value),
             "aria-controls": `${baseId}-listbox`, "aria-autocomplete": "list",
             "aria-label": props.placeholder,
@@ -531,16 +531,16 @@ export const Command = /*#__PURE__*/ defineComponent({
           }),
           h("ul", {
             id: `${baseId}-listbox`, role: "listbox", "aria-label": props.title,
-            class: "wc-command__listbox",
+            class: "sb-command__listbox",
           }, filtered.value.length === 0
-            ? [h("li", { class: "wc-command__empty", role: "presentation" }, props.emptyText)]
+            ? [h("li", { class: "sb-command__empty", role: "presentation" }, props.emptyText)]
             : commandGroups(filtered.value).map((group) => h("li", {
               key: group.group ?? "commands",
               role: group.group ? "group" : "presentation",
               "aria-label": group.group,
             }, [
               group.group
-                ? h("div", { class: "wc-command__group-label", "aria-hidden": "true" }, group.group)
+                ? h("div", { class: "sb-command__group-label", "aria-hidden": "true" }, group.group)
                 : null,
               ...group.items.map((item) => {
                 const i = filtered.value.indexOf(item);
@@ -555,22 +555,22 @@ export const Command = /*#__PURE__*/ defineComponent({
                   },
                   onMouseenter: () => { if (!item.disabled) highlighted.value = i; },
                 }, [
-                  h("span", { class: "wc-command__item-text" }, [
+                  h("span", { class: "sb-command__item-text" }, [
                     h("span", null, item.label),
                     item.description
-                      ? h("span", { class: "wc-command__item-description" }, item.description)
+                      ? h("span", { class: "sb-command__item-description" }, item.description)
                       : null,
                   ]),
                   item.shortcut
-                    ? h("span", { class: "wc-command__shortcut", "aria-hidden": "true" }, item.shortcut)
+                    ? h("span", { class: "sb-command__shortcut", "aria-hidden": "true" }, item.shortcut)
                     : null,
                 ]);
               }),
             ]))),
-          h("p", { class: "wc-command__status", "aria-live": "polite" },
+          h("p", { class: "sb-command__status", "aria-live": "polite" },
             isOpen.value ? comboboxStatusText(filtered.value.length) : ""),
           h("button", {
-            type: "button", class: "wc-command__close", onClick: () => setOpen(false),
+            type: "button", class: "sb-command__close", onClick: () => setOpen(false),
           }, "Close"),
         ])]),
       ]);
@@ -580,8 +580,8 @@ export const Command = /*#__PURE__*/ defineComponent({
 
 /* --------------------------------- Resizable --------------------------------- */
 
-export const Resizable = /*#__PURE__*/ defineComponent({
-  name: "WcResizable",
+export const Resizable = defineComponent({
+  name: "SbResizable",
   inheritAttrs: false,
   props: {
     label: { type: String, required: true },
@@ -612,9 +612,9 @@ export const Resizable = /*#__PURE__*/ defineComponent({
           key: panel.id, "aria-label": panel.label, class: resizablePanelClassName(),
           style: `flex-basis:${current.value[i]}%;flex-grow:0;flex-shrink:1`,
         }, slots.panel ? slots.panel({ panel, index: i }) : [
-          h("p", { class: "wc-resizable__panel-title" }, panel.label),
+          h("p", { class: "sb-resizable__panel-title" }, panel.label),
           panel.description
-            ? h("p", { class: "wc-resizable__panel-description" }, panel.description) : null,
+            ? h("p", { class: "sb-resizable__panel-description" }, panel.description) : null,
         ]));
         if (i < props.panels.length - 1) {
           children.push(h("div", {

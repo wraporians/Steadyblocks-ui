@@ -2,7 +2,7 @@ import { h } from "vue";
 import { AspectRatio } from "../src/index.js";
 export default { title: "Components/AspectRatio", component: AspectRatio };
 const fill = (label: string) =>
-  h("div", { style: "display:flex;align-items:center;justify-content:center;background:var(--wc-surface-raised);color:var(--wc-muted);border:1px solid var(--wc-border)" }, label);
+  h("div", { style: "display:flex;align-items:center;justify-content:center;background:var(--sb-surface-raised);color:var(--sb-muted);border:1px solid var(--sb-border)" }, label);
 export const Default = () =>
   h("div", { style: "max-width:480px" }, [h(AspectRatio, null, () => fill("16 / 9 — space reserved before media loads"))]);
 export const Ratios = () =>
@@ -18,7 +18,7 @@ export const Media = () =>
     h(AspectRatio, { ratio: 16 / 9 }, () =>
       h("div", {
         role: "img", "aria-label": "Placeholder landscape photograph",
-        style: "display:flex;align-items:center;justify-content:center;background:var(--wc-accent);color:var(--wc-on-accent)",
+        style: "display:flex;align-items:center;justify-content:center;background:var(--sb-accent);color:var(--sb-on-accent)",
       }, "Media fills the reserved box"),
     ),
   ]);

@@ -3,9 +3,9 @@
 One-time verification code as **one** native input over segmented display boxes — never one input per digit. Length defaults to 6 (clamped 4–10). States: default, focus-visible, disabled, invalid, required, complete.
 
 ```tsx
-import { InputOTP } from "@wrapcraft/react"; // or @wrapcraft/vue (v-model + @complete), @wrapcraft/react-native
-import "@wrapcraft/tokens/tokens.css";
-import "@wrapcraft/tokens/form-advanced.css"; // web only
+import { InputOTP } from "@steadyblocks/react"; // or @steadyblocks/vue (v-model + @complete), @steadyblocks/react-native
+import "@steadyblocks/tokens/tokens.css";
+import "@steadyblocks/tokens/form-advanced.css"; // web only
 
 <InputOTP label="Verification code" description="Enter the 6-digit code we sent you."
   value={code} onValueChange={setCode} onComplete={verify} required />
@@ -17,4 +17,4 @@ import "@wrapcraft/tokens/form-advanced.css"; // web only
 - Controlled (`value`/`onValueChange`, Vue `v-model`) or uncontrolled (`defaultValue`); `onComplete`/`@complete` fires when the code first reaches full length. Non-digits are stripped — validate the sanitised value.
 - `description`/`error` wire `aria-describedby`; error sets `aria-invalid` and `role="alert"`.
 - React Native: one `TextInput` (`keyboardType="number-pad"`, `textContentType="oneTimeCode"`, `autoComplete="sms-otp"`) over accessibility-hidden segments (44×52dp each); paste/autofill fill all segments.
-- Semantic tokens only (`--wc-surface-raised`, `--wc-text`, `--wc-border`, `--wc-focus`); forced colours and reduced motion respected.
+- Semantic tokens only (`--sb-surface-raised`, `--sb-text`, `--sb-border`, `--sb-focus`); forced colours and reduced motion respected.

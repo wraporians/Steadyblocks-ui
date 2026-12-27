@@ -4,16 +4,16 @@ import {
   avatarClassName, avatarInitials, avatarSizes, badgeClassName, badgeVariants, progressClassName,
   progressPercent, separatorClassName, separatorOrientations, skeletonClassName, skeletonVariants,
   spinnerClassName, spinnerSizes,
-} from "@wrapcraft/core";
+} from "@steadyblocks/core";
 import type {
   AvatarSize, BadgeVariant, SeparatorOrientation, SkeletonVariant, SpinnerSize,
-} from "@wrapcraft/core";
+} from "@steadyblocks/core";
 
 const cls = (base: string, attrs: Record<string, unknown>) =>
   [base, typeof attrs.class === "string" ? attrs.class : undefined].filter(Boolean).join(" ");
 
-export const Badge = /*#__PURE__*/ defineComponent({
-  name: "WcBadge",
+export const Badge = defineComponent({
+  name: "SbBadge",
   inheritAttrs: false,
   props: {
     variant: { type: String as PropType<BadgeVariant>, default: "default", validator: (v: string) => (badgeVariants as readonly string[]).includes(v) },
@@ -23,8 +23,8 @@ export const Badge = /*#__PURE__*/ defineComponent({
   },
 });
 
-export const Avatar = /*#__PURE__*/ defineComponent({
-  name: "WcAvatar",
+export const Avatar = defineComponent({
+  name: "SbAvatar",
   inheritAttrs: false,
   props: {
     src: { type: String, default: undefined },
@@ -49,7 +49,7 @@ export const Avatar = /*#__PURE__*/ defineComponent({
           h("span", { "aria-hidden": "true" }, avatarInitials(props.name)),
           showImage
             ? h("img", {
-                class: "wc-avatar__img",
+                class: "sb-avatar__img",
                 src: props.src,
                 alt: props.alt ?? props.name ?? "",
                 referrerpolicy: "no-referrer",
@@ -62,8 +62,8 @@ export const Avatar = /*#__PURE__*/ defineComponent({
   },
 });
 
-export const Separator = /*#__PURE__*/ defineComponent({
-  name: "WcSeparator",
+export const Separator = defineComponent({
+  name: "SbSeparator",
   inheritAttrs: false,
   props: {
     orientation: { type: String as PropType<SeparatorOrientation>, default: "horizontal", validator: (v: string) => (separatorOrientations as readonly string[]).includes(v) },
@@ -86,8 +86,8 @@ export const Separator = /*#__PURE__*/ defineComponent({
   },
 });
 
-export const Skeleton = /*#__PURE__*/ defineComponent({
-  name: "WcSkeleton",
+export const Skeleton = defineComponent({
+  name: "SbSkeleton",
   inheritAttrs: false,
   props: {
     variant: { type: String as PropType<SkeletonVariant>, default: "rectangular", validator: (v: string) => (skeletonVariants as readonly string[]).includes(v) },
@@ -108,8 +108,8 @@ export const Skeleton = /*#__PURE__*/ defineComponent({
   },
 });
 
-export const Spinner = /*#__PURE__*/ defineComponent({
-  name: "WcSpinner",
+export const Spinner = defineComponent({
+  name: "SbSpinner",
   inheritAttrs: false,
   props: {
     size: { type: String as PropType<SpinnerSize>, default: "md", validator: (v: string) => (spinnerSizes as readonly string[]).includes(v) },
@@ -128,8 +128,8 @@ export const Spinner = /*#__PURE__*/ defineComponent({
   },
 });
 
-export const Progress = /*#__PURE__*/ defineComponent({
-  name: "WcProgress",
+export const Progress = defineComponent({
+  name: "SbProgress",
   inheritAttrs: false,
   props: {
     value: { type: Number as PropType<number | null>, default: undefined },
@@ -150,9 +150,9 @@ export const Progress = /*#__PURE__*/ defineComponent({
           "aria-valuemax": props.max,
           "aria-valuenow": indeterminate ? undefined : Math.min(props.max, Math.max(0, props.value as number)),
           "aria-valuetext": indeterminate ? undefined : `${Math.round(percent)}%`,
-          class: [cls(progressClassName(), attrs), indeterminate ? "wc-progress--indeterminate" : undefined].filter(Boolean).join(" "),
+          class: [cls(progressClassName(), attrs), indeterminate ? "sb-progress--indeterminate" : undefined].filter(Boolean).join(" "),
         },
-        [h("span", { class: "wc-progress__bar", style: indeterminate ? undefined : { width: `${percent}%` } })],
+        [h("span", { class: "sb-progress__bar", style: indeterminate ? undefined : { width: `${percent}%` } })],
       );
     };
   },

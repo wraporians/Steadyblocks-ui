@@ -37,7 +37,7 @@ export const directionSpec: ComponentSpec = {
     "Focus order stays DOM order under rtl — author the DOM in reading order and let dir flip the visuals, never reorder with tabindex",
   ],
   agentRules: [
-    'Import from the framework package root: import { DirectionProvider, useDirection } from "@wrapcraft/react" (or "@wrapcraft/vue", "@wrapcraft/react-native"); Direction is an alias of the provider.',
+    'Import from the framework package root: import { DirectionProvider, useDirection } from "@steadyblocks/react" (or "@steadyblocks/vue", "@steadyblocks/react-native"); Direction is an alias of the provider.',
     "dir is \"ltr\" or \"rtl\"; set it once at the app root from the locale, and nest a provider only for embedded opposite-direction content (e.g. an Arabic quote in an English page) with lang set too.",
     "Read it with useDirection() ({ dir, isRTL }) for the rare physical-side decision; prefer logical CSS (inline-start/end) so most components flip without code.",
     "Never mirror icons that carry direction meaning by hand-waving: check arrows/chevrons under rtl and flip only directional glyphs, never logos, media or charts.",
@@ -47,5 +47,5 @@ export const directionSpec: ComponentSpec = {
 };
 
 export function directionClassName(dir: DirectionValue = "ltr", extra?: string): string {
-  return ["wc-direction", `wc-direction--${dir}`, extra].filter(Boolean).join(" ");
+  return ["sb-direction", `sb-direction--${dir}`, extra].filter(Boolean).join(" ");
 }

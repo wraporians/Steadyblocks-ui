@@ -8,11 +8,11 @@ import type {
 import {
   clampSliderValue, inputOTPActiveIndex, inputOTPComplete, inputOTPLength,
   inputOTPSegments, nativeSelectPlaceholderOption, sanitiseInputOTP, sliderPercent, sliderRange,
-} from "@wrapcraft/core";
+} from "@steadyblocks/core";
 import type {
   FieldOrientation, InputGroupSize, NativeSelectOption, NativeSelectSize, SliderSize,
-} from "@wrapcraft/core";
-import { useWrapcraftTheme } from "./theme.js";
+} from "@steadyblocks/core";
+import { useSteadyblocksTheme } from "./theme.js";
 import {
   formAdvancedMetrics, inputAccessibilityHint, inputBorderColor, inputGroupMetrics,
   nativeSelectMetrics, nativeSelectOptionAccessibilityState,
@@ -36,7 +36,7 @@ interface ChromeProps {
 }
 
 function useChrome() {
-  const { tokens } = useWrapcraftTheme();
+  const { tokens } = useSteadyblocksTheme();
   return tokens;
 }
 
@@ -145,7 +145,7 @@ export interface InputGroupProps extends Omit<TextInputProps, "style">, ChromePr
 }
 
 /** TextInput with start/end addons; decorative addons are hidden from assistive tech. */
-export const InputGroup = /*#__PURE__*/ forwardRef<TextInput, InputGroupProps>(function InputGroup(
+export const InputGroup = forwardRef<TextInput, InputGroupProps>(function InputGroup(
   {
     label, description, error, required, disabled, size = "md", prefix, suffix,
     prefixLabel, suffixLabel, groupLabel, accessibilityLabel, accessibilityHint,
@@ -153,7 +153,7 @@ export const InputGroup = /*#__PURE__*/ forwardRef<TextInput, InputGroupProps>(f
   },
   ref,
 ) {
-  const { tokens } = useWrapcraftTheme();
+  const { tokens } = useSteadyblocksTheme();
   const [focused, setFocused] = useState(false);
   const metrics = inputGroupMetrics[size];
   const addonHint = [prefixLabel, suffixLabel].filter(Boolean).join(", ") || undefined;
@@ -257,7 +257,7 @@ export interface InputOTPProps
  * One-time code as ONE TextInput (textContentType=oneTimeCode, number pad,
  * paste fills all) over accessibility-hidden segment boxes. Never traps.
  */
-export const InputOTP = /*#__PURE__*/ forwardRef<TextInput, InputOTPProps>(function InputOTP(
+export const InputOTP = forwardRef<TextInput, InputOTPProps>(function InputOTP(
   {
     label, description, error, required, disabled, length: lengthProp = 6,
     value, defaultValue, onValueChange, onComplete, accessibilityLabel,
@@ -265,7 +265,7 @@ export const InputOTP = /*#__PURE__*/ forwardRef<TextInput, InputOTPProps>(funct
   },
   ref,
 ) {
-  const { tokens } = useWrapcraftTheme();
+  const { tokens } = useSteadyblocksTheme();
   const length = inputOTPLength(lengthProp);
   const [internal, setInternal] = useState(() => sanitiseInputOTP(defaultValue ?? "", length));
   const [focused, setFocused] = useState(false);
@@ -353,7 +353,7 @@ export function NativeSelect({
   value, defaultValue, onValueChange, accessibilityLabel, accessibilityHint,
   style, ...props
 }: NativeSelectProps) {
-  const { tokens } = useWrapcraftTheme();
+  const { tokens } = useSteadyblocksTheme();
   const [open, setOpen] = useState(false);
   const [internal, setInternal] = useState(defaultValue ?? (placeholder !== undefined ? "" : undefined));
   const current = value ?? internal;
@@ -476,7 +476,7 @@ export interface SliderProps extends Omit<ViewProps, "style"> {
  * Adjustable slider: VoiceOver/TalkBack increment/decrement actions plus
  * tap-on-track. No native slider is bundled, so this is the honest mapping.
  */
-export const Slider = /*#__PURE__*/ forwardRef<View, SliderProps>(function Slider(
+export const Slider = forwardRef<View, SliderProps>(function Slider(
   {
     label, description, error, size = "md", min, max, step, value, defaultValue,
     onValueChange, unit, valueText, showValue = true, disabled,
@@ -484,7 +484,7 @@ export const Slider = /*#__PURE__*/ forwardRef<View, SliderProps>(function Slide
   },
   ref,
 ) {
-  const { tokens } = useWrapcraftTheme();
+  const { tokens } = useSteadyblocksTheme();
   const range = sliderRange(min, max, step);
   const [internal, setInternal] = useState(() =>
     clampSliderValue(defaultValue ?? range.min, range.min, range.max, range.step));
@@ -557,7 +557,7 @@ export const Slider = /*#__PURE__*/ forwardRef<View, SliderProps>(function Slide
   );
 });
 
-const styles = /*#__PURE__*/ StyleSheet.create({
+const styles = StyleSheet.create({
   field: { gap: 6 },
   fieldHorizontal: { flexDirection: "row", gap: 16, alignItems: "flex-start" },
   fieldHorizontalLabel: { width: 120, paddingTop: 10 },

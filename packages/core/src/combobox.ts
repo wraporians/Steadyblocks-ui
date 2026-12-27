@@ -61,24 +61,24 @@ export const comboboxSpec: ComponentSpec = {
     "Enter commits the highlighted option and closes; Escape closes and restores the selected label; Tab closes and moves on",
   ],
   agentRules: [
-    'Import from the framework package root: import { Combobox } from "@wrapcraft/react" (or "@wrapcraft/vue", "@wrapcraft/react-native").',
+    'Import from the framework package root: import { Combobox } from "@steadyblocks/react" (or "@steadyblocks/vue", "@steadyblocks/react-native").',
     "Always pass a visible label and options with stable values and text labels (description/group/keywords improve filtering); placeholder is a prompt, not the label.",
     "Control with value/onValueChange (React, React Native) or v-model (Vue), or defaultValue uncontrolled. Typed text that matches no option does not become a value — use Input for free text, Select/NativeSelect for short fixed lists.",
     "emptyText names the no-match state in words; keep disabled options visible with a reason in the label/description when it matters.",
     "React Native: TextInput filter plus option Pressables (radio role, selected state, >=44dp); each option is its own focus target — there is no aria-activedescendant on native.",
-    "Style only through semantic tokens (--wc-surface-raised, --wc-text, --wc-border, --wc-focus); never hard-code colours.",
+    "Style only through semantic tokens (--sb-surface-raised, --sb-text, --sb-border, --sb-focus); never hard-code colours.",
   ],
 };
 
 export function comboboxClassName(extra?: string): string {
-  return ["wc-combobox", extra].filter(Boolean).join(" ");
+  return ["sb-combobox", extra].filter(Boolean).join(" ");
 }
 export function comboboxInputClassName(extra?: string): string {
-  return ["wc-combobox__input", extra].filter(Boolean).join(" ");
+  return ["sb-combobox__input", extra].filter(Boolean).join(" ");
 }
 export function comboboxListboxClassName(extra?: string): string {
-  return ["wc-combobox__listbox", extra].filter(Boolean).join(" ");
+  return ["sb-combobox__listbox", extra].filter(Boolean).join(" ");
 }
 export function comboboxOptionClassName(extra?: string): string {
-  return ["wc-combobox__option", extra].filter(Boolean).join(" ");
+  return ["sb-combobox__option", extra].filter(Boolean).join(" ");
 }

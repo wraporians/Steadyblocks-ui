@@ -6,11 +6,11 @@ import {
   inputOTPClassName, inputOTPComplete, inputOTPLength, inputOTPSegmentClassName,
   inputOTPSegments, nativeSelectClassName, nativeSelectPlaceholderOption, nativeSelectSizes,
   sanitiseInputOTP, sliderClassName, sliderPercent, sliderRange, sliderSizes, sliderValueText,
-} from "@wrapcraft/core";
+} from "@steadyblocks/core";
 import type {
   FieldOrientation, InputGroupAddonPosition, InputGroupSize, NativeSelectOption,
   NativeSelectSize, SliderSize,
-} from "@wrapcraft/core";
+} from "@steadyblocks/core";
 
 type Slots = Record<string, ((props?: Record<string, unknown>) => VNodeChild[]) | undefined>;
 
@@ -29,17 +29,17 @@ function chrome(
   });
   return [
     label || slots.label
-      ? h("label", { class: "wc-field__label", id: ids.labelId, for: controlId }, [
+      ? h("label", { class: "sb-field__label", id: ids.labelId, for: controlId }, [
           ...(slots.label?.() ?? [label]),
-          required ? h("span", { class: "wc-field__required", "aria-hidden": "true" }, " *") : null,
+          required ? h("span", { class: "sb-field__required", "aria-hidden": "true" }, " *") : null,
         ])
       : null,
     description || slots.description
-      ? h("p", { class: "wc-field__description", id: ids.descriptionId }, slots.description?.() ?? description)
+      ? h("p", { class: "sb-field__description", id: ids.descriptionId }, slots.description?.() ?? description)
       : null,
     control,
     error || slots.error
-      ? h("p", { class: "wc-field__error", id: ids.errorId, role: "alert" }, slots.error?.() ?? error)
+      ? h("p", { class: "sb-field__error", id: ids.errorId, role: "alert" }, slots.error?.() ?? error)
       : null,
   ];
 }
@@ -53,8 +53,8 @@ const chromeProps = {
   id: { type: String, default: undefined },
 };
 
-export const Field = /*#__PURE__*/ defineComponent({
-  name: "WcField",
+export const Field = defineComponent({
+  name: "SbField",
   inheritAttrs: false,
   props: {
     ...chromeProps,
@@ -73,7 +73,7 @@ export const Field = /*#__PURE__*/ defineComponent({
       const probe = slots.default?.({}) ?? [];
       const single = probe.length === 1 ? (probe[0] as VNode) : null;
       const childId = single?.props?.id as string | undefined;
-      const controlId = props.htmlFor ?? props.id ?? childId ?? `wc-field-${generatedId}`;
+      const controlId = props.htmlFor ?? props.id ?? childId ?? `sb-field-${generatedId}`;
       const ids = fieldIds(controlId, {
         description: hasDescription,
         error: hasError,
@@ -100,16 +100,16 @@ export const Field = /*#__PURE__*/ defineComponent({
       }
       const { class: attrClass, ...rest } = attrs;
       const labelNode = props.label || slots.label
-        ? h("label", { class: "wc-field__label", id: ids.labelId, for: controlId }, [
+        ? h("label", { class: "sb-field__label", id: ids.labelId, for: controlId }, [
             ...(slots.label?.() ?? [props.label]),
-            props.required ? h("span", { class: "wc-field__required", "aria-hidden": "true" }, " *") : null,
+            props.required ? h("span", { class: "sb-field__required", "aria-hidden": "true" }, " *") : null,
           ])
         : null;
       const descriptionNode = hasDescription
-        ? h("p", { class: "wc-field__description", id: ids.descriptionId }, slots.description?.() ?? props.description)
+        ? h("p", { class: "sb-field__description", id: ids.descriptionId }, slots.description?.() ?? props.description)
         : null;
       const errorNode = hasError
-        ? h("p", { class: "wc-field__error", id: ids.errorId, role: "alert" }, slots.error?.() ?? props.error)
+        ? h("p", { class: "sb-field__error", id: ids.errorId, role: "alert" }, slots.error?.() ?? props.error)
         : null;
       return h(
         "div",
@@ -121,15 +121,15 @@ export const Field = /*#__PURE__*/ defineComponent({
           "data-invalid": hasError || undefined,
         },
         props.orientation === "horizontal" && labelNode
-          ? [labelNode, h("div", { class: "wc-field__control" }, [descriptionNode, control, errorNode])]
+          ? [labelNode, h("div", { class: "sb-field__control" }, [descriptionNode, control, errorNode])]
           : [labelNode, descriptionNode, control, errorNode],
       );
     };
   },
 });
 
-export const InputGroup = /*#__PURE__*/ defineComponent({
-  name: "WcInputGroup",
+export const InputGroup = defineComponent({
+  name: "SbInputGroup",
   inheritAttrs: false,
   props: {
     ...chromeProps,
@@ -149,7 +149,7 @@ export const InputGroup = /*#__PURE__*/ defineComponent({
   setup(props, { attrs, emit, slots }) {
     const generatedId = useId().replace(/[^a-zA-Z0-9_-]/g, "");
     return () => {
-      const inputId = props.id ?? `wc-input-group-${generatedId}`;
+      const inputId = props.id ?? `sb-input-group-${generatedId}`;
       const hasDescription = Boolean(props.description || slots.description);
       const hasError = Boolean(props.error || slots.error);
       const prefixContent = slots.prefix?.() ?? (props.prefix ? [props.prefix] : null);
@@ -171,7 +171,7 @@ export const InputGroup = /*#__PURE__*/ defineComponent({
             "aria-hidden": addonLabel ? undefined : "true",
           }, [
             h("span", { "aria-hidden": addonLabel ? "true" : undefined }, content),
-            addonLabel ? h("span", { class: "wc-sr-only", id: addonId }, addonLabel) : null,
+            addonLabel ? h("span", { class: "sb-sr-only", id: addonId }, addonLabel) : null,
           ])
         : null;
       let control: VNodeChild;
@@ -180,7 +180,7 @@ export const InputGroup = /*#__PURE__*/ defineComponent({
         const child = rendered[0] as VNode;
         control = cloneVNode(child, {
           id: inputId,
-          class: ["wc-input-group__input", child.props?.class as string | undefined].filter(Boolean).join(" "),
+          class: ["sb-input-group__input", child.props?.class as string | undefined].filter(Boolean).join(" "),
           "aria-describedby": describedByIds(child.props?.["aria-describedby"] as string | undefined, describedBy),
           "aria-invalid": child.props?.["aria-invalid"] ?? ariaInvalid ?? (hasError ? "true" : undefined),
           required: child.props?.required ?? (props.required || undefined),
@@ -196,13 +196,13 @@ export const InputGroup = /*#__PURE__*/ defineComponent({
           value: props.modelValue,
           required: props.required || undefined,
           disabled: props.disabled || undefined,
-          class: "wc-input-group__input",
+          class: "sb-input-group__input",
           "aria-invalid": ariaInvalid ?? (hasError ? "true" : undefined),
           "aria-describedby": describedBy,
           onInput: (event: Event) => emit("update:modelValue", (event.target as HTMLInputElement).value),
         });
       }
-      return h("div", { class: "wc-field" }, chrome(
+      return h("div", { class: "sb-field" }, chrome(
         inputId, props.label, props.description, props.error, props.required, slots,
         h("div", {
           class: inputGroupClassName(props.size, typeof attrClass === "string" ? attrClass : undefined),
@@ -222,8 +222,8 @@ export const InputGroup = /*#__PURE__*/ defineComponent({
   },
 });
 
-export const InputOTP = /*#__PURE__*/ defineComponent({
-  name: "WcInputOTP",
+export const InputOTP = defineComponent({
+  name: "SbInputOTP",
   inheritAttrs: false,
   props: {
     ...chromeProps,
@@ -248,12 +248,12 @@ export const InputOTP = /*#__PURE__*/ defineComponent({
       if (inputOTPComplete(next, length.value) && !wasComplete) emit("complete", next);
     };
     return () => {
-      const inputId = props.id ?? `wc-input-otp-${generatedId}`;
+      const inputId = props.id ?? `sb-input-otp-${generatedId}`;
       const hasDescription = Boolean(props.description || slots.description);
       const hasError = Boolean(props.error || slots.error);
       const ids = fieldIds(inputId, { description: hasDescription, error: hasError });
       const { class: attrClass, "aria-describedby": ariaDescribedBy, "aria-invalid": ariaInvalid, "aria-label": ariaLabel, ...rest } = attrs;
-      return h("div", { class: "wc-field" }, chrome(
+      return h("div", { class: "sb-field" }, chrome(
         inputId, props.label, props.description, props.error, props.required, slots,
         h("div", {
           class: inputOTPClassName(typeof attrClass === "string" ? attrClass : undefined),
@@ -262,7 +262,7 @@ export const InputOTP = /*#__PURE__*/ defineComponent({
           "data-invalid": hasError || undefined,
           "data-complete": inputOTPComplete(current.value, length.value) || undefined,
         }, [
-          h("div", { class: "wc-input-otp__segments", "aria-hidden": "true" },
+          h("div", { class: "sb-input-otp__segments", "aria-hidden": "true" },
             inputOTPSegments(current.value, length.value).map((segment, index) =>
               h("span", {
                 class: inputOTPSegmentClassName({
@@ -275,7 +275,7 @@ export const InputOTP = /*#__PURE__*/ defineComponent({
             id: inputId,
             name: props.name,
             type: "text",
-            class: "wc-input-otp__input",
+            class: "sb-input-otp__input",
             value: current.value,
             maxlength: length.value,
             required: props.required || undefined,
@@ -306,8 +306,8 @@ export const InputOTP = /*#__PURE__*/ defineComponent({
   },
 });
 
-export const NativeSelect = /*#__PURE__*/ defineComponent({
-  name: "WcNativeSelect",
+export const NativeSelect = defineComponent({
+  name: "SbNativeSelect",
   inheritAttrs: false,
   props: {
     ...chromeProps,
@@ -326,14 +326,14 @@ export const NativeSelect = /*#__PURE__*/ defineComponent({
     const generatedId = useId().replace(/[^a-zA-Z0-9_-]/g, "");
     const internal = ref(props.defaultValue ?? (props.placeholder !== undefined ? "" : undefined));
     return () => {
-      const selectId = props.id ?? `wc-native-select-${generatedId}`;
+      const selectId = props.id ?? `sb-native-select-${generatedId}`;
       const hasDescription = Boolean(props.description || slots.description);
       const hasError = Boolean(props.error || slots.error);
       const ids = fieldIds(selectId, { description: hasDescription, error: hasError });
       const { class: attrClass, "aria-describedby": ariaDescribedBy, "aria-invalid": ariaInvalid, ...rest } = attrs;
-      return h("div", { class: "wc-field" }, chrome(
+      return h("div", { class: "sb-field" }, chrome(
         selectId, props.label, props.description, props.error, props.required, slots,
-        h("span", { class: "wc-native-select-wrap" }, [
+        h("span", { class: "sb-native-select-wrap" }, [
           h("select", {
             ...rest,
             id: selectId,
@@ -375,8 +375,8 @@ export const NativeSelect = /*#__PURE__*/ defineComponent({
   },
 });
 
-export const Slider = /*#__PURE__*/ defineComponent({
-  name: "WcSlider",
+export const Slider = defineComponent({
+  name: "SbSlider",
   inheritAttrs: false,
   props: {
     label: { type: String, default: undefined },
@@ -406,7 +406,7 @@ export const Slider = /*#__PURE__*/ defineComponent({
     const current = computed(() =>
       clampSliderValue(props.modelValue ?? internal.value, range.value.min, range.value.max, range.value.step));
     return () => {
-      const sliderId = props.id ?? `wc-slider-${generatedId}`;
+      const sliderId = props.id ?? `sb-slider-${generatedId}`;
       const hasDescription = Boolean(props.description || slots.description);
       const hasError = Boolean(props.error || slots.error);
       const ids = fieldIds(sliderId, { description: hasDescription, error: hasError });
@@ -420,27 +420,27 @@ export const Slider = /*#__PURE__*/ defineComponent({
         "data-disabled": props.disabled || undefined,
       }, [
         props.label || slots.label || props.showValue
-          ? h("div", { class: "wc-slider__header" }, [
+          ? h("div", { class: "sb-slider__header" }, [
               props.label || slots.label
-                ? h("label", { class: "wc-field__label", id: ids.labelId, for: sliderId }, slots.label?.() ?? props.label)
+                ? h("label", { class: "sb-field__label", id: ids.labelId, for: sliderId }, slots.label?.() ?? props.label)
                 : h("span"),
               props.showValue
-                ? h("output", { class: "wc-slider__value", for: sliderId, "aria-hidden": "true" }, formatted)
+                ? h("output", { class: "sb-slider__value", for: sliderId, "aria-hidden": "true" }, formatted)
                 : null,
             ])
           : null,
         hasDescription
-          ? h("p", { class: "wc-field__description", id: ids.descriptionId }, slots.description?.() ?? props.description)
+          ? h("p", { class: "sb-field__description", id: ids.descriptionId }, slots.description?.() ?? props.description)
           : null,
         h("input", {
           ...rest,
           id: sliderId,
           name: props.name,
           type: "range",
-          class: "wc-slider__input",
+          class: "sb-slider__input",
           style: {
             ...(typeof attrStyle === "object" && attrStyle ? attrStyle as Record<string, string> : {}),
-            "--wc-slider-fill": `${sliderPercent(current.value, range.value.min, range.value.max, range.value.step)}%`,
+            "--sb-slider-fill": `${sliderPercent(current.value, range.value.min, range.value.max, range.value.step)}%`,
           },
           min: range.value.min,
           max: range.value.max,
@@ -460,7 +460,7 @@ export const Slider = /*#__PURE__*/ defineComponent({
           },
         }),
         hasError
-          ? h("p", { class: "wc-field__error", id: ids.errorId, role: "alert" }, slots.error?.() ?? props.error)
+          ? h("p", { class: "sb-field__error", id: ids.errorId, role: "alert" }, slots.error?.() ?? props.error)
           : null,
       ]);
     };

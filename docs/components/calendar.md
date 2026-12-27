@@ -3,9 +3,9 @@
 Month grid date picker: `role="grid"` with roving tabindex, full keyboard model, ISO `yyyy-mm-dd` dates.
 
 ```tsx
-import { Calendar } from "@wrapcraft/react"; // or @wrapcraft/vue (v-model, v-model:month), @wrapcraft/react-native
-import "@wrapcraft/tokens/tokens.css";
-import "@wrapcraft/tokens/advanced-inputs.css"; // web only
+import { Calendar } from "@steadyblocks/react"; // or @steadyblocks/vue (v-model, v-model:month), @steadyblocks/react-native
+import "@steadyblocks/tokens/tokens.css";
+import "@steadyblocks/tokens/advanced-inputs.css"; // web only
 
 <Calendar label="Choose a delivery date" value={date} onValueChange={setDate}
   min="2026-12-01" max="2027-01-31" disabledDates={["2026-12-25"]} />
@@ -16,4 +16,4 @@ import "@wrapcraft/tokens/advanced-inputs.css"; // web only
 - Keyboard: one Tab stop for the grid (roving tabindex); arrows move by day/week, Home/End to week ends, PageUp/PageDown by month (Shift for a year), Enter/Space selects. Moving past the edge changes the month and focus follows. Dates before `min`, after `max` or in `disabledDates` are unavailable: in React they stay focusable with `aria-disabled` and an ", unavailable" label so roving tabindex/arrows never land on a disabled button; they cannot be selected.
 - Pair with a text summary/input showing the chosen date in words; Calendar is a picker, not a form field with an error state.
 - React Native: ≥44dp day Pressables with selected/disabled state and full-date labels (today/selected named in the label), previous/next month Pressables, polite selected-date text. No grid keyboard model on native.
-- Semantic tokens only (`--wc-surface-raised`, `--wc-text`, `--wc-accent`, `--wc-focus`); forced colours respected.
+- Semantic tokens only (`--sb-surface-raised`, `--sb-text`, `--sb-accent`, `--sb-focus`); forced colours respected.

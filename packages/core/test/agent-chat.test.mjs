@@ -18,8 +18,8 @@ import {
 test("agent/chat specs carry agent rules with package-root imports", () => {
   for (const spec of [attachmentSpec, bubbleSpec, messageSpec,
     messageScrollerSpec, traceSpec]) {
-    assert.ok(spec.agentRules.some((r) => r.includes("@wrapcraft/react")), spec.name);
-    assert.ok(spec.agentRules.some((r) => r.includes("@wrapcraft/react-native")), spec.name);
+    assert.ok(spec.agentRules.some((r) => r.includes("@steadyblocks/react")), spec.name);
+    assert.ok(spec.agentRules.some((r) => r.includes("@steadyblocks/react-native")), spec.name);
     assert.ok(spec.keyboard.length >= 2, spec.name);
     assert.ok(spec.states.length >= 3, spec.name);
   }
@@ -49,9 +49,9 @@ test("attachment metadata, status and remove label helpers", () => {
     "PDF · 1.5 KB · Ready");
   assert.equal(attachmentMetaText({ status: "error" }), "Upload failed");
   assert.equal(attachmentRemoveLabel("report.pdf"), "Remove attachment report.pdf");
-  assert.equal(attachmentClassName(), "wc-attachment wc-attachment--ready");
+  assert.equal(attachmentClassName(), "sb-attachment sb-attachment--ready");
   assert.ok(attachmentClassName("error").includes("--error"));
-  assert.equal(attachmentListClassName(), "wc-attachment-list");
+  assert.equal(attachmentListClassName(), "sb-attachment-list");
 });
 
 test("bubble variants, alignment and grouping helpers", () => {
@@ -63,9 +63,9 @@ test("bubble variants, alignment and grouping helpers", () => {
   assert.equal(bubbleIsGrouped("single"), false);
   assert.equal(bubbleIsGrouped("middle"), true);
   assert.equal(bubbleClassName("user"),
-    "wc-bubble wc-bubble--user wc-bubble--end wc-bubble--single");
-  assert.ok(bubbleClassName("assistant", "end", "first").includes("wc-bubble--end"));
-  assert.ok(bubbleClassName("tool", undefined, "last").includes("wc-bubble--last"));
+    "sb-bubble sb-bubble--user sb-bubble--end sb-bubble--single");
+  assert.ok(bubbleClassName("assistant", "end", "first").includes("sb-bubble--end"));
+  assert.ok(bubbleClassName("tool", undefined, "last").includes("sb-bubble--last"));
 });
 
 test("message kinds, status labels and accessible name", () => {
@@ -80,7 +80,7 @@ test("message kinds, status labels and accessible name", () => {
     messageAccessibleLabel({ author: "You", time: "10:42", status: "read" }),
     "Message from You, 10:42, Read");
   assert.equal(messageAccessibleLabel({ author: "Agent" }), "Message from Agent");
-  assert.equal(messageClassName("user"), "wc-message wc-message--user");
+  assert.equal(messageClassName("user"), "sb-message sb-message--user");
 });
 
 test("message scroller at-bottom metrics", () => {
@@ -90,8 +90,8 @@ test("message scroller at-bottom metrics", () => {
   assert.equal(messageScrollerIsAtBottom({ ...metrics, scrollTop: 960 }), true);
   assert.equal(messageScrollerDistanceFromBottom({ ...metrics, scrollTop: 800 }), 100);
   assert.equal(messageScrollerDistanceFromBottom({ ...metrics, scrollTop: 1200 }), 0);
-  assert.equal(messageScrollerClassName(), "wc-message-scroller");
-  assert.equal(messageScrollerViewportClassName(), "wc-message-scroller__viewport");
+  assert.equal(messageScrollerClassName(), "sb-message-scroller");
+  assert.equal(messageScrollerViewportClassName(), "sb-message-scroller__viewport");
 });
 
 test("trace statuses, durations and summary", () => {
@@ -116,6 +116,6 @@ test("trace statuses, durations and summary", () => {
   assert.equal(traceSummary(steps),
     "2 of 5 steps succeeded, 1 failed, 1 running, 1 pending · 1.3 s total");
   assert.equal(traceSummary([]), "No steps yet");
-  assert.equal(traceClassName(), "wc-trace");
+  assert.equal(traceClassName(), "sb-trace");
   assert.ok(traceStepClassName("failed").includes("--failed"));
 });

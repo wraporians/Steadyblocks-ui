@@ -22,7 +22,7 @@ test("dropdown menu: trigger aria, menu roles, destructive", async () => {
   assert.match(out, /aria-haspopup="menu" aria-expanded="true"/);
   assert.match(out, /role="menu"/);
   assert.match(out, /role="menuitem" tabindex="-1" data-label="Rename"/);
-  assert.match(out, /wc-dropdown-menu__item--destructive/);
+  assert.match(out, /sb-dropdown-menu__item--destructive/);
 });
 
 test("select: combobox/listbox, grouped options, selected", async () => {
@@ -34,7 +34,7 @@ test("select: combobox/listbox, grouped options, selected", async () => {
     label: "Country", placeholder: "Choose", options, modelValue: "in", required: true,
   }));
   assert.match(out, /role="combobox" aria-haspopup="listbox" aria-expanded="false"/);
-  assert.match(out, /wc-select__value">India<\/span>/);
+  assert.match(out, /sb-select__value">India<\/span>/);
   assert.match(out, /role="listbox"/);
   assert.match(out, /role="option" aria-selected="true"/);
   assert.match(out, /aria-disabled="true"/);
@@ -46,10 +46,10 @@ test("table: caption, scope, aria-sort, selected row", async () => {
       h(TableHead, { sortDirection: "descending" }, () => ["Name"]),
     ])]),
     h(TableBody, null, () => [
-      h(TableRow, { selected: true }, () => [h(TableCell, null, () => ["Wrapcraft"])]),
+      h(TableRow, { selected: true }, () => [h(TableCell, null, () => ["Steadyblocks"])]),
     ]),
   ]));
-  assert.match(out, /<caption class="wc-table__caption">Projects<\/caption>/);
+  assert.match(out, /<caption class="sb-table__caption">Projects<\/caption>/);
   assert.match(out, /scope="col"[^>]*aria-sort="descending"/);
   assert.match(out, /data-selected="true"/);
 });
@@ -69,5 +69,5 @@ test("pagination + scroll area", async () => {
   const scroll = await render(h(ScrollArea,
     { label: "Release notes", maxHeight: 240 }, () => ["Notes"]));
   assert.match(scroll, /role="region" aria-label="Release notes" tabindex="0"/);
-  assert.match(scroll, /wc-scroll-area--vertical/);
+  assert.match(scroll, /sb-scroll-area--vertical/);
 });

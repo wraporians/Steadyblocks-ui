@@ -1,0 +1,4 @@
+
+> @steadyblocks/mcp@0.0.0 build /home/hatch/workspace/steadyblocks-rn-dialog/packages/mcp
+> tsc -p tsconfig.json
+

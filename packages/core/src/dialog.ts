@@ -20,18 +20,18 @@ export const dialogSpec: ComponentSpec = {
     "Focus returns to the element that opened the dialog on close",
   ],
   agentRules: [
-    'Import from the framework package root: import { Dialog } from "@wrapcraft/react" (or "@wrapcraft/vue" / "@wrapcraft/react-native").',
+    'Import from the framework package root: import { Dialog } from "@steadyblocks/react" (or "@steadyblocks/vue" / "@steadyblocks/react-native").',
     "Always pass a title; it becomes the accessible name via aria-labelledby.",
     "Dialog is controlled: pass open and handle onClose (React/React Native) / update:open (Vue); never render a second modal over it.",
-    "React Native: native Modal, Android back / backdrop press / close button / accessibility-escape close it; accessibility focus moves to the title on open; comfort axes come from WrapcraftProvider.",
+    "React Native: native Modal, Android back / backdrop press / close button / accessibility-escape close it; accessibility focus moves to the title on open; comfort axes come from SteadyblocksProvider.",
     "Use a modal dialog only for tasks that must interrupt; prefer inline UI for non-blocking content.",
     "Destructive confirmations must name the action in the confirm button, not just \"OK\".",
-    "Style only through semantic tokens (--wc-surface-raised, --wc-text, --wc-border, --wc-focus); never hard-code colours.",
+    "Style only through semantic tokens (--sb-surface-raised, --sb-text, --sb-border, --sb-focus); never hard-code colours.",
   ],
 };
 
 export function dialogClassName(size: DialogSize = "md", extra?: string): string {
-  return ["wc-dialog", `wc-dialog--${size}`, extra].filter(Boolean).join(" ");
+  return ["sb-dialog", `sb-dialog--${size}`, extra].filter(Boolean).join(" ");
 }
 
 /** Structural minimum of a focusable element, so core stays DOM-lib free. */

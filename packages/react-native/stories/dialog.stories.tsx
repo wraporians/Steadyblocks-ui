@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Text, View } from "react-native";
-import { Button, Dialog, WrapcraftProvider } from "../src/index.js";
+import { Button, Dialog, SteadyblocksProvider } from "../src/index.js";
 import type { DialogProps } from "../src/index.js";
 
 export default { title: "Components/Dialog" };
@@ -31,17 +31,17 @@ function DialogDemo({ size, label }: { size?: DialogProps["size"]; label: string
 }
 
 export const All = () => (
-  <WrapcraftProvider>
+  <SteadyblocksProvider>
     <View style={{ padding: 16, gap: 16 }}>
       <DialogDemo label="Delete project…" />
       <DialogDemo size="sm" label="Small dialog…" />
       <DialogDemo size="lg" label="Large dialog…" />
     </View>
-  </WrapcraftProvider>
+  </SteadyblocksProvider>
 );
 
 export const DarkComfort = () => (
-  <WrapcraftProvider
+  <SteadyblocksProvider
     palette="ocean-depth"
     mode="dark"
     comfort={{ density: "spacious", motion: "reduced", textSize: "large" }}
@@ -49,5 +49,5 @@ export const DarkComfort = () => (
     <View style={{ padding: 16, gap: 16 }}>
       <DialogDemo label="Dark, spacious, reduced motion…" />
     </View>
-  </WrapcraftProvider>
+  </SteadyblocksProvider>
 );

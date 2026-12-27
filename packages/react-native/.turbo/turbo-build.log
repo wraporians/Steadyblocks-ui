@@ -1,0 +1,4 @@
+
+> @steadyblocks/react-native@0.0.0 build /home/hatch/workspace/steadyblocks-rn-dialog/packages/react-native
+> tsc -p tsconfig.build.json
+

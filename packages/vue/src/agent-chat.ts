@@ -8,13 +8,14 @@ import {
   bubblePositions, bubbleVariants, formatTraceDuration, messageAccessibleLabel,
   messageClassName, messageKinds, messageScrollerClassName,
   messageScrollerIsAtBottom, messageScrollerViewportClassName,
-  messageStatusLabel, messageStatuses, safeHref, traceClassName, traceStepClassName,
+  messageStatusLabel, messageStatuses, traceClassName, traceStepClassName,
   traceStepStatusLabel, traceSummary,
-} from "@wrapcraft/core";
+  safeHref,
+} from "@steadyblocks/core";
 import type {
   AttachmentStatus, BubbleAlignment, BubblePosition, BubbleVariant,
   MessageKind, MessageStatus, TraceStepData,
-} from "@wrapcraft/core";
+} from "@steadyblocks/core";
 
 const attrClass = (attrs: Record<string, unknown>) =>
   typeof attrs.class === "string" ? attrs.class : undefined;
@@ -22,8 +23,8 @@ const validator = (values: readonly string[]) => (v: string) => values.includes(
 
 /* ------------------------------- Attachment ------------------------------- */
 
-export const Attachment = /*#__PURE__*/ defineComponent({
-  name: "WcAttachment",
+export const Attachment = defineComponent({
+  name: "SbAttachment",
   inheritAttrs: false,
   props: {
     name: { type: String, required: true },
@@ -50,10 +51,10 @@ export const Attachment = /*#__PURE__*/ defineComponent({
       });
       const nameNode = props.href
         ? h("a", {
-          class: "wc-attachment__name wc-attachment__link",
+          class: "sb-attachment__name sb-attachment__link",
           href: safeHref(props.href), download: props.download,
         }, props.name)
-        : h("span", { class: "wc-attachment__name" }, props.name);
+        : h("span", { class: "sb-attachment__name" }, props.name);
       return h("div", {
         ...rest,
         role: "group",
@@ -62,11 +63,11 @@ export const Attachment = /*#__PURE__*/ defineComponent({
         "data-status": props.status,
         class: attachmentClassName(props.status, attrClass(attrs)),
       }, [
-        h("span", { class: "wc-attachment__icon", "aria-hidden": "true" }, "▤"),
-        h("span", { class: "wc-attachment__body" }, [
+        h("span", { class: "sb-attachment__icon", "aria-hidden": "true" }, "▤"),
+        h("span", { class: "sb-attachment__body" }, [
           nameNode,
           h("span", {
-            class: "wc-attachment__meta",
+            class: "sb-attachment__meta",
             role: props.status === "error" ? "alert" : undefined,
           }, meta),
           ...(slots.default?.() ?? []),
@@ -74,7 +75,7 @@ export const Attachment = /*#__PURE__*/ defineComponent({
         props.removable
           ? h("button", {
             type: "button",
-            class: "wc-attachment__remove",
+            class: "sb-attachment__remove",
             disabled: props.disabled || undefined,
             "aria-label": props.removeLabel ?? attachmentRemoveLabel(props.name),
             onClick: () => emit("remove"),
@@ -85,8 +86,8 @@ export const Attachment = /*#__PURE__*/ defineComponent({
   },
 });
 
-export const AttachmentList = /*#__PURE__*/ defineComponent({
-  name: "WcAttachmentList",
+export const AttachmentList = defineComponent({
+  name: "SbAttachmentList",
   inheritAttrs: false,
   props: { label: { type: String, default: "Attachments" } },
   setup(props, { attrs, slots }) {
@@ -102,8 +103,8 @@ export const AttachmentList = /*#__PURE__*/ defineComponent({
 
 /* --------------------------------- Bubble --------------------------------- */
 
-export const Bubble = /*#__PURE__*/ defineComponent({
-  name: "WcBubble",
+export const Bubble = defineComponent({
+  name: "SbBubble",
   inheritAttrs: false,
   props: {
     variant: {
@@ -137,8 +138,8 @@ export const Bubble = /*#__PURE__*/ defineComponent({
 
 /* --------------------------------- Message -------------------------------- */
 
-export const Message = /*#__PURE__*/ defineComponent({
-  name: "WcMessage",
+export const Message = defineComponent({
+  name: "SbMessage",
   inheritAttrs: false,
   props: {
     author: { type: String, required: true },
@@ -167,20 +168,20 @@ export const Message = /*#__PURE__*/ defineComponent({
         "aria-busy": busy ? "true" : undefined,
         class: messageClassName(props.kind, attrClass(attrs)),
       }, [
-        h("header", { class: "wc-message__header" }, [
-          h("span", { class: "wc-message__author" }, props.author),
+        h("header", { class: "sb-message__header" }, [
+          h("span", { class: "sb-message__author" }, props.author),
           props.time
-            ? h("time", { class: "wc-message__time", datetime: props.dateTime }, props.time)
+            ? h("time", { class: "sb-message__time", datetime: props.dateTime }, props.time)
             : null,
           props.status
             ? h("span", {
-              class: "wc-message__status",
+              class: "sb-message__status",
               "data-status": props.status,
               role: props.status === "failed" ? "alert" : busy ? "status" : undefined,
             }, messageStatusLabel(props.status))
             : null,
         ]),
-        h("div", { class: "wc-message__content" }, slots.default?.()),
+        h("div", { class: "sb-message__content" }, slots.default?.()),
       ]);
     };
   },
@@ -188,8 +189,8 @@ export const Message = /*#__PURE__*/ defineComponent({
 
 /* ----------------------------- MessageScroller ----------------------------- */
 
-export const MessageScroller = /*#__PURE__*/ defineComponent({
-  name: "WcMessageScroller",
+export const MessageScroller = defineComponent({
+  name: "SbMessageScroller",
   inheritAttrs: false,
   props: {
     label: { type: String, default: "Conversation" },
@@ -237,7 +238,7 @@ export const MessageScroller = /*#__PURE__*/ defineComponent({
         props.showScrollButton && !atBottom.value
           ? h("button", {
             type: "button",
-            class: "wc-message-scroller__latest",
+            class: "sb-message-scroller__latest",
             "aria-label": props.scrollButtonLabel,
             onClick: () => scrollToLatest(),
           }, [h("span", { "aria-hidden": "true" }, "↓"), " Latest"])
@@ -249,8 +250,8 @@ export const MessageScroller = /*#__PURE__*/ defineComponent({
 
 /* ---------------------------------- Trace ---------------------------------- */
 
-export const Trace = /*#__PURE__*/ defineComponent({
-  name: "WcTrace",
+export const Trace = defineComponent({
+  name: "SbTrace",
   inheritAttrs: false,
   props: {
     label: { type: String, default: "Agent trace" },
@@ -262,7 +263,7 @@ export const Trace = /*#__PURE__*/ defineComponent({
   emits: ["update:expandedIds"],
   setup(props, { attrs, emit }) {
     const generatedId = useId().replace(/[^a-zA-Z0-9_-]/g, "");
-    const baseId = computed(() => props.id ?? `wc-trace-${generatedId}`);
+    const baseId = computed(() => props.id ?? `sb-trace-${generatedId}`);
     const internal = ref<string[]>([...props.defaultExpandedIds]);
     const expanded = computed(() => props.expandedIds ?? internal.value);
     const toggle = (stepId: string) => {
@@ -282,9 +283,9 @@ export const Trace = /*#__PURE__*/ defineComponent({
         "aria-busy": running ? "true" : undefined,
         class: traceClassName(attrClass(attrs)),
       }, [
-        h("p", { class: "wc-trace__summary", "aria-live": "polite" },
+        h("p", { class: "sb-trace__summary", "aria-live": "polite" },
           traceSummary(props.steps)),
-        h("ol", { class: "wc-trace__steps" }, props.steps.map((step) => {
+        h("ol", { class: "sb-trace__steps" }, props.steps.map((step) => {
           const duration = formatTraceDuration(step.durationMs);
           const isExpanded = expanded.value.includes(step.id);
           const detailId = `${baseId.value}-${step.id}-detail`;
@@ -293,20 +294,20 @@ export const Trace = /*#__PURE__*/ defineComponent({
             key: step.id, "data-status": step.status,
             class: traceStepClassName(step.status),
           }, [
-            h("span", { class: "wc-trace__marker", "aria-hidden": "true" },
+            h("span", { class: "sb-trace__marker", "aria-hidden": "true" },
               step.status === "succeeded" ? "✓"
                 : step.status === "failed" ? "!"
                   : step.status === "running" ? "…" : "·"),
-            h("span", { class: "wc-trace__body" }, [
-              h("span", { class: "wc-trace__label" }, step.label),
-              h("span", { class: "wc-trace__meta" },
+            h("span", { class: "sb-trace__body" }, [
+              h("span", { class: "sb-trace__label" }, step.label),
+              h("span", { class: "sb-trace__meta" },
                 `${traceStepStatusLabel(step.status)}${duration ? ` · ${duration}` : ""}`),
               step.description
-                ? h("span", { class: "wc-trace__description" }, step.description)
+                ? h("span", { class: "sb-trace__description" }, step.description)
                 : null,
               step.detail
                 ? h("button", {
-                  type: "button", id: toggleId, class: "wc-trace__toggle",
+                  type: "button", id: toggleId, class: "sb-trace__toggle",
                   "aria-expanded": String(isExpanded),
                   "aria-controls": detailId,
                   "aria-label": `${isExpanded ? "Hide" : "Show"} details for ${step.label}`,
@@ -316,7 +317,7 @@ export const Trace = /*#__PURE__*/ defineComponent({
               step.detail && isExpanded
                 ? h("div", {
                   id: detailId, role: "region", "aria-labelledby": toggleId,
-                  class: "wc-trace__detail",
+                  class: "sb-trace__detail",
                 }, step.detail)
                 : null,
             ]),

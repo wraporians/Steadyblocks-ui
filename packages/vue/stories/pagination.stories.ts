@@ -3,7 +3,7 @@ import {
   Pagination, PaginationContent, PaginationEllipsis, PaginationItem,
   PaginationLink, PaginationNext, PaginationPrevious,
 } from "../src/index.js";
-import { paginationRange } from "@wrapcraft/core";
+import { paginationRange } from "@steadyblocks/core";
 function pager(page: number, total: number, onPageChange?: (page: number) => void) {
   return h(Pagination, { "aria-label": "Results pages" }, () => [
     h(PaginationContent, null, () => [

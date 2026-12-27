@@ -1,0 +1,4 @@
+
+> @steadyblocks/vue@0.0.0 build /home/hatch/workspace/steadyblocks-rn-dialog/packages/vue
+> tsc -p tsconfig.build.json
+

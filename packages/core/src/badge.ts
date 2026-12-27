@@ -12,13 +12,13 @@ export const badgeSpec: ComponentSpec = {
   },
   keyboard: ["Badge is not focusable and has no keyboard behaviour"],
   agentRules: [
-    'Import from the framework package root: import { Badge } from "@wrapcraft/react" (or "@wrapcraft/vue", "@wrapcraft/react-native").',
+    'Import from the framework package root: import { Badge } from "@steadyblocks/react" (or "@steadyblocks/vue", "@steadyblocks/react-native").',
     "Never make a badge clickable; use Button for actions and a link for navigation.",
     "Status must read in the text (e.g. \"Failed\"), never colour alone.",
-    "Style only through semantic tokens (--wc-accent, --wc-danger, --wc-success, --wc-warning); never hard-code colours.",
+    "Style only through semantic tokens (--sb-accent, --sb-danger, --sb-success, --sb-warning); never hard-code colours.",
   ],
 };
 
 export function badgeClassName(variant: BadgeVariant = "default", extra?: string): string {
-  return ["wc-badge", `wc-badge--${variant}`, extra].filter(Boolean).join(" ");
+  return ["sb-badge", `sb-badge--${variant}`, extra].filter(Boolean).join(" ");
 }

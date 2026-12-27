@@ -1,10 +1,10 @@
 import { defineComponent, h } from "vue";
 import type { PropType } from "vue";
-import { buttonClassName, buttonSizes, buttonVariants } from "@wrapcraft/core";
-import type { ButtonSize, ButtonVariant } from "@wrapcraft/core";
+import { buttonClassName, buttonSizes, buttonVariants } from "@steadyblocks/core";
+import type { ButtonSize, ButtonVariant } from "@steadyblocks/core";
 
-export const Button = /*#__PURE__*/ defineComponent({
-  name: "WcButton",
+export const Button = defineComponent({
+  name: "SbButton",
   inheritAttrs: false,
   props: {
     variant: { type: String as PropType<ButtonVariant>, default: "primary", validator: (v: string) => (buttonVariants as readonly string[]).includes(v) },
@@ -27,7 +27,7 @@ export const Button = /*#__PURE__*/ defineComponent({
           disabled: props.disabled || props.loading,
           "aria-busy": props.loading || undefined,
         },
-        [props.loading ? h("span", { class: "wc-button__spinner", "aria-hidden": "true" }) : null, ...(slots.default?.() ?? [])],
+        [props.loading ? h("span", { class: "sb-button__spinner", "aria-hidden": "true" }) : null, ...(slots.default?.() ?? [])],
       );
   },
 });

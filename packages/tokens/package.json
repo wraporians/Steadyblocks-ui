@@ -1,7 +1,7 @@
 {
-  "name": "@wrapcraft/tokens",
+  "name": "@steadyblocks/tokens",
   "version": "0.0.0",
-  "description": "Wrapcraft theme tokens",
+  "description": "Steadyblocks theme tokens",
   "license": "MIT",
   "type": "module",
   "main": "./dist/index.js",
@@ -44,7 +44,7 @@
     "src/*.css"
   ],
   "keywords": [
-    "wrapcraft",
+    "steadyblocks",
     "design-tokens",
     "css",
     "theming"

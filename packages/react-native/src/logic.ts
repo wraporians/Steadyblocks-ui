@@ -1,5 +1,5 @@
-import type { ButtonSize, ButtonVariant, CardVariant, InputSize } from "@wrapcraft/core";
-import type { NativeTokens } from "@wrapcraft/tokens";
+import type { ButtonSize, ButtonVariant, CardVariant, InputSize } from "@steadyblocks/core";
+import type { NativeTokens } from "@steadyblocks/tokens";
 
 /**
  * Pure style/accessibility logic for the React Native adapter.
@@ -52,7 +52,7 @@ export function cardColors(variant: CardVariant, t: NativeTokens): CardColors {
   return { backgroundColor: t.surfaceRaised, borderColor: t.border };
 }
 
-import type { AvatarSize, BadgeVariant, SkeletonVariant, SpinnerSize } from "@wrapcraft/core";
+import type { AvatarSize, BadgeVariant, SkeletonVariant, SpinnerSize } from "@steadyblocks/core";
 
 export function badgeColors(variant: BadgeVariant, t: NativeTokens): { backgroundColor: string; borderColor: string; color: string } {
   switch (variant) {
@@ -88,7 +88,7 @@ export function progressAccessibilityValue(value: number | null | undefined, max
   return { min: 0, max, now: Math.min(max, Math.max(0, value)) };
 }
 
-import type { CheckboxSize, SwitchSize, TextareaSize } from "@wrapcraft/core";
+import type { CheckboxSize, SwitchSize, TextareaSize } from "@steadyblocks/core";
 
 /** Box/track colours for Checkbox, Switch and Radio from native tokens. */
 export function checkColors(checked: boolean, t: NativeTokens): { backgroundColor: string; borderColor: string; color: string } {
@@ -130,7 +130,7 @@ export function checkboxAccessibilityState(checked?: boolean, indeterminate?: bo
   return { checked: indeterminate ? "mixed" : Boolean(checked), disabled: Boolean(disabled) };
 }
 
-import type { AlertVariant, ToggleSize, ToggleVariant } from "@wrapcraft/core";
+import type { AlertVariant, ToggleSize, ToggleVariant } from "@steadyblocks/core";
 
 /** Alert accent/icon colours per variant from native tokens. */
 export function alertColors(variant: AlertVariant, t: NativeTokens): { borderColor: string; iconBackgroundColor: string; iconColor: string } {
@@ -175,8 +175,8 @@ export function tabAccessibilityState(selected?: boolean, disabled?: boolean): {
   return { selected: Boolean(selected), disabled: Boolean(disabled) };
 }
 
-import type { ButtonGroupOrientation, KbdSize, TypographyElement, TypographyVariant } from "@wrapcraft/core";
-import { typographyElement } from "@wrapcraft/core";
+import type { ButtonGroupOrientation, KbdSize, TypographyElement, TypographyVariant } from "@steadyblocks/core";
+import { typographyElement } from "@steadyblocks/core";
 
 /** RN aspectRatio style value (width/height number), sanitised like core. */
 export function nativeAspectRatio(ratio?: number): number {
@@ -250,7 +250,7 @@ export function typographyColor(variant: TypographyVariant, t: NativeTokens): st
   return variant === "muted" || variant === "lead" ? t.muted : t.text;
 }
 
-import type { OverlaySide } from "@wrapcraft/core";
+import type { OverlaySide } from "@steadyblocks/core";
 
 /** Overlay triggers and close buttons are always >=44dp targets. */
 export const overlayMetrics = {
@@ -307,8 +307,8 @@ export function tooltipAccessibilityHint(hint?: string): string | undefined {
   return text ? text : undefined;
 }
 
-import type { InputGroupSize, NativeSelectSize, SliderSize } from "@wrapcraft/core";
-import { clampSliderValue, sliderRange, sliderStepValue, sliderValueText } from "@wrapcraft/core";
+import type { InputGroupSize, NativeSelectSize, SliderSize } from "@steadyblocks/core";
+import { clampSliderValue, sliderRange, sliderStepValue, sliderValueText } from "@steadyblocks/core";
 
 /** Advanced form metrics: every pressable/adjustable target is >=44dp. */
 export const formAdvancedMetrics = {
@@ -412,7 +412,7 @@ export function nativeSelectTriggerAccessibilityState(
 
 import type {
   DropdownMenuItemVariant, PaginationSize, ScrollAreaOrientation, SelectSize, TableSize,
-} from "@wrapcraft/core";
+} from "@steadyblocks/core";
 
 /** Data/navigation metrics: every pressable target is >=44dp (sm via hitSlop). */
 export const dataMetrics = {
@@ -493,7 +493,7 @@ export function scrollAreaDirection(orientation: ScrollAreaOrientation = "vertic
 import type {
   AlertDialogVariant, ContextMenuItemVariant, MenubarItemVariant, MenubarSize,
   ToggleGroupSize, ToggleGroupVariant,
-} from "@wrapcraft/core";
+} from "@steadyblocks/core";
 
 /** Navigation primitive touch targets: every pressable row/trigger is >=44dp. */
 export const navigationMetrics = {
@@ -560,7 +560,7 @@ export function navigationTriggerAccessibilityState(
 import type {
   AttachmentStatus, BubbleAlignment, BubblePosition, BubbleVariant,
   MessageStatus, TraceStepStatus,
-} from "@wrapcraft/core";
+} from "@steadyblocks/core";
 
 /** Agent/chat touch targets: remove, scroll-to-latest and trace toggles >=44dp. */
 export const agentChatMetrics = {
@@ -656,11 +656,11 @@ export function messageScrollerAtBottom(
   return metrics.contentHeight - metrics.contentOffsetY - metrics.layoutHeight <= threshold;
 }
 
-import { directionSide } from "@wrapcraft/core";
+import { directionSide } from "@steadyblocks/core";
 import type {
   DirectionValue, ItemSize, ItemVariant, MarkerVariant, ToastPosition,
   ToastVariant,
-} from "@wrapcraft/core";
+} from "@steadyblocks/core";
 
 /** Feedback touch targets: item rows, empty/toast actions and dismiss >=44dp. */
 export const feedbackMetrics = {
@@ -811,8 +811,8 @@ export function sidebarItemColors(
     : { backgroundColor: "transparent", borderColor: "transparent", color: t.text };
 }
 
-import type { DialogSize } from "@wrapcraft/core";
-import type { ComfortTokens, Motion } from "@wrapcraft/tokens";
+import type { DialogSize } from "@steadyblocks/core";
+import type { ComfortTokens, Motion } from "@steadyblocks/tokens";
 
 /**
  * Dialog panel widths mirror the web max-widths (24/32/44rem); on a phone the

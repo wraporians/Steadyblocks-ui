@@ -29,7 +29,7 @@ export const StretchedLink = () => (
   <Card style={{ maxWidth: 380 }}>
     <CardHeader>
       <CardTitle>
-        <a className="wc-card__link" href="#card">Whole-card link</a>
+        <a className="sb-card__link" href="#card">Whole-card link</a>
       </CardTitle>
       <CardDescription>One real link covers the card; focus ring wraps the card.</CardDescription>
     </CardHeader>

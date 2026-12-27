@@ -24,9 +24,9 @@ test("alert dialog: trigger aria, alertdialog role, explicit destructive confirm
   ]));
   assert.match(out, /aria-haspopup="dialog" aria-expanded="false"/);
   assert.match(out, /role="alertdialog" aria-modal="true"/);
-  assert.match(out, /wc-alert-dialog__title" id="[^"]+-title">Delete this project\?/);
-  assert.match(out, /wc-alert-dialog__action--destructive" data-variant="destructive">Delete project/);
-  assert.match(out, /wc-alert-dialog__cancel">Cancel/);
+  assert.match(out, /sb-alert-dialog__title" id="[^"]+-title">Delete this project\?/);
+  assert.match(out, /sb-alert-dialog__action--destructive" data-variant="destructive">Delete project/);
+  assert.match(out, /sb-alert-dialog__cancel">Cancel/);
 });
 
 test("context menu: labelled trigger, menu roles, destructive", async () => {
@@ -40,7 +40,7 @@ test("context menu: labelled trigger, menu roles, destructive", async () => {
   assert.match(out, /aria-label="Project actions" aria-haspopup="menu" aria-expanded="true"/);
   assert.match(out, /role="menu" aria-label="Project actions"/);
   assert.match(out, /role="menuitem" tabindex="-1" data-label="Rename"/);
-  assert.match(out, /wc-context-menu__item--destructive/);
+  assert.match(out, /sb-context-menu__item--destructive/);
 });
 
 test("menubar: menubar role, roving tabindex, hidden menus", async () => {
@@ -55,8 +55,8 @@ test("menubar: menubar role, roving tabindex, hidden menus", async () => {
     ]),
   ]));
   assert.match(out, /role="menubar" aria-label="Project commands"/);
-  assert.match(out, /data-wc-menubar-trigger="file"[^>]*aria-expanded="false"[^>]*tabindex="0"/);
-  assert.match(out, /data-wc-menubar-trigger="edit"[^>]*tabindex="-1"/);
+  assert.match(out, /data-sb-menubar-trigger="file"[^>]*aria-expanded="false"[^>]*tabindex="0"/);
+  assert.match(out, /data-sb-menubar-trigger="edit"[^>]*tabindex="-1"/);
   assert.match(out, /role="menu"[^>]*hidden/);
 });
 
@@ -66,7 +66,7 @@ test("navigation menu: nav landmark, expanded trigger, links, current page", asy
       h(NavigationMenuItem, { value: "products" }, () => [
         h(NavigationMenuTrigger, null, () => ["Products"]),
         h(NavigationMenuContent, null, () => [
-          h(NavigationMenuLink, { href: "/wrapcraft", active: true }, () => ["Wrapcraft"]),
+          h(NavigationMenuLink, { href: "/steadyblocks", active: true }, () => ["Steadyblocks"]),
         ]),
       ]),
       h(NavigationMenuItem, null, () => [
@@ -76,8 +76,8 @@ test("navigation menu: nav landmark, expanded trigger, links, current page", asy
   ]));
   assert.match(out, /<nav aria-label="Main"/);
   assert.match(out, /aria-expanded="true"/);
-  assert.match(out, /href="\/wrapcraft" aria-current="page"/);
-  assert.match(out, /href="\/docs" class="wc-navigation-menu__link">Docs/);
+  assert.match(out, /href="\/steadyblocks" aria-current="page"/);
+  assert.match(out, /href="\/docs" class="sb-navigation-menu__link">Docs/);
 });
 
 test("toggle group: group label, pressed states, roving tabindex", async () => {
@@ -87,8 +87,8 @@ test("toggle group: group label, pressed states, roving tabindex", async () => {
       h(ToggleGroupItem, { value: "center" }, () => ["Center"]),
     ]));
   assert.match(out, /role="group" aria-label="Text alignment"[^>]*data-type="single"/);
-  assert.match(out, /data-wc-toggle-group-item="left"[^>]*aria-pressed="false"[^>]*tabindex="0"/);
-  assert.match(out, /data-wc-toggle-group-item="center"[^>]*aria-pressed="true"[^>]*tabindex="-1"/);
+  assert.match(out, /data-sb-toggle-group-item="left"[^>]*aria-pressed="false"[^>]*tabindex="0"/);
+  assert.match(out, /data-sb-toggle-group-item="center"[^>]*aria-pressed="true"[^>]*tabindex="-1"/);
   const multiple = await render(h(ToggleGroup,
     { label: "Formatting", type: "multiple", modelValue: ["bold", "italic"] }, () => [
       h(ToggleGroupItem, { value: "bold" }, () => ["Bold"]),

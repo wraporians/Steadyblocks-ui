@@ -11,8 +11,8 @@ import {
 
 test("overlay specs carry agent rules with package-root imports", () => {
   for (const spec of [popoverSpec, tooltipSpec, hoverCardSpec, sheetSpec, drawerSpec]) {
-    assert.ok(spec.agentRules.some((r) => r.includes("@wrapcraft/react")), spec.name);
-    assert.ok(spec.agentRules.some((r) => r.includes("@wrapcraft/react-native")), spec.name);
+    assert.ok(spec.agentRules.some((r) => r.includes("@steadyblocks/react")), spec.name);
+    assert.ok(spec.agentRules.some((r) => r.includes("@steadyblocks/react-native")), spec.name);
     assert.ok(spec.states.includes("open") && spec.states.includes("closed"), spec.name);
     assert.ok(spec.keyboard.some((k) => k.includes("Escape")), spec.name);
   }
@@ -33,21 +33,21 @@ test("overlay specs carry agent rules with package-root imports", () => {
 test("class names cover sides and aligns", () => {
   assert.deepEqual([...overlaySides], ["top", "bottom", "left", "right"]);
   assert.deepEqual([...overlayAligns], ["start", "center", "end"]);
-  assert.equal(popoverClassName(), "wc-popover");
-  assert.equal(popoverTriggerClassName(), "wc-popover__trigger");
+  assert.equal(popoverClassName(), "sb-popover");
+  assert.equal(popoverTriggerClassName(), "sb-popover__trigger");
   for (const side of overlaySides) {
-    assert.ok(popoverContentClassName(side).includes(`wc-overlay--${side}`));
-    assert.ok(tooltipContentClassName(side).includes(`wc-overlay--${side}`));
-    assert.ok(hoverCardContentClassName(side).includes(`wc-overlay--${side}`));
-    assert.ok(sheetContentClassName(side).includes(`wc-sheet__content--${side}`));
-    assert.ok(drawerContentClassName(side).includes(`wc-drawer__content--${side}`));
+    assert.ok(popoverContentClassName(side).includes(`sb-overlay--${side}`));
+    assert.ok(tooltipContentClassName(side).includes(`sb-overlay--${side}`));
+    assert.ok(hoverCardContentClassName(side).includes(`sb-overlay--${side}`));
+    assert.ok(sheetContentClassName(side).includes(`sb-sheet__content--${side}`));
+    assert.ok(drawerContentClassName(side).includes(`sb-drawer__content--${side}`));
   }
-  assert.ok(popoverContentClassName("top", "start").includes("wc-overlay--align-start"));
+  assert.ok(popoverContentClassName("top", "start").includes("sb-overlay--align-start"));
   assert.deepEqual([...sheetSides], [...overlaySides]);
   assert.deepEqual([...drawerSides], [...overlaySides]);
-  assert.equal(drawerHandleClassName(), "wc-drawer__handle");
-  assert.equal(sheetContentClassName(), "wc-sheet__content wc-sheet__content--right");
-  assert.equal(drawerContentClassName(), "wc-drawer__content wc-drawer__content--bottom");
+  assert.equal(drawerHandleClassName(), "sb-drawer__handle");
+  assert.equal(sheetContentClassName(), "sb-sheet__content sb-sheet__content--right");
+  assert.equal(drawerContentClassName(), "sb-drawer__content sb-drawer__content--bottom");
 });
 
 test("overlay delay sanitises and dismiss key is Escape only", () => {

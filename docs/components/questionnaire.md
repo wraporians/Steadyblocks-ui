@@ -3,9 +3,9 @@
 Stepped questions — one `fieldset`/`legend` per step, progress text plus bar, required-step validation.
 
 ```tsx
-import { Questionnaire } from "@wrapcraft/react"; // or @wrapcraft/vue (v-model:answers, v-model:step, @submit), @wrapcraft/react-native
-import "@wrapcraft/tokens/tokens.css";
-import "@wrapcraft/tokens/final-components.css"; // web only
+import { Questionnaire } from "@steadyblocks/react"; // or @steadyblocks/vue (v-model:answers, v-model:step, @submit), @steadyblocks/react-native
+import "@steadyblocks/tokens/tokens.css";
+import "@steadyblocks/tokens/final-components.css"; // web only
 
 <Questionnaire title="Onboarding questions" onSubmit={save}
   questions={[
@@ -21,4 +21,4 @@ import "@wrapcraft/tokens/final-components.css"; // web only
 - Web semantics: real form, one question per step inside `fieldset` with the question as `legend` — native radio group (arrows move and select), checkboxes, or a labelled textarea. Progress is text ("Question n of m · x of y answered", polite live region) plus a `progressbar` with `aria-valuenow`/`aria-valuetext` — never a bar alone. Back/Next are real buttons; a required unanswered question blocks Next with a `role="alert"` message tied via `aria-describedby`; optional questions may be skipped. Empty questions render `emptyText`.
 - Keep one idea per question and option labels self-contained. Questionnaire is a stepped form, not a quiz scorer — scoring/branching belongs to the app.
 - React Native: radio/checkbox Pressables ≥44dp with checked state, TextInput for text, progress text + bar Views, Back/Next Pressables, assertive error text.
-- Semantic tokens only (`--wc-surface-raised`, `--wc-text`, `--wc-accent`, `--wc-focus`); forced colours respected.
+- Semantic tokens only (`--sb-surface-raised`, `--sb-text`, `--sb-accent`, `--sb-focus`); forced colours respected.

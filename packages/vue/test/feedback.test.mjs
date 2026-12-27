@@ -15,29 +15,29 @@ test("empty: status region, heading, action", async () => {
     description: "Create your first project.", actionLabel: "Create project",
   }, { icon: () => ["○"] }));
   assert.match(out, /role="status" aria-labelledby="[^"]+-title"/);
-  assert.match(out, /<h2 id="[^"]+-title" class="wc-empty__title">No projects yet<\/h2>/);
-  assert.match(out, /wc-empty__action-button">Create project<\/button>/);
+  assert.match(out, /<h2 id="[^"]+-title" class="sb-empty__title">No projects yet<\/h2>/);
+  assert.match(out, /sb-empty__action-button">Create project<\/button>/);
 });
 
 test("item: list semantics, link/button/static, selected cue", async () => {
   const out = await render(h(ItemGroup, { label: "Projects" }, () => [
     h(Item, {
-      variant: "outline", title: "Wrapcraft", href: "/wrapcraft", selected: true,
+      variant: "outline", title: "Steadyblocks", href: "/steadyblocks", selected: true,
     }, { actions: () => [h("button", { type: "button" }, "Select")] }),
     h(Item, { title: "Orbit Forge", interactive: true, selected: false }),
     h(Item, { title: "Archived", description: "Static" }),
   ]));
-  assert.match(out, /<ul aria-label="Projects" class="wc-item-group">/);
-  assert.match(out, /href="\/wrapcraft" aria-current="true"/);
+  assert.match(out, /<ul aria-label="Projects" class="sb-item-group">/);
+  assert.match(out, /href="\/steadyblocks" aria-current="true"/);
   assert.match(out, /✓ Selected/);
-  assert.match(out, /wc-item__main--button" aria-pressed="false"/);
-  assert.match(out, /wc-item__main--static/);
+  assert.match(out, /sb-item__main--button" aria-pressed="false"/);
+  assert.match(out, /sb-item__main--static/);
 });
 
 test("marker + direction", async () => {
   const marker = await render(h(Marker, { variant: "danger", label: "3 errors" }));
-  assert.match(marker, /wc-marker--danger/);
-  assert.match(marker, /wc-marker__label">3 errors<\/span>/);
+  assert.match(marker, /sb-marker--danger/);
+  assert.match(marker, /sb-marker__label">3 errors<\/span>/);
   const dir = await render(h(DirectionProvider, { dir: "rtl", lang: "ar" },
     () => [h("p", null, "مرحبا")]));
   assert.match(dir, /dir="rtl" data-direction="rtl"/);

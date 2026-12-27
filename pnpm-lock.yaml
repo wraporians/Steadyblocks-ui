@@ -37,10 +37,10 @@ importers:
 
   apps/storybook-react:
     dependencies:
-      '@wrapcraft/react':
+      '@steadyblocks/react':
         specifier: workspace:*
         version: link:../../packages/react
-      '@wrapcraft/tokens':
+      '@steadyblocks/tokens':
         specifier: workspace:*
         version: link:../../packages/tokens
       react:
@@ -71,10 +71,10 @@ importers:
 
   apps/storybook-vue:
     dependencies:
-      '@wrapcraft/tokens':
+      '@steadyblocks/tokens':
         specifier: workspace:*
         version: link:../../packages/tokens
-      '@wrapcraft/vue':
+      '@steadyblocks/vue':
         specifier: workspace:*
         version: link:../../packages/vue
       vue:
@@ -107,13 +107,13 @@ importers:
 
   packages/mcp:
     dependencies:
-      '@wrapcraft/cli':
+      '@steadyblocks/cli':
         specifier: workspace:*
         version: link:../cli
-      '@wrapcraft/core':
+      '@steadyblocks/core':
         specifier: workspace:*
         version: link:../core
-      '@wrapcraft/tokens':
+      '@steadyblocks/tokens':
         specifier: workspace:*
         version: link:../tokens
     devDependencies:
@@ -123,10 +123,10 @@ importers:
 
   packages/react:
     dependencies:
-      '@wrapcraft/core':
+      '@steadyblocks/core':
         specifier: workspace:*
         version: link:../core
-      '@wrapcraft/tokens':
+      '@steadyblocks/tokens':
         specifier: workspace:*
         version: link:../tokens
     devDependencies:
@@ -145,10 +145,10 @@ importers:
 
   packages/react-native:
     dependencies:
-      '@wrapcraft/core':
+      '@steadyblocks/core':
         specifier: workspace:*
         version: link:../core
-      '@wrapcraft/tokens':
+      '@steadyblocks/tokens':
         specifier: workspace:*
         version: link:../tokens
     devDependencies:
@@ -166,10 +166,10 @@ importers:
 
   packages/vue:
     dependencies:
-      '@wrapcraft/core':
+      '@steadyblocks/core':
         specifier: workspace:*
         version: link:../core
-      '@wrapcraft/tokens':
+      '@steadyblocks/tokens':
         specifier: workspace:*
         version: link:../tokens
     devDependencies:

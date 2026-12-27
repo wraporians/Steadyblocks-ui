@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Text, View } from "react-native";
 import {
-  Calendar, Carousel, Combobox, Command, Resizable, WrapcraftProvider,
+  Calendar, Carousel, Combobox, Command, Resizable, SteadyblocksProvider,
 } from "../src/index.js";
 
 // Storybook React Native (on-device / Expo) stories; see docs/react-native.md.
@@ -12,7 +12,7 @@ export const AdvancedInputs = () => {
   const [framework, setFramework] = useState("");
   const [last, setLast] = useState("(none)");
   return (
-    <WrapcraftProvider>
+    <SteadyblocksProvider>
       <View style={{ padding: 16, gap: 16 }}>
         <Calendar label="Choose a delivery date" value={date}
           onValueChange={setDate} disabledDates={["2026-12-25"]} />
@@ -42,6 +42,6 @@ export const AdvancedInputs = () => {
           decrement actions resize; drag also works.
         </Text>
       </View>
-    </WrapcraftProvider>
+    </SteadyblocksProvider>
   );
 };

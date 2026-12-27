@@ -1,7 +1,7 @@
 {
-  "name": "@wrapcraft/react",
+  "name": "@steadyblocks/react",
   "version": "0.0.0",
-  "description": "Wrapcraft React adapter",
+  "description": "Steadyblocks React adapter",
   "license": "MIT",
   "type": "module",
   "main": "./dist/index.js",
@@ -93,15 +93,15 @@
     "react-dom": "^19.0.0"
   },
   "dependencies": {
-    "@wrapcraft/core": "workspace:*",
-    "@wrapcraft/tokens": "workspace:*"
+    "@steadyblocks/core": "workspace:*",
+    "@steadyblocks/tokens": "workspace:*"
   },
   "sideEffects": false,
   "files": [
     "dist"
   ],
   "keywords": [
-    "wrapcraft",
+    "steadyblocks",
     "react",
     "ui-components",
     "design-system"

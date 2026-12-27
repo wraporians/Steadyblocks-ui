@@ -61,27 +61,27 @@ export const paginationSpec: ComponentSpec = {
     "Focus is never moved or trapped by changing pages; the new page content is announced by the page itself",
   ],
   agentRules: [
-    'Import from the framework package root: import { Pagination, PaginationContent, PaginationItem, PaginationLink, PaginationPrevious, PaginationNext, PaginationEllipsis } from "@wrapcraft/react" (or "@wrapcraft/vue", "@wrapcraft/react-native").',
+    'Import from the framework package root: import { Pagination, PaginationContent, PaginationItem, PaginationLink, PaginationPrevious, PaginationNext, PaginationEllipsis } from "@steadyblocks/react" (or "@steadyblocks/vue", "@steadyblocks/react-native").',
     "Build the items from paginationRange(page, totalPages) so first/last/current and ellipses stay consistent.",
     "Mark exactly one item current (aria-current=\"page\"); previous/next disable at the ends instead of disappearing.",
     "Use href links when pages have URLs, buttons with onPageChange when they do not; never both on one control.",
     "Label the nav when a page has more than one pagination (e.g. \"Search results pages\").",
-    "Style only through semantic tokens (--wc-surface-raised, --wc-text, --wc-accent, --wc-focus); never hard-code colours.",
+    "Style only through semantic tokens (--sb-surface-raised, --sb-text, --sb-accent, --sb-focus); never hard-code colours.",
   ],
 };
 
 export function paginationClassName(size: PaginationSize = "md", extra?: string): string {
-  return ["wc-pagination", `wc-pagination--${size}`, extra].filter(Boolean).join(" ");
+  return ["sb-pagination", `sb-pagination--${size}`, extra].filter(Boolean).join(" ");
 }
 export function paginationContentClassName(extra?: string): string {
-  return ["wc-pagination__content", extra].filter(Boolean).join(" ");
+  return ["sb-pagination__content", extra].filter(Boolean).join(" ");
 }
 export function paginationItemClassName(extra?: string): string {
-  return ["wc-pagination__item", extra].filter(Boolean).join(" ");
+  return ["sb-pagination__item", extra].filter(Boolean).join(" ");
 }
 export function paginationLinkClassName(extra?: string): string {
-  return ["wc-pagination__link", extra].filter(Boolean).join(" ");
+  return ["sb-pagination__link", extra].filter(Boolean).join(" ");
 }
 export function paginationEllipsisClassName(extra?: string): string {
-  return ["wc-pagination__ellipsis", extra].filter(Boolean).join(" ");
+  return ["sb-pagination__ellipsis", extra].filter(Boolean).join(" ");
 }

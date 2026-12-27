@@ -19,21 +19,21 @@ export const sheetSpec: ComponentSpec = {
     "Backdrop/overlay click closes; focus returns to the element that opened the sheet on close",
   ],
   agentRules: [
-    'Import from the framework package root: import { Sheet, SheetTrigger, SheetContent, SheetClose } from "@wrapcraft/react" (or "@wrapcraft/vue", "@wrapcraft/react-native").',
+    'Import from the framework package root: import { Sheet, SheetTrigger, SheetContent, SheetClose } from "@steadyblocks/react" (or "@steadyblocks/vue", "@steadyblocks/react-native").',
     "Always pass a title to SheetContent; it becomes the accessible name via aria-labelledby.",
     "side top/bottom/left/right (default right) anchors the panel to that edge; control with open/onOpenChange (React/RN) or v-model:open (Vue), or defaultOpen uncontrolled.",
     "Sheet is modal: use it for a focused sub-task (filters, details, edit form) that slides from an edge; use Dialog for centred confirmations, Drawer for bottom-first mobile actions.",
     "Never render a second modal over a sheet; destructive actions name the action, not just \"OK\".",
-    "Style only through semantic tokens (--wc-surface-raised, --wc-text, --wc-border, --wc-focus); never hard-code colours.",
+    "Style only through semantic tokens (--sb-surface-raised, --sb-text, --sb-border, --sb-focus); never hard-code colours.",
   ],
 };
 
 export function sheetClassName(extra?: string): string {
-  return ["wc-sheet", extra].filter(Boolean).join(" ");
+  return ["sb-sheet", extra].filter(Boolean).join(" ");
 }
 export function sheetTriggerClassName(extra?: string): string {
-  return ["wc-sheet__trigger", extra].filter(Boolean).join(" ");
+  return ["sb-sheet__trigger", extra].filter(Boolean).join(" ");
 }
 export function sheetContentClassName(side: SheetSide = "right", extra?: string): string {
-  return ["wc-sheet__content", `wc-sheet__content--${side}`, extra].filter(Boolean).join(" ");
+  return ["sb-sheet__content", `sb-sheet__content--${side}`, extra].filter(Boolean).join(" ");
 }

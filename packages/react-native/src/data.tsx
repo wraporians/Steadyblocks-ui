@@ -5,12 +5,12 @@ import type { StyleProp, TextStyle, ViewProps, ViewStyle } from "react-native";
 import {
   clampPaginationPage, paginationPageLabel, selectSelectedOption, selectTriggerText,
   tableNextSortDirection,
-} from "@wrapcraft/core";
+} from "@steadyblocks/core";
 import type {
   DropdownMenuAlign, DropdownMenuItemVariant, PaginationSize, ScrollAreaOrientation,
   SelectOption, SelectSize, TableSize, TableSortDirection,
-} from "@wrapcraft/core";
-import { useWrapcraftTheme } from "./theme.js";
+} from "@steadyblocks/core";
+import { useSteadyblocksTheme } from "./theme.js";
 import {
   dataMetrics, dataTriggerAccessibilityState, dropdownMenuItemColor,
   inputAccessibilityHint, paginationAccessibilityState, paginationLinkColors,
@@ -37,7 +37,7 @@ interface DropdownMenuContextValue {
   disabled?: boolean;
   setOpen: (open: boolean) => void;
 }
-const DropdownMenuContext = /*#__PURE__*/ createContext<DropdownMenuContextValue | null>(null);
+const DropdownMenuContext = createContext<DropdownMenuContextValue | null>(null);
 
 export interface DropdownMenuProps extends Omit<ViewProps, "style"> {
   open?: boolean;
@@ -71,12 +71,12 @@ export interface DropdownMenuTriggerProps extends Omit<ViewProps, "style"> {
   style?: StyleProp<ViewStyle>;
   children?: ReactNode;
 }
-export const DropdownMenuTrigger = /*#__PURE__*/ forwardRef<View, DropdownMenuTriggerProps>(
+export const DropdownMenuTrigger = forwardRef<View, DropdownMenuTriggerProps>(
   function DropdownMenuTrigger(
     { disabled, accessibilityLabel, style, children, ...props }, ref,
   ) {
     const ctx = useContext(DropdownMenuContext);
-    const { tokens } = useWrapcraftTheme();
+    const { tokens } = useSteadyblocksTheme();
     const triggerDisabled = disabled ?? ctx?.disabled;
     const label = accessibilityLabel
       ?? (typeof children === "string" ? children : undefined);
@@ -107,7 +107,7 @@ export function DropdownMenuContent({
   title, accessibilityLabel, style, children, ...props
 }: DropdownMenuContentProps) {
   const ctx = useContext(DropdownMenuContext);
-  const { tokens } = useWrapcraftTheme();
+  const { tokens } = useSteadyblocksTheme();
   if (!ctx?.open) return null;
   const close = () => ctx.setOpen(false);
   return (
@@ -138,13 +138,13 @@ export interface DropdownMenuItemProps extends Omit<ViewProps, "style"> {
   style?: StyleProp<ViewStyle>;
   children?: ReactNode;
 }
-export const DropdownMenuItem = /*#__PURE__*/ forwardRef<View, DropdownMenuItemProps>(
+export const DropdownMenuItem = forwardRef<View, DropdownMenuItemProps>(
   function DropdownMenuItem(
     { variant = "default", disabled, onSelect, onPress, accessibilityLabel, style, children, ...props },
     ref,
   ) {
     const ctx = useContext(DropdownMenuContext);
-    const { tokens } = useWrapcraftTheme();
+    const { tokens } = useSteadyblocksTheme();
     const label = accessibilityLabel
       ?? (typeof children === "string" ? children : undefined);
     return (
@@ -172,7 +172,7 @@ export interface DropdownMenuLabelProps extends Omit<ViewProps, "style"> {
   children?: ReactNode;
 }
 export function DropdownMenuLabel({ style, children, ...props }: DropdownMenuLabelProps) {
-  const { tokens } = useWrapcraftTheme();
+  const { tokens } = useSteadyblocksTheme();
   return (
     <View {...props} style={[styles.menuLabel, style]}>
       {textNode(children, [styles.menuLabelText, { color: tokens.muted }])}
@@ -184,7 +184,7 @@ export interface DropdownMenuSeparatorProps extends Omit<ViewProps, "style"> {
   style?: StyleProp<ViewStyle>;
 }
 export function DropdownMenuSeparator({ style, ...props }: DropdownMenuSeparatorProps) {
-  const { tokens } = useWrapcraftTheme();
+  const { tokens } = useSteadyblocksTheme();
   return (
     <View {...props} accessibilityElementsHidden
       importantForAccessibility="no-hide-descendants"
@@ -197,7 +197,7 @@ export interface DropdownMenuShortcutProps extends Omit<ViewProps, "style"> {
   children?: ReactNode;
 }
 export function DropdownMenuShortcut({ style, children, ...props }: DropdownMenuShortcutProps) {
-  const { tokens } = useWrapcraftTheme();
+  const { tokens } = useSteadyblocksTheme();
   return (
     <View {...props} accessibilityElementsHidden
       importantForAccessibility="no-hide-descendants"
@@ -231,7 +231,7 @@ export function Select({
   onValueChange, placeholder = "Select an option", size = "md", name: _name,
   accessibilityLabel, accessibilityHint, style, ...props
 }: SelectProps) {
-  const { tokens } = useWrapcraftTheme();
+  const { tokens } = useSteadyblocksTheme();
   const [internal, setInternal] = useState(defaultValue ?? "");
   const currentValue = value ?? internal;
   const [open, setOpen] = useState(false);
@@ -344,7 +344,7 @@ export function Select({
 
 /* ---------------------------------- Table --------------------------------- */
 
-const TableContext = /*#__PURE__*/ createContext<{ size: TableSize; striped?: boolean }>(
+const TableContext = createContext<{ size: TableSize; striped?: boolean }>(
   { size: "md" });
 
 export interface TableProps extends Omit<ViewProps, "style"> {
@@ -358,7 +358,7 @@ export interface TableProps extends Omit<ViewProps, "style"> {
 export function Table({
   size = "md", striped, caption, accessibilityLabel, style, children, ...props
 }: TableProps) {
-  const { tokens } = useWrapcraftTheme();
+  const { tokens } = useSteadyblocksTheme();
   return (
     <TableContext.Provider value={{ size, striped }}>
       <View {...props} accessibilityLabel={accessibilityLabel ?? caption}
@@ -381,7 +381,7 @@ export interface TableCaptionProps extends Omit<ViewProps, "style"> {
   children?: ReactNode;
 }
 export function TableCaption({ style, children, ...props }: TableCaptionProps) {
-  const { tokens } = useWrapcraftTheme();
+  const { tokens } = useSteadyblocksTheme();
   return (
     <View {...props} style={[styles.captionWrap, style]}>
       {textNode(children, [styles.caption, { color: tokens.text }])}
@@ -393,7 +393,7 @@ function tableSection(kind: "header" | "body" | "footer") {
   return function TableSection({
     style, children, ...props
   }: Omit<ViewProps, "style"> & { style?: StyleProp<ViewStyle>; children?: ReactNode }) {
-    const { tokens } = useWrapcraftTheme();
+    const { tokens } = useSteadyblocksTheme();
     return (
       <View {...props} style={[
         kind === "footer"
@@ -419,7 +419,7 @@ export interface TableRowProps extends Omit<ViewProps, "style"> {
   children?: ReactNode;
 }
 export function TableRow({ selected, style, children, ...props }: TableRowProps) {
-  const { tokens } = useWrapcraftTheme();
+  const { tokens } = useSteadyblocksTheme();
   return (
     <View {...props} accessibilityState={{ selected: Boolean(selected) }}
       style={[styles.tableRow, {
@@ -444,7 +444,7 @@ export interface TableHeadProps extends Omit<ViewProps, "style"> {
 export function TableHead({
   sortDirection, onSortChange, scope: _scope, accessibilityLabel, style, children, ...props
 }: TableHeadProps) {
-  const { tokens } = useWrapcraftTheme();
+  const { tokens } = useSteadyblocksTheme();
   const { size } = useContext(TableContext);
   const metrics = tableMetrics[size];
   const sortable = sortDirection !== undefined || onSortChange !== undefined;
@@ -486,7 +486,7 @@ export interface TableCellProps extends Omit<ViewProps, "style"> {
   children?: ReactNode;
 }
 export function TableCell({ style, children, ...props }: TableCellProps) {
-  const { tokens } = useWrapcraftTheme();
+  const { tokens } = useSteadyblocksTheme();
   const { size } = useContext(TableContext);
   const metrics = tableMetrics[size];
   return (
@@ -502,7 +502,7 @@ export function TableCell({ style, children, ...props }: TableCellProps) {
 
 /* ------------------------------- Pagination ------------------------------- */
 
-const PaginationContext = /*#__PURE__*/ createContext<{ size: PaginationSize }>({ size: "md" });
+const PaginationContext = createContext<{ size: PaginationSize }>({ size: "md" });
 
 export interface PaginationProps extends Omit<ViewProps, "style"> {
   size?: PaginationSize;
@@ -552,7 +552,7 @@ export function PaginationLink({
   page, current, disabled, href: _href, onPageChange, onPress,
   accessibilityLabel, style, children, ...props
 }: PaginationLinkProps) {
-  const { tokens } = useWrapcraftTheme();
+  const { tokens } = useSteadyblocksTheme();
   const { size } = useContext(PaginationContext);
   const metrics = paginationMetrics[size];
   const colors = paginationLinkColors(Boolean(current), tokens);
@@ -620,7 +620,7 @@ export interface PaginationEllipsisProps extends Omit<ViewProps, "style"> {
   style?: StyleProp<ViewStyle>;
 }
 export function PaginationEllipsis({ style, ...props }: PaginationEllipsisProps) {
-  const { tokens } = useWrapcraftTheme();
+  const { tokens } = useSteadyblocksTheme();
   const { size } = useContext(PaginationContext);
   const metrics = paginationMetrics[size];
   return (
@@ -648,7 +648,7 @@ export function ScrollArea({
   label, orientation = "vertical", maxHeight, maxWidth,
   accessibilityLabel, style, children, ...props
 }: ScrollAreaProps) {
-  const { tokens } = useWrapcraftTheme();
+  const { tokens } = useSteadyblocksTheme();
   const direction = scrollAreaDirection(orientation);
   return (
     <View {...props} style={[styles.scrollArea,
@@ -667,7 +667,7 @@ export function ScrollArea({
   );
 }
 
-const styles = /*#__PURE__*/ StyleSheet.create({
+const styles = StyleSheet.create({
   trigger: {
     minHeight: dataMetrics.menuTriggerMinHeight, borderWidth: 1, borderRadius: 10,
     paddingVertical: 10, paddingHorizontal: 16, flexDirection: "row",

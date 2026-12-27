@@ -12,7 +12,7 @@ export const Default = () => (
           <NavigationMenuTrigger>Products</NavigationMenuTrigger>
           <NavigationMenuContent>
             <ul>
-              <li><NavigationMenuLink href="#wrapcraft" active>Wrapcraft (current)</NavigationMenuLink></li>
+              <li><NavigationMenuLink href="#steadyblocks" active>Steadyblocks (current)</NavigationMenuLink></li>
               <li><NavigationMenuLink href="#orbit">Orbit Forge</NavigationMenuLink></li>
               <li><NavigationMenuLink href="#threus">Threus</NavigationMenuLink></li>
             </ul>
@@ -41,7 +41,7 @@ export const Vertical = () => (
       <NavigationMenuItem value="products">
         <NavigationMenuTrigger>Products</NavigationMenuTrigger>
         <NavigationMenuContent>
-          <ul><li><NavigationMenuLink href="#wrapcraft" active>Wrapcraft</NavigationMenuLink></li></ul>
+          <ul><li><NavigationMenuLink href="#steadyblocks" active>Steadyblocks</NavigationMenuLink></li></ul>
         </NavigationMenuContent>
       </NavigationMenuItem>
       <NavigationMenuItem>
@@ -59,7 +59,7 @@ export const Controlled = () => {
           <NavigationMenuItem value="products">
             <NavigationMenuTrigger>Products</NavigationMenuTrigger>
             <NavigationMenuContent>
-              <ul><li><NavigationMenuLink href="#wrapcraft">Wrapcraft</NavigationMenuLink></li></ul>
+              <ul><li><NavigationMenuLink href="#steadyblocks">Steadyblocks</NavigationMenuLink></li></ul>
             </NavigationMenuContent>
           </NavigationMenuItem>
         </NavigationMenuList>

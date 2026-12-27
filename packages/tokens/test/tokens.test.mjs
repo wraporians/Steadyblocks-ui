@@ -10,7 +10,7 @@ test("all palettes pass WCAG AA text contrast in both modes",()=>{
       assert.ok(contrast(t[fg],t[bg])>=4.5,`${n}/${mode} ${fg} on ${bg}: ${contrast(t[fg],t[bg]).toFixed(2)}`);
     assert.ok(contrast(t.focus,t.surface)>=3,`${n}/${mode} focus ring`);
   }});
-test("css variables use semantic names",()=>{const v=tokensToCssVariables(getTokens());assert.ok(v["--wc-surface"]);assert.ok(v["--wc-on-accent"]);});
+test("css variables use semantic names",()=>{const v=tokensToCssVariables(getTokens());assert.ok(v["--sb-surface"]);assert.ok(v["--sb-on-accent"]);});
 import { getNativeTokens, paletteNames as nativePalettes, spacing, radius } from "../dist/index.js";
 test("native tokens are plain JS for every palette/mode, danger AA",()=>{
   for(const n of nativePalettes)for(const mode of ["light","dark"]){const t=getNativeTokens(n,mode);
@@ -34,21 +34,21 @@ test("status colours are in ThemeTokens for web and native alike",()=>{
   for(const mode of ["light","dark"]){const t=getTokens("slate-mono",mode);
     assert.equal(t.danger,statusTokens[mode].danger); assert.equal(t.success,statusTokens[mode].success);
     assert.equal(t.warning,statusTokens[mode].warning);
-    const v=tokensToCssVariables(t); assert.equal(v["--wc-danger"],t.danger); assert.equal(v["--wc-on-warning"],t.onWarning);}
+    const v=tokensToCssVariables(t); assert.equal(v["--sb-danger"],t.danger); assert.equal(v["--sb-on-warning"],t.onWarning);}
 });
 test("comfort axes: defaults, overrides, attributes and css vars",()=>{
   assert.deepEqual(getComfortTokens(),{density:"comfortable",motion:"full",textSize:"standard",controlHeight:44,controlPaddingInline:16,gap:12,motionDuration:200,motionDurationFast:120,fontScale:1,baseFontSize:16});
   const c=getComfortTokens({density:"spacious",motion:"none",textSize:"larger"});
   assert.equal(c.controlHeight,52); assert.equal(c.motionDuration,0); assert.equal(c.fontScale,1.25);
-  assert.deepEqual(comfortAttributes({density:"compact"}),{"data-wc-density":"compact","data-wc-motion":"full","data-wc-text-size":"standard"});
-  assert.equal(comfortToCssVariables({textSize:"large"})["--wc-base-font-size"],"18px");
-  assert.equal(tokensToCssVariables(getTokens(),{density:"compact"})["--wc-control-height"],"36px");
+  assert.deepEqual(comfortAttributes({density:"compact"}),{"data-sb-density":"compact","data-sb-motion":"full","data-sb-text-size":"standard"});
+  assert.equal(comfortToCssVariables({textSize:"large"})["--sb-base-font-size"],"18px");
+  assert.equal(tokensToCssVariables(getTokens(),{density:"compact"})["--sb-control-height"],"36px");
 });
 test("scales and comfort axes exist as CSS variables in tokens.css",()=>{
   const css=readFileSync(new URL("../src/tokens.css",import.meta.url),"utf8");
-  for(const v of ["--wc-spacing-md:12px","--wc-radius-md:10px","--wc-font-size-md:16px",
-    '[data-wc-density="spacious"]','[data-wc-motion="reduced"]','[data-wc-text-size="larger"]',"prefers-reduced-motion"])
+  for(const v of ["--sb-spacing-md:12px","--sb-radius-md:10px","--sb-font-size-md:16px",
+    '[data-sb-density="spacious"]','[data-sb-motion="reduced"]','[data-sb-text-size="larger"]',"prefers-reduced-motion"])
     assert.ok(css.includes(v),v);
   const vars=scalesToCssVariables();
-  assert.equal(vars["--wc-spacing-xxl"],"24px"); assert.equal(vars["--wc-radius-full"],"999px"); assert.equal(vars["--wc-font-size-title"],"18px");
+  assert.equal(vars["--sb-spacing-xxl"],"24px"); assert.equal(vars["--sb-radius-full"],"999px"); assert.equal(vars["--sb-font-size-title"],"18px");
 });

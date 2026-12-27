@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Text, View } from "react-native";
 import {
   Attachment, AttachmentList, Bubble, Message, MessageScroller, Trace,
-  WrapcraftProvider,
+  SteadyblocksProvider,
 } from "../src/index.js";
 
 // Storybook React Native (on-device / Expo) stories; see docs/react-native.md.
@@ -11,7 +11,7 @@ export const Conversation = () => {
   const [files, setFiles] = useState(["report.pdf"]);
   const [expanded, setExpanded] = useState<string[]>(["write"]);
   return (
-    <WrapcraftProvider>
+    <SteadyblocksProvider>
       <View style={{ padding: 16, gap: 16 }}>
         <MessageScroller label="Support conversation" maxHeight={320}>
           <Message author="You" kind="user" time="10:42" status="read">
@@ -28,7 +28,7 @@ export const Conversation = () => {
               <Attachment name="broken.zip" status="error" />
             </AttachmentList>
           </Message>
-          <Message author="Wrapcraft agent" status="streaming">
+          <Message author="Steadyblocks agent" status="streaming">
             <Bubble>Working on it — trace below.</Bubble>
           </Message>
         </MessageScroller>
@@ -42,11 +42,11 @@ export const Conversation = () => {
           ]} />
         <Text>Remove, Latest and trace toggles are ≥44dp Pressables.</Text>
       </View>
-    </WrapcraftProvider>
+    </SteadyblocksProvider>
   );
 };
 export const DarkOcean = () => (
-  <WrapcraftProvider palette="ocean-depth" mode="dark">
+  <SteadyblocksProvider palette="ocean-depth" mode="dark">
     <View style={{ padding: 16, gap: 12 }}>
       <Message author="You" kind="user" status="delivered">
         <Bubble variant="user">Dark bubble</Bubble>
@@ -55,5 +55,5 @@ export const DarkOcean = () => (
         <Bubble>Assistant bubble</Bubble>
       </Message>
     </View>
-  </WrapcraftProvider>
+  </SteadyblocksProvider>
 );

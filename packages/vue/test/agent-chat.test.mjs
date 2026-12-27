@@ -29,8 +29,8 @@ test("bubble + message: author/time/status, grouping classes", async () => {
     dateTime: "2026-12-21T10:42:00+05:30", status: "read",
   }, () => [h(Bubble, { variant: "user", position: "last" }, () => ["Ship it"])]));
   assert.match(out, /aria-label="Message from You, 10:42, Read"/);
-  assert.match(out, /<time class="wc-message__time" datetime="2026-12-21T10:42:00\+05:30">10:42<\/time>/);
-  assert.match(out, /wc-bubble--user wc-bubble--end wc-bubble--last/);
+  assert.match(out, /<time class="sb-message__time" datetime="2026-12-21T10:42:00\+05:30">10:42<\/time>/);
+  assert.match(out, /sb-bubble--user sb-bubble--end sb-bubble--last/);
   const streaming = await render(h(Message,
     { author: "Agent", status: "streaming" },
     () => [h(Bubble, null, () => ["Working"])]));
@@ -56,5 +56,5 @@ test("trace: summary, expandable detail with v-model ids", async () => {
   assert.match(out, /1 of 2 steps succeeded, 1 failed · 800 ms total/);
   assert.match(out, /Succeeded · 800 ms/);
   assert.match(out, /aria-expanded="true"[^>]*aria-label="Hide details for Write fix"/);
-  assert.match(out, /class="wc-trace__detail">AssertionError/);
+  assert.match(out, /class="sb-trace__detail">AssertionError/);
 });

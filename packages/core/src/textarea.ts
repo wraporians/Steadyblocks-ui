@@ -18,15 +18,15 @@ export const textareaSpec: ComponentSpec = {
     "Native text editing keys (arrows, Home/End, selection) are preserved",
   ],
   agentRules: [
-    'Import from the framework package root: import { Textarea } from "@wrapcraft/react" (or "@wrapcraft/vue", "@wrapcraft/react-native").',
+    'Import from the framework package root: import { Textarea } from "@steadyblocks/react" (or "@steadyblocks/vue", "@steadyblocks/react-native").',
     "Always pass a visible label; never use placeholder as the only label.",
     "Pass description for format hints and error for validation messages; both are wired via aria-describedby.",
     "Set rows for the expected answer length and maxLength only with a visible counter or hint.",
     "Keep the visible focus ring; invalid state must not rely on colour alone — always show error text.",
-    "Style only through semantic tokens (--wc-surface-raised, --wc-text, --wc-border, --wc-focus); never hard-code colours.",
+    "Style only through semantic tokens (--sb-surface-raised, --sb-text, --sb-border, --sb-focus); never hard-code colours.",
   ],
 };
 
 export function textareaClassName(size: TextareaSize = "md", extra?: string): string {
-  return ["wc-textarea", `wc-textarea--${size}`, extra].filter(Boolean).join(" ");
+  return ["sb-textarea", `sb-textarea--${size}`, extra].filter(Boolean).join(" ");
 }

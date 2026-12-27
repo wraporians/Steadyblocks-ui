@@ -19,8 +19,8 @@ import {
 test("final-component specs carry agent rules with package-root imports", () => {
   for (const spec of [chartSpec, codeBlockSpec, dataTableSpec, datePickerSpec,
     questionnaireSpec, sidebarSpec]) {
-    assert.ok(spec.agentRules.some((r) => r.includes("@wrapcraft/react")), spec.name);
-    assert.ok(spec.agentRules.some((r) => r.includes("@wrapcraft/react-native")), spec.name);
+    assert.ok(spec.agentRules.some((r) => r.includes("@steadyblocks/react")), spec.name);
+    assert.ok(spec.agentRules.some((r) => r.includes("@steadyblocks/react-native")), spec.name);
     assert.ok(spec.keyboard.length >= 2, spec.name);
     assert.ok(spec.states.length >= 2, spec.name);
   }
@@ -47,8 +47,8 @@ test("chart scaling, summary and class names", () => {
   assert.match(chartSummaryText(data, "signups"), /Highest: Week 2: 67 signups/);
   assert.match(chartSummaryText(data, "signups"), /Lowest: Week 3: -10 signups/);
   assert.equal(chartSummaryText([]), "No data to chart.");
-  assert.equal(chartClassName(), "wc-chart wc-chart--bar");
-  assert.equal(chartClassName("column"), "wc-chart wc-chart--column");
+  assert.equal(chartClassName(), "sb-chart sb-chart--bar");
+  assert.equal(chartClassName("column"), "sb-chart sb-chart--column");
 });
 
 test("code-block language labels, lines and copy label", () => {
@@ -59,7 +59,7 @@ test("code-block language labels, lines and copy label", () => {
   assert.deepEqual(codeBlockLines("a\nb\n"), ["a", "b"]);
   assert.equal(codeBlockCopyLabel("install.ts", "ts"), "Copy code: install.ts");
   assert.equal(codeBlockCopyLabel(undefined, "sh"), "Copy Shell code");
-  assert.equal(codeBlockClassName(), "wc-code-block");
+  assert.equal(codeBlockClassName(), "sb-code-block");
 });
 
 const rows = [
@@ -88,7 +88,7 @@ test("data-table sort, filter, pagination, selection, status", () => {
   assert.deepEqual(toggleDataTableSelection(["a"], "b"), ["a", "b"]);
   assert.deepEqual(toggleDataTableSelection(["a", "b"], "a"), ["b"]);
   assert.equal(dataTableStatusText(2, 3, 1), "2 of 3 rows, 1 selected");
-  assert.equal(dataTableClassName(), "wc-data-table");
+  assert.equal(dataTableClassName(), "sb-data-table");
 });
 
 test("date-picker validation and value text", () => {
@@ -102,7 +102,7 @@ test("date-picker validation and value text", () => {
     /not available/);
   assert.match(datePickerValueText("2026-12-21"), /December 21, 2026/);
   assert.equal(datePickerValueText(""), "No date chosen");
-  assert.equal(datePickerClassName(), "wc-date-picker");
+  assert.equal(datePickerClassName(), "sb-date-picker");
 });
 
 test("questionnaire progress, validation, steps and toggling", () => {
@@ -128,7 +128,7 @@ test("questionnaire progress, validation, steps and toggling", () => {
   assert.deepEqual(
     toggleQuestionnaireOption({ tools: ["react"] }, "tools", "react"),
     { tools: [] });
-  assert.equal(questionnaireClassName(), "wc-questionnaire");
+  assert.equal(questionnaireClassName(), "sb-questionnaire");
 });
 
 test("sidebar items, current, labels and class names", () => {
@@ -143,6 +143,6 @@ test("sidebar items, current, labels and class names", () => {
   assert.equal(sidebarItemLabel(groups[0].items[1], true), "Inbox, 3");
   assert.equal(sidebarToggleLabel(false, "Primary"), "Collapse Primary");
   assert.equal(sidebarToggleLabel(true, "Primary"), "Expand Primary");
-  assert.equal(sidebarClassName(), "wc-sidebar");
-  assert.equal(sidebarClassName(true), "wc-sidebar wc-sidebar--collapsed");
+  assert.equal(sidebarClassName(), "sb-sidebar");
+  assert.equal(sidebarClassName(true), "sb-sidebar sb-sidebar--collapsed");
 });

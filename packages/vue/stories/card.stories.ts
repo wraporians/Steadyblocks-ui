@@ -23,7 +23,7 @@ export const Flat = () =>
 export const StretchedLink = () =>
   h(Card, { style: "max-width:380px" }, () => [
     h(CardHeader, null, () => [
-      h(CardTitle, null, () => h("a", { class: "wc-card__link", href: "#card" }, "Whole-card link")),
+      h(CardTitle, null, () => h("a", { class: "sb-card__link", href: "#card" }, "Whole-card link")),
       h(CardDescription, null, () => "One real link covers the card; focus ring wraps the card."),
     ]),
     h(CardContent, null, () => "Tab to the link to see the card-level focus ring."),

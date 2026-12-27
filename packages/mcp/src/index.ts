@@ -1,19 +1,19 @@
 #!/usr/bin/env node
 /**
- * Wrapcraft MCP server: minimal Model Context Protocol server over stdio
+ * Steadyblocks MCP server: minimal Model Context Protocol server over stdio
  * (newline-delimited JSON-RPC 2.0), Node stdlib only — no MCP SDK dependency.
  * Tool logic lives in ./tools.js as pure functions; this file only speaks
  * the protocol: initialize, ping, tools/list, tools/call.
  */
 import { createInterface } from "node:readline";
 import { pathToFileURL } from "node:url";
-import { WrapcraftError, version } from "@wrapcraft/cli/lib";
+import { SteadyblocksError, version } from "@steadyblocks/cli/lib";
 import { callTool, toolDefinitions, tools } from "./tools.js";
 
 export * from "./tools.js";
 export { tools };
 
-export const serverInfo = { name: "wrapcraft", version };
+export const serverInfo = { name: "steadyblocks", version };
 const defaultProtocolVersion = "2025-03-26";
 
 interface JsonRpcRequest {
@@ -52,7 +52,7 @@ export function handleJsonRpc(message: unknown): Record<string, unknown> | null 
         capabilities: { tools: {} },
         serverInfo,
         instructions:
-          "Wrapcraft: detect_framework first, then list_components/get_component/install_component. " +
+          "Steadyblocks: detect_framework first, then list_components/get_component/install_component. " +
           "All 66 components are in react, vue and react-native. migration_plan/upgrade_diff are not implemented yet and say so.",
       });
     }
@@ -73,7 +73,7 @@ export function handleJsonRpc(message: unknown): Record<string, unknown> | null 
       } catch (err) {
         // Tool execution errors are reported in-band (isError), per MCP.
         const message = err instanceof Error ? err.message : String(err);
-        const code = err instanceof WrapcraftError ? err.code : "tool_error";
+        const code = err instanceof SteadyblocksError ? err.code : "tool_error";
         return result(req.id, {
           content: [{ type: "text", text: JSON.stringify({ error: code, message }, null, 2) }],
           structuredContent: { error: code, message },
