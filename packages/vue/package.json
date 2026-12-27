@@ -80,7 +80,8 @@
     "build": "tsc -p tsconfig.build.json",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "lint": "eslint src stories test --config ../../eslint.config.mjs",
-    "test": "node --test \"test/*.test.mjs\""
+    "test": "node --test \"test/*.test.mjs\"",
+    "prepublishOnly": "pnpm run build"
   },
   "peerDependencies": {
     "vue": "^3.5.0"
@@ -92,5 +93,26 @@
     "@wrapcraft/core": "workspace:*",
     "@wrapcraft/tokens": "workspace:*"
   },
-  "sideEffects": false
+  "sideEffects": false,
+  "files": [
+    "dist"
+  ],
+  "keywords": [
+    "wrapcraft",
+    "vue",
+    "ui-components",
+    "design-system"
+  ],
+  "homepage": "https://github.com/wraporians/Wrapcraft#readme",
+  "bugs": {
+    "url": "https://github.com/wraporians/Wrapcraft/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/wraporians/Wrapcraft.git",
+    "directory": "packages/vue"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
 }

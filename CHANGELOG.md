@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Publish dry-run verification (no publish): every package now declares a `files` whitelist (tokens also packs `src/*.css`), `repository`/`homepage`/`bugs`/`keywords`, `publishConfig.access: "public"`, a per-package README and MIT `LICENSE`, `engines` on cli/mcp and a `prepublishOnly` build guard, so tarballs contain only `dist` (+ tokens CSS) instead of source/tests/stories. Exact commands, per-package tarball results and remaining manual publish steps: docs/release-dry-run.md.
+
 - Theme contract: status colours (danger/success/warning + on-*) are now in `ThemeTokens` for web and native (`getNativeTokens`/`dangerTokens` kept as deprecated aliases); spacing/radius/font-size scales exist as CSS variables; comfort axes density/motion/text-size via `data-wc-*` attributes and `getComfortTokens()`; palettes curated to 4 (comfort-sage, ocean-depth, slate-mono, terracotta) with the other 8 deprecated but still resolving. See docs/theming.md.
 - Pre-release: nothing is published to npm yet. Registry is 66 of 66 components implemented — the full required set.
 - Final components: Chart, CodeBlock, DataTable, DatePicker, Questionnaire, Sidebar across React, Vue and React Native, with `final-components.css`, CLI/MCP notes and accessibility rules, docs and stories. Registry 60 → 66 of 66 (React/Vue; React Native all except Dialog). Chart always renders its data table; DatePicker keeps the native date input primary with a Calendar popover; Questionnaire is stepped fieldset/legend with progress; Sidebar is a collapsible nav landmark.
