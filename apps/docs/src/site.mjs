@@ -114,18 +114,18 @@ const email = ref("");
   },
   dialog: {
     summary:
-      "A modal dialog on the native <dialog> element (showModal), styled only by semantic tokens. Controlled in both web adapters: you own the open state.",
+      "A modal dialog: native <dialog> (showModal) on web, native Modal on React Native, styled only by semantic tokens. Controlled in every adapter: you own the open state.",
     a11y: [
       "title is required and becomes the accessible name via aria-labelledby; description via aria-describedby. aria-modal while open.",
       "Focus moves into the dialog on open; Tab / Shift+Tab cycle inside (focus trap).",
       "Escape closes; backdrop click closes; the close button is labelled (closeLabel, default “Close dialog”).",
-      "Focus returns to the element that opened the dialog on close.",
+      "Focus returns to the element that opened the dialog on close (web). React Native: native Modal with accessibilityViewIsModal, accessibility focus to the title, Android back / backdrop / close / accessibility-escape close.",
       "Use a modal only for tasks that must interrupt. Destructive confirmations name the action (“Delete project”, not “OK”).",
     ],
     agentRules: [
-      'Import from the package root: import { Dialog } from "@wrapcraft/react" (or "@wrapcraft/vue").',
+      'Import from the package root: import { Dialog } from "@wrapcraft/react" (or "@wrapcraft/vue" / "@wrapcraft/react-native").',
       "Always pass a title; it becomes the accessible name via aria-labelledby.",
-      "Dialog is controlled: pass open and handle onClose / update:open; never render a second modal over it.",
+      "Dialog is controlled: pass open and handle onClose (React/React Native) / update:open (Vue); never render a second modal over it.",
       "Use a modal only for tasks that must interrupt; prefer inline UI for non-blocking content.",
       "Destructive confirmations must name the action in the confirm button.",
       "Style only through semantic tokens; never hard-code colours.",
@@ -159,9 +159,9 @@ const open = ref(false);
     </template>
   </Dialog>
 </template>`,
-    rn: null,
+    rn: `import { Button, Dialog } from "@wrapcraft/react-native";\n\n<Dialog open={open} onClose={() => setOpen(false)} title="Delete project?" description="This cannot be undone." footer={<><Button variant="secondary" onPress={() => setOpen(false)}>Cancel</Button><Button variant="danger" onPress={remove}>Delete project</Button></>}>Body content.</Dialog>`,
     rnNote:
-      "Dialog is not in the React Native adapter yet. The native Modal version will follow the same core spec; until then the CLI and MCP report dialog + react-native as unavailable instead of inventing an import.",
+      "Native Modal with accessibilityViewIsModal, same controlled API as web; Android back, backdrop press, close button and accessibility-escape close it, accessibility focus moves to the title, close target ≥44dp, provider comfort axes drive padding/text size/motion.",
   },
   card: {
     summary:
@@ -780,7 +780,7 @@ const theme = ref("comfort-sage");
     react: `import { AlertDialog, AlertDialogTrigger, AlertDialogContent } from "@wrapcraft/react";\nimport "@wrapcraft/tokens/navigation.css";\n\n<AlertDialog><AlertDialogTrigger>Delete project</AlertDialogTrigger><AlertDialogContent title="Delete this project?" description="This cannot be undone." confirmLabel="Delete project" variant="destructive" onConfirm={remove} /></AlertDialog>`,
     vue: `<script setup>\nimport { AlertDialog, AlertDialogTrigger, AlertDialogContent } from "@wrapcraft/vue";\n</script>\n<template><AlertDialog><AlertDialogTrigger>Delete project</AlertDialogTrigger><AlertDialogContent title="Delete this project?" description="This cannot be undone." confirm-label="Delete project" variant="destructive" @confirm="remove" /></AlertDialog></template>`,
     rn: `import { AlertDialog, AlertDialogTrigger, AlertDialogContent } from "@wrapcraft/react-native";\n\n<AlertDialog><AlertDialogTrigger>Delete project</AlertDialogTrigger><AlertDialogContent title="Delete this project?" description="This cannot be undone." confirmLabel="Delete project" variant="destructive" onConfirm={remove} /></AlertDialog>`,
-    rnNote: "Native Modal with accessibilityViewIsModal; Android back cancels, backdrop does not dismiss. AlertDialog is in RN even though plain Dialog is not yet.",
+    rnNote: "Native Modal with accessibilityViewIsModal; Android back cancels, backdrop does not dismiss.",
   },
   "context-menu": {
     summary: "Right-click / long-press / Shift+F10 action menu for a labelled region, reusing the DropdownMenu keyboard model.",
@@ -1765,7 +1765,7 @@ function homePage(registry, prefix) {
 <p class="eyebrow">[ registry · 66 of 66 ]</p>
 <h1>Agent-ready UI components you actually own</h1>
 <p class="lede">Framework-agnostic components with comfort-first tokens and accessibility built into the contract — installed correctly by you or by your AI coding agent, the same way every time.</p>
-<div class="notice"><p><strong>Pre-release.</strong> Nothing is published to npm yet, so install commands on this site describe the first release. In the repo today, run the built CLI/MCP bins directly. Sixty-six components are implemented for React and Vue; all except Dialog for React Native.</p></div>
+<div class="notice"><p><strong>Pre-release.</strong> Nothing is published to npm yet, so install commands on this site describe the first release. In the repo today, run the built CLI/MCP bins directly. Sixty-six components are implemented for React, Vue and React Native.</p></div>
 <div class="hero-actions">
 <a class="wc-button wc-button--primary wc-button--md" href="${prefix}getting-started/">Get started</a>
 <a class="wc-button wc-button--secondary wc-button--md" href="${prefix}components/">Browse components</a>
@@ -1788,7 +1788,7 @@ import "@wrapcraft/tokens/button.css";
 <html data-wc-palette="ocean-depth" data-wc-mode="dark">`)}
 <h2>Availability</h2>
 ${availabilityTable(registry, prefix)}
-<p>Dialog is React/Vue only so far — it is not in the React Native adapter yet, and the tooling says so instead of inventing an import. Svelte, Angular and Solid are detected by the CLI/MCP but have no adapter yet.</p>`;
+<p>All sixty-six components are in React, Vue and React Native. Svelte, Angular and Solid are detected by the CLI/MCP but have no adapter yet, and the tooling says so instead of inventing an import.</p>`;
 }
 
 function gettingStartedPage(registry, prefix) {
@@ -1810,14 +1810,14 @@ Button (react)
   CSS:      import "@wrapcraft/tokens/tokens.css";
   CSS:      import "@wrapcraft/tokens/button.css";
 Recorded in wrapcraft.json: button, input`)}
-<p><code>add</code> validates every name against the registry before writing anything, prints the exact install command, package-root import and CSS imports (or the React Native provider setup), then records the components in <code>wrapcraft.json</code>. Unavailable combinations fail clearly and write nothing — for example <code>wrapcraft add dialog</code> in a React Native project, because Dialog is not in that adapter yet.</p>
+<p><code>add</code> validates every name against the registry before writing anything, prints the exact install command, package-root import and CSS imports (or the React Native provider setup), then records the components in <code>wrapcraft.json</code>. Unavailable combinations fail clearly and write nothing — for example adding in a Svelte project, whose adapter is detected but not implemented yet.</p>
 <p><strong>The CLI prints steps; it never installs packages or edits your source.</strong> That is deliberate: the same plan logic powers the MCP <code>install_component</code> tool, so humans and agents get identical instructions.</p>
 <h2>3. List what's available</h2>
 ${code(`$ wrapcraft list
 Wrapcraft components (registry v${registry.version}):
   button   react yes  vue yes  react-native yes
   input    react yes  vue yes  react-native yes
-  dialog   react yes  vue yes  react-native —
+  dialog   react yes  vue yes  react-native yes
   card     react yes  vue yes  react-native yes
   badge    react yes  vue yes  react-native yes
   avatar   react yes  vue yes  react-native yes
@@ -1848,7 +1848,7 @@ import { Button, Input, Dialog, Card, Badge, Avatar, Separator, Skeleton, Spinne
 <h3>React Native</h3>
 ${code(`pnpm add @wrapcraft/react-native
 
-import { WrapcraftProvider, Button, Input, Card, Badge, Avatar, Separator, Skeleton, Spinner, Progress, Label, Textarea, Checkbox, Switch, RadioGroup, RadioGroupItem, Alert, Accordion, Collapsible, Tabs, Toggle, AspectRatio, Breadcrumb, ButtonGroup, Kbd, Typography, Popover, Tooltip, HoverCard, Sheet, Drawer, Field, InputGroup, InputOTP, NativeSelect, Slider, DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuItem, Select, Table, TableHeader, TableBody, TableRow, TableHead, TableCell, Pagination, PaginationContent, PaginationItem, PaginationLink, PaginationPrevious, PaginationNext, PaginationEllipsis, ScrollArea, AlertDialog, AlertDialogTrigger, AlertDialogContent, ContextMenu, ContextMenuTrigger, ContextMenuContent, ContextMenuItem, Menubar, MenubarMenu, MenubarTrigger, MenubarContent, MenubarItem, NavigationMenu, NavigationMenuList, NavigationMenuItem, NavigationMenuTrigger, NavigationMenuContent, NavigationMenuLink, ToggleGroup, ToggleGroupItem, Attachment, AttachmentList, Bubble, Message, MessageScroller, Trace, Empty, Item, ItemGroup, Marker, DirectionProvider, ToastProvider, useToast } from "@wrapcraft/react-native";
+import { WrapcraftProvider, Button, Input, Dialog, Card, Badge, Avatar, Separator, Skeleton, Spinner, Progress, Label, Textarea, Checkbox, Switch, RadioGroup, RadioGroupItem, Alert, Accordion, Collapsible, Tabs, Toggle, AspectRatio, Breadcrumb, ButtonGroup, Kbd, Typography, Popover, Tooltip, HoverCard, Sheet, Drawer, Field, InputGroup, InputOTP, NativeSelect, Slider, DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuItem, Select, Table, TableHeader, TableBody, TableRow, TableHead, TableCell, Pagination, PaginationContent, PaginationItem, PaginationLink, PaginationPrevious, PaginationNext, PaginationEllipsis, ScrollArea, AlertDialog, AlertDialogTrigger, AlertDialogContent, ContextMenu, ContextMenuTrigger, ContextMenuContent, ContextMenuItem, Menubar, MenubarMenu, MenubarTrigger, MenubarContent, MenubarItem, NavigationMenu, NavigationMenuList, NavigationMenuItem, NavigationMenuTrigger, NavigationMenuContent, NavigationMenuLink, ToggleGroup, ToggleGroupItem, Attachment, AttachmentList, Bubble, Message, MessageScroller, Trace, Empty, Item, ItemGroup, Marker, DirectionProvider, ToastProvider, useToast } from "@wrapcraft/react-native";
 
 <WrapcraftProvider palette="comfort-sage" mode="system">
   {/* your app — no CSS imports; mode="system" follows OS Appearance */}
@@ -1938,7 +1938,7 @@ function componentsIndexPage(registry, prefix) {
 <p class="lede">Sixty-six primitives, one neutral spec each — states, ARIA, keyboard behaviour and agent rules — with thin adapters per framework.</p>
 ${availabilityTable(registry, prefix)}
 <div class="demo__grid">${cards}</div>
-<p>Import every component from its framework package root (<code>@wrapcraft/react</code>, <code>@wrapcraft/vue</code>, <code>@wrapcraft/react-native</code>). Dialog is not in the React Native adapter yet.</p>`;
+<p>Import every component from its framework package root (<code>@wrapcraft/react</code>, <code>@wrapcraft/vue</code>, <code>@wrapcraft/react-native</code>). All sixty-six are in React, Vue and React Native.</p>`;
 }
 
 function componentPage(component, prefix) {
@@ -1977,7 +1977,7 @@ function reactNativePage(registry, prefix) {
 <p class="eyebrow">React Native</p>
 <h1>Wrapcraft on React Native</h1>
 <p class="lede">The same core specs and ${registry.themes.curatedPalettes.length} curated comfort palettes, mapped to native primitives. No DOM, no CSS: tokens are plain JS values and accessibility uses React Native props instead of ARIA.</p>
-${code(`import { WrapcraftProvider, Button, Input, Card, CardHeader, CardTitle, CardContent, CardFooter } from "@wrapcraft/react-native";
+${code(`import { WrapcraftProvider, Button, Input, Dialog, Card, CardHeader, CardTitle, CardContent, CardFooter } from "@wrapcraft/react-native";
 
 export default function App() {
   return (
@@ -1997,7 +1997,8 @@ export default function App() {
 <ul>
 <li><code>WrapcraftProvider</code> takes <code>palette</code> (${registry.themes.curatedPalettes.length} curated palettes, default <code>comfort-sage</code>; deprecated palettes still accepted) and <code>mode</code>: <code>"system"</code> (default, follows OS Appearance), <code>"light"</code> or <code>"dark"</code>.</li>
 <li>Components also work without a provider: Comfort Sage following the OS colour scheme.</li>
-<li><code>useWrapcraftTheme()</code> returns <code>{ palette, mode, tokens }</code>. Tokens are JS values from <code>@wrapcraft/tokens</code> (<code>getNativeTokens(palette, mode)</code>, plus <code>spacing</code>, <code>radius</code>, <code>fontSize</code>) — never hard-code colours, and never import CSS.</li>
+<li><code>WrapcraftProvider</code> also takes <code>comfort={{ density, motion, textSize }}</code>, the native equivalent of the web comfort-axis attributes.</li>
+<li><code>useWrapcraftTheme()</code> returns <code>{ palette, mode, tokens, comfort }</code>. Tokens are JS values from <code>@wrapcraft/tokens</code> (<code>getNativeTokens(palette, mode)</code>, plus <code>spacing</code>, <code>radius</code>, <code>fontSize</code>) — never hard-code colours, and never import CSS.</li>
 </ul>
 <h2>Components in this adapter</h2>
 <ul>
@@ -2067,7 +2068,7 @@ ${code(`{
 <li><code>migration_plan</code> and <code>upgrade_diff</code> are <strong>not implemented yet</strong>. They return structured <code>not_yet_implemented</code> results — never present them as working migration or version diffing. <code>wrapcraft migrate</code> says the same.</li>
 <li><code>install_component</code> returns a plan with <code>executes: false</code>. It never runs installs or edits files; the CLI prints the identical steps for humans.</li>
 <li><code>check_accessibility</code> is a static snippet/config check, not a full audit.</li>
-<li>Svelte, Angular and Solid are detected, but their adapters are not implemented — agents must not invent <code>@wrapcraft/svelte</code> (etc.) imports. Dialog + React Native is likewise reported unavailable.</li>
+<li>Svelte, Angular and Solid are detected, but their adapters are not implemented — agents must not invent <code>@wrapcraft/svelte</code> (etc.) imports.</li>
 </ul>
 <h2>Rules for agents</h2>
 <ul>
@@ -2168,7 +2169,7 @@ export function renderPages(registry = loadRegistry()) {
     const path = `components/${component.name}/`;
     add(path, titleCase(component.name), DETAILS[component.name].summary.replace(/<[^>]+>/g, ""), componentPage(component, prefixFor(path)));
   }
-  add("react-native/", "React Native", "WrapcraftProvider, native tokens and components on React Native. Dialog not yet in the adapter.", reactNativePage(registry, prefixFor("react-native/")));
+  add("react-native/", "React Native", "WrapcraftProvider, native tokens and all 66 components on React Native.", reactNativePage(registry, prefixFor("react-native/")));
   add("accessibility/", "Accessibility", "Accessibility contracts for every Wrapcraft component: native elements, visible focus, WCAG AA tokens.", accessibilityPage(registry, prefixFor("accessibility/")));
   add("agents/", "Agents & MCP", "llms.txt, registry.json and the Wrapcraft MCP server tools for AI coding agents.", agentsPage(registry, prefixFor("agents/")));
   return pages;

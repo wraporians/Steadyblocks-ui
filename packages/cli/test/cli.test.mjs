@@ -81,16 +81,16 @@ test("detectPackageManager from lockfiles", () => {
   assert.equal(detectPackageManager([]), "npm");
 });
 
-test("list: dialog unavailable in react-native, others everywhere", () => {
+test("list: every component in react, vue and react-native", () => {
   const components = listComponents();
   assert.deepEqual(components.map((c) => c.name), ["button", "input", "dialog", "card", "badge", "avatar", "separator", "skeleton", "spinner", "progress", "label", "textarea", "checkbox", "switch", "radio-group", "alert", "accordion", "collapsible", "tabs", "toggle", "aspect-ratio", "breadcrumb", "button-group", "kbd", "typography", "popover", "tooltip", "hover-card", "sheet", "drawer", "field", "input-group", "input-otp", "native-select", "slider", "dropdown-menu", "select", "table", "pagination", "scroll-area", "alert-dialog", "context-menu", "menubar", "navigation-menu", "toggle-group", "attachment", "bubble", "message", "message-scroller", "trace", "empty", "item", "marker", "direction", "toast", "calendar", "carousel", "combobox", "command", "resizable", "chart", "code-block", "data-table", "date-picker", "questionnaire", "sidebar"]);
   const dialog = components.find((c) => c.name === "dialog");
-  assert.deepEqual(dialog.availableIn, ["react", "vue"]);
-  assert.deepEqual(dialog.unavailableIn, ["react-native"]);
+  assert.deepEqual(dialog.availableIn, ["react", "vue", "react-native"]);
+  assert.deepEqual(dialog.unavailableIn, []);
   for (const name of ["button", "input", "card", "badge", "avatar", "separator", "skeleton", "spinner", "progress", "label", "textarea", "checkbox", "switch", "radio-group", "alert", "accordion", "collapsible", "tabs", "toggle", "aspect-ratio", "breadcrumb", "button-group", "kbd", "typography", "popover", "tooltip", "hover-card", "sheet", "drawer", "field", "input-group", "input-otp", "native-select", "slider", "dropdown-menu", "select", "table", "pagination", "scroll-area", "alert-dialog", "context-menu", "menubar", "navigation-menu", "toggle-group", "attachment", "bubble", "message", "message-scroller", "trace", "empty", "item", "marker", "direction", "toast", "calendar", "carousel", "combobox", "command", "resizable", "chart", "code-block", "data-table", "date-picker", "questionnaire", "sidebar"]) {
     assert.deepEqual(components.find((c) => c.name === name).availableIn, ["react", "vue", "react-native"]);
   }
-  assert.match(formatList(), /dialog\s+react yes\s+vue yes\s+react-native —/);
+  assert.match(formatList(), /dialog\s+react yes\s+vue yes\s+react-native yes/);
 });
 
 test("planInstall web: exact install, import and CSS lines", () => {
@@ -112,14 +112,17 @@ test("planInstall react-native: no CSS, provider setup, adapter-only install", (
   assert.match(plan.setupSnippet, /WrapcraftProvider palette="comfort-sage" mode="system"/);
 });
 
-test("planInstall: dialog to react-native errors clearly", () => {
+test("planInstall: dialog to react-native plans a native Modal install", () => {
+  const plan = planInstall({ component: "dialog", framework: "react-native" });
+  assert.equal(plan.importLine, 'import { Dialog } from "@wrapcraft/react-native";');
+  assert.deepEqual(plan.cssImports, []);
+  assert.ok(plan.notes.some((n) => n.includes("native Modal")));
   assert.throws(
-    () => planInstall({ component: "dialog", framework: "react-native" }),
+    () => planInstall({ component: "dialog", framework: "svelte" }),
     (err) =>
       err instanceof WrapcraftError &&
-      err.code === "component_unavailable" &&
-      /Dialog is not available in @wrapcraft\/react-native/.test(err.message) &&
-      /Available in: react, vue/.test(err.message),
+      err.code === "adapter_not_implemented" &&
+      /@wrapcraft\/svelte is not implemented yet/.test(err.message),
   );
   assert.throws(
     () => planInstall({ component: "hologram", framework: "react" }),
@@ -177,12 +180,12 @@ test("CLI init + add + list in a React project (pnpm)", () => {
 
   const list = run(["list"], dir);
   assert.equal(list.status, 0);
-  assert.match(list.stdout, /react-native —/);
+  assert.match(list.stdout, /dialog\s+react yes\s+vue yes\s+react-native yes/);
   const listJson = JSON.parse(execFileSync(process.execPath, [bin, "list", "--json"], { cwd: dir, encoding: "utf8" }));
   assert.equal(listJson.components.length, 66);
 });
 
-test("CLI in a React Native project: dialog add fails, config untouched", () => {
+test("CLI in a React Native project: dialog add records, no CSS", () => {
   const dir = tmpProject({ name: "app", dependencies: { react: "^19", expo: "~54" } });
   const init = run(["init"], dir);
   assert.equal(init.status, 0, init.stderr);
@@ -190,9 +193,10 @@ test("CLI in a React Native project: dialog add fails, config untouched", () => 
   assert.match(init.stdout, /WrapcraftProvider palette="comfort-sage" mode="system"/);
 
   const add = run(["add", "dialog"], dir);
-  assert.equal(add.status, 1);
-  assert.match(add.stderr, /Dialog is not available in @wrapcraft\/react-native/);
-  assert.deepEqual(JSON.parse(readFileSync(join(dir, "wrapcraft.json"), "utf8")).components, []);
+  assert.equal(add.status, 0, add.stderr);
+  assert.match(add.stdout, /import \{ Dialog \} from "@wrapcraft\/react-native";/);
+  assert.doesNotMatch(add.stdout, /dialog\.css/);
+  assert.deepEqual(JSON.parse(readFileSync(join(dir, "wrapcraft.json"), "utf8")).components, ["dialog"]);
 
   const ok = run(["add", "button"], dir);
   assert.equal(ok.status, 0, ok.stderr);

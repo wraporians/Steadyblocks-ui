@@ -17,8 +17,8 @@ import {
 
 /**
  * Navigation primitives on React Native. AlertDialog is a native Modal that
- * must be answered (Android back cancels, backdrop does not dismiss) — note
- * plain Dialog is still not in this adapter. ContextMenu opens on long-press
+ * must be answered (Android back cancels, backdrop does not dismiss).
+ * ContextMenu opens on long-press
  * into a Modal menu, Menubar triggers open Modal menus, NavigationMenu is a
  * labelled list of link-role Pressables with disclosure panels, ToggleGroup
  * items carry pressed state as accessibilityState selected. No DOM/CSS:

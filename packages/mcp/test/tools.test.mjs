@@ -50,7 +50,7 @@ test("detect_framework: RN vs React disambiguation, package manager", () => {
 test("list_components + get_component with spec and framework lines", () => {
   const list = callTool("list_components", { framework: "react-native" });
   const dialog = list.components.find((c) => c.name === "dialog");
-  assert.equal(dialog.available, false);
+  assert.equal(dialog.available, true);
   assert.equal(list.components.find((c) => c.name === "button").available, true);
 
   const button = callTool("get_component", { name: "button", framework: "vue" });
@@ -62,9 +62,12 @@ test("list_components + get_component with spec and framework lines", () => {
     'import "@wrapcraft/tokens/button.css";',
   ]);
 
+  const dialogRn = callTool("get_component", { name: "dialog", framework: "react-native" });
+  assert.equal(dialogRn.importLine, 'import { Dialog } from "@wrapcraft/react-native";');
+  assert.deepEqual(dialogRn.cssImports, []);
   assert.throws(
-    () => callTool("get_component", { name: "dialog", framework: "react-native" }),
-    /Dialog is not available in @wrapcraft\/react-native/,
+    () => callTool("get_component", { name: "dialog", framework: "svelte" }),
+    /@wrapcraft\/svelte is not implemented yet/,
   );
   assert.throws(() => callTool("get_component", { name: "hologram" }), /Unknown component/);
 });
@@ -102,9 +105,12 @@ test("install_component returns a plan, executes nothing", () => {
   assert.equal(plan.executes, false);
   assert.ok(plan.steps.some((s) => s.includes("wrapcraft add card")));
 
+  const dialogPlan = callTool("install_component", { component: "dialog", framework: "react-native" });
+  assert.equal(dialogPlan.importLine, 'import { Dialog } from "@wrapcraft/react-native";');
+  assert.equal(dialogPlan.executes, false);
   assert.throws(
-    () => callTool("install_component", { component: "dialog", framework: "react-native" }),
-    /not available in @wrapcraft\/react-native/,
+    () => callTool("install_component", { component: "dialog", framework: "svelte" }),
+    /@wrapcraft\/svelte is not implemented yet/,
   );
   assert.throws(
     () => callTool("install_component", { component: "button" }),
@@ -208,10 +214,10 @@ test("JSON-RPC: initialize, tools/list, tools/call, errors, notifications", () =
     jsonrpc: "2.0",
     id: 5,
     method: "tools/call",
-    params: { name: "install_component", arguments: { component: "dialog", framework: "react-native" } },
+    params: { name: "install_component", arguments: { component: "dialog", framework: "svelte" } },
   });
   assert.equal(badCall.result.isError, true);
-  assert.equal(badCall.result.structuredContent.error, "component_unavailable");
+  assert.equal(badCall.result.structuredContent.error, "adapter_not_implemented");
 
   assert.equal(handleJsonRpc({ jsonrpc: "2.0", id: 6, method: "nope" }).error.code, -32601);
   assert.equal(JSON.parse(handleLine("not json")).error.code, -32700);

@@ -7,7 +7,7 @@ export const dialogSpec: ComponentSpec = {
   name: "dialog",
   states: ["closed", "open", "closing"],
   aria: {
-    role: "dialog (native <dialog> with showModal)",
+    role: "dialog (native <dialog> with showModal on web; native Modal + accessibilityViewIsModal on React Native)",
     "aria-modal": "true while open",
     "aria-labelledby": "id of the dialog title (required)",
     "aria-describedby": "id of the dialog description, when present",
@@ -20,9 +20,10 @@ export const dialogSpec: ComponentSpec = {
     "Focus returns to the element that opened the dialog on close",
   ],
   agentRules: [
-    'Import from the framework package root: import { Dialog } from "@wrapcraft/react" (or "@wrapcraft/vue").',
+    'Import from the framework package root: import { Dialog } from "@wrapcraft/react" (or "@wrapcraft/vue" / "@wrapcraft/react-native").',
     "Always pass a title; it becomes the accessible name via aria-labelledby.",
-    "Dialog is controlled: pass open and handle onClose / update:open; never render a second modal over it.",
+    "Dialog is controlled: pass open and handle onClose (React/React Native) / update:open (Vue); never render a second modal over it.",
+    "React Native: native Modal, Android back / backdrop press / close button / accessibility-escape close it; accessibility focus moves to the title on open; comfort axes come from WrapcraftProvider.",
     "Use a modal dialog only for tasks that must interrupt; prefer inline UI for non-blocking content.",
     "Destructive confirmations must name the action in the confirm button, not just \"OK\".",
     "Style only through semantic tokens (--wc-surface-raised, --wc-text, --wc-border, --wc-focus); never hard-code colours.",

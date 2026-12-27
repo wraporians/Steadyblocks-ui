@@ -810,3 +810,57 @@ export function sidebarItemColors(
     ? { backgroundColor: t.surfaceRaised, borderColor: t.accent, color: t.text }
     : { backgroundColor: "transparent", borderColor: "transparent", color: t.text };
 }
+
+import type { DialogSize } from "@wrapcraft/core";
+import type { ComfortTokens, Motion } from "@wrapcraft/tokens";
+
+/**
+ * Dialog panel widths mirror the web max-widths (24/32/44rem); on a phone the
+ * panel is full-width inside the backdrop padding, so size only bites on
+ * tablets / landscape. Close target is always >=44dp.
+ */
+export const dialogMetrics: Record<DialogSize, { maxWidth: number }> = {
+  sm: { maxWidth: 384 },
+  md: { maxWidth: 512 },
+  lg: { maxWidth: 704 },
+};
+
+/** Dialog colours from native tokens: raised surface, token border/text/muted. */
+export function dialogPanelColors(t: NativeTokens): {
+  backgroundColor: string; borderColor: string; titleColor: string; descriptionColor: string;
+} {
+  return {
+    backgroundColor: t.surfaceRaised,
+    borderColor: t.border,
+    titleColor: t.text,
+    descriptionColor: t.muted,
+  };
+}
+
+/**
+ * Comfort axes applied to Dialog: density drives padding/gap (compact still
+ * keeps the 44dp close target — compact is a desktop density), text-size
+ * scales the title/description type.
+ */
+export function dialogComfortMetrics(comfort: ComfortTokens): {
+  padding: number; gap: number; closeSize: number;
+  titleFontSize: number; titleLineHeight: number;
+  descriptionFontSize: number; descriptionLineHeight: number;
+} {
+  return {
+    padding: comfort.gap + 8,
+    gap: comfort.gap,
+    closeSize: Math.max(44, comfort.controlHeight),
+    titleFontSize: Math.round(20 * comfort.fontScale),
+    titleLineHeight: Math.round(26 * comfort.fontScale),
+    descriptionFontSize: Math.round(15 * comfort.fontScale),
+    descriptionLineHeight: Math.round(22 * comfort.fontScale),
+  };
+}
+
+/** Fade only when the comfort motion axis and the OS both allow motion. */
+export function dialogAnimationType(
+  motion: Motion, osReduceMotion?: boolean,
+): "fade" | "none" {
+  return motion === "full" && !osReduceMotion ? "fade" : "none";
+}

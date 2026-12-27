@@ -25,5 +25,5 @@ import "@wrapcraft/tokens/navigation.css"; // web only
 - Focus moves to the cancel button on open (the safe choice); Tab/Shift+Tab cycle inside; Escape cancels; focus returns to the opener. Backdrop clicks do not dismiss.
 - Controlled (`open`/`onOpenChange`, Vue `v-model:open`) or uncontrolled (`defaultOpen`). Confirm fires `onConfirm` (Vue `@confirm`), cancel/Escape fires `onCancel` (Vue `@cancel`), then the dialog closes.
 - Use only for decisions that must interrupt; prefer inline undo for reversible actions, and never stack a second modal over it.
-- React Native: AlertDialog **is** in the RN adapter (native `Modal`, `accessibilityViewIsModal`, Android back cancels, ≥44dp cancel/confirm). Plain Dialog is still not in React Native — the tooling says so instead of inventing an import.
+- React Native: AlertDialog **is** in the RN adapter (native `Modal`, `accessibilityViewIsModal`, Android back cancels, ≥44dp cancel/confirm). Plain Dialog is in React Native too (native `Modal`, same controlled API as web).
 - Semantic tokens only (`--wc-surface-raised`, `--wc-text`, `--wc-danger`, `--wc-focus`); forced colours and reduced motion respected.

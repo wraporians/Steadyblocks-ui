@@ -26,6 +26,6 @@ are copied verbatim into `dist/` as machine-readable entry points.
 
 Honest pre-release status throughout: nothing is published to npm yet, the
 CLI prints steps instead of installing, `wrapcraft migrate` /
-`migration_plan` / `upgrade_diff` are not implemented, and Dialog is not in
-the React Native adapter yet. Client/user-facing only — no internal
+`migration_plan` / `upgrade_diff` are not implemented. All 66 components
+are in React, Vue and React Native. Client/user-facing only — no internal
 development plan on this site.

@@ -34,7 +34,7 @@ and visible in the report — never silent.
 | 6 | API consistency | Export naming (kebab → PascalCase, `input-otp` → `InputOTP`), package-root exports, registry sizes/variants mirrored in core, controlled/uncontrolled documented, one shared version | — |
 | 7 | Docs | Every component: `docs/components/<name>.md`, docs-site DETAILS + live demo, `llms.txt` entry, counts consistency (`66 of 66` in README/llms/AGENTS/docs site), no placeholder or to-do text | — |
 | 8 | Tests | Per-component core/React/Vue test presence, React/Vue stories, React Native story | No coverage tooling/threshold yet (tests import `dist`, so source coverage would mislead) — honest gap, WARN. Run `pnpm test` + `pnpm test:scripts` |
-| 9 | Cross-framework parity | Registry/spec/adapter parity (React/Vue/React Native root exports), styles exist and are exported, CLI registry generated file in sync | Dialog has no React Native implementation yet and Svelte/Angular/Solid have no adapters: documented not-yet WARNs, not silent gaps. Registry is complete at 66 of 66; the Dialog/RN and planned-adapter gaps above remain the honest limits |
+| 9 | Cross-framework parity | Registry/spec/adapter parity (React/Vue/React Native root exports), styles exist and are exported, CLI registry generated file in sync | Svelte/Angular/Solid have no adapters yet: a documented not-yet WARN, not a silent gap. Registry is complete at 66 of 66 in React, Vue and React Native; the planned adapters remain the honest limit |
 
 Publish packaging was dry-run verified on 2026-12-27 (per-package
 `npm pack --dry-run`, `files` whitelist, README/LICENSE, repository and
