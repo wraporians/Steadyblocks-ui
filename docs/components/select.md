@@ -3,9 +3,9 @@
 Custom listbox select with grouped options: combobox trigger, `aria-activedescendant` highlight, type-ahead. Sizes: `sm`, `md` (default), `lg`. States: closed, open, hover, focus-visible, disabled, invalid, required.
 
 ```tsx
-import { Select } from "@wrapcraft/react"; // or @wrapcraft/vue (v-model), @wrapcraft/react-native
-import "@wrapcraft/tokens/tokens.css";
-import "@wrapcraft/tokens/data.css"; // web only
+import { Select } from "@steadyblocks/react"; // or @steadyblocks/vue (v-model), @steadyblocks/react-native
+import "@steadyblocks/tokens/tokens.css";
+import "@steadyblocks/tokens/data.css"; // web only
 
 <Select label="Country" placeholder="Choose a country"
   options={[{ value: "in", label: "India", group: "Asia" }]}
@@ -18,4 +18,4 @@ import "@wrapcraft/tokens/data.css"; // web only
 - Controlled (`value`/`onValueChange`, Vue `v-model`) or uncontrolled (`defaultValue`); `name` renders a hidden input on web for form submission.
 - Prefer NativeSelect when the platform picker is fine; use Select for grouped options or consistent cross-platform styling.
 - React Native: combobox trigger (≥44dp, expanded state, value text) opening a Modal radio option list with group headings; backdrop/Android back close.
-- Semantic tokens only (`--wc-surface-raised`, `--wc-text`, `--wc-border`, `--wc-focus`); forced colours and reduced motion respected.
+- Semantic tokens only (`--sb-surface-raised`, `--sb-text`, `--sb-border`, `--sb-focus`); forced colours and reduced motion respected.

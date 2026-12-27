@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Build, then serve apps/docs/dist/ with the Node stdlib HTTP server.
-// No watch mode: re-run (or `pnpm --filter @wrapcraft/docs build`) after edits.
+// No watch mode: re-run (or `pnpm --filter @steadyblocks/docs build`) after edits.
 import { createServer } from "node:http";
 import { readFile } from "node:fs/promises";
 import { extname, join, normalize } from "node:path";
@@ -32,6 +32,6 @@ const server = createServer(async (req, res) => {
 });
 
 server.listen(port, () => {
-  console.log(`Wrapcraft docs: ${pages.length} pages built, serving ${outDir}`);
+  console.log(`Steadyblocks docs: ${pages.length} pages built, serving ${outDir}`);
   console.log(`  http://localhost:${port}/`);
 });

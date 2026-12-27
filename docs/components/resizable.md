@@ -3,9 +3,9 @@
 Split panels with focusable separator handles: drag or keyboard, size announced as a percentage.
 
 ```tsx
-import { Resizable } from "@wrapcraft/react"; // ResizablePanelGroup alias; or @wrapcraft/vue (v-model:sizes, panel slot), @wrapcraft/react-native
-import "@wrapcraft/tokens/tokens.css";
-import "@wrapcraft/tokens/advanced-inputs.css"; // web only
+import { Resizable } from "@steadyblocks/react"; // ResizablePanelGroup alias; or @steadyblocks/vue (v-model:sizes, panel slot), @steadyblocks/react-native
+import "@steadyblocks/tokens/tokens.css";
+import "@steadyblocks/tokens/advanced-inputs.css"; // web only
 
 <Resizable label="Editor layout" panels={[
   { id: "side", label: "Sidebar", description: "Navigation.", defaultSize: 30, minSize: 15, maxSize: 60 },
@@ -17,4 +17,4 @@ import "@wrapcraft/tokens/advanced-inputs.css"; // web only
 - Web semantics: each handle is a focusable `role="separator"` with `aria-orientation` (horizontal group = vertical separator), `aria-label="Resize <panel>"`, `aria-valuenow` = preceding panel size in percent, `aria-valuemin`/`aria-valuemax` its limits and `aria-valuetext="<Panel> size n percent"`; panels are labelled regions. The handle's hit area is wide even though the visible line is thin.
 - Keyboard: Tab reaches each separator; ArrowLeft/ArrowRight (horizontal) or ArrowUp/ArrowDown (vertical) resize by 2%, PageUp/PageDown by 10%, Home/End to min/max. Pointer drag resizes live. Never make essential content reachable only by dragging.
 - React Native: flex-proportioned Views; the handle is an adjustable Pressable (≥44dp) with increment/decrement accessibility actions, `accessibilityValue` percentage text, plus PanResponder drag.
-- Semantic tokens only (`--wc-surface`, `--wc-border`, `--wc-accent`, `--wc-focus`); forced colours respected.
+- Semantic tokens only (`--sb-surface`, `--sb-border`, `--sb-accent`, `--sb-focus`); forced colours respected.

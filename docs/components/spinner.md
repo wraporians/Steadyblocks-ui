@@ -3,9 +3,9 @@
 Loading indicator, sizes `sm`/`md`/`lg`. Web: `role="status"` with `label` (default `"Loading"` — name the actual task). React Native: `ActivityIndicator` with `accessibilityRole="progressbar"`, busy state and label.
 
 ```tsx
-import { Spinner } from "@wrapcraft/react"; // or @wrapcraft/vue, @wrapcraft/react-native
-import "@wrapcraft/tokens/tokens.css";
-import "@wrapcraft/tokens/display.css"; // web only
+import { Spinner } from "@steadyblocks/react"; // or @steadyblocks/vue, @steadyblocks/react-native
+import "@steadyblocks/tokens/tokens.css";
+import "@steadyblocks/tokens/display.css"; // web only
 
 <Spinner label="Saving" />
 ```

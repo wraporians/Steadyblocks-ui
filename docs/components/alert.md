@@ -3,9 +3,9 @@
 Message that announces what happened. Variants: `info` (default), `success`, `warning`, `danger`. States: info, success, warning, danger.
 
 ```tsx
-import { Alert } from "@wrapcraft/react"; // or @wrapcraft/vue, @wrapcraft/react-native
-import "@wrapcraft/tokens/tokens.css";
-import "@wrapcraft/tokens/disclosure.css"; // web only
+import { Alert } from "@steadyblocks/react"; // or @steadyblocks/vue, @steadyblocks/react-native
+import "@steadyblocks/tokens/tokens.css";
+import "@steadyblocks/tokens/disclosure.css"; // web only
 
 <Alert variant="danger" title="Payment failed" description="Your card was declined. Update it to keep your plan." />
 ```
@@ -17,4 +17,4 @@ Parts form: `Alert` + `AlertTitle` + `AlertDescription` from the same package ro
 - Render the alert when the message occurs so the live region announces it; a permanently mounted empty alert announces nothing useful.
 - Alert is not focusable and has no keyboard behaviour; actions inside it keep their own tab order.
 - React Native: `accessibilityRole="alert"` with an assertive live region for warning/danger, polite for info/success; the label combines title and description.
-- Semantic tokens only (`--wc-accent`, `--wc-success`, `--wc-warning`, `--wc-danger`); forced colours respected.
+- Semantic tokens only (`--sb-accent`, `--sb-success`, `--sb-warning`, `--sb-danger`); forced colours respected.

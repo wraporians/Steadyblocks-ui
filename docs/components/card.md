@@ -5,10 +5,10 @@ Container with header/title/description/content/footer parts, styled only by sem
 ## React
 
 ```tsx
-import { Button, Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from "@wrapcraft/react";
-import "@wrapcraft/tokens/tokens.css";
-import "@wrapcraft/tokens/card.css";
-import "@wrapcraft/tokens/button.css";
+import { Button, Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from "@steadyblocks/react";
+import "@steadyblocks/tokens/tokens.css";
+import "@steadyblocks/tokens/card.css";
+import "@steadyblocks/tokens/button.css";
 
 <Card as="article">
   <CardHeader>
@@ -24,9 +24,9 @@ import "@wrapcraft/tokens/button.css";
 
 ```vue
 <script setup>
-import { Card, CardHeader, CardTitle, CardContent } from "@wrapcraft/vue";
-import "@wrapcraft/tokens/tokens.css";
-import "@wrapcraft/tokens/card.css";
+import { Card, CardHeader, CardTitle, CardContent } from "@steadyblocks/vue";
+import "@steadyblocks/tokens/tokens.css";
+import "@steadyblocks/tokens/card.css";
 </script>
 <template>
   <Card as="article">
@@ -39,7 +39,7 @@ import "@wrapcraft/tokens/card.css";
 ## React Native
 
 ```tsx
-import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter, Button } from "@wrapcraft/react-native";
+import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter, Button } from "@steadyblocks/react-native";
 
 <Card>
   <CardHeader><CardTitle>Comfort Sage</CardTitle><CardDescription>Softened dark theme.</CardDescription></CardHeader>
@@ -52,6 +52,6 @@ import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter, 
 
 ## Accessibility contract
 
-- The card itself is not focusable and never a click target. Whole-card navigation uses one real link with class `wc-card__link` (stretched-link pattern); the focus ring wraps the card.
+- The card itself is not focusable and never a click target. Whole-card navigation uses one real link with class `sb-card__link` (stretched-link pattern); the focus ring wraps the card.
 - `CardTitle` renders a heading — pick the level (`as="h2"`…`h6`) that fits the page outline.
 - Do not nest interactive elements inside a stretched link; other controls stay above it.

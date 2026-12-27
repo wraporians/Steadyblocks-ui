@@ -3,10 +3,10 @@
 Labelled nav of page controls with first/last/current pages and ellipses. Sizes: `sm`, `md` (default), `lg`. States: default, hover, focus-visible, current, disabled.
 
 ```tsx
-import { Pagination, PaginationContent, PaginationItem, PaginationLink, PaginationPrevious, PaginationNext, PaginationEllipsis } from "@wrapcraft/react"; // or @wrapcraft/vue (@page-change), @wrapcraft/react-native
-import { paginationRange } from "@wrapcraft/core";
-import "@wrapcraft/tokens/tokens.css";
-import "@wrapcraft/tokens/data.css"; // web only
+import { Pagination, PaginationContent, PaginationItem, PaginationLink, PaginationPrevious, PaginationNext, PaginationEllipsis } from "@steadyblocks/react"; // or @steadyblocks/vue (@page-change), @steadyblocks/react-native
+import { paginationRange } from "@steadyblocks/core";
+import "@steadyblocks/tokens/tokens.css";
+import "@steadyblocks/tokens/data.css"; // web only
 
 <Pagination aria-label="Results pages">
   <PaginationContent>
@@ -27,4 +27,4 @@ import "@wrapcraft/tokens/data.css"; // web only
 - Label the nav when a page has more than one pagination (e.g. "Search results pages"); page controls announce "Page N" / "Current page, page N".
 - Changing pages never moves or traps focus; the new content is announced by the page itself.
 - React Native: ≥44dp Pressable controls (sm via hitSlop) with selected/disabled state; `href` is web parity only, navigation stays the app's job.
-- Semantic tokens only (`--wc-surface-raised`, `--wc-text`, `--wc-accent`, `--wc-focus`); forced colours respected.
+- Semantic tokens only (`--sb-surface-raised`, `--sb-text`, `--sb-accent`, `--sb-focus`); forced colours respected.

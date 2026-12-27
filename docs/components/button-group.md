@@ -3,10 +3,10 @@
 Related actions attached into one unit with shared borders and radius. Orientation: `horizontal` (default), `vertical`. States: default, hover, focus-visible, disabled (on the child buttons).
 
 ```tsx
-import { Button, ButtonGroup } from "@wrapcraft/react"; // or @wrapcraft/vue, @wrapcraft/react-native
-import "@wrapcraft/tokens/tokens.css";
-import "@wrapcraft/tokens/layout.css"; // web only
-import "@wrapcraft/tokens/button.css";
+import { Button, ButtonGroup } from "@steadyblocks/react"; // or @steadyblocks/vue, @steadyblocks/react-native
+import "@steadyblocks/tokens/tokens.css";
+import "@steadyblocks/tokens/layout.css"; // web only
+import "@steadyblocks/tokens/button.css";
 
 <ButtonGroup label="Text alignment">
   <Button variant="secondary">Left</Button>
@@ -19,5 +19,5 @@ import "@wrapcraft/tokens/button.css";
 - Children keep their own semantics: `Button`, `Toggle` (`aria-pressed` for a chosen option), or links. Tab reaches each in order; there is no roving tabindex or arrow-key handling — switching views is Tabs, a single on/off is Toggle.
 - Attached borders/radius come from `layout.css` (square inner corners, 1px border overlap, focus ring raised above neighbours). Do not re-add gaps or margins. `ButtonGroupSeparator` is an `aria-hidden` divider between attached buttons.
 - Group 2–5 related actions; disabled belongs to the child button.
-- React Native: container is `accessibilityRole="toolbar"` with the label; outer corners stay rounded and borders overlap by 1dp (children must accept a `style` prop — Wrapcraft `Button`/`Toggle` do) and keep ≥44dp targets.
+- React Native: container is `accessibilityRole="toolbar"` with the label; outer corners stay rounded and borders overlap by 1dp (children must accept a `style` prop — Steadyblocks `Button`/`Toggle` do) and keep ≥44dp targets.
 - Semantic tokens only; forced colours respected.

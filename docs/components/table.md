@@ -3,9 +3,9 @@
 Tabular data with native table semantics on web, a caption naming the data, and sortable headers. Sizes (density): `sm`, `md` (default), `lg`. States: default, hover, selected, sorted-ascending, sorted-descending, empty.
 
 ```tsx
-import { Table, TableHeader, TableBody, TableRow, TableHead, TableCell } from "@wrapcraft/react"; // or @wrapcraft/vue (@sort-change), @wrapcraft/react-native
-import "@wrapcraft/tokens/tokens.css";
-import "@wrapcraft/tokens/data.css"; // web only
+import { Table, TableHeader, TableBody, TableRow, TableHead, TableCell } from "@steadyblocks/react"; // or @steadyblocks/vue (@sort-change), @steadyblocks/react-native
+import "@steadyblocks/tokens/tokens.css";
+import "@steadyblocks/tokens/data.css"; // web only
 
 <Table caption="Projects" striped>
   <TableHeader><TableRow>
@@ -13,7 +13,7 @@ import "@wrapcraft/tokens/data.css"; // web only
     <TableHead>Status</TableHead>
   </TableRow></TableHeader>
   <TableBody>
-    <TableRow selected><TableCell>✓ Wrapcraft</TableCell><TableCell>Active</TableCell></TableRow>
+    <TableRow selected><TableCell>✓ Steadyblocks</TableCell><TableCell>Active</TableCell></TableRow>
   </TableBody>
 </Table>
 ```
@@ -23,4 +23,4 @@ import "@wrapcraft/tokens/data.css"; // web only
 - Selected rows use `selected` plus a text cue (✓), never colour alone; `striped` is a reading aid only. Empty/loading states are rows saying so in text.
 - Wide tables scroll horizontally inside the wrapper region; the table itself is not a tab stop and interactive cells keep reading order.
 - React Native: row/cell Views in a horizontal ScrollView, caption as header text, selected state and sort buttons as ≥44dp Pressables.
-- Semantic tokens only (`--wc-surface`, `--wc-text`, `--wc-border`, `--wc-focus`); forced colours respected.
+- Semantic tokens only (`--sb-surface`, `--sb-text`, `--sb-border`, `--sb-focus`); forced colours respected.

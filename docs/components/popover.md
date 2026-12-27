@@ -3,9 +3,9 @@
 Non-modal anchored panel for small interactive content. Sides: `top`, `bottom` (default), `left`, `right`; align `start`, `center` (default), `end`. Controlled (`open`/`onOpenChange`, Vue `v-model:open`) or uncontrolled (`defaultOpen`).
 
 ```tsx
-import { Popover, PopoverTrigger, PopoverContent, PopoverClose } from "@wrapcraft/react";
-import "@wrapcraft/tokens/tokens.css";
-import "@wrapcraft/tokens/overlay.css"; // web only
+import { Popover, PopoverTrigger, PopoverContent, PopoverClose } from "@steadyblocks/react";
+import "@steadyblocks/tokens/tokens.css";
+import "@steadyblocks/tokens/overlay.css"; // web only
 
 <Popover side="bottom" align="start">
   <PopoverTrigger>Filters</PopoverTrigger>
@@ -16,7 +16,7 @@ import "@wrapcraft/tokens/overlay.css"; // web only
 </Popover>
 ```
 
-Vue uses the same parts from `@wrapcraft/vue` with `v-model:open`; React Native uses `open`/`onOpenChange` like React.
+Vue uses the same parts from `@steadyblocks/vue` with `v-model:open`; React Native uses `open`/`onOpenChange` like React.
 
 - Trigger is a native button with `aria-haspopup="dialog"`, `aria-expanded` and `aria-controls`; content is a non-modal `role="dialog"` labelled by the trigger (or pass `aria-label`), hidden while closed.
 - Enter/Space toggles. Tab moves into the content and on through the page — focus is never trapped. Escape closes and returns focus to the trigger; pointer down outside closes.

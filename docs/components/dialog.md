@@ -5,10 +5,10 @@ Modal dialog: native `<dialog>` element (`showModal`) on web, native `Modal` on 
 ## React
 
 ```tsx
-import { Button, Dialog } from "@wrapcraft/react";
-import "@wrapcraft/tokens/tokens.css";
-import "@wrapcraft/tokens/dialog.css";
-import "@wrapcraft/tokens/button.css";
+import { Button, Dialog } from "@steadyblocks/react";
+import "@steadyblocks/tokens/tokens.css";
+import "@steadyblocks/tokens/dialog.css";
+import "@steadyblocks/tokens/button.css";
 
 <Dialog open={open} onClose={() => setOpen(false)}
   title="Delete project?" description="This cannot be undone."
@@ -25,10 +25,10 @@ import "@wrapcraft/tokens/button.css";
 ```vue
 <script setup>
 import { ref } from "vue";
-import { Button, Dialog } from "@wrapcraft/vue";
-import "@wrapcraft/tokens/tokens.css";
-import "@wrapcraft/tokens/dialog.css";
-import "@wrapcraft/tokens/button.css";
+import { Button, Dialog } from "@steadyblocks/vue";
+import "@steadyblocks/tokens/tokens.css";
+import "@steadyblocks/tokens/dialog.css";
+import "@steadyblocks/tokens/button.css";
 const open = ref(false);
 </script>
 <template>
@@ -45,14 +45,14 @@ const open = ref(false);
 
 Same controlled API as React (`open` / `onClose` / `title` / `description` /
 `footer` / `size` / `closeLabel`); no CSS — colours are JS token values from
-`WrapcraftProvider`, and `style` replaces `className`.
+`SteadyblocksProvider`, and `style` replaces `className`.
 
 ```tsx
 import { useState } from "react";
-import { Button, Dialog, WrapcraftProvider } from "@wrapcraft/react-native";
+import { Button, Dialog, SteadyblocksProvider } from "@steadyblocks/react-native";
 
 const [open, setOpen] = useState(false);
-<WrapcraftProvider>
+<SteadyblocksProvider>
   <Button variant="danger" onPress={() => setOpen(true)}>Delete project…</Button>
   <Dialog open={open} onClose={() => setOpen(false)}
     title="Delete project?" description="This cannot be undone."
@@ -62,12 +62,12 @@ const [open, setOpen] = useState(false);
     </>}>
     Body content.
   </Dialog>
-</WrapcraftProvider>
+</SteadyblocksProvider>
 ```
 
 Comfort axes come from the provider — `comfort={{ density, motion, textSize }}`
-(the native equivalent of `data-wc-density` / `data-wc-motion` /
-`data-wc-text-size`): density drives padding/gap (the close target stays
+(the native equivalent of `data-sb-density` / `data-sb-motion` /
+`data-sb-text-size`): density drives padding/gap (the close target stays
 ≥44dp), text-size scales the title/description, and `motion: "reduced"` /
 `"none"` (or the OS reduce-motion setting) disables the fade.
 

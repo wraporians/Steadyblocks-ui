@@ -3,9 +3,9 @@
 Action menu opened from a trigger button: `menu`/`menuitem` roles, arrow/Home/End/type-ahead navigation, Escape returns focus. States: closed, open, hover, focus-visible, disabled, destructive. Align: `start` (default), `center`, `end`.
 
 ```tsx
-import { DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator } from "@wrapcraft/react"; // or @wrapcraft/vue (v-model:open, @select), @wrapcraft/react-native
-import "@wrapcraft/tokens/tokens.css";
-import "@wrapcraft/tokens/data.css"; // web only
+import { DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator } from "@steadyblocks/react"; // or @steadyblocks/vue (v-model:open, @select), @steadyblocks/react-native
+import "@steadyblocks/tokens/tokens.css";
+import "@steadyblocks/tokens/data.css"; // web only
 
 <DropdownMenu>
   <DropdownMenuTrigger>Actions</DropdownMenuTrigger>
@@ -23,4 +23,4 @@ import "@wrapcraft/tokens/data.css"; // web only
 - Controlled (`open`/`onOpenChange`, Vue `v-model:open`) or uncontrolled (`defaultOpen`). Activation fires `onSelect` (Vue `@select`), closes the menu and returns focus to the trigger.
 - Destructive items use `variant="destructive"` plus explicit wording ("Delete project") — never colour alone. `DropdownMenuShortcut` is decorative (`aria-hidden`).
 - React Native: trigger is a ≥44dp Pressable with expanded state; content opens in a native Modal panel (backdrop/Android back close), items are `menuitem` Pressables.
-- Semantic tokens only (`--wc-surface-raised`, `--wc-text`, `--wc-border`, `--wc-focus`); forced colours and reduced motion respected.
+- Semantic tokens only (`--sb-surface-raised`, `--sb-text`, `--sb-border`, `--sb-focus`); forced colours and reduced motion respected.

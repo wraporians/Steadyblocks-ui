@@ -5,9 +5,9 @@ Native `<input>` with a visible label, styled only by semantic tokens. Sizes: `s
 ## React
 
 ```tsx
-import { Input } from "@wrapcraft/react";
-import "@wrapcraft/tokens/tokens.css";
-import "@wrapcraft/tokens/input.css";
+import { Input } from "@steadyblocks/react";
+import "@steadyblocks/tokens/tokens.css";
+import "@steadyblocks/tokens/input.css";
 
 <Input label="Email" type="email" autoComplete="email" required
   description="Work email only." error={error} />
@@ -18,9 +18,9 @@ import "@wrapcraft/tokens/input.css";
 ```vue
 <script setup>
 import { ref } from "vue";
-import { Input } from "@wrapcraft/vue";
-import "@wrapcraft/tokens/tokens.css";
-import "@wrapcraft/tokens/input.css";
+import { Input } from "@steadyblocks/vue";
+import "@steadyblocks/tokens/tokens.css";
+import "@steadyblocks/tokens/input.css";
 const email = ref("");
 </script>
 <template>
@@ -31,7 +31,7 @@ const email = ref("");
 ## React Native
 
 ```tsx
-import { Input } from "@wrapcraft/react-native";
+import { Input } from "@steadyblocks/react-native";
 
 <Input label="Email" keyboardType="email-address" autoComplete="email" required
   description="Work email only." error={error} />
@@ -46,5 +46,5 @@ Visible label `Text` + `TextInput`; description/error feed `accessibilityHint`, 
 - Required shows a visual `*` (hidden from assistive tech; the native `required` attribute carries the meaning).
 - Invalid state never relies on colour alone — error text is always shown.
 - Set `type`, `autoComplete`, `inputMode` and `name` for the data being collected.
-- Focus ring: 2px `--wc-focus` outline with 2px offset on `:focus-visible`; forced-colours uses `Highlight`.
+- Focus ring: 2px `--sb-focus` outline with 2px offset on `:focus-visible`; forced-colours uses `Highlight`.
 - Minimum target height 44px at `md`/`lg` (36px at `sm` for dense toolbars).

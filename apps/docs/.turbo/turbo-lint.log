@@ -1,0 +1,4 @@
+
+> @steadyblocks/docs@0.0.0 lint /home/hatch/workspace/steadyblocks-rn-dialog/apps/docs
+> eslint src test --config ../../eslint.config.mjs
+

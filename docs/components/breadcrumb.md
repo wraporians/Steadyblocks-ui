@@ -3,9 +3,9 @@
 Trail back to the home page. Parts: `Breadcrumb`, `BreadcrumbList`, `BreadcrumbItem`, `BreadcrumbLink`, `BreadcrumbPage`, `BreadcrumbSeparator`, `BreadcrumbEllipsis` — or pass `items`. States: default, current, hover, focus-visible.
 
 ```tsx
-import { Breadcrumb } from "@wrapcraft/react"; // or @wrapcraft/vue, @wrapcraft/react-native
-import "@wrapcraft/tokens/tokens.css";
-import "@wrapcraft/tokens/layout.css"; // web only
+import { Breadcrumb } from "@steadyblocks/react"; // or @steadyblocks/vue, @steadyblocks/react-native
+import "@steadyblocks/tokens/tokens.css";
+import "@steadyblocks/tokens/layout.css"; // web only
 
 <Breadcrumb
   maxItems={4}
@@ -22,4 +22,4 @@ import "@wrapcraft/tokens/layout.css"; // web only
 - Separators are `aria-hidden` decoration (`separator` prop, default `/`). Long trails collapse with `maxItems` (first item, ellipsis with "More pages" screen-reader text, tail) — the current page always stays visible.
 - Parts mode composes the same structure by hand; `BreadcrumbEllipsis` marks a manually collapsed middle.
 - React Native: links are `Pressable` with `accessibilityRole="link"` and ≥44dp targets; navigation is the app's job via `onNavigate(item)`. The current page is text with selected state and a "Current page" hint; separators are hidden from VoiceOver/TalkBack.
-- Current page is weight + colour, never colour alone; focus ring is 2px `--wc-focus` on `:focus-visible`. Semantic tokens only.
+- Current page is weight + colour, never colour alone; focus ring is 2px `--sb-focus` on `:focus-visible`. Semantic tokens only.
