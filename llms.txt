@@ -127,7 +127,7 @@
 - Detect framework first (MCP detect_framework or wrapcraft init). Use package-root imports. Use semantic tokens. Keep ARIA/keyboard/focus contracts. Include all states.
 
 ## Release gate
-- Pre-publish audit: `pnpm audit:prepublish` (nine phases: typescript, security, quality, accessibility, bundle, api, docs, tests, parity; --phase/--waive/--json). Exits non-zero on unwaived FAIL. Lint is real ESLint (flat config, typescript-eslint + react-hooks); audit fails on placeholder/missing lint. Coverage: `pnpm test:coverage` (c8 over built dist JS + docs/scripts .mjs, all:true, ratchet thresholds lines/statements 74, branches 75, functions 63 from measured 74.38/76.20/63.58 baseline; CI runs it). SonarQube/axe/dependency-audit are honest SKIP/WARN until actually run.
+- Pre-publish audit: `pnpm audit:prepublish` (nine phases: typescript, security, quality, accessibility, bundle, api, docs, tests, parity; --phase/--waive/--json). Exits non-zero on unwaived FAIL. Lint is real ESLint (flat config, typescript-eslint + react-hooks); audit fails on placeholder/missing lint. Coverage: `pnpm test:coverage` (c8 over built dist JS + docs/scripts .mjs, all:true, ratchet thresholds lines/statements 74, branches 75, functions 63 from measured 74.38/76.20/63.58 baseline; CI step after build is a manual workflow edit). SonarQube/axe/dependency-audit are honest SKIP/WARN until actually run.
 - Versioning: one shared semver across registry + packages (no changesets), currently 0.0.0, 66 of 66 components, nothing on npm. `pnpm release -- --bump minor` is dry-run by default (plan only); --execute requires audit pass, clean tree, main, then commits + annotated local tag. Never publishes or pushes. See docs/release.md.
 
 ## Docs
