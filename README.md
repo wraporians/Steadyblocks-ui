@@ -89,8 +89,21 @@ cross-framework parity over every registry component:
 
 ```console
 $ pnpm audit:prepublish        # exits non-zero on any unwaived FAIL
+$ pnpm test:coverage           # builds, runs every node:test suite under c8, enforces thresholds
 $ pnpm release -- --bump minor # dry-run by default: prints the plan, changes nothing
 ```
+
+Coverage is c8 over the built `packages/*/dist` JS the tests actually import
+(plus `apps/docs/src/*.mjs` and `scripts/*.mjs`), configured in `.c8rc.json`
+with `all: true` so files no test loads count as uncovered instead of
+vanishing from the report; the generated CLI registry is excluded. Thresholds
+are ratchet floors from the measured baseline (74.38% lines/statements,
+76.20% branches, 63.58% functions at 66 of 66), set just below it — lines 74,
+statements 74, branches 75, functions 63 — and only move up as coverage
+improves. The low function/line numbers are mostly the React Native component
+files, which plain-Node tests do not import (they cover the pure `logic.js`
+layer; on-device rendering is preview-gated), so do not read the total as
+"every adapter is exercised".
 
 Lint is real ESLint (flat config in `eslint.config.mjs`, typescript-eslint
 plus react-hooks for the React adapters): `pnpm lint` runs it per workspace

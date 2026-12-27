@@ -40,6 +40,16 @@ test("real ESLint wiring passes the quality gate", () => {
   assert.equal(report.ok, true);
 });
 
+test("coverage wiring passes the tests gate", () => {
+  const report = auditRepo(root);
+  const coverage = report.phases
+    .find((phase) => phase.name === "tests")
+    .checks.find((check) => check.id === "coverage");
+  assert.equal(coverage.status, "PASS");
+  assert.match(coverage.message, /Coverage wired: c8/);
+  assert.match(coverage.message, /pnpm test:coverage/);
+});
+
 test("report names phases, counts and honest skips", () => {
   const text = formatReport(auditRepo(root));
   assert.match(text, /66 of 66 components/);
