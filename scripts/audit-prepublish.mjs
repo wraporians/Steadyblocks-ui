@@ -431,7 +431,7 @@ export function auditRepo(root, options = {}) {
   warn(
     "parity",
     "planned-adapters",
-    "Svelte/Angular/Solid adapters are detected but not implemented; Dialog is not in React Native yet. Both must stay documented as not-yet.",
+    "Svelte/Angular/Solid adapters are detected but not implemented and must stay documented as not-yet.",
   );
 
   /* ---------------------------- 4 accessibility ---------------------------- */

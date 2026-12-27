@@ -53,7 +53,7 @@ export const alertDialogSpec: ComponentSpec = {
     "Confirm label names the action (\"Delete project\"), never \"OK\"/\"Yes\"; destructive actions use variant=\"destructive\" plus that explicit wording.",
     "Control with open/onOpenChange (React, React Native) or v-model:open (Vue), or defaultOpen uncontrolled; confirm fires onConfirm, cancel/Escape fires onCancel.",
     "Use only for decisions that must interrupt; prefer inline undo for reversible actions. Never stack a second modal over it.",
-    "React Native renders a native Modal (AlertDialog is in the RN adapter; plain Dialog is not yet). Style only through semantic tokens; never hard-code colours.",
+    "React Native renders a native Modal. Style only through semantic tokens; never hard-code colours.",
   ],
 };
 

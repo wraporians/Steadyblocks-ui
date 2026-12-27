@@ -76,7 +76,7 @@ export function changelogEntry({ version, date, components, target, commits }) {
   const lines = [
     `## v${version} — ${date}`,
     "",
-    `- Registry: ${components} of ${target} components implemented (React/Vue; React Native all except Dialog).`,
+    `- Registry: ${components} of ${target} components implemented (React, Vue and React Native).`,
     "- Pre-release honesty: nothing is published to npm until Suraj publishes explicitly; this entry does not claim a publish.",
   ];
   if (commits?.length) {
