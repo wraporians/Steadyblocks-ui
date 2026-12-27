@@ -541,6 +541,199 @@
     });
   });
 
+
+  // Final-component demos: code copy, data-table sort/filter/select,
+  // date-picker toggle, questionnaire steps, sidebar collapse.
+  // Adapters carry the full models; Chart needs no wiring (table is static).
+  document.querySelectorAll("[data-wc-code-block]").forEach(function (root) {
+    const status = root.querySelector("[data-wc-code-status]");
+    root.querySelector("[data-wc-code-copy]")?.addEventListener("click", async function () {
+      const code = root.querySelector("[data-wc-code]")?.textContent ?? "";
+      try {
+        await navigator.clipboard.writeText(code);
+        if (status) { status.hidden = false; status.textContent = "Copied to clipboard."; }
+      } catch {
+        if (status) {
+          status.hidden = false;
+          status.textContent = "Copy failed — select the code and copy it manually.";
+        }
+      }
+    });
+  });
+  document.querySelectorAll("[data-wc-data-table]").forEach(function (root) {
+    const body = root.querySelector("[data-wc-data-table-body]");
+    const status = root.querySelector("[data-wc-data-table-status]");
+    const empty = root.querySelector("[data-wc-data-table-empty]");
+    const rows = [...body.querySelectorAll(".wc-data-table__row")];
+    let sortKey = "name";
+    let direction = "ascending";
+    function refresh() {
+      const query = root.querySelector("[data-wc-data-table-filter]").value
+        .trim().toLowerCase();
+      const visible = rows.filter((row) =>
+        row.textContent.toLowerCase().includes(query));
+      visible.sort(function (a, b) {
+        const av = a.getAttribute("data-" + sortKey);
+        const bv = b.getAttribute("data-" + sortKey);
+        const cmp = sortKey === "stars"
+          ? Number(av) - Number(bv) : String(av).localeCompare(String(bv));
+        return direction === "descending" ? -cmp : cmp;
+      });
+      visible.forEach((row) => body.insertBefore(row, empty));
+      rows.forEach((row) => { row.hidden = !visible.includes(row); });
+      if (empty) empty.hidden = visible.length !== 0;
+      const selected = rows.filter((row) =>
+        row.querySelector("[data-wc-data-table-row]").checked).length;
+      if (status) {
+        status.textContent = visible.length + " of " + rows.length + " rows"
+          + (selected ? ", " + selected + " selected" : "");
+      }
+      root.querySelectorAll("[data-wc-data-table-th]").forEach(function (th) {
+        const key = th.getAttribute("data-wc-data-table-th");
+        if (key === sortKey) th.setAttribute("aria-sort", direction);
+        else th.removeAttribute("aria-sort");
+        const arrow = th.querySelector("[data-wc-data-table-arrow]");
+        if (arrow) {
+          arrow.textContent = key === sortKey
+            ? direction === "ascending" ? " ↑" : " ↓" : " ↕";
+        }
+      });
+    }
+    root.querySelectorAll("[data-wc-data-table-sort]").forEach(function (button) {
+      button.addEventListener("click", function () {
+        const key = button.getAttribute("data-wc-data-table-sort");
+        direction = key === sortKey && direction === "ascending"
+          ? "descending" : "ascending";
+        sortKey = key;
+        refresh();
+      });
+    });
+    root.querySelector("[data-wc-data-table-filter]")
+      ?.addEventListener("input", refresh);
+    rows.forEach(function (row) {
+      row.querySelector("[data-wc-data-table-row]")
+        .addEventListener("change", function (event) {
+          row.toggleAttribute("data-selected", event.target.checked);
+          const cue = row.querySelector("[data-wc-data-table-cue]");
+          if (cue) cue.hidden = !event.target.checked;
+          refresh();
+        });
+    });
+    root.querySelector("[data-wc-data-table-all]")
+      ?.addEventListener("change", function (event) {
+        rows.forEach(function (row) {
+          if (row.hidden) return;
+          const box = row.querySelector("[data-wc-data-table-row]");
+          box.checked = event.target.checked;
+          row.toggleAttribute("data-selected", box.checked);
+          const cue = row.querySelector("[data-wc-data-table-cue]");
+          if (cue) cue.hidden = !box.checked;
+        });
+        refresh();
+      });
+  });
+  document.querySelectorAll("[data-wc-date-picker]").forEach(function (root) {
+    const input = root.querySelector("[data-wc-date-picker-input]");
+    const toggle = root.querySelector("[data-wc-date-picker-toggle]");
+    const panel = root.querySelector("[data-wc-date-picker-panel]");
+    const value = root.querySelector("[data-wc-date-picker-value]");
+    function show() {
+      if (!input.value || !value) return;
+      const date = new Date(input.value + "T00:00:00Z");
+      value.textContent = new Intl.DateTimeFormat("en", {
+        weekday: "long", day: "numeric", month: "long", year: "numeric",
+        timeZone: "UTC",
+      }).format(date);
+    }
+    toggle?.addEventListener("click", function () {
+      const open = panel.hidden;
+      panel.hidden = !open;
+      toggle.setAttribute("aria-expanded", String(open));
+    });
+    root.addEventListener("keydown", function (event) {
+      if (event.key === "Escape" && !panel.hidden) {
+        panel.hidden = true;
+        toggle.setAttribute("aria-expanded", "false");
+        toggle.focus();
+      }
+    });
+    root.querySelectorAll("[data-wc-date-picker-day]").forEach(function (day) {
+      day.addEventListener("click", function () {
+        input.value = day.getAttribute("data-wc-date-picker-day");
+        root.querySelectorAll("[data-wc-date-picker-day]").forEach((other) =>
+          other.setAttribute("aria-pressed", String(other === day)));
+        panel.hidden = true;
+        toggle.setAttribute("aria-expanded", "false");
+        toggle.focus();
+        show();
+      });
+    });
+    input?.addEventListener("change", show);
+  });
+  document.querySelectorAll("[data-wc-questionnaire]").forEach(function (form) {
+    const steps = [...form.querySelectorAll("[data-wc-questionnaire-step]")];
+    const progress = form.querySelector("[data-wc-questionnaire-progress]");
+    const bar = form.querySelector("[data-wc-questionnaire-bar]");
+    const fill = form.querySelector("[data-wc-questionnaire-fill]");
+    const error = form.querySelector("[data-wc-questionnaire-error]");
+    const back = form.querySelector("[data-wc-questionnaire-back]");
+    const next = form.querySelector("[data-wc-questionnaire-next]");
+    const result = form.querySelector("[data-wc-questionnaire-result]");
+    let step = 0;
+    function answered() {
+      return steps.filter((fieldset) =>
+        [...fieldset.querySelectorAll("[data-wc-questionnaire-answer]")]
+          .some((field) => field.type === "radio" || field.type === "checkbox"
+            ? field.checked : field.value.trim())).length;
+    }
+    function show() {
+      steps.forEach((fieldset, i) => { fieldset.hidden = i !== step; });
+      const count = answered();
+      const percent = Math.round((count / steps.length) * 100);
+      if (progress) {
+        progress.textContent = "Question " + (step + 1) + " of " + steps.length
+          + " · " + count + " of " + steps.length + " answered";
+      }
+      bar?.setAttribute("aria-valuenow", String(percent));
+      bar?.setAttribute("aria-valuetext", count + " of " + steps.length + " answered");
+      if (fill) fill.style.width = percent + "%";
+      back.disabled = step === 0;
+      next.textContent = step === steps.length - 1 ? "Save answers" : "Next";
+    }
+    form.addEventListener("input", show);
+    back.addEventListener("click", function () { step -= 1; error.hidden = true; show(); });
+    form.addEventListener("submit", function (event) {
+      event.preventDefault();
+      const required = step === 0;
+      const done = [...steps[step].querySelectorAll("[data-wc-questionnaire-answer]")]
+        .some((field) => field.checked || field.value?.trim());
+      if (required && !done) {
+        error.hidden = false;
+        error.textContent = "Choose an answer to continue.";
+        return;
+      }
+      error.hidden = true;
+      if (step < steps.length - 1) { step += 1; show(); }
+      else if (result) result.textContent = "Answers saved (demo).";
+    });
+    show();
+  });
+  document.querySelectorAll("[data-wc-sidebar]").forEach(function (root) {
+    const toggle = root.querySelector("[data-wc-sidebar-toggle]");
+    toggle?.addEventListener("click", function () {
+      const collapsed = root.classList.toggle("wc-sidebar--collapsed");
+      toggle.setAttribute("aria-expanded", String(!collapsed));
+      toggle.setAttribute("aria-label",
+        (collapsed ? "Expand " : "Collapse ") + "Primary");
+      const glyph = root.querySelector("[data-wc-sidebar-glyph]");
+      if (glyph) glyph.textContent = collapsed ? "»" : "«";
+      root.querySelectorAll("[data-wc-sidebar-item]").forEach(function (item) {
+        if (collapsed) item.setAttribute("aria-label", item.getAttribute("data-label"));
+        else item.removeAttribute("aria-label");
+      });
+    });
+  });
+
   document.querySelectorAll("dialog.wc-dialog, dialog[data-wc-modal]").forEach(function (dialog) {
     dialog.querySelectorAll("[data-close-dialog]").forEach(function (button) {
       button.addEventListener("click", function () { dialog.close(); });

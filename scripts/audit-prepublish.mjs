@@ -94,23 +94,23 @@ function mentions(text, component) {
   return tokens.some((token) => text.includes(token));
 }
 
-// Total unminified dist JS budgets, scaled with the registry: at 60 of 66
-// components the advanced-inputs batch (Calendar/Carousel/Combobox/Command/
-// Resizable, incl. grid/listbox/dialog/separator models in every adapter)
-// measures core ~168 KB, react ~170 KB, vue ~245 KB and react-native
-// ~207 KB after a full build, so the 55-component budgets (core 160 /
-// react 160 / vue 210 / react-native 190) no longer fit a complete batch;
+// Total unminified dist JS budgets, scaled with the registry: at 66 of 66
+// components the final batch (Chart/CodeBlock/DataTable/DatePicker/
+// Questionnaire/Sidebar, incl. table/step/nav models in every adapter)
+// measures core ~187 KB, react ~193 KB, vue ~278 KB and react-native
+// ~233 KB after a full build, so the 60-component budgets (core 180 /
+// react 180 / vue 260 / react-native 220) no longer fit a complete batch;
 // core/react scale by the same +20 KB increment as previous batches
-// (180/180), vue by +50 KB (260, its render-function adapter is the
-// largest) and react-native by +30 KB (220). Per-component subpath
+// (200/200), vue by +40 KB (300, its render-function adapter is the
+// largest) and react-native by +30 KB (250). Per-component subpath
 // imports + sideEffects:false keep consumer bundles tree-shaken; revisit
 // at each batch, never silently.
 const BUNDLE_BUDGETS_KB = {
-  core: 180,
+  core: 200,
   tokens: 40,
-  react: 180,
-  vue: 260,
-  "react-native": 220,
+  react: 200,
+  vue: 300,
+  "react-native": 250,
   cli: 160,
   mcp: 120,
 };

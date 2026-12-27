@@ -13,3 +13,4 @@ export { AlertDialog, AlertDialogTrigger, AlertDialogContent, ContextMenu, Conte
 export { Attachment, AttachmentList, Bubble, Message, MessageScroller, Trace } from "./agent-chat.js";
 export { Empty, EmptyAction, Item, ItemGroup, ItemMedia, ItemContent, ItemTitle, ItemDescription, ItemActions, Marker, Direction, DirectionProvider, useDirection, Toast, ToastViewport, ToastProvider, useToast } from "./feedback.js";
 export { Calendar, Carousel, Combobox, Command, Resizable, ResizablePanelGroup } from "./advanced-inputs.js";
+export { Chart, CodeBlock, DataTable, DatePicker, Questionnaire, Sidebar } from "./final-components.js";

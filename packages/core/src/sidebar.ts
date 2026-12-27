@@ -1,0 +1,59 @@
+import type { ComponentSpec } from "./spec.js";
+
+export interface SidebarItem {
+  id: string;
+  label: string;
+  href?: string;
+  current?: boolean;
+  disabled?: boolean;
+  /** Short count/status shown as text (for example "3"), never colour-only. */
+  badge?: string;
+}
+export interface SidebarGroup {
+  id: string;
+  label?: string;
+  items: SidebarItem[];
+}
+export function sidebarItems(groups: readonly SidebarGroup[]): SidebarItem[] {
+  return groups.flatMap((group) => group.items);
+}
+export function sidebarCurrentItem(
+  groups: readonly SidebarGroup[],
+): SidebarItem | undefined {
+  return sidebarItems(groups).find((item) => item.current);
+}
+export function sidebarItemLabel(item: SidebarItem, collapsed?: boolean): string {
+  const base = item.badge ? `${item.label}, ${item.badge}` : item.label;
+  return collapsed ? base : base;
+}
+export function sidebarToggleLabel(collapsed: boolean, label: string): string {
+  return collapsed ? `Expand ${label}` : `Collapse ${label}`;
+}
+
+export const sidebarSpec: ComponentSpec = {
+  name: "sidebar",
+  states: ["expanded", "collapsed", "current", "disabled"],
+  aria: {
+    role: "nav landmark with a label; groups are headed lists (heading + ul/li); items with href are real links, items without are real buttons",
+    current: "exactly one item may be current: aria-current=page plus a visible current style and the word current is never colour alone",
+    collapse: "collapse toggle is a button with aria-expanded naming Expand/Collapse <label>; collapsed items keep their full accessible names (labels hide visually only)",
+    badge: "badge counts render as text next to the label and inside the accessible name when collapsed",
+  },
+  keyboard: [
+    "Tab moves through toggle then items in reading order (natural order, no roving tabindex in a nav landmark)",
+    "Enter activates links/buttons natively; disabled items are not focusable",
+  ],
+  agentRules: [
+    'Import from the framework package root: import { Sidebar } from "@wrapcraft/react" (or "@wrapcraft/vue", "@wrapcraft/react-native").',
+    "label names the nav landmark (for example \"Primary\"); groups=[{ id, label, items: [{ id, label, href, current, disabled, badge }] }]; title/header and footer content compose around the list.",
+    "collapsed/onCollapsedChange (Vue v-model:collapsed) or defaultCollapsed; collapsible=false removes the toggle. onSelect/@select/onPress fires for button items (and alongside link navigation).",
+    "Mark the current page from the router (current: true, one item); Sidebar does not guess the route.",
+    "React Native: labelled View with link/button Pressables >=44dp, selected state on the current item, collapse toggle Pressable with expanded state; no drawer/gesture behaviour is bundled.",
+    "Style only through semantic tokens (--wc-surface, --wc-text, --wc-accent, --wc-focus); never hard-code colours.",
+  ],
+};
+
+export function sidebarClassName(collapsed?: boolean, extra?: string): string {
+  return ["wc-sidebar", collapsed ? "wc-sidebar--collapsed" : undefined, extra]
+    .filter(Boolean).join(" ");
+}

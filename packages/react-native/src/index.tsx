@@ -28,3 +28,5 @@ export { Empty, EmptyAction, Item, ItemGroup, ItemMedia, ItemContent, ItemTitle,
 export type { EmptyProps, EmptyActionProps, ItemProps, ItemGroupProps, MarkerProps, DirectionProviderProps, DirectionContextValue, ToastProps, ToastViewportProps, ToastProviderProps, ToastInput, ToastContextValue } from "./feedback.js";
 export { Calendar, Carousel, Combobox, Command, Resizable, ResizablePanelGroup } from "./advanced-inputs.js";
 export type { CalendarProps, CarouselProps, ComboboxProps, CommandProps, ResizableProps } from "./advanced-inputs.js";
+export { Chart, CodeBlock, DataTable, DatePicker, Questionnaire, Sidebar } from "./final-components.js";
+export type { ChartProps, CodeBlockProps, DataTableProps, DatePickerProps, QuestionnaireProps, SidebarProps } from "./final-components.js";

@@ -73,6 +73,10 @@
     "./advanced-inputs": {
       "types": "./dist/advanced-inputs.d.ts",
       "import": "./dist/advanced-inputs.js"
+    },
+    "./final-components": {
+      "types": "./dist/final-components.d.ts",
+      "import": "./dist/final-components.js"
     }
   },
   "license": "MIT",
