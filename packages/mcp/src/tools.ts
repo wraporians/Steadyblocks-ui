@@ -201,7 +201,7 @@ export function listComponentsTool(args: Args = {}) {
     version,
     framework: framework ?? null,
     components,
-    note: "Dialog is React/Vue only; every other component is in React, Vue and React Native.",
+    note: "All 66 components are in React, Vue and React Native.",
   };
 }
 
@@ -224,7 +224,7 @@ export function getComponentTool(args: Args = {}) {
     docs: `docs/components/${component.name}.md`,
   };
   if (!framework) return base;
-  // Throws a clear WrapcraftError when unavailable (e.g. dialog + react-native).
+  // Throws a clear WrapcraftError when unavailable in the requested framework.
   const plan = planInstall({ component: component.name, framework });
   return {
     ...base,
@@ -443,7 +443,7 @@ export function checkAccessibilityTool(args: Args = {}) {
       findings.push({
         severity: "error",
         rule: "dialog-title",
-        message: "Dialog has no title. Title is required — it becomes the accessible name via aria-labelledby.",
+        message: "Dialog has no title. Title is required — it becomes the accessible name (aria-labelledby on web, accessibilityLabel on React Native).",
         fix: 'Pass title="…" to <Dialog>.',
       });
     }
@@ -1618,7 +1618,7 @@ export const toolDefinitions: Array<{
   },
   {
     name: "list_components",
-    description: "List Wrapcraft components with per-framework availability (dialog is not in react-native).",
+    description: "List Wrapcraft components with per-framework availability (all 66 in react, vue and react-native).",
     inputSchema: {
       type: "object",
       properties: { framework: { type: "string", enum: [...adapterFrameworks] } },

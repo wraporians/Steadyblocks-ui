@@ -77,6 +77,10 @@
     "./final-components": {
       "types": "./dist/final-components.d.ts",
       "import": "./dist/final-components.js"
+    },
+    "./dialog": {
+      "import": "./dist/dialog.js",
+      "types": "./dist/dialog.d.ts"
     }
   },
   "license": "MIT",

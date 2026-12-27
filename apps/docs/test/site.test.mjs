@@ -43,9 +43,10 @@ test("registry components are present with honest availability", () => {
     for (const state of component.states) assert.ok(page.includes(state), state);
     for (const pkg of Object.values(component.implementations)) assert.ok(page.includes(pkg), pkg);
   }
-  // Dialog is not in the React Native adapter — the site must say so.
-  assert.match(read("components/dialog/index.html"), /not in the React Native adapter yet/);
-  assert.match(read("react-native/index.html"), /Dialog is not in the React Native adapter yet/);
+  // Dialog is in the React Native adapter — the site must show the RN example.
+  assert.match(read("components/dialog/index.html"), /@wrapcraft\/react-native/);
+  assert.match(read("components/dialog/index.html"), /accessibilityViewIsModal/);
+  assert.doesNotMatch(read("react-native/index.html"), /Dialog is not in the React Native adapter yet/);
 });
 
 test("no placeholder text, honest pre-release status", () => {

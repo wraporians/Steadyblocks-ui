@@ -70,7 +70,8 @@ export const registry = {
       "spec": "@wrapcraft/core/dialog",
       "implementations": {
         "react": "@wrapcraft/react",
-        "vue": "@wrapcraft/vue"
+        "vue": "@wrapcraft/vue",
+        "react-native": "@wrapcraft/react-native"
       },
       "styles": [
         "@wrapcraft/tokens/tokens.css",
