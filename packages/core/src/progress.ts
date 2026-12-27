@@ -10,10 +10,10 @@ export const progressSpec: ComponentSpec = {
   },
   keyboard: ["Progress is not focusable and has no keyboard behaviour"],
   agentRules: [
-    'Import from the framework package root: import { Progress } from "@wrapcraft/react" (or "@wrapcraft/vue", "@wrapcraft/react-native").',
+    'Import from the framework package root: import { Progress } from "@steadyblocks/react" (or "@steadyblocks/vue", "@steadyblocks/react-native").',
     "Always label it (aria-label=\"Upload progress\"); an unlabelled progressbar is meaningless to screen readers.",
     "Use indeterminate only when progress genuinely cannot be measured.",
-    "Style only through semantic tokens (--wc-accent on --wc-border track); never hard-code colours.",
+    "Style only through semantic tokens (--sb-accent on --sb-border track); never hard-code colours.",
   ],
 };
 
@@ -25,5 +25,5 @@ export function progressPercent(value?: number | null, max = 100): number | null
 }
 
 export function progressClassName(extra?: string): string {
-  return ["wc-progress", extra].filter(Boolean).join(" ");
+  return ["sb-progress", extra].filter(Boolean).join(" ");
 }

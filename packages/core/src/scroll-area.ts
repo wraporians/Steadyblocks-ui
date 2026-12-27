@@ -27,18 +27,18 @@ export const scrollAreaSpec: ComponentSpec = {
     "Never hijack wheel/touch scrolling or trap focus inside the area",
   ],
   agentRules: [
-    'Import from the framework package root: import { ScrollArea } from "@wrapcraft/react" (or "@wrapcraft/vue", "@wrapcraft/react-native").',
+    'Import from the framework package root: import { ScrollArea } from "@steadyblocks/react" (or "@steadyblocks/vue", "@steadyblocks/react-native").',
     "Always label the region and set a real max height/width; unbounded content belongs in normal page flow.",
     "Orientation vertical (default), horizontal or both; keep interactive children reachable by Tab in order.",
     "Do not put essential content only inside a scroll area when it could be on the page; never nest scroll areas.",
     "React Native maps to ScrollView (horizontal prop for horizontal orientation) with the same label.",
-    "Style only through semantic tokens (--wc-surface, --wc-border, --wc-muted, --wc-focus); never hard-code colours.",
+    "Style only through semantic tokens (--sb-surface, --sb-border, --sb-muted, --sb-focus); never hard-code colours.",
   ],
 };
 
 export function scrollAreaClassName(orientation: ScrollAreaOrientation = "vertical", extra?: string): string {
-  return ["wc-scroll-area", `wc-scroll-area--${orientation}`, extra].filter(Boolean).join(" ");
+  return ["sb-scroll-area", `sb-scroll-area--${orientation}`, extra].filter(Boolean).join(" ");
 }
 export function scrollAreaViewportClassName(extra?: string): string {
-  return ["wc-scroll-area__viewport", extra].filter(Boolean).join(" ");
+  return ["sb-scroll-area__viewport", extra].filter(Boolean).join(" ");
 }

@@ -45,23 +45,23 @@ export const inputOTPSpec: ComponentSpec = {
     "SMS autofill works through autocomplete=one-time-code (textContentType=oneTimeCode on React Native)",
   ],
   agentRules: [
-    'Import from the framework package root: import { InputOTP } from "@wrapcraft/react" (or "@wrapcraft/vue", "@wrapcraft/react-native").',
+    'Import from the framework package root: import { InputOTP } from "@steadyblocks/react" (or "@steadyblocks/vue", "@steadyblocks/react-native").',
     "Always pass a visible label; keep autocomplete one-time-code and the numeric keyboard — do not override them away.",
     "Control with value/onValueChange (React, React Native) or v-model (Vue), or defaultValue uncontrolled; onComplete fires once the code reaches full length.",
     "Length defaults to 6 (clamped 4-10); non-digits are stripped, so validate the sanitised value, not raw keystrokes.",
     "Never build one-input-per-digit OTPs: they break paste, autofill and screen-reader announcement.",
-    "Style only through semantic tokens (--wc-surface-raised, --wc-text, --wc-border, --wc-focus); never hard-code colours.",
+    "Style only through semantic tokens (--sb-surface-raised, --sb-text, --sb-border, --sb-focus); never hard-code colours.",
   ],
 };
 
 export function inputOTPClassName(extra?: string): string {
-  return ["wc-input-otp", extra].filter(Boolean).join(" ");
+  return ["sb-input-otp", extra].filter(Boolean).join(" ");
 }
 export function inputOTPSegmentClassName(state: { filled?: boolean; active?: boolean } = {}, extra?: string): string {
   return [
-    "wc-input-otp__segment",
-    state.filled ? "wc-input-otp__segment--filled" : undefined,
-    state.active ? "wc-input-otp__segment--active" : undefined,
+    "sb-input-otp__segment",
+    state.filled ? "sb-input-otp__segment--filled" : undefined,
+    state.active ? "sb-input-otp__segment--active" : undefined,
     extra,
   ].filter(Boolean).join(" ");
 }

@@ -11,13 +11,7 @@ export interface ChartDatum {
 
 /** Largest absolute value, at least 1 so bar scaling never divides by zero. */
 export function chartMaxValue(data: readonly ChartDatum[]): number {
-  // Loop, not Math.max(...spread): spreading a large series overflows the stack.
-  let max = 1;
-  for (const d of data) {
-    const abs = Math.abs(Number.isFinite(d.value) ? d.value : 0);
-    if (abs > max) max = abs;
-  }
-  return max;
+  return Math.max(1, ...data.map((d) => Math.abs(Number.isFinite(d.value) ? d.value : 0)));
 }
 /** Bar length as a 0-100 percent of the largest absolute value. */
 export function chartBarPercent(value: number, max: number): number {
@@ -30,14 +24,9 @@ export function chartValueText(datum: ChartDatum, unit?: string): string {
 /** Plain-language summary naming the highest and lowest points (never colour-only). */
 export function chartSummaryText(data: readonly ChartDatum[], unit?: string): string {
   if (!data.length) return "No data to chart.";
-  // Single pass instead of sorting a copy just to find the extremes.
-  // Ties keep the first highest and last lowest, matching the old stable sort.
-  let high = data[0];
-  let low = data[0];
-  for (const datum of data) {
-    if (datum.value > high.value) high = datum;
-    if (datum.value <= low.value) low = datum;
-  }
+  const sorted = [...data].sort((a, b) => b.value - a.value);
+  const high = sorted[0];
+  const low = sorted[sorted.length - 1];
   if (data.length === 1) return `One data point: ${chartValueText(high, unit)}.`;
   return `${data.length} data points. Highest: ${chartValueText(high, unit)}. Lowest: ${chartValueText(low, unit)}.`;
 }
@@ -56,15 +45,15 @@ export const chartSpec: ComponentSpec = {
     "No hover-only values: every value is in the table and summary text",
   ],
   agentRules: [
-    'Import from the framework package root: import { Chart } from "@wrapcraft/react" (or "@wrapcraft/vue", "@wrapcraft/react-native").',
+    'Import from the framework package root: import { Chart } from "@steadyblocks/react" (or "@steadyblocks/vue", "@steadyblocks/react-native").',
     "title is required and names what is plotted; data=[{ label, value, description }] with finite numbers; type bar (horizontal, default) or column; unit names the measure (for example unit=\"signups\").",
     "Never encode meaning in colour alone and never hide the data table: it is the accessible alternative, not a fallback to remove.",
     "For more than one series or time axes, keep the table complete and say so in description; Chart plots one series honestly.",
     "React Native: labelled View with bar Views plus a text row per data point (label and value words); no SVG/canvas dependency.",
-    "Style only through semantic tokens (--wc-surface-raised, --wc-text, --wc-accent, --wc-focus); never hard-code colours.",
+    "Style only through semantic tokens (--sb-surface-raised, --sb-text, --sb-accent, --sb-focus); never hard-code colours.",
   ],
 };
 
 export function chartClassName(type: ChartType = "bar", extra?: string): string {
-  return ["wc-chart", `wc-chart--${type}`, extra].filter(Boolean).join(" ");
+  return ["sb-chart", `sb-chart--${type}`, extra].filter(Boolean).join(" ");
 }

@@ -20,18 +20,18 @@ export const inputGroupSpec: ComponentSpec = {
     "Native text editing keys are preserved; clicking an addon focuses the input",
   ],
   agentRules: [
-    'Import from the framework package root: import { InputGroup } from "@wrapcraft/react" (or "@wrapcraft/vue", "@wrapcraft/react-native").',
+    'Import from the framework package root: import { InputGroup } from "@steadyblocks/react" (or "@steadyblocks/vue", "@steadyblocks/react-native").',
     "Always pass a visible label naming the value (e.g. \"Price\"); a currency symbol addon is not the label.",
     "Keep addons short and decorative (aria-hidden) or label them with prefixLabel/suffixLabel (e.g. prefix \"$\" prefixLabel=\"US dollars\"); interactive addons must be real buttons with their own label.",
     "Pass description/error so aria-describedby and aria-invalid wire automatically; invalid never relies on colour alone.",
     "Set type, autoComplete, inputMode and name on the input for the data being collected.",
-    "Style only through semantic tokens (--wc-surface, --wc-surface-raised, --wc-text, --wc-muted, --wc-border, --wc-focus); never hard-code colours.",
+    "Style only through semantic tokens (--sb-surface, --sb-surface-raised, --sb-text, --sb-muted, --sb-border, --sb-focus); never hard-code colours.",
   ],
 };
 
 export function inputGroupClassName(size: InputGroupSize = "md", extra?: string): string {
-  return ["wc-input-group", `wc-input-group--${size}`, extra].filter(Boolean).join(" ");
+  return ["sb-input-group", `sb-input-group--${size}`, extra].filter(Boolean).join(" ");
 }
 export function inputGroupAddonClassName(position: InputGroupAddonPosition = "start", extra?: string): string {
-  return ["wc-input-group__addon", `wc-input-group__addon--${position}`, extra].filter(Boolean).join(" ");
+  return ["sb-input-group__addon", `sb-input-group__addon--${position}`, extra].filter(Boolean).join(" ");
 }

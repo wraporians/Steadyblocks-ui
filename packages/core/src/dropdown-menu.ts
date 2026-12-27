@@ -53,34 +53,34 @@ export const dropdownMenuSpec: ComponentSpec = {
     "Escape or Tab closes without activating; Escape returns focus to the trigger",
   ],
   agentRules: [
-    'Import from the framework package root: import { DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuItem } from "@wrapcraft/react" (or "@wrapcraft/vue", "@wrapcraft/react-native").',
+    'Import from the framework package root: import { DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuItem } from "@steadyblocks/react" (or "@steadyblocks/vue", "@steadyblocks/react-native").',
     "Menu items are actions, not navigation state: use Select for choosing a value and links for navigation.",
     "Every item needs a text label naming the action; destructive items use variant=\"destructive\" plus explicit wording.",
     "Control with open/onOpenChange (React, React Native) or v-model:open (Vue), or defaultOpen uncontrolled; item activation fires onSelect.",
     "Keep the visible focus ring; never remove outlines or trap focus in the menu.",
-    "Style only through semantic tokens (--wc-surface-raised, --wc-text, --wc-border, --wc-focus); never hard-code colours.",
+    "Style only through semantic tokens (--sb-surface-raised, --sb-text, --sb-border, --sb-focus); never hard-code colours.",
   ],
 };
 
 export function dropdownMenuClassName(extra?: string): string {
-  return ["wc-dropdown-menu", extra].filter(Boolean).join(" ");
+  return ["sb-dropdown-menu", extra].filter(Boolean).join(" ");
 }
 export function dropdownMenuTriggerClassName(extra?: string): string {
-  return ["wc-dropdown-menu__trigger", extra].filter(Boolean).join(" ");
+  return ["sb-dropdown-menu__trigger", extra].filter(Boolean).join(" ");
 }
 export function dropdownMenuContentClassName(align: DropdownMenuAlign = "start", extra?: string): string {
-  return ["wc-dropdown-menu__content", `wc-dropdown-menu__content--${align}`, extra].filter(Boolean).join(" ");
+  return ["sb-dropdown-menu__content", `sb-dropdown-menu__content--${align}`, extra].filter(Boolean).join(" ");
 }
 export function dropdownMenuItemClassName(variant: DropdownMenuItemVariant = "default", extra?: string): string {
-  return ["wc-dropdown-menu__item", variant === "destructive" ? "wc-dropdown-menu__item--destructive" : undefined, extra]
+  return ["sb-dropdown-menu__item", variant === "destructive" ? "sb-dropdown-menu__item--destructive" : undefined, extra]
     .filter(Boolean).join(" ");
 }
 export function dropdownMenuLabelClassName(extra?: string): string {
-  return ["wc-dropdown-menu__label", extra].filter(Boolean).join(" ");
+  return ["sb-dropdown-menu__label", extra].filter(Boolean).join(" ");
 }
 export function dropdownMenuSeparatorClassName(extra?: string): string {
-  return ["wc-dropdown-menu__separator", extra].filter(Boolean).join(" ");
+  return ["sb-dropdown-menu__separator", extra].filter(Boolean).join(" ");
 }
 export function dropdownMenuShortcutClassName(extra?: string): string {
-  return ["wc-dropdown-menu__shortcut", extra].filter(Boolean).join(" ");
+  return ["sb-dropdown-menu__shortcut", extra].filter(Boolean).join(" ");
 }

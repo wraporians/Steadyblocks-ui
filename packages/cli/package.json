@@ -1,7 +1,7 @@
 {
-  "name": "@wrapcraft/cli",
+  "name": "@steadyblocks/cli",
   "version": "0.0.0",
-  "description": "Wrapcraft CLI: init/add/list for agent-ready UI components",
+  "description": "Steadyblocks CLI: init/add/list for agent-ready UI components",
   "license": "MIT",
   "type": "module",
   "main": "./dist/index.js",
@@ -17,7 +17,7 @@
     }
   },
   "bin": {
-    "wrapcraft": "./dist/index.js"
+    "steadyblocks": "./dist/index.js"
   },
   "scripts": {
     "build": "node scripts/sync-registry.mjs && tsc -p tsconfig.json",
@@ -33,7 +33,7 @@
     "dist"
   ],
   "keywords": [
-    "wrapcraft",
+    "steadyblocks",
     "cli",
     "ui-components",
     "agent-ready"

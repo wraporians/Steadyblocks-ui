@@ -12,13 +12,13 @@ export const separatorSpec: ComponentSpec = {
   },
   keyboard: ["Separator is not focusable and has no keyboard behaviour"],
   agentRules: [
-    'Import from the framework package root: import { Separator } from "@wrapcraft/react" (or "@wrapcraft/vue", "@wrapcraft/react-native").',
+    'Import from the framework package root: import { Separator } from "@steadyblocks/react" (or "@steadyblocks/vue", "@steadyblocks/react-native").',
     "Default to decorative; only mark semantic when the divider separates distinct sections for screen-reader users.",
     "Vertical separators need a sized parent (height comes from the container).",
-    "Style only through semantic tokens (--wc-border); never hard-code colours.",
+    "Style only through semantic tokens (--sb-border); never hard-code colours.",
   ],
 };
 
 export function separatorClassName(orientation: SeparatorOrientation = "horizontal", extra?: string): string {
-  return ["wc-separator", `wc-separator--${orientation}`, extra].filter(Boolean).join(" ");
+  return ["sb-separator", `sb-separator--${orientation}`, extra].filter(Boolean).join(" ");
 }

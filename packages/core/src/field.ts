@@ -47,15 +47,15 @@ export const fieldSpec: ComponentSpec = {
     "Clicking/tapping the label focuses or activates the associated control (native label behaviour)",
   ],
   agentRules: [
-    'Import from the framework package root: import { Field } from "@wrapcraft/react" (or "@wrapcraft/vue", "@wrapcraft/react-native").',
+    'Import from the framework package root: import { Field } from "@steadyblocks/react" (or "@steadyblocks/vue", "@steadyblocks/react-native").',
     "Wrap exactly one control; Field wires its id, aria-describedby, aria-invalid, required and disabled from the label/description/error props — do not repeat the label inside the control.",
     "Always pass a visible label naming the data being collected; placeholder is never the label.",
     "Pass description for format hints and error for validation messages; invalid state must not rely on colour alone.",
     "On React Native there is no label element: Field renders label/description/error Text and passes accessibilityLabel/accessibilityHint to the control child.",
-    "Style only through semantic tokens (--wc-text, --wc-muted, --wc-danger, --wc-focus); never hard-code colours.",
+    "Style only through semantic tokens (--sb-text, --sb-muted, --sb-danger, --sb-focus); never hard-code colours.",
   ],
 };
 
 export function fieldClassName(orientation: FieldOrientation = "vertical", extra?: string): string {
-  return ["wc-field", `wc-field--${orientation}`, extra].filter(Boolean).join(" ");
+  return ["sb-field", `sb-field--${orientation}`, extra].filter(Boolean).join(" ");
 }

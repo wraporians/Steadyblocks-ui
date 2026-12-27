@@ -47,7 +47,7 @@ export const menubarSpec: ComponentSpec = {
     "ArrowLeft/ArrowRight inside an open menu switch to the neighbouring menu; Escape closes and returns focus to the trigger; Tab closes and moves on",
   ],
   agentRules: [
-    'Import from the framework package root: import { Menubar, MenubarMenu, MenubarTrigger, MenubarContent, MenubarItem } from "@wrapcraft/react" (or "@wrapcraft/vue", "@wrapcraft/react-native").',
+    'Import from the framework package root: import { Menubar, MenubarMenu, MenubarTrigger, MenubarContent, MenubarItem } from "@steadyblocks/react" (or "@steadyblocks/vue", "@steadyblocks/react-native").',
     "Use a menubar for app-style command sets (File/Edit/View); use NavigationMenu for site navigation links and DropdownMenu for one action list.",
     "Label the menubar and give every MenubarMenu a stable value and a text trigger label naming its command group.",
     "Items are actions with text labels; destructive items use variant=\"destructive\" plus explicit wording. Activation fires onSelect.",
@@ -57,30 +57,30 @@ export const menubarSpec: ComponentSpec = {
 };
 
 export function menubarClassName(size: MenubarSize = "md", extra?: string): string {
-  return ["wc-menubar", `wc-menubar--${size}`, extra].filter(Boolean).join(" ");
+  return ["sb-menubar", `sb-menubar--${size}`, extra].filter(Boolean).join(" ");
 }
 export function menubarMenuClassName(extra?: string): string {
-  return ["wc-menubar__menu", extra].filter(Boolean).join(" ");
+  return ["sb-menubar__menu", extra].filter(Boolean).join(" ");
 }
 export function menubarTriggerClassName(extra?: string): string {
-  return ["wc-menubar__trigger", extra].filter(Boolean).join(" ");
+  return ["sb-menubar__trigger", extra].filter(Boolean).join(" ");
 }
 export function menubarContentClassName(extra?: string): string {
-  return ["wc-menubar__content", extra].filter(Boolean).join(" ");
+  return ["sb-menubar__content", extra].filter(Boolean).join(" ");
 }
 export function menubarItemClassName(
   variant: MenubarItemVariant = "default", extra?: string,
 ): string {
-  return ["wc-menubar__item",
-    variant === "destructive" ? "wc-menubar__item--destructive" : undefined, extra]
+  return ["sb-menubar__item",
+    variant === "destructive" ? "sb-menubar__item--destructive" : undefined, extra]
     .filter(Boolean).join(" ");
 }
 export function menubarLabelClassName(extra?: string): string {
-  return ["wc-menubar__label", extra].filter(Boolean).join(" ");
+  return ["sb-menubar__label", extra].filter(Boolean).join(" ");
 }
 export function menubarSeparatorClassName(extra?: string): string {
-  return ["wc-menubar__separator", extra].filter(Boolean).join(" ");
+  return ["sb-menubar__separator", extra].filter(Boolean).join(" ");
 }
 export function menubarShortcutClassName(extra?: string): string {
-  return ["wc-menubar__shortcut", extra].filter(Boolean).join(" ");
+  return ["sb-menubar__shortcut", extra].filter(Boolean).join(" ");
 }

@@ -16,17 +16,17 @@ export const buttonGroupSpec: ComponentSpec = {
     "No roving tabindex and no arrow-key handling — that is Tabs/toolbar behaviour, not a button group",
   ],
   agentRules: [
-    'Import from the framework package root: import { ButtonGroup, ButtonGroupSeparator } from "@wrapcraft/react" (or "@wrapcraft/vue", "@wrapcraft/react-native").',
+    'Import from the framework package root: import { ButtonGroup, ButtonGroupSeparator } from "@steadyblocks/react" (or "@steadyblocks/vue", "@steadyblocks/react-native").',
     "Always pass label naming the set (e.g. label=\"Text alignment\"); an unlabelled group announces as nothing.",
     "Group related actions only (2-5); orientation vertical stacks with attached borders. For switching views use Tabs, for a single on/off use Toggle.",
     "Children are real Button/Toggle/link elements — never clickable divs; disabled state belongs to the child button.",
-    "Style only through semantic tokens (--wc-border, --wc-focus); attached borders/radius come from layout.css, do not re-add gaps or margins.",
+    "Style only through semantic tokens (--sb-border, --sb-focus); attached borders/radius come from layout.css, do not re-add gaps or margins.",
   ],
 };
 
 export function buttonGroupClassName(orientation: ButtonGroupOrientation = "horizontal", extra?: string): string {
-  return ["wc-button-group", `wc-button-group--${orientation}`, extra].filter(Boolean).join(" ");
+  return ["sb-button-group", `sb-button-group--${orientation}`, extra].filter(Boolean).join(" ");
 }
 export function buttonGroupSeparatorClassName(extra?: string): string {
-  return ["wc-button-group__separator", extra].filter(Boolean).join(" ");
+  return ["sb-button-group__separator", extra].filter(Boolean).join(" ");
 }

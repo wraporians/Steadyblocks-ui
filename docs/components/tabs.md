@@ -3,9 +3,9 @@
 Views switched in place. Orientation: `horizontal` (default) or `vertical`. Activation: `automatic` (default, arrows select) or `manual` (arrows move, Enter/Space selects). States: selected, unselected, hover, focus-visible, disabled.
 
 ```tsx
-import { Tabs, TabsList, TabsTrigger, TabsContent } from "@wrapcraft/react";
-import "@wrapcraft/tokens/tokens.css";
-import "@wrapcraft/tokens/disclosure.css"; // web only
+import { Tabs, TabsList, TabsTrigger, TabsContent } from "@steadyblocks/react";
+import "@steadyblocks/tokens/tokens.css";
+import "@steadyblocks/tokens/disclosure.css"; // web only
 
 <Tabs defaultValue="general">
   <TabsList label="Settings">

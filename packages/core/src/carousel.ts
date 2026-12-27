@@ -50,18 +50,18 @@ export const carouselSpec: ComponentSpec = {
     "ArrowLeft/ArrowRight on the carousel region (outside text inputs) move one slide",
   ],
   agentRules: [
-    'Import from the framework package root: import { Carousel } from "@wrapcraft/react" (or "@wrapcraft/vue", "@wrapcraft/react-native").',
+    'Import from the framework package root: import { Carousel } from "@steadyblocks/react" (or "@steadyblocks/vue", "@steadyblocks/react-native").',
     "Pass label naming the set and items=[{ id, title, description }] (renderItem / item slot for richer slide content); index/defaultIndex + onIndexChange (React, React Native) or v-model:index (Vue).",
     "Keep slides short and put essential content outside the carousel too — hidden slides are not read until shown. loop wraps past the ends; without it previous/next disable at the ends.",
     "autoPlay (ms) is opt-in and pausable; never autoplay essential or long-form content.",
     "React Native: current slide View with Slide n of m label, >=44dp previous/next/dot Pressables with selected state; swipe is not implemented — controls are the contract.",
-    "Style only through semantic tokens (--wc-surface-raised, --wc-text, --wc-accent, --wc-focus); never hard-code colours.",
+    "Style only through semantic tokens (--sb-surface-raised, --sb-text, --sb-accent, --sb-focus); never hard-code colours.",
   ],
 };
 
 export function carouselClassName(extra?: string): string {
-  return ["wc-carousel", extra].filter(Boolean).join(" ");
+  return ["sb-carousel", extra].filter(Boolean).join(" ");
 }
 export function carouselSlideClassName(extra?: string): string {
-  return ["wc-carousel__slide", extra].filter(Boolean).join(" ");
+  return ["sb-carousel__slide", extra].filter(Boolean).join(" ");
 }

@@ -63,16 +63,16 @@ export const nativeSelectSpec: ComponentSpec = {
     "Arrow keys, type-ahead, Enter/Space and Escape behave as the native platform select (do not reimplement them)",
   ],
   agentRules: [
-    'Import from the framework package root: import { NativeSelect } from "@wrapcraft/react" (or "@wrapcraft/vue", "@wrapcraft/react-native").',
+    'Import from the framework package root: import { NativeSelect } from "@steadyblocks/react" (or "@steadyblocks/vue", "@steadyblocks/react-native").',
     "Always pass a visible label; use placeholder only as the empty first option (e.g. \"Choose a country\"), never as the label.",
     "Give every option a stable value and a plain-text label; mark unavailable choices disabled instead of removing them when the reason matters.",
     "Control with value/onValueChange (React, React Native) or v-model (Vue), or defaultValue uncontrolled.",
     "Use NativeSelect for long lists and platform pickers; RadioGroup for 2-7 options that should all stay visible.",
     "On React Native there is no native select element: the adapter renders a labelled option list with radio semantics — do not invent a picker import.",
-    "Style only through semantic tokens (--wc-surface-raised, --wc-text, --wc-border, --wc-focus); never hard-code colours.",
+    "Style only through semantic tokens (--sb-surface-raised, --sb-text, --sb-border, --sb-focus); never hard-code colours.",
   ],
 };
 
 export function nativeSelectClassName(size: NativeSelectSize = "md", extra?: string): string {
-  return ["wc-native-select", `wc-native-select--${size}`, extra].filter(Boolean).join(" ");
+  return ["sb-native-select", `sb-native-select--${size}`, extra].filter(Boolean).join(" ");
 }

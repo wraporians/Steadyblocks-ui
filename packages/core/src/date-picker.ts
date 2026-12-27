@@ -43,15 +43,15 @@ export const datePickerSpec: ComponentSpec = {
     "Calendar toggle: Enter/Space opens; inside the grid arrows/Home/End/PageUp/PageDown move, Enter selects and closes, Escape closes without changing the value",
   ],
   agentRules: [
-    'Import from the framework package root: import { DatePicker } from "@wrapcraft/react" (or "@wrapcraft/vue", "@wrapcraft/react-native").',
+    'Import from the framework package root: import { DatePicker } from "@steadyblocks/react" (or "@steadyblocks/vue", "@steadyblocks/react-native").',
     "label is required (visible); value/defaultValue + onValueChange (Vue v-model) are ISO yyyy-mm-dd strings; min/max/disabledDates constrain both the native input and the Calendar panel; name submits with forms on web.",
     "Use DatePicker for a form field with label/error/required; use Calendar alone for an inline always-visible picker.",
     "description/error/required/disabled follow the form contract (aria-describedby, aria-invalid); out-of-range typed dates surface the built-in error text unless error overrides it.",
     "React Native: labelled yyyy-mm-dd TextInput plus a toggle revealing the Calendar day Pressables (>=44dp); no native date-picker dependency is bundled.",
-    "Style only through semantic tokens (--wc-surface-raised, --wc-text, --wc-accent, --wc-focus); never hard-code colours.",
+    "Style only through semantic tokens (--sb-surface-raised, --sb-text, --sb-accent, --sb-focus); never hard-code colours.",
   ],
 };
 
 export function datePickerClassName(extra?: string): string {
-  return ["wc-date-picker", extra].filter(Boolean).join(" ");
+  return ["sb-date-picker", extra].filter(Boolean).join(" ");
 }
