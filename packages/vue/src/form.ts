@@ -11,7 +11,7 @@ const cls = (base: string, attrs: Record<string, unknown>) =>
   [base, typeof attrs.class === "string" ? attrs.class : undefined].filter(Boolean).join(" ");
 
 export const Label = defineComponent({
-  name: "WcLabel",
+  name: "SbLabel",
   inheritAttrs: false,
   props: {
     for: { type: String, default: undefined },
@@ -37,7 +37,7 @@ export const Label = defineComponent({
 });
 
 export const Textarea = defineComponent({
-  name: "WcTextarea",
+  name: "SbTextarea",
   inheritAttrs: false,
   props: {
     modelValue: { type: String, default: undefined },
@@ -111,7 +111,7 @@ function checkText(label: string | undefined, description: string | undefined, d
 }
 
 export const Checkbox = defineComponent({
-  name: "WcCheckbox",
+  name: "SbCheckbox",
   inheritAttrs: false,
   props: {
     modelValue: { type: Boolean, default: undefined },
@@ -166,7 +166,7 @@ export const Checkbox = defineComponent({
 });
 
 export const Switch = defineComponent({
-  name: "WcSwitch",
+  name: "SbSwitch",
   inheritAttrs: false,
   props: {
     modelValue: { type: Boolean, default: undefined },
@@ -217,7 +217,7 @@ interface RadioGroupContextValue {
 const radioGroupKey: InjectionKey<ComputedRef<RadioGroupContextValue>> = Symbol("sb-radio-group");
 
 export const RadioGroup = defineComponent({
-  name: "WcRadioGroup",
+  name: "SbRadioGroup",
   inheritAttrs: false,
   props: {
     modelValue: { type: String, default: undefined },
@@ -276,7 +276,7 @@ export const RadioGroup = defineComponent({
 });
 
 export const RadioGroupItem = defineComponent({
-  name: "WcRadioGroupItem",
+  name: "SbRadioGroupItem",
   inheritAttrs: false,
   props: {
     value: { type: String, required: true },

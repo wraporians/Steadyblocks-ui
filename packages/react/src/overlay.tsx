@@ -7,6 +7,7 @@ import {
   popoverClassName, popoverContentClassName, popoverTriggerClassName, sheetClassName,
   sheetContentClassName, sheetTriggerClassName, tooltipClassName, tooltipCloseDelay,
   tooltipContentClassName, tooltipOpenDelay, tooltipTriggerClassName, trapTabTarget,
+  safeHref, safeTargetRel,
 } from "@steadyblocks/core";
 import type { DrawerSide, OverlayAlign, OverlaySide, SheetSide } from "@steadyblocks/core";
 
@@ -335,7 +336,7 @@ export interface HoverCardTriggerProps extends Omit<AnchorHTMLAttributes<HTMLAnc
   children?: ReactNode;
 }
 export const HoverCardTrigger = forwardRef<HTMLElement, HoverCardTriggerProps>(function HoverCardTrigger(
-  { href, className, onClick, children, ...props }, ref,
+  { href, target, rel, className, onClick, children, ...props }, ref,
 ) {
   const ctx = useContext(HoverCardContext);
   const common = {
@@ -351,7 +352,7 @@ export const HoverCardTrigger = forwardRef<HTMLElement, HoverCardTriggerProps>(f
   };
   if (href) {
     return (
-      <a {...props} {...common} ref={register as never} href={href} onClick={onClick as never}>
+      <a {...props} {...common} ref={register as never} href={safeHref(href)} target={target} rel={safeTargetRel(target, rel)} onClick={onClick as never}>
         {children}
       </a>
     );

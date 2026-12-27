@@ -4,7 +4,7 @@ import { dialogClassName, dialogSizes, focusableSelector, trapTabTarget } from "
 import type { DialogSize } from "@steadyblocks/core";
 
 export const Dialog = defineComponent({
-  name: "WcDialog",
+  name: "SbDialog",
   inheritAttrs: false,
   props: {
     open: { type: Boolean, default: false },

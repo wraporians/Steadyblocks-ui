@@ -16,6 +16,7 @@ import {
   tableCaptionClassName, tableCellClassName, tableClassName, tableFooterClassName,
   tableHeadClassName, tableHeaderClassName, tableNextSortDirection, tableRowClassName,
   tableWrapperClassName,
+  safeHref, safeTargetRel,
 } from "@steadyblocks/core";
 import type {
   DropdownMenuAlign, DropdownMenuItemVariant, PaginationSize, ScrollAreaOrientation,
@@ -526,13 +527,13 @@ export interface PaginationLinkProps
 }
 /** Page control: a link when href is given, otherwise a button firing onPageChange. */
 export function PaginationLink({
-  page, current, disabled, onPageChange, href, className, children,
+  page, current, disabled, onPageChange, href, target, rel, className, children,
   "aria-label": ariaLabel, ...props
 }: PaginationLinkProps) {
   const label = ariaLabel ?? (page !== undefined ? paginationPageLabel(page, current) : undefined);
   if (href && !disabled) {
     return (
-      <a {...props} href={href} className={paginationLinkClassName(className)}
+      <a {...props} href={safeHref(href)} target={target} rel={safeTargetRel(target, rel)} className={paginationLinkClassName(className)}
         aria-label={label} aria-current={current ? "page" : undefined}>
         {children ?? page}
       </a>

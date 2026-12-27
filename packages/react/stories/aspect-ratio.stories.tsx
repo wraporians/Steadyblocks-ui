@@ -1,7 +1,7 @@
 import { AspectRatio } from "../src/index.js";
 export default { title: "Components/AspectRatio", component: AspectRatio };
 const fill = (label: string) => (
-  <div style={{ display: "flex", alignItems: "center", justifyContent: "center", background: "var(--wc-surface-raised)", color: "var(--wc-muted)", border: "1px solid var(--wc-border)" }}>{label}</div>
+  <div style={{ display: "flex", alignItems: "center", justifyContent: "center", background: "var(--sb-surface-raised)", color: "var(--sb-muted)", border: "1px solid var(--sb-border)" }}>{label}</div>
 );
 export const Default = () => (
   <div style={{ maxWidth: 480 }}><AspectRatio>{fill("16 / 9 — space reserved before media loads")}</AspectRatio></div>
@@ -18,7 +18,7 @@ export const Ratios = () => (
 export const Media = () => (
   <div style={{ maxWidth: 480 }}>
     <AspectRatio ratio={16 / 9}>
-      <div role="img" aria-label="Placeholder landscape photograph" style={{ display: "flex", alignItems: "center", justifyContent: "center", background: "var(--wc-accent)", color: "var(--wc-on-accent)" }}>
+      <div role="img" aria-label="Placeholder landscape photograph" style={{ display: "flex", alignItems: "center", justifyContent: "center", background: "var(--sb-accent)", color: "var(--sb-on-accent)" }}>
         Media fills the reserved box
       </div>
     </AspectRatio>

@@ -10,6 +10,7 @@ import {
   questionnaireProgress, questionnaireQuestionError, questionnaireStepText,
   sidebarClassName, sidebarItemLabel, sidebarToggleLabel, sortDataTableRows,
   toggleDataTableSelection, toggleQuestionnaireOption,
+  safeHref,
 } from "@steadyblocks/core";
 import type {
   ChartDatum, ChartType, DataTableColumn, DataTableRow, DataTableSort,
@@ -24,7 +25,7 @@ const validator = (values: readonly string[]) => (v: string) => values.includes(
 /* ---------------------------------- Chart ---------------------------------- */
 
 export const Chart = defineComponent({
-  name: "WcChart",
+  name: "SbChart",
   inheritAttrs: false,
   props: {
     title: { type: String, required: true },
@@ -87,7 +88,7 @@ export const Chart = defineComponent({
 /* -------------------------------- CodeBlock -------------------------------- */
 
 export const CodeBlock = defineComponent({
-  name: "WcCodeBlock",
+  name: "SbCodeBlock",
   inheritAttrs: false,
   props: {
     code: { type: String, required: true },
@@ -151,7 +152,7 @@ export const CodeBlock = defineComponent({
 /* -------------------------------- DataTable -------------------------------- */
 
 export const DataTable = defineComponent({
-  name: "WcDataTable",
+  name: "SbDataTable",
   inheritAttrs: false,
   props: {
     label: { type: String, required: true },
@@ -319,7 +320,7 @@ export const DataTable = defineComponent({
 /* -------------------------------- DatePicker ------------------------------- */
 
 export const DatePicker = defineComponent({
-  name: "WcDatePicker",
+  name: "SbDatePicker",
   inheritAttrs: false,
   props: {
     label: { type: String, required: true },
@@ -423,7 +424,7 @@ export const DatePicker = defineComponent({
 /* ------------------------------- Questionnaire ------------------------------ */
 
 export const Questionnaire = defineComponent({
-  name: "WcQuestionnaire",
+  name: "SbQuestionnaire",
   inheritAttrs: false,
   props: {
     title: { type: String, required: true },
@@ -564,7 +565,7 @@ export const Questionnaire = defineComponent({
 /* --------------------------------- Sidebar --------------------------------- */
 
 export const Sidebar = defineComponent({
-  name: "WcSidebar",
+  name: "SbSidebar",
   inheritAttrs: false,
   props: {
     label: { type: String, required: true },
@@ -613,7 +614,7 @@ export const Sidebar = defineComponent({
               h("li", { key: item.id }, [
                 item.href && !item.disabled
                   ? h("a", {
-                    class: "sb-sidebar__item", href: item.href,
+                    class: "sb-sidebar__item", href: safeHref(item.href),
                     "aria-current": item.current ? "page" : undefined,
                     "aria-label": isCollapsed.value
                       ? sidebarItemLabel(item, true) : undefined,

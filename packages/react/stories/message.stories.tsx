@@ -8,7 +8,7 @@ export const Statuses = () => (
     <Message author="You" kind="user" time="10:41" dateTime="2026-12-21T10:41:00+05:30" status="read">
       <Bubble variant="user">Read by the agent</Bubble>
     </Message>
-    <Message author="Wrapcraft agent" status="streaming">
+    <Message author="Steadyblocks agent" status="streaming">
       <Bubble>Generating a response</Bubble>
     </Message>
     <Message author="You" kind="user" status="failed">

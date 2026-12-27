@@ -13,7 +13,7 @@ const cls = (base: string, attrs: Record<string, unknown>) =>
   [base, typeof attrs.class === "string" ? attrs.class : undefined].filter(Boolean).join(" ");
 
 export const Badge = defineComponent({
-  name: "WcBadge",
+  name: "SbBadge",
   inheritAttrs: false,
   props: {
     variant: { type: String as PropType<BadgeVariant>, default: "default", validator: (v: string) => (badgeVariants as readonly string[]).includes(v) },
@@ -24,7 +24,7 @@ export const Badge = defineComponent({
 });
 
 export const Avatar = defineComponent({
-  name: "WcAvatar",
+  name: "SbAvatar",
   inheritAttrs: false,
   props: {
     src: { type: String, default: undefined },
@@ -52,6 +52,7 @@ export const Avatar = defineComponent({
                 class: "sb-avatar__img",
                 src: props.src,
                 alt: props.alt ?? props.name ?? "",
+                referrerpolicy: "no-referrer",
                 onError: () => { failed.value = true; },
               })
             : null,
@@ -62,7 +63,7 @@ export const Avatar = defineComponent({
 });
 
 export const Separator = defineComponent({
-  name: "WcSeparator",
+  name: "SbSeparator",
   inheritAttrs: false,
   props: {
     orientation: { type: String as PropType<SeparatorOrientation>, default: "horizontal", validator: (v: string) => (separatorOrientations as readonly string[]).includes(v) },
@@ -86,7 +87,7 @@ export const Separator = defineComponent({
 });
 
 export const Skeleton = defineComponent({
-  name: "WcSkeleton",
+  name: "SbSkeleton",
   inheritAttrs: false,
   props: {
     variant: { type: String as PropType<SkeletonVariant>, default: "rectangular", validator: (v: string) => (skeletonVariants as readonly string[]).includes(v) },
@@ -108,7 +109,7 @@ export const Skeleton = defineComponent({
 });
 
 export const Spinner = defineComponent({
-  name: "WcSpinner",
+  name: "SbSpinner",
   inheritAttrs: false,
   props: {
     size: { type: String as PropType<SpinnerSize>, default: "md", validator: (v: string) => (spinnerSizes as readonly string[]).includes(v) },
@@ -128,7 +129,7 @@ export const Spinner = defineComponent({
 });
 
 export const Progress = defineComponent({
-  name: "WcProgress",
+  name: "SbProgress",
   inheritAttrs: false,
   props: {
     value: { type: Number as PropType<number | null>, default: undefined },

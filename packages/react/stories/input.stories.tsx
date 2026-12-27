@@ -12,4 +12,4 @@ export const Sizes = () => (
   </div>
 );
 export const Disabled = () => <Input label="Email" disabled defaultValue="you@example.com" />;
-export const Readonly = () => <Input label="Account ID" readOnly defaultValue="wc-12345" />;
+export const Readonly = () => <Input label="Account ID" readOnly defaultValue="sb-12345" />;

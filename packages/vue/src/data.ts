@@ -16,6 +16,7 @@ import {
   tableBodyClassName, tableCaptionClassName, tableCellClassName, tableClassName,
   tableFooterClassName, tableHeadClassName, tableHeaderClassName,
   tableNextSortDirection, tableRowClassName, tableSizes, tableWrapperClassName,
+  safeHref, safeTargetRel,
 } from "@steadyblocks/core";
 import type {
   DropdownMenuAlign, DropdownMenuItemVariant, PaginationSize, ScrollAreaOrientation,
@@ -44,7 +45,7 @@ const dropdownMenuKey: InjectionKey<ComputedRef<DropdownMenuContextValue>> =
   Symbol("sb-dropdown-menu");
 
 export const DropdownMenu = defineComponent({
-  name: "WcDropdownMenu",
+  name: "SbDropdownMenu",
   inheritAttrs: false,
   props: {
     open: { type: Boolean, default: undefined },
@@ -109,7 +110,7 @@ export const DropdownMenu = defineComponent({
 });
 
 export const DropdownMenuTrigger = defineComponent({
-  name: "WcDropdownMenuTrigger",
+  name: "SbDropdownMenuTrigger",
   inheritAttrs: false,
   props: { disabled: { type: Boolean, default: false } },
   setup(props, { attrs, slots }) {
@@ -148,7 +149,7 @@ export const DropdownMenuTrigger = defineComponent({
 });
 
 export const DropdownMenuContent = defineComponent({
-  name: "WcDropdownMenuContent",
+  name: "SbDropdownMenuContent",
   inheritAttrs: false,
   setup(_props, { attrs, slots }) {
     const ctx = inject(dropdownMenuKey, undefined);
@@ -200,7 +201,7 @@ export const DropdownMenuContent = defineComponent({
 });
 
 export const DropdownMenuItem = defineComponent({
-  name: "WcDropdownMenuItem",
+  name: "SbDropdownMenuItem",
   inheritAttrs: false,
   props: {
     variant: {
@@ -243,7 +244,7 @@ export const DropdownMenuItem = defineComponent({
 });
 
 export const DropdownMenuLabel = defineComponent({
-  name: "WcDropdownMenuLabel",
+  name: "SbDropdownMenuLabel",
   inheritAttrs: false,
   setup(_props, { attrs, slots }) {
     return () => {
@@ -255,7 +256,7 @@ export const DropdownMenuLabel = defineComponent({
 });
 
 export const DropdownMenuSeparator = defineComponent({
-  name: "WcDropdownMenuSeparator",
+  name: "SbDropdownMenuSeparator",
   inheritAttrs: false,
   setup(_props, { attrs }) {
     return () => {
@@ -269,7 +270,7 @@ export const DropdownMenuSeparator = defineComponent({
 });
 
 export const DropdownMenuShortcut = defineComponent({
-  name: "WcDropdownMenuShortcut",
+  name: "SbDropdownMenuShortcut",
   inheritAttrs: false,
   setup(_props, { attrs, slots }) {
     return () => {
@@ -285,7 +286,7 @@ export const DropdownMenuShortcut = defineComponent({
 /* --------------------------------- Select --------------------------------- */
 
 export const Select = defineComponent({
-  name: "WcSelect",
+  name: "SbSelect",
   inheritAttrs: false,
   props: {
     label: { type: String, default: undefined },
@@ -484,7 +485,7 @@ function simplePart(
 }
 
 export const Table = defineComponent({
-  name: "WcTable",
+  name: "SbTable",
   inheritAttrs: false,
   props: {
     size: {
@@ -514,14 +515,14 @@ export const Table = defineComponent({
     };
   },
 });
-export const TableCaption = simplePart("WcTableCaption", "caption", tableCaptionClassName);
-export const TableHeader = simplePart("WcTableHeader", "thead", tableHeaderClassName);
-export const TableBody = simplePart("WcTableBody", "tbody", tableBodyClassName);
-export const TableFooter = simplePart("WcTableFooter", "tfoot", tableFooterClassName);
-export const TableCell = simplePart("WcTableCell", "td", tableCellClassName);
+export const TableCaption = simplePart("SbTableCaption", "caption", tableCaptionClassName);
+export const TableHeader = simplePart("SbTableHeader", "thead", tableHeaderClassName);
+export const TableBody = simplePart("SbTableBody", "tbody", tableBodyClassName);
+export const TableFooter = simplePart("SbTableFooter", "tfoot", tableFooterClassName);
+export const TableCell = simplePart("SbTableCell", "td", tableCellClassName);
 
 export const TableRow = defineComponent({
-  name: "WcTableRow",
+  name: "SbTableRow",
   inheritAttrs: false,
   props: { selected: { type: Boolean, default: false } },
   setup(props, { attrs, slots }) {
@@ -538,7 +539,7 @@ export const TableRow = defineComponent({
 });
 
 export const TableHead = defineComponent({
-  name: "WcTableHead",
+  name: "SbTableHead",
   inheritAttrs: false,
   props: {
     sortDirection: {
@@ -583,7 +584,7 @@ export const TableHead = defineComponent({
 /* ------------------------------- Pagination ------------------------------- */
 
 export const Pagination = defineComponent({
-  name: "WcPagination",
+  name: "SbPagination",
   inheritAttrs: false,
   props: {
     size: {
@@ -604,11 +605,11 @@ export const Pagination = defineComponent({
   },
 });
 export const PaginationContent =
-  simplePart("WcPaginationContent", "ul", paginationContentClassName);
-export const PaginationItem = simplePart("WcPaginationItem", "li", paginationItemClassName);
+  simplePart("SbPaginationContent", "ul", paginationContentClassName);
+export const PaginationItem = simplePart("SbPaginationItem", "li", paginationItemClassName);
 
 export const PaginationLink = defineComponent({
-  name: "WcPaginationLink",
+  name: "SbPaginationLink",
   inheritAttrs: false,
   props: {
     page: { type: Number, default: undefined },
@@ -627,7 +628,8 @@ export const PaginationLink = defineComponent({
       if (props.href && !props.disabled) {
         return h("a", {
           ...rest,
-          href: props.href,
+          href: safeHref(props.href),
+          rel: safeTargetRel(attrs.target as string, attrs.rel as string),
           class: paginationLinkClassName(attrClass(attrs)),
           "aria-label": label,
           "aria-current": props.current ? "page" : undefined,
@@ -684,11 +686,11 @@ function paginationStep(name: string, direction: -1 | 1) {
     },
   });
 }
-export const PaginationPrevious = paginationStep("WcPaginationPrevious", -1);
-export const PaginationNext = paginationStep("WcPaginationNext", 1);
+export const PaginationPrevious = paginationStep("SbPaginationPrevious", -1);
+export const PaginationNext = paginationStep("SbPaginationNext", 1);
 
 export const PaginationEllipsis = defineComponent({
-  name: "WcPaginationEllipsis",
+  name: "SbPaginationEllipsis",
   inheritAttrs: false,
   setup(_props, { attrs }) {
     return () => {
@@ -704,7 +706,7 @@ export const PaginationEllipsis = defineComponent({
 /* ------------------------------- ScrollArea ------------------------------- */
 
 export const ScrollArea = defineComponent({
-  name: "WcScrollArea",
+  name: "SbScrollArea",
   inheritAttrs: false,
   props: {
     label: { type: String, required: true },

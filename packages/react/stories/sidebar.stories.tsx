@@ -16,12 +16,12 @@ export const Expanded = () => {
   const [last, setLast] = useState("(none)");
   return (
     <div>
-      <Sidebar label="Primary" title="Wrapcraft" groups={groups}
+      <Sidebar label="Primary" title="Steadyblocks" groups={groups}
         footer="Signed in as Suraj" onSelect={(item) => setLast(item.label)} />
       <p>Last selected: {last} — collapse keeps full accessible names.</p>
     </div>
   );
 };
 export const Collapsed = () => (
-  <Sidebar label="Primary" title="Wrapcraft" groups={groups} defaultCollapsed />
+  <Sidebar label="Primary" title="Steadyblocks" groups={groups} defaultCollapsed />
 );

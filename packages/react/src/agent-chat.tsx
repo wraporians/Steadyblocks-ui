@@ -7,6 +7,7 @@ import {
   messageScrollerIsAtBottom, messageScrollerViewportClassName,
   messageStatusLabel, traceClassName, traceStepClassName,
   traceStepStatusLabel, traceSummary,
+  safeHref,
 } from "@steadyblocks/core";
 import type {
   AttachmentStatus, BubbleAlignment, BubblePosition, BubbleVariant,
@@ -44,7 +45,7 @@ export const Attachment = forwardRef<HTMLDivElement, AttachmentProps>(function A
 ) {
   const meta = attachmentMetaText({ mimeType, sizeBytes, status, progress });
   const nameNode = href ? (
-    <a className="sb-attachment__name sb-attachment__link" href={href}
+    <a className="sb-attachment__name sb-attachment__link" href={safeHref(href)}
       download={download}>{name}</a>
   ) : (
     <span className="sb-attachment__name">{name}</span>

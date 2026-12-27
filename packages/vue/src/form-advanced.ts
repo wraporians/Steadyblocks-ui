@@ -54,7 +54,7 @@ const chromeProps = {
 };
 
 export const Field = defineComponent({
-  name: "WcField",
+  name: "SbField",
   inheritAttrs: false,
   props: {
     ...chromeProps,
@@ -129,7 +129,7 @@ export const Field = defineComponent({
 });
 
 export const InputGroup = defineComponent({
-  name: "WcInputGroup",
+  name: "SbInputGroup",
   inheritAttrs: false,
   props: {
     ...chromeProps,
@@ -223,7 +223,7 @@ export const InputGroup = defineComponent({
 });
 
 export const InputOTP = defineComponent({
-  name: "WcInputOTP",
+  name: "SbInputOTP",
   inheritAttrs: false,
   props: {
     ...chromeProps,
@@ -307,7 +307,7 @@ export const InputOTP = defineComponent({
 });
 
 export const NativeSelect = defineComponent({
-  name: "WcNativeSelect",
+  name: "SbNativeSelect",
   inheritAttrs: false,
   props: {
     ...chromeProps,
@@ -376,7 +376,7 @@ export const NativeSelect = defineComponent({
 });
 
 export const Slider = defineComponent({
-  name: "WcSlider",
+  name: "SbSlider",
   inheritAttrs: false,
   props: {
     label: { type: String, default: undefined },

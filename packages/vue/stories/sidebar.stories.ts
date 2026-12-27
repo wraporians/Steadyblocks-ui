@@ -17,7 +17,7 @@ export const Expanded = () => defineComponent({
     const last = ref("(none)");
     return () => h("div", null, [
       h(Sidebar, {
-        label: "Primary", title: "Wrapcraft", groups,
+        label: "Primary", title: "Steadyblocks", groups,
         onSelect: (item: { label: string }) => { last.value = item.label; },
       }, { footer: () => "Signed in as Suraj" }),
       h("p", null, `Last selected: ${last.value} — collapse keeps full accessible names.`),
@@ -25,4 +25,4 @@ export const Expanded = () => defineComponent({
   },
 });
 export const Collapsed = () => h(Sidebar,
-  { label: "Primary", title: "Wrapcraft", groups, defaultCollapsed: true });
+  { label: "Primary", title: "Steadyblocks", groups, defaultCollapsed: true });

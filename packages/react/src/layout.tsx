@@ -6,6 +6,7 @@ import {
   breadcrumbSeparatorClassName, buttonGroupClassName, buttonGroupSeparatorClassName,
   collapseBreadcrumbItems, isBreadcrumbEllipsis, kbdClassName, kbdGroupClassName,
   typographyClassName, typographyElement,
+  safeHref, safeTargetRel,
 } from "@steadyblocks/core";
 import type {
   BreadcrumbItemLike, ButtonGroupOrientation, KbdSize, TypographyElement, TypographyVariant,
@@ -105,9 +106,9 @@ export const BreadcrumbItem = forwardRef<HTMLLIElement, BreadcrumbItemProps>(fun
 
 export interface BreadcrumbLinkProps extends AnchorHTMLAttributes<HTMLAnchorElement> { children?: ReactNode }
 export const BreadcrumbLink = forwardRef<HTMLAnchorElement, BreadcrumbLinkProps>(function BreadcrumbLink(
-  { className, ...props }, ref,
+  { className, href, target, rel, ...props }, ref,
 ) {
-  return <a {...props} ref={ref} className={breadcrumbLinkClassName(className)} />;
+  return <a {...props} ref={ref} href={safeHref(href)} target={target} rel={safeTargetRel(target, rel)} className={breadcrumbLinkClassName(className)} />;
 });
 
 export interface BreadcrumbPageProps extends HTMLAttributes<HTMLSpanElement> { children?: ReactNode }

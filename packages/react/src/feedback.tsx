@@ -11,6 +11,7 @@ import {
   itemMainClassName, markerClassName, markerIcon, resolveDirection,
   sanitizeToastDuration, toastClassName, toastDismissLabel, toastIcon,
   toastLive, toastQueueState, toastRole, toastViewportClassName,
+  safeHref,
 } from "@steadyblocks/core";
 import type {
   DirectionValue, EmptyHeadingLevel, EmptyVariant, ItemSize, ItemVariant,
@@ -44,7 +45,7 @@ export const Empty = forwardRef<HTMLDivElement, EmptyProps>(function Empty(
   const Heading = emptyHeadingTag(headingLevel);
   const action = actionLabel ? (
     href ? (
-      <a className="sb-empty__action-button" href={href}>{actionLabel}</a>
+      <a className="sb-empty__action-button" href={safeHref(href)}>{actionLabel}</a>
     ) : (
       <button type="button" className="sb-empty__action-button" onClick={onAction}>
         {actionLabel}
@@ -140,7 +141,7 @@ export const Item = forwardRef<HTMLLIElement, ItemProps>(function Item(
     </>
   );
   const main = kind === "link" ? (
-    <a className={itemMainClassName(kind)} href={disabled ? undefined : href}
+    <a className={itemMainClassName(kind)} href={disabled ? undefined : safeHref(href)}
       aria-disabled={disabled || undefined}
       aria-current={selected ? "true" : undefined}>{body}</a>
   ) : kind === "button" ? (

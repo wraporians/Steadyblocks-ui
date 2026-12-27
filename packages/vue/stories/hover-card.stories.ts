@@ -24,5 +24,5 @@ export const Sides = () =>
 export const ButtonTrigger = () =>
   h(HoverCard, { openDelay: 0 }, () => [
     h(HoverCardTrigger, null, () => "Preview repository"),
-    h(HoverCardContent, null, () => "Wrapcraft — agent-ready UI components, 30 of 66 implemented."),
+    h(HoverCardContent, null, () => "Steadyblocks — agent-ready UI components, 30 of 66 implemented."),
   ]);

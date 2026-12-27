@@ -4,7 +4,7 @@ import { buttonClassName, buttonSizes, buttonVariants } from "@steadyblocks/core
 import type { ButtonSize, ButtonVariant } from "@steadyblocks/core";
 
 export const Button = defineComponent({
-  name: "WcButton",
+  name: "SbButton",
   inheritAttrs: false,
   props: {
     variant: { type: String as PropType<ButtonVariant>, default: "primary", validator: (v: string) => (buttonVariants as readonly string[]).includes(v) },

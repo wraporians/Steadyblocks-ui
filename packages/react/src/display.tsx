@@ -45,7 +45,7 @@ export const Avatar = forwardRef<HTMLSpanElement, AvatarProps>(function Avatar(
     >
       <span aria-hidden="true">{avatarInitials(name)}</span>
       {showImage ? (
-        <img className="sb-avatar__img" src={src} alt={alt ?? name ?? ""} onError={() => setFailed(true)} />
+        <img className="sb-avatar__img" src={src} alt={alt ?? name ?? ""} referrerPolicy="no-referrer" onError={() => setFailed(true)} />
       ) : null}
     </span>
   );

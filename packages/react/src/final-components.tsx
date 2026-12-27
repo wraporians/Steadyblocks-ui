@@ -10,6 +10,7 @@ import {
   questionnaireProgress, questionnaireQuestionError, questionnaireStepText,
   sidebarClassName, sidebarItemLabel, sidebarToggleLabel, sortDataTableRows,
   toggleDataTableSelection, toggleQuestionnaireOption,
+  safeHref,
 } from "@steadyblocks/core";
 import type {
   ChartDatum, ChartType, DataTableColumn, DataTableRow, DataTableSort,
@@ -621,7 +622,7 @@ export const Sidebar = forwardRef<HTMLElement, SidebarProps>(function Sidebar(
             {group.items.map((item) => (
               <li key={item.id}>
                 {item.href && !item.disabled ? (
-                  <a className="sb-sidebar__item" href={item.href}
+                  <a className="sb-sidebar__item" href={safeHref(item.href)}
                     aria-current={item.current ? "page" : undefined}
                     aria-label={isCollapsed ? sidebarItemLabel(item, true) : undefined}
                     onClick={() => onSelect?.(item)}>

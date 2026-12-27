@@ -1,6 +1,6 @@
 # Release gate and versioning
 
-Wrapcraft is pre-release: registry and every package are at `0.0.0`,
+Steadyblocks is pre-release: registry and every package are at `0.0.0`,
 nothing is published to npm, and no git tag exists. Publishing, pushing a
 tag, and announcing a release are Suraj's explicit steps — no script here
 does them.
