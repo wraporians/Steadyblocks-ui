@@ -87,6 +87,12 @@ export default function App() {
 - **Combobox** — TextInput filter over radio-role option Pressables (≥44dp, selected/disabled state), result-count polite live region, Clear button; each option is its own focus target (no `aria-activedescendant`).
 - **Command** — Modal palette (`accessibilityViewIsModal`) with TextInput filter and ≥44dp command Pressables (button role, disabled state, group in text); Android back closes without selecting; no global Cmd/Ctrl+K.
 - **Resizable** — flex-proportioned Views; handle is an adjustable ≥44dp Pressable with increment/decrement accessibility actions, `accessibilityValue` percentage text, plus PanResponder drag.
+- **Chart** — labelled `View`, bar `View`s (hidden from assistive tech) beside a label/value `Text` row per point, highest/lowest summary and data sentence as text; never colour-only. No SVG/canvas dependency.
+- **CodeBlock** — selectable monospace `Text` in a horizontal `ScrollView`, title/language header text, ≥44dp copy Pressable delegating to the app-owned `onCopy` clipboard callback (honest status text when not wired). No syntax highlighting.
+- **DataTable** — header/row `View`s in a horizontal `ScrollView`; sort, pagination and checkbox-selection Pressables ≥44dp (checked state, Selected text), labelled filter `TextInput`, polite row/selection counts, explicit empty text. Sorting is client-side.
+- **DatePicker** — visible label `Text`, `yyyy-mm-dd` `TextInput` plus a toggle revealing the Calendar ≥44dp day Pressables; chosen date in words, assertive error text. No native date-picker dependency is bundled.
+- **Questionnaire** — one question per step: radio/checkbox option Pressables ≥44dp with checked state, multiline `TextInput` for text, progress text + progressbar `View`, Back/Next Pressables, required-step assertive validation.
+- **Sidebar** — labelled `View` with group heading `Text` and link/button Pressables ≥44dp; current item selected state + Current text, badge text, collapse toggle Pressable with expanded state (collapsed items show their initial, full name stays the label). No drawer/gesture behaviour bundled.
 - **Toast / ToastProvider** — polite/assertive live-region Views in an anchored viewport (logical start/end resolve through direction), ≥44dp dismiss/action Pressables, timer pauses while a control is focused/pressed; `useToast().toast(...)` queue with `maxToasts` visible cap and FIFO promotion.
 - **Dialog** — not in this adapter yet; native `Modal` version follows the same core spec in a later PR.
 
