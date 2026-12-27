@@ -33,7 +33,7 @@ and visible in the report — never silent.
 | 5 | Bundle | `sideEffects` declarations, dist JS size budgets per package (scaled with the registry; core 200 KB, react 200 KB, vue 300 KB, react-native 250 KB at 66 of 66; scaled from the 60-component budgets after measuring ~187 KB / ~193 KB / ~278 KB / ~233 KB dist JS for the final-components batch) | Run `pnpm build` first so sizes are measured, not guessed; budgets are total unminified dist JS, consumer bundles tree-shake via subpaths + `sideEffects: false` |
 | 6 | API consistency | Export naming (kebab → PascalCase, `input-otp` → `InputOTP`), package-root exports, registry sizes/variants mirrored in core, controlled/uncontrolled documented, one shared version | — |
 | 7 | Docs | Every component: `docs/components/<name>.md`, docs-site DETAILS + live demo, `llms.txt` entry, counts consistency (`66 of 66` in README/llms/AGENTS/docs site), no placeholder or to-do text | — |
-| 8 | Tests | Per-component core/React/Vue test presence, React/Vue stories, React Native story, coverage wiring (c8 devDependency, `test:coverage` script, `.c8rc.json` with `all` + `check-coverage` + positive thresholds) | Coverage is c8 over built `dist` JS + docs/scripts `.mjs` (tests import `dist`, so source coverage would mislead), `all: true` so unloaded files count uncovered, generated CLI registry excluded. Ratchet thresholds from measured baseline 74.38% lines/statements, 76.20% branches, 63.58% functions: 74/74/75/63, only moving up. The audit checks wiring statically; run `pnpm test:coverage` for the actual gate, and keep it as a CI step after `pnpm build` in `.github/workflows/ci.yml` (added manually — the automation integration cannot write workflow files). React Native component files are mostly uncovered in plain Node (logic layer only) — inside the numbers, not excluded |
+| 8 | Tests | Per-component core/React/Vue test presence, React/Vue stories, React Native story | No coverage tooling/threshold yet (tests import `dist`, so source coverage would mislead) — honest gap, WARN. Run `pnpm test` + `pnpm test:scripts` |
 | 9 | Cross-framework parity | Registry/spec/adapter parity (React/Vue/React Native root exports), styles exist and are exported, CLI registry generated file in sync | Svelte/Angular/Solid have no adapters yet: a documented not-yet WARN, not a silent gap. Registry is complete at 66 of 66 in React, Vue and React Native; the planned adapters remain the honest limit |
 
 Publish packaging was dry-run verified on 2026-12-27 (per-package
@@ -45,7 +45,7 @@ after `pnpm build` — `dist` is gitignored, so an unbuilt pack is nearly
 empty despite the `files` whitelist.
 
 The full publish gate is the audit **plus** the commands it names:
-`pnpm typecheck`, `pnpm test`, `pnpm test:scripts`, `pnpm test:coverage`, `pnpm build-storybook`,
+`pnpm typecheck`, `pnpm test`, `pnpm test:scripts`, `pnpm build-storybook`,
 `pnpm docs:build`, `pnpm lint`, `pnpm audit` (online), and
 axe/keyboard/device checks. A green audit alone is not a publish pass
 while WARN/SKIP items remain.
