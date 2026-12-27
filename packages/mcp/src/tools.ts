@@ -29,7 +29,7 @@ import {
   type PackageManager,
   type ThemeMode,
 } from "@wrapcraft/cli/lib";
-import { accordionSpec, alertSpec, avatarSpec, badgeSpec, buttonSpec, cardSpec, checkboxSpec, collapsibleSpec, dialogSpec, inputSpec, labelSpec, progressSpec, radioGroupSpec, separatorSpec, skeletonSpec, spinnerSpec, switchSpec, tabsSpec, textareaSpec, toggleSpec, aspectRatioSpec, breadcrumbSpec, buttonGroupSpec, kbdSpec, typographySpec, popoverSpec, tooltipSpec, hoverCardSpec, sheetSpec, drawerSpec, fieldSpec, inputGroupSpec, inputOTPSpec, nativeSelectSpec, sliderSpec, dropdownMenuSpec, selectSpec, tableSpec, paginationSpec, scrollAreaSpec, alertDialogSpec, contextMenuSpec, menubarSpec, navigationMenuSpec, toggleGroupSpec, attachmentSpec, bubbleSpec, messageSpec, messageScrollerSpec, traceSpec, emptySpec, itemSpec, markerSpec, directionSpec, toastSpec, calendarSpec, carouselSpec, comboboxSpec, commandSpec, resizableSpec, type ComponentSpec } from "@wrapcraft/core";
+import { accordionSpec, alertSpec, avatarSpec, badgeSpec, buttonSpec, cardSpec, checkboxSpec, collapsibleSpec, dialogSpec, inputSpec, labelSpec, progressSpec, radioGroupSpec, separatorSpec, skeletonSpec, spinnerSpec, switchSpec, tabsSpec, textareaSpec, toggleSpec, aspectRatioSpec, breadcrumbSpec, buttonGroupSpec, kbdSpec, typographySpec, popoverSpec, tooltipSpec, hoverCardSpec, sheetSpec, drawerSpec, fieldSpec, inputGroupSpec, inputOTPSpec, nativeSelectSpec, sliderSpec, dropdownMenuSpec, selectSpec, tableSpec, paginationSpec, scrollAreaSpec, alertDialogSpec, contextMenuSpec, menubarSpec, navigationMenuSpec, toggleGroupSpec, attachmentSpec, bubbleSpec, messageSpec, messageScrollerSpec, traceSpec, emptySpec, itemSpec, markerSpec, directionSpec, toastSpec, calendarSpec, carouselSpec, comboboxSpec, commandSpec, resizableSpec, chartSpec, codeBlockSpec, dataTableSpec, datePickerSpec, questionnaireSpec, sidebarSpec, type ComponentSpec } from "@wrapcraft/core";
 import {
   defaultPalette,
   fontSize,
@@ -121,6 +121,12 @@ const specs: Record<string, ComponentSpec> = {
   combobox: comboboxSpec,
   command: commandSpec,
   resizable: resizableSpec,
+  chart: chartSpec,
+  "code-block": codeBlockSpec,
+  "data-table": dataTableSpec,
+  "date-picker": datePickerSpec,
+  questionnaire: questionnaireSpec,
+  sidebar: sidebarSpec,
 };
 
 type Args = Record<string, unknown>;
@@ -1384,6 +1390,152 @@ export function checkAccessibilityTool(args: Args = {}) {
         findings.push({ severity: "warning", rule: "resizable-min",
           message: "A panel minSize under 10 percent can crush its content out of reach.",
           fix: "Raise minSize so panel content stays usable at the smallest size." });
+      }
+    }
+  }
+
+
+  if (component.name === "chart") {
+    checked.push("chart-title", "chart-data", "chart-unit", "chart-type");
+    if (!anyProp("title", "aria-label", "accessibilityLabel")) {
+      findings.push({ severity: "error", rule: "chart-title",
+        message: "Chart has no title; the figure needs a name and the table a caption.",
+        fix: 'Pass title="Signups by week" naming what is plotted.' });
+    }
+    if (!anyProp("data")) {
+      findings.push({ severity: "error", rule: "chart-data",
+        message: "Chart has no data; bars and the data table render from data points.",
+        fix: 'Pass data={[{ label: "Week 1", value: 42 }]} with finite numbers.' });
+    }
+    if (Array.isArray(props.data) && props.data.some((d) => {
+      const v = (d as Record<string, unknown>)?.value;
+      return typeof v !== "number" || !Number.isFinite(v);
+    })) {
+      findings.push({ severity: "error", rule: "chart-data",
+        message: "A chart value is not a finite number; bar scaling and the summary would lie.",
+        fix: "Use plain finite numbers for every value; format with unit, not strings." });
+    }
+    if (!anyProp("unit")) {
+      findings.push({ severity: "warning", rule: "chart-unit",
+        message: "Chart has no unit; values in the table/summary carry no measure.",
+        fix: 'Pass unit="signups" (or the measure) so numbers read with meaning.' });
+    }
+    if (typeof props.type === "string" && !["bar", "column"].includes(props.type)) {
+      findings.push({ severity: "error", rule: "chart-type",
+        message: "Chart type must be bar or column.",
+        fix: 'Use type="bar" (horizontal, default) or type="column".' });
+    }
+  }
+  if (component.name === "code-block") {
+    checked.push("code-block-code", "code-block-language", "code-block-secrets");
+    if (!anyProp("code")) {
+      findings.push({ severity: "error", rule: "code-block-code",
+        message: "CodeBlock has no code string to render or copy.",
+        fix: 'Pass code={"const total = price * qty;"} as the exact string.' });
+    }
+    if (!anyProp("language")) {
+      findings.push({ severity: "warning", rule: "code-block-language",
+        message: "CodeBlock language defaults to plain text; the header should name the syntax.",
+        fix: 'Pass language="tsx" (or the actual language) for the header label.' });
+    }
+    if (typeof props.code === "string"
+      && /(api[_-]?key|secret|password)\s*[:=]\s*["'][^"']{8,}["']/i.test(props.code)) {
+      findings.push({ severity: "warning", rule: "code-block-secrets",
+        message: "Code sample looks like it contains a real secret; the copy button spreads it.",
+        fix: "Replace secrets with placeholders (process.env.… / <your-key>) in samples." });
+    }
+  }
+  if (component.name === "data-table") {
+    checked.push("data-table-label", "data-table-columns", "data-table-rows", "data-table-page-size");
+    if (!anyProp("label", "aria-label", "accessibilityLabel")) {
+      findings.push({ severity: "error", rule: "data-table-label",
+        message: "DataTable has no label; the table caption names what the rows are.",
+        fix: 'Pass label="Projects" naming the dataset.' });
+    }
+    if (!anyProp("columns")) {
+      findings.push({ severity: "error", rule: "data-table-columns",
+        message: "DataTable has no columns; headers and cell keys come from column data.",
+        fix: 'Pass columns={[{ key: "name", label: "Name", sortable: true }]}.' });
+    }
+    if (!anyProp("rows")) {
+      findings.push({ severity: "error", rule: "data-table-rows",
+        message: "DataTable has no rows data.",
+        fix: 'Pass rows={[{ id: "a", cells: { name: "Alpha" } }]} with stable ids.' });
+    }
+    if (typeof props.pageSize === "number" && props.pageSize < 5) {
+      findings.push({ severity: "warning", rule: "data-table-page-size",
+        message: "pageSize under 5 makes pagination churn; rows hide behind constant paging.",
+        fix: "Use pageSize 10-50, or omit pagination for short tables." });
+    }
+  }
+  if (component.name === "date-picker") {
+    checked.push("date-picker-label", "date-picker-value", "date-picker-range");
+    if (!anyProp("label", "aria-label", "accessibilityLabel")) {
+      findings.push({ severity: "error", rule: "date-picker-label",
+        message: "DatePicker has no visible label; the native input needs its name.",
+        fix: 'Pass label="Delivery date" naming what is being picked.' });
+    }
+    const value = typeof props.value === "string" ? props.value
+      : typeof props.modelValue === "string" ? props.modelValue : undefined;
+    if (value && !/^\d{4}-\d{2}-\d{2}$/.test(value)) {
+      findings.push({ severity: "error", rule: "date-picker-value",
+        message: "DatePicker value must be an ISO yyyy-mm-dd date string.",
+        fix: 'Use value="2026-12-21" (a calendar day, no timezone).' });
+    }
+    if (typeof props.min === "string" && typeof props.max === "string" && props.min > props.max) {
+      findings.push({ severity: "error", rule: "date-picker-range",
+        message: "DatePicker min is after max; every date would be invalid.",
+        fix: "Swap min/max so min <= max (ISO strings compare in date order)." });
+    }
+  }
+  if (component.name === "questionnaire") {
+    checked.push("questionnaire-title", "questionnaire-questions", "questionnaire-options", "questionnaire-submit");
+    if (!anyProp("title", "aria-label", "accessibilityLabel")) {
+      findings.push({ severity: "error", rule: "questionnaire-title",
+        message: "Questionnaire has no title; the form and progressbar need a name.",
+        fix: 'Pass title="Onboarding questions" naming the set.' });
+    }
+    if (!anyProp("questions")) {
+      findings.push({ severity: "error", rule: "questionnaire-questions",
+        message: "Questionnaire has no questions data.",
+        fix: 'Pass questions={[{ id: "role", label: "Your role?", type: "single", options: [...] }]}.' });
+    }
+    if (Array.isArray(props.questions) && props.questions.some((q) => {
+      const question = q as Record<string, unknown>;
+      return question?.type !== "text"
+        && (!Array.isArray(question?.options) || question.options.length < 2);
+    })) {
+      findings.push({ severity: "error", rule: "questionnaire-options",
+        message: "A single/multiple question has fewer than two options; there is nothing to choose.",
+        fix: "Give every single/multiple question at least two labelled options." });
+    }
+    if (!anyProp("onSubmit") && !has(snippet, /@submit|onSubmit/)) {
+      findings.push({ severity: "warning", rule: "questionnaire-submit",
+        message: "No onSubmit/@submit handler; final answers go nowhere.",
+        fix: "Handle onSubmit (Vue @submit) to receive the answers record." });
+    }
+  }
+  if (component.name === "sidebar") {
+    checked.push("sidebar-label", "sidebar-groups", "sidebar-current");
+    if (!anyProp("label", "aria-label", "accessibilityLabel")) {
+      findings.push({ severity: "error", rule: "sidebar-label",
+        message: "Sidebar has no label; the nav landmark needs a name distinct from other navs.",
+        fix: 'Pass label="Primary" naming this navigation.' });
+    }
+    if (!anyProp("groups")) {
+      findings.push({ severity: "error", rule: "sidebar-groups",
+        message: "Sidebar has no groups data; items render from groups.",
+        fix: 'Pass groups={[{ id: "main", items: [{ id: "home", label: "Home", href: "/" }] }]}.' });
+    }
+    if (Array.isArray(props.groups)) {
+      const currents = props.groups.flatMap((g) => {
+        const items = (g as Record<string, unknown>)?.items;
+        return Array.isArray(items) ? items : [];
+      }).filter((item) => (item as Record<string, unknown>)?.current);
+      if (currents.length > 1) {
+        findings.push({ severity: "error", rule: "sidebar-current",
+          message: "More than one sidebar item is current; aria-current=page must be unique.",
+          fix: "Mark only the item matching the current route as current." });
       }
     }
   }

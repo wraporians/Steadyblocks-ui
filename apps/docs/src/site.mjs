@@ -956,6 +956,61 @@ const theme = ref("comfort-sage");
     rnNote: "Flex Views; adjustable 44dp handle Pressables with increment/decrement actions, value text and drag.",
   },
 
+  chart: {
+    summary: "Labelled figure with bar/column visual and a full data-table alternative — never colour-only.",
+    a11y: ["Figure labelled by its title; bars are aria-hidden decoration.", "A real data table (caption, scope headers, every value in text) always renders; summary names highest/lowest.", "No hover-only values and no extra Tab stops."],
+    agentRules: ['Import { Chart } from the package root.', "title + data=[{ label, value, description }], type bar/column, unit names the measure.", "Never hide the data table — it is the accessible alternative."],
+    react: `import { Chart } from "@wrapcraft/react";\nimport "@wrapcraft/tokens/final-components.css";\n\n<Chart title="Signups by week" unit="signups" data={data} />`,
+    vue: `<script setup>\nimport { Chart } from "@wrapcraft/vue";\n</script>\n<template><Chart title="Signups by week" unit="signups" :data="data" /></template>`,
+    rn: `import { Chart } from "@wrapcraft/react-native";\n\n<Chart title="Signups by week" unit="signups" data={data} />`,
+    rnNote: "Bar Views beside a label/value text row per point, summary as text; no SVG/canvas dependency.",
+  },
+  "code-block": {
+    summary: "pre/code with language label header and an announced copy button; no highlighting dependency bundled.",
+    a11y: ["Header names title and language in text; code is real text, never an image.", "Copy button labelled Copy code: <title>; Copied/failed announced politely.", "Scrollable pre is keyboard-focusable and labelled; line numbers aria-hidden."],
+    agentRules: ['Import { CodeBlock } from the package root.', "code is the exact string; language names the syntax; title names the snippet.", "Never put secrets in samples."],
+    react: `import { CodeBlock } from "@wrapcraft/react";\nimport "@wrapcraft/tokens/final-components.css";\n\n<CodeBlock title="install.ts" language="ts" code={code} />`,
+    vue: `<script setup>\nimport { CodeBlock } from "@wrapcraft/vue";\n</script>\n<template><CodeBlock title="install.ts" language="ts" :code="code" /></template>`,
+    rn: `import { CodeBlock } from "@wrapcraft/react-native";\n\n<CodeBlock title="install.ts" language="ts" code={code} onCopy={copy} />`,
+    rnNote: "Selectable monospace Text; copy delegates to onCopy (the app owns its clipboard).",
+  },
+  "data-table": {
+    summary: "Data-driven table: aria-sort headers, checkbox selection, filter and pagination.",
+    a11y: ["Native table with caption; sortable headers are buttons with aria-sort on the sorted th only.", "Row checkboxes labelled Select row <name>; selected rows carry a Selected text cue.", "Labelled filter, polite counts, Page n of m; empty state is explicit."],
+    agentRules: ['Import { DataTable } from the package root.', "label + columns=[{ key, label, sortable }] + rows=[{ id, cells }]; searchable/selectable/pageSize opt in.", "Sort/selection/page controlled or default* uncontrolled; client-side over rows given."],
+    react: `import { DataTable } from "@wrapcraft/react";\nimport "@wrapcraft/tokens/final-components.css";\n\n<DataTable label="Projects" columns={columns} rows={rows} searchable selectable pageSize={10} />`,
+    vue: `<script setup>\nimport { DataTable } from "@wrapcraft/vue";\n</script>\n<template><DataTable label="Projects" :columns="columns" :rows="rows" searchable selectable :page-size="10" /></template>`,
+    rn: `import { DataTable } from "@wrapcraft/react-native";\n\n<DataTable label="Projects" columns={columns} rows={rows} searchable selectable pageSize={10} />`,
+    rnNote: "Horizontal ScrollView of row Views; 44dp sort/page/checkbox Pressables with checked state.",
+  },
+  "date-picker": {
+    summary: "Form date field: visible label, native date input, Calendar popover enhancement.",
+    a11y: ["Native date input is primary — platform picker and typing always work.", "Calendar toggle aria-haspopup/expanded/controls; Escape closes, focus returns.", "Error text names the constraint (aria-describedby, aria-invalid, role=alert); chosen date shown in words."],
+    agentRules: ['Import { DatePicker } from the package root.', "label required; value/onValueChange or v-model ISO yyyy-mm-dd; min/max/disabledDates.", "DatePicker for form fields, Calendar alone for inline picking."],
+    react: `import { DatePicker } from "@wrapcraft/react";\nimport "@wrapcraft/tokens/final-components.css";\nimport "@wrapcraft/tokens/advanced-inputs.css";\n\n<DatePicker label="Delivery date" value={date} onValueChange={setDate} required />`,
+    vue: `<script setup>\nimport { DatePicker } from "@wrapcraft/vue";\n</script>\n<template><DatePicker label="Delivery date" v-model="date" required /></template>`,
+    rn: `import { DatePicker } from "@wrapcraft/react-native";\n\n<DatePicker label="Delivery date" value={date} onValueChange={setDate} required />`,
+    rnNote: "yyyy-mm-dd TextInput plus toggle revealing Calendar 44dp day Pressables; no native picker dependency.",
+  },
+  questionnaire: {
+    summary: "Stepped questions: one fieldset/legend per step, progress text plus bar, required validation.",
+    a11y: ["Native radio group/checkboxes/textarea inside fieldset with the question as legend.", "Progress is Question n of m text plus progressbar aria-valuenow — never a bar alone.", "Required unanswered step blocks Next with a role=alert message."],
+    agentRules: ['Import { Questionnaire } from the package root.', "title + questions=[{ id, label, type, options, required }]; answers/step controlled or default*.", "onSubmit/@submit receives final answers; scoring/branching belongs to the app."],
+    react: `import { Questionnaire } from "@wrapcraft/react";\nimport "@wrapcraft/tokens/final-components.css";\n\n<Questionnaire title="Onboarding questions" questions={questions} onSubmit={save} />`,
+    vue: `<script setup>\nimport { Questionnaire } from "@wrapcraft/vue";\n</script>\n<template><Questionnaire title="Onboarding questions" :questions="questions" @submit="save" /></template>`,
+    rn: `import { Questionnaire } from "@wrapcraft/react-native";\n\n<Questionnaire title="Onboarding questions" questions={questions} onSubmit={save} />`,
+    rnNote: "Radio/checkbox Pressables 44dp with checked state, TextInput for text, progress text + bar.",
+  },
+  sidebar: {
+    summary: "Nav landmark with grouped links/buttons, current-page marking and collapse toggle.",
+    a11y: ["nav landmark with label; group headings + lists; href items are links, others buttons.", "One current item: aria-current=page plus a Current text cue; badges are text.", "Collapse toggle aria-expanded; collapsed items keep full accessible names."],
+    agentRules: ['Import { Sidebar } from the package root.', "label + groups=[{ id, label, items: [{ id, label, href, current, badge }] }].", "Mark current from the router; collapsed/onCollapsedChange or v-model:collapsed."],
+    react: `import { Sidebar } from "@wrapcraft/react";\nimport "@wrapcraft/tokens/final-components.css";\n\n<Sidebar label="Primary" title="Wrapcraft" groups={groups} />`,
+    vue: `<script setup>\nimport { Sidebar } from "@wrapcraft/vue";\n</script>\n<template><Sidebar label="Primary" title="Wrapcraft" :groups="groups" /></template>`,
+    rn: `import { Sidebar } from "@wrapcraft/react-native";\n\n<Sidebar label="Primary" title="Wrapcraft" groups={groups} />`,
+    rnNote: "Link/button Pressables 44dp, selected state on current item; no drawer/gesture behaviour bundled.",
+  },
+
 };
 
 const MCP_TOOLS = {
@@ -1398,7 +1453,7 @@ function paginationDemo(){return `<div class="demo"><p class="demo__label">Live 
 function scrollAreaDemo(){return `<div class="demo"><p class="demo__label">Live demo — Tab to the region, arrow keys scroll</p>
 <div class="wc-scroll-area wc-scroll-area--vertical" style="max-height:220px">
 <div class="wc-scroll-area__viewport" role="region" aria-label="Release notes" tabindex="0" style="max-height:220px">
-<p>Release note 1: data and navigation primitives.</p><p>Release note 2: dropdown menu keyboard model.</p><p>Release note 3: grouped select listbox.</p><p>Release note 4: sortable table headers.</p><p>Release note 5: pagination range helper.</p><p>Release note 6: labelled scroll regions.</p><p>Release note 7: real ESLint gate.</p><p>Release note 8: registry at 60 of 66.</p><p>Release note 9: navigation primitives — alert dialog, context menu, menubar, navigation menu, toggle group.</p><p>Release note 10: agent/chat primitives — attachment, bubble, message, message scroller, trace.</p><p>Release note 11: feedback primitives — empty, item, marker, direction, toast.</p><p>Release note 12: advanced inputs — calendar, carousel, combobox, command, resizable.</p>
+<p>Release note 1: data and navigation primitives.</p><p>Release note 2: dropdown menu keyboard model.</p><p>Release note 3: grouped select listbox.</p><p>Release note 4: sortable table headers.</p><p>Release note 5: pagination range helper.</p><p>Release note 6: labelled scroll regions.</p><p>Release note 7: real ESLint gate.</p><p>Release note 8: registry at 66 of 66.</p><p>Release note 9: navigation primitives — alert dialog, context menu, menubar, navigation menu, toggle group.</p><p>Release note 10: agent/chat primitives — attachment, bubble, message, message scroller, trace.</p><p>Release note 11: feedback primitives — empty, item, marker, direction, toast.</p><p>Release note 12: advanced inputs — calendar, carousel, combobox, command, resizable.</p><p>Release note 13: final components — chart, code block, data table, date picker, questionnaire, sidebar. Registry complete at 66 of 66.</p>
 </div>
 </div></div>`;}
 
@@ -1599,17 +1654,118 @@ function resizableDemo(){return `<div class="demo"><p class="demo__label">Live d
 <section aria-label="Editor" class="wc-resizable__panel" style="flex-basis:70%;flex-grow:0;flex-shrink:1" data-wc-resizable-panel><p class="wc-resizable__panel-title">Editor</p><p class="wc-resizable__panel-description">Main content area.</p></section>
 </div></div>`;}
 
-const DEMOS = { calendar: calendarDemo, carousel: carouselDemo, combobox: comboboxDemo, command: commandDemo, resizable: resizableDemo, empty: emptyDemo, item: itemDemo, marker: markerDemo, direction: directionDemo, toast: toastDemo, attachment: attachmentDemo, bubble: bubbleDemo, message: messageDemo, "message-scroller": messageScrollerDemo, trace: traceDemo, "alert-dialog": alertDialogDemo, "context-menu": contextMenuDemo, menubar: menubarDemo, "navigation-menu": navigationMenuDemo, "toggle-group": toggleGroupDemo, "dropdown-menu": dropdownMenuDemo, select: selectDemo, table: tableDemo, pagination: paginationDemo, "scroll-area": scrollAreaDemo, field: fieldDemo, "input-group": inputGroupDemo, "input-otp": inputOtpDemo, "native-select": nativeSelectDemo, slider: sliderDemo, popover: popoverDemo, tooltip: tooltipDemo, "hover-card": hoverCardDemo, sheet: sheetDemo, drawer: drawerDemo, "aspect-ratio": aspectRatioDemo, breadcrumb: breadcrumbDemo, "button-group": buttonGroupDemo, kbd: kbdDemo, typography: typographyDemo, alert: alertDemo, accordion: accordionDemo, collapsible: collapsibleDemo, tabs: tabsDemo, toggle: toggleDemo, button: buttonDemo, input: inputDemo, dialog: dialogDemo, card: cardDemo, badge: badgeDemo, avatar: avatarDemo, separator: separatorDemo, skeleton: skeletonDemo, spinner: spinnerDemo, progress: progressDemo, label: labelDemo, textarea: textareaDemo, checkbox: checkboxDemo, switch: switchDemo, "radio-group": radioGroupDemo };
+function chartDemo(){return `<div class="demo"><p class="demo__label">Live demo — bars are decoration, the table carries every value</p>
+<figure class="wc-chart wc-chart--bar" aria-labelledby="demo-chart-title">
+<figcaption id="demo-chart-title" class="wc-chart__title">Signups by week</figcaption>
+<p class="wc-chart__summary">3 data points. Highest: Week 2: 67 signups. Lowest: Week 1: 42 signups.</p>
+<div class="wc-chart__visual" aria-hidden="true">
+<div class="wc-chart__bar-row"><span class="wc-chart__bar-label">Week 1</span><span class="wc-chart__bar-track"><span class="wc-chart__bar" style="width:63%"></span></span><span class="wc-chart__bar-value">42 signups</span></div>
+<div class="wc-chart__bar-row"><span class="wc-chart__bar-label">Week 2</span><span class="wc-chart__bar-track"><span class="wc-chart__bar" style="width:100%"></span></span><span class="wc-chart__bar-value">67 signups</span></div>
+<div class="wc-chart__bar-row"><span class="wc-chart__bar-label">Week 3</span><span class="wc-chart__bar-track"><span class="wc-chart__bar" style="width:87%"></span></span><span class="wc-chart__bar-value">58 signups</span></div>
+</div>
+<div class="wc-chart__table-wrap"><table class="wc-chart__table"><caption>Signups by week data (signups)</caption>
+<thead><tr><th scope="col">Label</th><th scope="col">Value (signups)</th></tr></thead>
+<tbody><tr><th scope="row">Week 1</th><td>42</td></tr><tr><th scope="row">Week 2</th><td>67</td></tr><tr><th scope="row">Week 3</th><td>58</td></tr></tbody></table></div>
+</figure></div>`;}
+function codeBlockDemo(){return `<div class="demo"><p class="demo__label">Live demo — copy button announces Copied/failed</p>
+<figure class="wc-code-block" data-wc-code-block>
+<div class="wc-code-block__header"><span class="wc-code-block__title">install.ts</span><span class="wc-code-block__language">TypeScript</span>
+<button type="button" class="wc-code-block__copy" aria-label="Copy code: install.ts" data-wc-code-copy>Copy</button></div>
+<pre class="wc-code-block__pre" tabindex="0" aria-label="install.ts"><code class="wc-code-block__code language-ts" data-wc-code>import { Button } from "@wrapcraft/react";
+import "@wrapcraft/tokens/button.css";</code></pre>
+<p class="wc-code-block__status" aria-live="polite" data-wc-code-status hidden></p>
+</figure></div>`;}
+function dataTableDemo(){return `<div class="demo"><p class="demo__label">Live demo — sort headers, select rows, filter (aria-sort on the sorted header)</p>
+<div class="wc-data-table" data-wc-data-table>
+<div class="wc-data-table__toolbar">
+<label class="wc-data-table__filter-label" for="demo-data-table-filter">Filter rows
+<input id="demo-data-table-filter" class="wc-data-table__filter" type="search" data-wc-data-table-filter></label>
+<p class="wc-data-table__status" aria-live="polite" data-wc-data-table-status>3 of 3 rows</p>
+</div>
+<div class="wc-data-table__wrap"><table class="wc-data-table__table">
+<caption class="wc-data-table__caption">Projects</caption>
+<thead><tr>
+<th scope="col" class="wc-data-table__head"><input type="checkbox" class="wc-data-table__checkbox" aria-label="Select all rows on this page" data-wc-data-table-all></th>
+<th scope="col" class="wc-data-table__head" aria-sort="ascending" data-wc-data-table-th="name"><button type="button" class="wc-data-table__sort" aria-label="Sort by Name" data-wc-data-table-sort="name">Name<span aria-hidden="true" data-wc-data-table-arrow> ↑</span></button></th>
+<th scope="col" class="wc-data-table__head" data-align="end" data-wc-data-table-th="stars"><button type="button" class="wc-data-table__sort" aria-label="Sort by Stars" data-wc-data-table-sort="stars">Stars<span aria-hidden="true" data-wc-data-table-arrow> ↕</span></button></th>
+<th scope="col" class="wc-data-table__head">Status</th>
+</tr></thead>
+<tbody data-wc-data-table-body>
+<tr class="wc-data-table__row" data-name="Alpha" data-stars="42"><td class="wc-data-table__cell"><input type="checkbox" class="wc-data-table__checkbox" aria-label="Select row Alpha" data-wc-data-table-row><span class="wc-data-table__selected-cue" data-wc-data-table-cue hidden> Selected</span></td><td class="wc-data-table__cell">Alpha</td><td class="wc-data-table__cell" data-align="end">42</td><td class="wc-data-table__cell">Active</td></tr>
+<tr class="wc-data-table__row" data-name="Beta" data-stars="67"><td class="wc-data-table__cell"><input type="checkbox" class="wc-data-table__checkbox" aria-label="Select row Beta" data-wc-data-table-row><span class="wc-data-table__selected-cue" data-wc-data-table-cue hidden> Selected</span></td><td class="wc-data-table__cell">Beta</td><td class="wc-data-table__cell" data-align="end">67</td><td class="wc-data-table__cell">Active</td></tr>
+<tr class="wc-data-table__row" data-name="Gamma" data-stars="12"><td class="wc-data-table__cell"><input type="checkbox" class="wc-data-table__checkbox" aria-label="Select row Gamma" data-wc-data-table-row><span class="wc-data-table__selected-cue" data-wc-data-table-cue hidden> Selected</span></td><td class="wc-data-table__cell">Gamma</td><td class="wc-data-table__cell" data-align="end">12</td><td class="wc-data-table__cell">Paused</td></tr>
+<tr data-wc-data-table-empty hidden><td class="wc-data-table__empty" colspan="4">No rows match.</td></tr>
+</tbody></table></div>
+</div></div>`;}
+function datePickerDemo(){return `<div class="demo"><p class="demo__label">Live demo — native date input first, Calendar toggle as enhancement</p>
+<div class="wc-date-picker" data-wc-date-picker>
+<label class="wc-date-picker__label" for="demo-date-picker-input">Delivery date<span aria-hidden="true"> *</span></label>
+<p class="wc-date-picker__description" id="demo-date-picker-description">Native input first; Calendar button opens the grid.</p>
+<div class="wc-date-picker__control">
+<input id="demo-date-picker-input" class="wc-date-picker__input" type="date" value="2026-12-21" min="2026-12-01" max="2027-01-31" required aria-describedby="demo-date-picker-description" aria-required="true" data-wc-date-picker-input>
+<button type="button" class="wc-date-picker__toggle" aria-haspopup="dialog" aria-expanded="false" aria-controls="demo-date-picker-panel" aria-label="Open calendar for Delivery date" data-wc-date-picker-toggle>Calendar</button>
+</div>
+<div id="demo-date-picker-panel" role="dialog" aria-label="Delivery date calendar" hidden class="wc-date-picker__panel" data-wc-date-picker-panel>
+<p class="wc-date-picker__value">December 2026 — pick a day (full grid keyboard model in the adapters):</p>
+<div class="wc-date-picker__control">
+<button type="button" class="wc-date-picker__toggle" data-wc-date-picker-day="2026-12-21" aria-pressed="true">21</button>
+<button type="button" class="wc-date-picker__toggle" data-wc-date-picker-day="2026-12-22" aria-pressed="false">22</button>
+<button type="button" class="wc-date-picker__toggle" data-wc-date-picker-day="2026-12-23" aria-pressed="false">23</button>
+<button type="button" class="wc-date-picker__toggle" disabled aria-label="Friday, December 25, 2026, unavailable">25</button>
+</div></div>
+<p class="wc-date-picker__value" aria-live="polite" data-wc-date-picker-value>Monday, December 21, 2026</p>
+</div></div>`;}
+function questionnaireDemo(){return `<div class="demo"><p class="demo__label">Live demo — required first question blocks Next, progress in text</p>
+<form class="wc-questionnaire" aria-labelledby="demo-questionnaire-title" data-wc-questionnaire novalidate>
+<h2 id="demo-questionnaire-title" class="wc-questionnaire__title">Onboarding questions</h2>
+<p class="wc-questionnaire__progress-text" aria-live="polite" data-wc-questionnaire-progress>Question 1 of 2 · 0 of 2 answered</p>
+<div class="wc-questionnaire__progress" role="progressbar" aria-label="Onboarding questions progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-valuetext="0 of 2 answered" data-wc-questionnaire-bar><span class="wc-questionnaire__progress-bar" style="width:0%" data-wc-questionnaire-fill></span></div>
+<fieldset class="wc-questionnaire__fieldset" data-wc-questionnaire-step="0">
+<legend class="wc-questionnaire__legend">Your role?<span aria-hidden="true"> *</span></legend>
+<div class="wc-questionnaire__options">
+<label class="wc-questionnaire__option"><input type="radio" name="demo-role" value="dev" data-wc-questionnaire-answer><span class="wc-questionnaire__option-text"><span>Developer</span></span></label>
+<label class="wc-questionnaire__option"><input type="radio" name="demo-role" value="pm" data-wc-questionnaire-answer><span class="wc-questionnaire__option-text"><span>Product manager</span></span></label>
+</div></fieldset>
+<fieldset class="wc-questionnaire__fieldset" data-wc-questionnaire-step="1" hidden>
+<legend class="wc-questionnaire__legend">Anything else?</legend>
+<textarea class="wc-questionnaire__text" aria-label="Anything else?" rows="3" placeholder="Optional" data-wc-questionnaire-answer></textarea>
+</fieldset>
+<p class="wc-questionnaire__error" role="alert" data-wc-questionnaire-error hidden></p>
+<div class="wc-questionnaire__nav">
+<button type="button" class="wc-questionnaire__button" data-wc-questionnaire-back disabled>Back</button>
+<button type="submit" class="wc-questionnaire__button wc-questionnaire__button--primary" data-wc-questionnaire-next>Next</button>
+</div>
+<p aria-live="polite" data-wc-questionnaire-result></p>
+</form></div>`;}
+function sidebarDemo(){return `<div class="demo"><p class="demo__label">Live demo — collapse toggle keeps full accessible names, current is text</p>
+<nav class="wc-sidebar" aria-label="Primary" data-wc-sidebar>
+<div class="wc-sidebar__header"><p class="wc-sidebar__title">Wrapcraft</p>
+<button type="button" class="wc-sidebar__toggle" aria-expanded="true" aria-label="Collapse Primary" data-wc-sidebar-toggle><span aria-hidden="true" data-wc-sidebar-glyph>«</span></button></div>
+<div class="wc-sidebar__group"><p class="wc-sidebar__group-label">Main</p>
+<ul class="wc-sidebar__list">
+<li><a class="wc-sidebar__item" href="#home" aria-current="page" data-wc-sidebar-item data-label="Home"><span class="wc-sidebar__item-label">Home</span><span class="wc-sidebar__current-cue">Current</span></a></li>
+<li><a class="wc-sidebar__item" href="#inbox" data-wc-sidebar-item data-label="Inbox, 3"><span class="wc-sidebar__item-label">Inbox</span><span class="wc-sidebar__badge">3</span></a></li>
+<li><button type="button" class="wc-sidebar__item" disabled data-wc-sidebar-item data-label="Reports"><span class="wc-sidebar__item-label">Reports</span></button></li>
+</ul></div>
+<div class="wc-sidebar__group"><p class="wc-sidebar__group-label">Account</p>
+<ul class="wc-sidebar__list">
+<li><button type="button" class="wc-sidebar__item" data-wc-sidebar-item data-label="Settings"><span class="wc-sidebar__item-label">Settings</span></button></li>
+</ul></div>
+<div class="wc-sidebar__footer">Signed in as Suraj</div>
+</nav></div>`;}
+
+
+const DEMOS = { chart: chartDemo, "code-block": codeBlockDemo, "data-table": dataTableDemo, "date-picker": datePickerDemo, questionnaire: questionnaireDemo, sidebar: sidebarDemo, calendar: calendarDemo, carousel: carouselDemo, combobox: comboboxDemo, command: commandDemo, resizable: resizableDemo, empty: emptyDemo, item: itemDemo, marker: markerDemo, direction: directionDemo, toast: toastDemo, attachment: attachmentDemo, bubble: bubbleDemo, message: messageDemo, "message-scroller": messageScrollerDemo, trace: traceDemo, "alert-dialog": alertDialogDemo, "context-menu": contextMenuDemo, menubar: menubarDemo, "navigation-menu": navigationMenuDemo, "toggle-group": toggleGroupDemo, "dropdown-menu": dropdownMenuDemo, select: selectDemo, table: tableDemo, pagination: paginationDemo, "scroll-area": scrollAreaDemo, field: fieldDemo, "input-group": inputGroupDemo, "input-otp": inputOtpDemo, "native-select": nativeSelectDemo, slider: sliderDemo, popover: popoverDemo, tooltip: tooltipDemo, "hover-card": hoverCardDemo, sheet: sheetDemo, drawer: drawerDemo, "aspect-ratio": aspectRatioDemo, breadcrumb: breadcrumbDemo, "button-group": buttonGroupDemo, kbd: kbdDemo, typography: typographyDemo, alert: alertDemo, accordion: accordionDemo, collapsible: collapsibleDemo, tabs: tabsDemo, toggle: toggleDemo, button: buttonDemo, input: inputDemo, dialog: dialogDemo, card: cardDemo, badge: badgeDemo, avatar: avatarDemo, separator: separatorDemo, skeleton: skeletonDemo, spinner: spinnerDemo, progress: progressDemo, label: labelDemo, textarea: textareaDemo, checkbox: checkboxDemo, switch: switchDemo, "radio-group": radioGroupDemo };
 
 // --- Pages -------------------------------------------------------------------
 
 function homePage(registry, prefix) {
   const palettes = registry.themes.curatedPalettes;
   return `
-<p class="eyebrow">[ registry · 60 of 66 ]</p>
+<p class="eyebrow">[ registry · 66 of 66 ]</p>
 <h1>Agent-ready UI components you actually own</h1>
 <p class="lede">Framework-agnostic components with comfort-first tokens and accessibility built into the contract — installed correctly by you or by your AI coding agent, the same way every time.</p>
-<div class="notice"><p><strong>Pre-release.</strong> Nothing is published to npm yet, so install commands on this site describe the first release. In the repo today, run the built CLI/MCP bins directly. Sixty components are implemented for React and Vue; all except Dialog for React Native.</p></div>
+<div class="notice"><p><strong>Pre-release.</strong> Nothing is published to npm yet, so install commands on this site describe the first release. In the repo today, run the built CLI/MCP bins directly. Sixty-six components are implemented for React and Vue; all except Dialog for React Native.</p></div>
 <div class="hero-actions">
 <a class="wc-button wc-button--primary wc-button--md" href="${prefix}getting-started/">Get started</a>
 <a class="wc-button wc-button--secondary wc-button--md" href="${prefix}components/">Browse components</a>
@@ -1779,7 +1935,7 @@ function componentsIndexPage(registry, prefix) {
   return `
 <p class="eyebrow">Components</p>
 <h1>Components</h1>
-<p class="lede">Sixty primitives, one neutral spec each — states, ARIA, keyboard behaviour and agent rules — with thin adapters per framework.</p>
+<p class="lede">Sixty-six primitives, one neutral spec each — states, ARIA, keyboard behaviour and agent rules — with thin adapters per framework.</p>
 ${availabilityTable(registry, prefix)}
 <div class="demo__grid">${cards}</div>
 <p>Import every component from its framework package root (<code>@wrapcraft/react</code>, <code>@wrapcraft/vue</code>, <code>@wrapcraft/react-native</code>). Dialog is not in the React Native adapter yet.</p>`;
@@ -1966,6 +2122,7 @@ function layout({ registry, title, description, path, body }) {
 <link rel="stylesheet" href="${prefix}assets/agent-chat.css">
 <link rel="stylesheet" href="${prefix}assets/feedback.css">
 <link rel="stylesheet" href="${prefix}assets/advanced-inputs.css">
+<link rel="stylesheet" href="${prefix}assets/final-components.css">
 <link rel="stylesheet" href="${prefix}assets/site.css">
 <script>(function(){try{var p=localStorage.getItem("wc-palette"),m=localStorage.getItem("wc-mode");if(p)document.documentElement.setAttribute("data-wc-palette",p);if(m==="light"||m==="dark")document.documentElement.setAttribute("data-wc-mode",m);}catch(e){}})();</script>
 </head>
@@ -2024,7 +2181,7 @@ export function buildSite({ outDir = join(docsDir, "dist"), root = repoRoot } = 
   mkdirSync(join(outDir, "assets"), { recursive: true });
 
   // Real token/component CSS from packages/tokens — demos use production styles.
-  for (const name of ["tokens.css", "button.css", "input.css", "dialog.css", "card.css", "display.css", "form.css", "disclosure.css", "layout.css", "overlay.css", "form-advanced.css", "data.css", "navigation.css", "agent-chat.css", "feedback.css", "advanced-inputs.css"]) {
+  for (const name of ["tokens.css", "button.css", "input.css", "dialog.css", "card.css", "display.css", "form.css", "disclosure.css", "layout.css", "overlay.css", "form-advanced.css", "data.css", "navigation.css", "agent-chat.css", "feedback.css", "advanced-inputs.css", "final-components.css"]) {
     cpSync(join(root, "packages", "tokens", "src", name), join(outDir, "assets", name));
   }
   cpSync(join(here, "site.css"), join(outDir, "assets", "site.css"));

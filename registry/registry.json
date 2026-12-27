@@ -1528,6 +1528,139 @@
         "min",
         "max"
       ]
+    },
+    {
+      "name": "chart",
+      "spec": "@wrapcraft/core/chart",
+      "implementations": {
+        "react": "@wrapcraft/react",
+        "vue": "@wrapcraft/vue",
+        "react-native": "@wrapcraft/react-native"
+      },
+      "styles": [
+        "@wrapcraft/tokens/tokens.css",
+        "@wrapcraft/tokens/final-components.css"
+      ],
+      "status": "implemented",
+      "variants": [
+        "bar",
+        "column"
+      ],
+      "states": [
+        "default",
+        "empty"
+      ]
+    },
+    {
+      "name": "code-block",
+      "spec": "@wrapcraft/core/code-block",
+      "implementations": {
+        "react": "@wrapcraft/react",
+        "vue": "@wrapcraft/vue",
+        "react-native": "@wrapcraft/react-native"
+      },
+      "styles": [
+        "@wrapcraft/tokens/tokens.css",
+        "@wrapcraft/tokens/final-components.css"
+      ],
+      "status": "implemented",
+      "states": [
+        "default",
+        "copied",
+        "copy-failed"
+      ]
+    },
+    {
+      "name": "data-table",
+      "spec": "@wrapcraft/core/data-table",
+      "implementations": {
+        "react": "@wrapcraft/react",
+        "vue": "@wrapcraft/vue",
+        "react-native": "@wrapcraft/react-native"
+      },
+      "styles": [
+        "@wrapcraft/tokens/tokens.css",
+        "@wrapcraft/tokens/final-components.css"
+      ],
+      "status": "implemented",
+      "states": [
+        "default",
+        "sorted-ascending",
+        "sorted-descending",
+        "filtered",
+        "empty",
+        "selected",
+        "paginated"
+      ]
+    },
+    {
+      "name": "date-picker",
+      "spec": "@wrapcraft/core/date-picker",
+      "implementations": {
+        "react": "@wrapcraft/react",
+        "vue": "@wrapcraft/vue",
+        "react-native": "@wrapcraft/react-native"
+      },
+      "styles": [
+        "@wrapcraft/tokens/tokens.css",
+        "@wrapcraft/tokens/final-components.css"
+      ],
+      "status": "implemented",
+      "states": [
+        "default",
+        "open",
+        "closed",
+        "disabled",
+        "invalid",
+        "required",
+        "empty"
+      ]
+    },
+    {
+      "name": "questionnaire",
+      "spec": "@wrapcraft/core/questionnaire",
+      "implementations": {
+        "react": "@wrapcraft/react",
+        "vue": "@wrapcraft/vue",
+        "react-native": "@wrapcraft/react-native"
+      },
+      "styles": [
+        "@wrapcraft/tokens/tokens.css",
+        "@wrapcraft/tokens/final-components.css"
+      ],
+      "status": "implemented",
+      "variants": [
+        "single",
+        "multiple",
+        "text"
+      ],
+      "states": [
+        "default",
+        "in-progress",
+        "invalid-step",
+        "complete",
+        "empty"
+      ]
+    },
+    {
+      "name": "sidebar",
+      "spec": "@wrapcraft/core/sidebar",
+      "implementations": {
+        "react": "@wrapcraft/react",
+        "vue": "@wrapcraft/vue",
+        "react-native": "@wrapcraft/react-native"
+      },
+      "styles": [
+        "@wrapcraft/tokens/tokens.css",
+        "@wrapcraft/tokens/final-components.css"
+      ],
+      "status": "implemented",
+      "states": [
+        "expanded",
+        "collapsed",
+        "current",
+        "disabled"
+      ]
     }
   ],
   "themes": {

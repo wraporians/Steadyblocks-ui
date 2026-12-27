@@ -66,7 +66,7 @@ test("list_components + get_component with spec and framework lines", () => {
     () => callTool("get_component", { name: "dialog", framework: "react-native" }),
     /Dialog is not available in @wrapcraft\/react-native/,
   );
-  assert.throws(() => callTool("get_component", { name: "chart" }), /Unknown component/);
+  assert.throws(() => callTool("get_component", { name: "hologram" }), /Unknown component/);
 });
 
 test("get_tokens returns real values, css vars, system pair", () => {
@@ -168,7 +168,7 @@ test("migration_plan and upgrade_diff are honest not-yet results", () => {
   const migration = callTool("migration_plan", { from: "shadcn" });
   assert.equal(migration.status, "not_yet_implemented");
   assert.match(migration.message, /no migration engine yet/);
-  assert.deepEqual(migration.existsToday.components, ["button", "input", "dialog", "card", "badge", "avatar", "separator", "skeleton", "spinner", "progress", "label", "textarea", "checkbox", "switch", "radio-group", "alert", "accordion", "collapsible", "tabs", "toggle", "aspect-ratio", "breadcrumb", "button-group", "kbd", "typography", "popover", "tooltip", "hover-card", "sheet", "drawer", "field", "input-group", "input-otp", "native-select", "slider", "dropdown-menu", "select", "table", "pagination", "scroll-area", "alert-dialog", "context-menu", "menubar", "navigation-menu", "toggle-group", "attachment", "bubble", "message", "message-scroller", "trace", "empty", "item", "marker", "direction", "toast", "calendar", "carousel", "combobox", "command", "resizable"]);
+  assert.deepEqual(migration.existsToday.components, ["button", "input", "dialog", "card", "badge", "avatar", "separator", "skeleton", "spinner", "progress", "label", "textarea", "checkbox", "switch", "radio-group", "alert", "accordion", "collapsible", "tabs", "toggle", "aspect-ratio", "breadcrumb", "button-group", "kbd", "typography", "popover", "tooltip", "hover-card", "sheet", "drawer", "field", "input-group", "input-otp", "native-select", "slider", "dropdown-menu", "select", "table", "pagination", "scroll-area", "alert-dialog", "context-menu", "menubar", "navigation-menu", "toggle-group", "attachment", "bubble", "message", "message-scroller", "trace", "empty", "item", "marker", "direction", "toast", "calendar", "carousel", "combobox", "command", "resizable", "chart", "code-block", "data-table", "date-picker", "questionnaire", "sidebar"]);
   assert.ok(migration.plannedPhases.length >= 3);
 
   const upgrade = callTool("upgrade_diff", { fromVersion: "0.0.0", toVersion: "0.1.0" });
@@ -201,8 +201,8 @@ test("JSON-RPC: initialize, tools/list, tools/call, errors, notifications", () =
     params: { name: "list_components", arguments: {} },
   });
   assert.equal(call.result.isError, false);
-  assert.equal(call.result.structuredContent.components.length, 60);
-  assert.equal(JSON.parse(call.result.content[0].text).components.length, 60);
+  assert.equal(call.result.structuredContent.components.length, 66);
+  assert.equal(JSON.parse(call.result.content[0].text).components.length, 66);
 
   const badCall = handleJsonRpc({
     jsonrpc: "2.0",
@@ -735,4 +735,82 @@ test("advanced inputs: get_component spec and accessibility checks", () => {
     } },
   });
   assert.equal(goodResizable.ok, true);
+});
+
+test("final components: get_component spec and accessibility checks", () => {
+  const chart = callTool("get_component", { name: "chart", framework: "react" });
+  assert.equal(chart.spec.name, "chart");
+  assert.equal(chart.importLine, 'import { Chart } from "@wrapcraft/react";');
+  assert.ok(chart.cssImports.includes('import "@wrapcraft/tokens/final-components.css";'));
+  const sidebarRn = callTool("get_component",
+    { name: "sidebar", framework: "react-native" });
+  assert.equal(sidebarRn.importLine,
+    'import { Sidebar } from "@wrapcraft/react-native";');
+  assert.deepEqual(sidebarRn.cssImports, []);
+
+  const badChart = callTool("check_accessibility", {
+    component: "chart",
+    config: { props: { data: [{ label: "A", value: "42" }], type: "pie" } },
+  });
+  assert.ok(badChart.findings.some(
+    (f) => f.rule === "chart-title" && f.severity === "error"));
+  assert.ok(badChart.findings.some(
+    (f) => f.rule === "chart-data" && f.severity === "error"));
+  assert.ok(badChart.findings.some(
+    (f) => f.rule === "chart-type" && f.severity === "error"));
+  const goodChart = callTool("check_accessibility", {
+    component: "chart",
+    config: { props: {
+      title: "Signups", unit: "signups", type: "bar",
+      data: [{ label: "Week 1", value: 42 }],
+    } },
+  });
+  assert.equal(goodChart.ok, true);
+  const badCode = callTool("check_accessibility", {
+    component: "code-block", snippet: "<CodeBlock />",
+  });
+  assert.ok(badCode.findings.some(
+    (f) => f.rule === "code-block-code" && f.severity === "error"));
+  const badTable = callTool("check_accessibility", {
+    component: "data-table", snippet: "<DataTable />",
+  });
+  assert.ok(badTable.findings.some(
+    (f) => f.rule === "data-table-label" && f.severity === "error"));
+  const badDate = callTool("check_accessibility", {
+    component: "date-picker",
+    config: { props: { label: "Delivery", value: "21/12/2026", min: "2027-01-01", max: "2026-01-01" } },
+  });
+  assert.ok(badDate.findings.some(
+    (f) => f.rule === "date-picker-value" && f.severity === "error"));
+  assert.ok(badDate.findings.some(
+    (f) => f.rule === "date-picker-range" && f.severity === "error"));
+  const badQuestionnaire = callTool("check_accessibility", {
+    component: "questionnaire",
+    config: { props: {
+      title: "Onboarding",
+      questions: [{ id: "role", label: "Role?", type: "single", options: [{ value: "dev", label: "Dev" }] }],
+    } },
+  });
+  assert.ok(badQuestionnaire.findings.some(
+    (f) => f.rule === "questionnaire-options" && f.severity === "error"));
+  const badSidebar = callTool("check_accessibility", {
+    component: "sidebar",
+    config: { props: {
+      label: "Primary",
+      groups: [{ id: "main", items: [
+        { id: "a", label: "A", current: true },
+        { id: "b", label: "B", current: true },
+      ] }],
+    } },
+  });
+  assert.ok(badSidebar.findings.some(
+    (f) => f.rule === "sidebar-current" && f.severity === "error"));
+  const goodSidebar = callTool("check_accessibility", {
+    component: "sidebar",
+    config: { props: {
+      label: "Primary",
+      groups: [{ id: "main", items: [{ id: "a", label: "A", current: true }] }],
+    } },
+  });
+  assert.equal(goodSidebar.ok, true);
 });

@@ -770,3 +770,43 @@ export function calendarDayColors(
     color: state.outsideMonth ? t.muted : t.text,
   };
 }
+
+/** Final-component touch targets: copy/sort/page/option/nav Pressables >=44dp. */
+export const finalComponentMetrics = {
+  controlMinHeight: 44,
+  controlMinWidth: 44,
+  optionMinHeight: 44,
+  itemMinHeight: 44,
+  barHeight: 16,
+  radius: 12,
+} as const;
+
+/** RN accessibilityState for selectable rows/options and the current sidebar item. */
+export function finalComponentAccessibilityState(
+  selected?: boolean, disabled?: boolean,
+): { selected: boolean; disabled: boolean } {
+  return { selected: Boolean(selected), disabled: Boolean(disabled) };
+}
+
+/** RN accessibilityState for checkbox-role rows/options. */
+export function finalComponentCheckedState(
+  checked?: boolean, disabled?: boolean,
+): { checked: boolean; disabled: boolean } {
+  return { checked: Boolean(checked), disabled: Boolean(disabled) };
+}
+
+/** Chart bar / progress colours; values are always also text, never colour-only. */
+export function chartBarColors(t: NativeTokens): {
+  trackColor: string; barColor: string; borderColor: string;
+} {
+  return { trackColor: t.surface, barColor: t.accent, borderColor: t.border };
+}
+
+/** Sidebar item colours; current is accent border plus the Current text cue. */
+export function sidebarItemColors(
+  current: boolean | undefined, t: NativeTokens,
+): { backgroundColor: string; borderColor: string; color: string } {
+  return current
+    ? { backgroundColor: t.surfaceRaised, borderColor: t.accent, color: t.text }
+    : { backgroundColor: "transparent", borderColor: "transparent", color: t.text };
+}

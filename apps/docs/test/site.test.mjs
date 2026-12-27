@@ -75,7 +75,7 @@ test("internal links resolve to emitted files", () => {
 });
 
 test("real token/component CSS and machine-readable files are emitted", () => {
-  for (const name of ["tokens.css", "button.css", "input.css", "dialog.css", "card.css", "display.css", "form.css", "disclosure.css", "layout.css", "overlay.css", "form-advanced.css", "data.css", "site.css", "site.js"]) {
+  for (const name of ["tokens.css", "button.css", "input.css", "dialog.css", "card.css", "display.css", "form.css", "disclosure.css", "layout.css", "overlay.css", "form-advanced.css", "data.css", "navigation.css", "agent-chat.css", "feedback.css", "advanced-inputs.css", "final-components.css", "site.css", "site.js"]) {
     assert.ok(existsSync(join(outDir, "assets", name)), name);
   }
   const tokens = read("assets/tokens.css");
@@ -116,7 +116,7 @@ test("palette switcher lists curated palettes only; skip link and landmarks pres
   assert.match(read("components/tabs/index.html"), /role="tablist"/);
   assert.match(read("components/tabs/index.html"), /aria-selected="true"/);
   assert.match(read("components/toggle/index.html"), /aria-pressed="true"/);
-  assert.match(read("index.html"), /60 of 66/);
+  assert.match(read("index.html"), /66 of 66/);
   assert.match(read("components/aspect-ratio/index.html"), /wc-aspect-ratio" style="aspect-ratio:16 \/ 9"/);
   assert.match(read("components/breadcrumb/index.html"), /aria-label="Breadcrumb"/);
   assert.match(read("components/breadcrumb/index.html"), /aria-current="page"/);
@@ -185,4 +185,21 @@ test("palette switcher lists curated palettes only; skip link and landmarks pres
   assert.match(read("components/command/index.html"), /role="group" aria-label="Actions"/);
   assert.match(read("components/resizable/index.html"), /role="separator" tabindex="0" aria-orientation="vertical" aria-label="Resize Sidebar" aria-valuenow="30"/);
   assert.match(read("components/resizable/index.html"), /assets\/advanced-inputs\.css/);
+  assert.match(read("components/chart/index.html"), /<figure class="wc-chart wc-chart--bar" aria-labelledby="demo-chart-title">/);
+  assert.match(read("components/chart/index.html"), /<caption>Signups by week data \(signups\)<\/caption>/);
+  assert.match(read("components/chart/index.html"), /Highest: Week 2: 67 signups/);
+  assert.match(read("components/code-block/index.html"), /aria-label="Copy code: install\.ts"/);
+  assert.match(read("components/code-block/index.html"), /<pre class="wc-code-block__pre" tabindex="0" aria-label="install\.ts">/);
+  assert.match(read("components/data-table/index.html"), /<caption class="wc-data-table__caption">Projects<\/caption>/);
+  assert.match(read("components/data-table/index.html"), /aria-sort="ascending"/);
+  assert.match(read("components/data-table/index.html"), /aria-label="Select row Alpha"/);
+  assert.match(read("components/date-picker/index.html"), /<input id="demo-date-picker-input" class="wc-date-picker__input" type="date"/);
+  assert.match(read("components/date-picker/index.html"), /aria-haspopup="dialog" aria-expanded="false" aria-controls="demo-date-picker-panel"/);
+  assert.match(read("components/questionnaire/index.html"), /Question 1 of 2/);
+  assert.match(read("components/questionnaire/index.html"), /role="progressbar" aria-label="Onboarding questions progress"/);
+  assert.match(read("components/questionnaire/index.html"), /<legend class="wc-questionnaire__legend">Your role\?/);
+  assert.match(read("components/sidebar/index.html"), /<nav class="wc-sidebar" aria-label="Primary"/);
+  assert.match(read("components/sidebar/index.html"), /aria-current="page"/);
+  assert.match(read("components/sidebar/index.html"), /aria-label="Collapse Primary"/);
+  assert.match(read("components/sidebar/index.html"), /assets\/final-components\.css/);
 });
