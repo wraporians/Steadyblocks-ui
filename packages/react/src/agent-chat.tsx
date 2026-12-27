@@ -5,7 +5,7 @@ import {
   attachmentRemoveLabel, bubbleClassName, formatTraceDuration,
   messageAccessibleLabel, messageClassName, messageScrollerClassName,
   messageScrollerIsAtBottom, messageScrollerViewportClassName,
-  messageStatusLabel, traceClassName, traceStepClassName,
+  messageStatusLabel, safeHref, traceClassName, traceStepClassName,
   traceStepStatusLabel, traceSummary,
 } from "@wrapcraft/core";
 import type {
@@ -38,13 +38,13 @@ export interface AttachmentProps extends Omit<HTMLAttributes<HTMLDivElement>, "o
   children?: ReactNode;
 }
 /** File chip: name, type/size/status metadata as text, labelled remove action. */
-export const Attachment = forwardRef<HTMLDivElement, AttachmentProps>(function Attachment(
+export const Attachment = /*#__PURE__*/ forwardRef<HTMLDivElement, AttachmentProps>(function Attachment(
   { name, sizeBytes, mimeType, status = "ready", progress, href, download,
     onRemove, removeLabel, disabled, className, children, ...props }, ref,
 ) {
   const meta = attachmentMetaText({ mimeType, sizeBytes, status, progress });
   const nameNode = href ? (
-    <a className="wc-attachment__name wc-attachment__link" href={href}
+    <a className="wc-attachment__name wc-attachment__link" href={safeHref(href)}
       download={download}>{name}</a>
   ) : (
     <span className="wc-attachment__name">{name}</span>
@@ -76,7 +76,7 @@ export interface AttachmentListProps extends HTMLAttributes<HTMLDivElement> {
   children?: ReactNode;
 }
 /** Labelled group of Attachment chips. */
-export const AttachmentList = forwardRef<HTMLDivElement, AttachmentListProps>(
+export const AttachmentList = /*#__PURE__*/ forwardRef<HTMLDivElement, AttachmentListProps>(
   function AttachmentList({ label = "Attachments", className, children, ...props }, ref) {
     return (
       <div {...props} ref={ref} role="group" aria-label={label}
@@ -97,7 +97,7 @@ export interface BubbleProps extends HTMLAttributes<HTMLDivElement> {
   children?: ReactNode;
 }
 /** Visual message surface; semantics live on the enclosing Message. */
-export const Bubble = forwardRef<HTMLDivElement, BubbleProps>(function Bubble(
+export const Bubble = /*#__PURE__*/ forwardRef<HTMLDivElement, BubbleProps>(function Bubble(
   { variant = "assistant", align, position = "single", label, className, children, ...props },
   ref,
 ) {
@@ -122,7 +122,7 @@ export interface MessageProps extends Omit<HTMLAttributes<HTMLElement>, "childre
   children?: ReactNode;
 }
 /** One message: article with author, time and status text around its content. */
-export const Message = forwardRef<HTMLElement, MessageProps>(function Message(
+export const Message = /*#__PURE__*/ forwardRef<HTMLElement, MessageProps>(function Message(
   { author, kind = "assistant", time, dateTime, status, className, children, ...props }, ref,
 ) {
   const busy = status === "sending" || status === "streaming";
@@ -162,7 +162,7 @@ export interface MessageScrollerProps extends Omit<HTMLAttributes<HTMLDivElement
  * auto-scrolls only while at the bottom, scroll-to-latest button when
  * the reader has scrolled up into history.
  */
-export const MessageScroller = forwardRef<HTMLDivElement, MessageScrollerProps>(
+export const MessageScroller = /*#__PURE__*/ forwardRef<HTMLDivElement, MessageScrollerProps>(
   function MessageScroller(
     { label = "Conversation", maxHeight, autoScroll = true,
       showScrollButton = true, scrollButtonLabel = "Scroll to latest message",
@@ -174,7 +174,9 @@ export const MessageScroller = forwardRef<HTMLDivElement, MessageScrollerProps>(
     const scrollToLatest = (smooth = true) => {
       const el = viewportRef.current;
       if (!el) return;
-      el.scrollTo({ top: el.scrollHeight, behavior: smooth ? "smooth" : "auto" });
+      const reduced = typeof window !== "undefined"
+        && window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+      el.scrollTo({ top: el.scrollHeight, behavior: smooth && !reduced ? "smooth" : "auto" });
       atBottomRef.current = true;
       setAtBottom(true);
     };
@@ -217,7 +219,7 @@ export interface TraceProps extends Omit<HTMLAttributes<HTMLElement>, "children"
   onExpandedChange?: (expandedIds: string[]) => void;
 }
 /** Agent run trace: summary, ordered steps with status/duration, expandable detail. */
-export const Trace = forwardRef<HTMLElement, TraceProps>(function Trace(
+export const Trace = /*#__PURE__*/ forwardRef<HTMLElement, TraceProps>(function Trace(
   { label = "Agent trace", steps, expandedIds, defaultExpandedIds,
     onExpandedChange, id, className, ...props }, ref,
 ) {
@@ -268,7 +270,7 @@ export const Trace = forwardRef<HTMLElement, TraceProps>(function Trace(
                       {isExpanded ? "Hide details" : "Show details"}
                     </button>
                     {isExpanded ? (
-                      <div id={detailId} role="region" aria-labelledby={toggleId}
+                      <div id={detailId} role="group" aria-labelledby={toggleId}
                         className="wc-trace__detail">{step.detail}</div>
                     ) : null}
                   </>

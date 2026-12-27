@@ -74,7 +74,7 @@ test("trace: summary, status/duration text, expandable detail", () => {
   assert.match(out, /Search docs<\/span><span class="wc-trace__meta">Succeeded · 800 ms/);
   assert.match(out, /Failed · 1\.2 s/);
   assert.match(out, /aria-expanded="true" aria-controls="[^"]+-write-detail" aria-label="Hide details for Write fix"/);
-  assert.match(out, /role="region" aria-labelledby="[^"]+-write-toggle" class="wc-trace__detail">AssertionError/);
+  assert.match(out, /role="group" aria-labelledby="[^"]+-write-toggle" class="wc-trace__detail">AssertionError/);
   const collapsed = renderToStaticMarkup(h(Trace, { steps }));
   assert.match(collapsed, /aria-expanded="false"[^>]*aria-label="Show details for Write fix"/);
   assert.doesNotMatch(collapsed, /wc-trace__detail/);

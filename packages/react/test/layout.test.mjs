@@ -49,11 +49,11 @@ test("breadcrumb parts + collapsed trail keeps current page", () => {
 test("button group role/label/orientation, children keep semantics", () => {
   const out = renderToStaticMarkup(h(ButtonGroup, { label: "Text alignment" },
     h(Button, { variant: "secondary" }, "Left"), h(Button, { variant: "secondary", disabled: true }, "Right")));
-  assert.match(out, /role="group" aria-label="Text alignment" aria-orientation="horizontal" class="wc-button-group wc-button-group--horizontal"/);
+  assert.match(out, /role="group" aria-label="Text alignment" class="wc-button-group wc-button-group--horizontal" data-orientation="horizontal"/);
   assert.match(out, /<button[^>]*disabled=""/);
   const vertical = renderToStaticMarkup(h(ButtonGroup, { label: "View", orientation: "vertical" },
     h(Button, null, "List")));
-  assert.match(vertical, /aria-orientation="vertical" class="wc-button-group wc-button-group--vertical"/);
+  assert.match(vertical, /class="wc-button-group wc-button-group--vertical" data-orientation="vertical"/);
 });
 
 test("kbd semantic element, sizes, group; never interactive", () => {

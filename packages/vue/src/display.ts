@@ -12,7 +12,7 @@ import type {
 const cls = (base: string, attrs: Record<string, unknown>) =>
   [base, typeof attrs.class === "string" ? attrs.class : undefined].filter(Boolean).join(" ");
 
-export const Badge = defineComponent({
+export const Badge = /*#__PURE__*/ defineComponent({
   name: "WcBadge",
   inheritAttrs: false,
   props: {
@@ -23,7 +23,7 @@ export const Badge = defineComponent({
   },
 });
 
-export const Avatar = defineComponent({
+export const Avatar = /*#__PURE__*/ defineComponent({
   name: "WcAvatar",
   inheritAttrs: false,
   props: {
@@ -52,6 +52,7 @@ export const Avatar = defineComponent({
                 class: "wc-avatar__img",
                 src: props.src,
                 alt: props.alt ?? props.name ?? "",
+                referrerpolicy: "no-referrer",
                 onError: () => { failed.value = true; },
               })
             : null,
@@ -61,7 +62,7 @@ export const Avatar = defineComponent({
   },
 });
 
-export const Separator = defineComponent({
+export const Separator = /*#__PURE__*/ defineComponent({
   name: "WcSeparator",
   inheritAttrs: false,
   props: {
@@ -85,7 +86,7 @@ export const Separator = defineComponent({
   },
 });
 
-export const Skeleton = defineComponent({
+export const Skeleton = /*#__PURE__*/ defineComponent({
   name: "WcSkeleton",
   inheritAttrs: false,
   props: {
@@ -107,7 +108,7 @@ export const Skeleton = defineComponent({
   },
 });
 
-export const Spinner = defineComponent({
+export const Spinner = /*#__PURE__*/ defineComponent({
   name: "WcSpinner",
   inheritAttrs: false,
   props: {
@@ -127,7 +128,7 @@ export const Spinner = defineComponent({
   },
 });
 
-export const Progress = defineComponent({
+export const Progress = /*#__PURE__*/ defineComponent({
   name: "WcProgress",
   inheritAttrs: false,
   props: {

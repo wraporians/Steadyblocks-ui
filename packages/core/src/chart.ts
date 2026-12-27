@@ -11,7 +11,13 @@ export interface ChartDatum {
 
 /** Largest absolute value, at least 1 so bar scaling never divides by zero. */
 export function chartMaxValue(data: readonly ChartDatum[]): number {
-  return Math.max(1, ...data.map((d) => Math.abs(Number.isFinite(d.value) ? d.value : 0)));
+  // Loop, not Math.max(...spread): spreading a large series overflows the stack.
+  let max = 1;
+  for (const d of data) {
+    const abs = Math.abs(Number.isFinite(d.value) ? d.value : 0);
+    if (abs > max) max = abs;
+  }
+  return max;
 }
 /** Bar length as a 0-100 percent of the largest absolute value. */
 export function chartBarPercent(value: number, max: number): number {
@@ -24,9 +30,14 @@ export function chartValueText(datum: ChartDatum, unit?: string): string {
 /** Plain-language summary naming the highest and lowest points (never colour-only). */
 export function chartSummaryText(data: readonly ChartDatum[], unit?: string): string {
   if (!data.length) return "No data to chart.";
-  const sorted = [...data].sort((a, b) => b.value - a.value);
-  const high = sorted[0];
-  const low = sorted[sorted.length - 1];
+  // Single pass instead of sorting a copy just to find the extremes.
+  // Ties keep the first highest and last lowest, matching the old stable sort.
+  let high = data[0];
+  let low = data[0];
+  for (const datum of data) {
+    if (datum.value > high.value) high = datum;
+    if (datum.value <= low.value) low = datum;
+  }
   if (data.length === 1) return `One data point: ${chartValueText(high, unit)}.`;
   return `${data.length} data points. Highest: ${chartValueText(high, unit)}. Lowest: ${chartValueText(low, unit)}.`;
 }

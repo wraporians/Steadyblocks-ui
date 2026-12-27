@@ -7,6 +7,10 @@ and import shapes below are the intended first-release API. See the
 [Wrapcraft repository](https://github.com/wraporians/Wrapcraft) for the
 full component list (66 of 66), theming and release docs.
 
+Published form (once released): `npx @wrapcraft/cli init` — always the
+scoped package name, never `npx wrapcraft`. `wrapcraft` is the bin name
+inside `@wrapcraft/cli`:
+
 ```console
 $ wrapcraft init
 $ wrapcraft add button

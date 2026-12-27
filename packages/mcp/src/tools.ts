@@ -21,12 +21,12 @@ import {
   planInstall,
   plannedFrameworks,
   registryData,
+  validatePackageManager,
   validatePalette,
   version,
   type AdapterFramework,
   type Framework,
   type PackageJsonLike,
-  type PackageManager,
   type ThemeMode,
 } from "@wrapcraft/cli/lib";
 import { accordionSpec, alertSpec, avatarSpec, badgeSpec, buttonSpec, cardSpec, checkboxSpec, collapsibleSpec, dialogSpec, inputSpec, labelSpec, progressSpec, radioGroupSpec, separatorSpec, skeletonSpec, spinnerSpec, switchSpec, tabsSpec, textareaSpec, toggleSpec, aspectRatioSpec, breadcrumbSpec, buttonGroupSpec, kbdSpec, typographySpec, popoverSpec, tooltipSpec, hoverCardSpec, sheetSpec, drawerSpec, fieldSpec, inputGroupSpec, inputOTPSpec, nativeSelectSpec, sliderSpec, dropdownMenuSpec, selectSpec, tableSpec, paginationSpec, scrollAreaSpec, alertDialogSpec, contextMenuSpec, menubarSpec, navigationMenuSpec, toggleGroupSpec, attachmentSpec, bubbleSpec, messageSpec, messageScrollerSpec, traceSpec, emptySpec, itemSpec, markerSpec, directionSpec, toastSpec, calendarSpec, carouselSpec, comboboxSpec, commandSpec, resizableSpec, chartSpec, codeBlockSpec, dataTableSpec, datePickerSpec, questionnaireSpec, sidebarSpec, type ComponentSpec } from "@wrapcraft/core";
@@ -284,8 +284,11 @@ export function installComponentTool(args: Args = {}) {
   const component = requireStr(args, "component", "install_component");
   const framework = resolveFrameworkArg(args, "install_component");
   const files = Array.isArray(args.files) ? args.files.map(String) : undefined;
-  const packageManager = (str(args, "packageManager") ??
-    (files ? detectPackageManager(files) : "npm")) as PackageManager;
+  // Untrusted MCP input: allowlist-validate before it reaches an install
+  // command string (never cast-and-interpolate).
+  const packageManager = validatePackageManager(
+    str(args, "packageManager") ?? (files ? detectPackageManager(files) : "npm"),
+  );
   const plan = planInstall({
     component,
     framework,
@@ -312,7 +315,9 @@ export function initPlanTool(args: Args = {}) {
   const framework = resolveFrameworkArg(args, "init");
   return planInit({
     framework,
-    packageManager: str(args, "packageManager") as PackageManager | undefined,
+    packageManager: str(args, "packageManager") === undefined
+      ? undefined
+      : validatePackageManager(str(args, "packageManager")),
     palette: str(args, "palette"),
     mode: str(args, "mode") as ThemeMode | undefined,
   });

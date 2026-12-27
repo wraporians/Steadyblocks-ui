@@ -12,5 +12,6 @@ import "@wrapcraft/tokens/display.css"; // web only
 ```
 
 - Broken/missing images fall back to initials automatically.
+- Web images render with `referrerPolicy="no-referrer"`, so avatar hosts do not receive the page URL as Referer.
 - `alt=""` only when the name is already adjacent text (web).
 - Not focusable; wrap in a real link/button to navigate.

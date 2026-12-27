@@ -55,7 +55,7 @@ export interface CalendarProps extends Omit<ViewProps, "style"> {
   disabled?: boolean;
   style?: StyleProp<ViewStyle>;
 }
-export const Calendar = forwardRef<View, CalendarProps>(function Calendar(
+export const Calendar = /*#__PURE__*/ forwardRef<View, CalendarProps>(function Calendar(
   { label = "Choose a date", value, defaultValue, onValueChange, month, defaultMonth,
     onMonthChange, min, max, disabledDates, weekStartsOn = 1, locale = "en",
     disabled, accessibilityLabel, style, ...props }, ref,
@@ -159,7 +159,7 @@ export interface CarouselProps extends Omit<ViewProps, "style"> {
   style?: StyleProp<ViewStyle>;
   children?: ReactNode;
 }
-export const Carousel = forwardRef<View, CarouselProps>(function Carousel(
+export const Carousel = /*#__PURE__*/ forwardRef<View, CarouselProps>(function Carousel(
   { label, items, index, defaultIndex = 0, onIndexChange, loop = false, autoPlay,
     renderItem, accessibilityLabel, style, children, ...props }, ref,
 ) {
@@ -260,7 +260,7 @@ export interface ComboboxProps extends Omit<ViewProps, "style"> {
   emptyText?: string;
   style?: StyleProp<ViewStyle>;
 }
-export const Combobox = forwardRef<View, ComboboxProps>(function Combobox(
+export const Combobox = /*#__PURE__*/ forwardRef<View, ComboboxProps>(function Combobox(
   { label, options, value, defaultValue, onValueChange, placeholder = "Type to search",
     description, error, required, disabled, emptyText = "No options match",
     style, ...props }, ref,
@@ -367,7 +367,7 @@ export interface CommandProps extends Omit<ViewProps, "style"> {
   shortcut?: boolean;
   style?: StyleProp<ViewStyle>;
 }
-export const Command = forwardRef<View, CommandProps>(function Command(
+export const Command = /*#__PURE__*/ forwardRef<View, CommandProps>(function Command(
   { title, items, open, defaultOpen = false, onOpenChange, onSelect, triggerLabel,
     placeholder = "Type a command or search", emptyText = "No commands match",
     shortcut: _shortcut, style, ...props }, ref,
@@ -461,7 +461,7 @@ export interface ResizableProps extends Omit<ViewProps, "style"> {
   renderPanel?: (panel: ResizablePanelData, index: number) => ReactNode;
   style?: StyleProp<ViewStyle>;
 }
-export const Resizable = forwardRef<View, ResizableProps>(function Resizable(
+export const Resizable = /*#__PURE__*/ forwardRef<View, ResizableProps>(function Resizable(
   { label, panels, direction = "horizontal", sizes, defaultSizes, onSizesChange,
     renderPanel, accessibilityLabel, style, ...props }, ref,
 ) {
@@ -548,7 +548,7 @@ export const Resizable = forwardRef<View, ResizableProps>(function Resizable(
 });
 export const ResizablePanelGroup = Resizable;
 
-const styles = StyleSheet.create({
+const styles = /*#__PURE__*/ StyleSheet.create({
   bold: { fontWeight: "600" },
   stack: { gap: 8 },
   calendar: {

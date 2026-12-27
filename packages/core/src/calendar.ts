@@ -69,21 +69,36 @@ export function calendarMonthGrid(month: CalendarMonth, weekStartsOn: 0 | 1 = 1)
   }
   return weeks;
 }
+// Intl.DateTimeFormat construction is comparatively expensive and
+// calendarDateLabel runs once per day cell (~42x per Calendar render),
+// so cache one formatter per locale/kind instead of rebuilding each call.
+const formatterCache = new Map<string, Intl.DateTimeFormat>();
+function cachedFormatter(
+  kind: string, locale: string, options: Intl.DateTimeFormatOptions,
+): Intl.DateTimeFormat {
+  const key = `${kind}:${locale}`;
+  let format = formatterCache.get(key);
+  if (!format) {
+    format = new Intl.DateTimeFormat(locale, options);
+    formatterCache.set(key, format);
+  }
+  return format;
+}
 export function calendarWeekdayNames(weekStartsOn: 0 | 1 = 1, locale = "en"): string[] {
-  const format = new Intl.DateTimeFormat(locale, { weekday: "short", timeZone: "UTC" });
+  const format = cachedFormatter("weekday", locale, { weekday: "short", timeZone: "UTC" });
   // 2024-01-07 was a Sunday.
   return Array.from({ length: 7 }, (_, i) =>
     format.format(new Date(Date.UTC(2024, 0, 7 + ((weekStartsOn + i) % 7)))));
 }
 export function calendarMonthLabel(month: CalendarMonth, locale = "en"): string {
   const [y, m] = month.split("-").map(Number);
-  return new Intl.DateTimeFormat(locale, { month: "long", year: "numeric", timeZone: "UTC" })
+  return cachedFormatter("month", locale, { month: "long", year: "numeric", timeZone: "UTC" })
     .format(new Date(Date.UTC(y, m - 1, 1)));
 }
 export function calendarDateLabel(value: CalendarDate, locale = "en"): string {
   const parsed = parseCalendarDate(value);
   if (!parsed) return value;
-  return new Intl.DateTimeFormat(locale, {
+  return cachedFormatter("date", locale, {
     weekday: "long", day: "numeric", month: "long", year: "numeric", timeZone: "UTC",
   }).format(new Date(Date.UTC(parsed.year, parsed.month - 1, parsed.day)));
 }

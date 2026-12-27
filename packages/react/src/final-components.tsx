@@ -8,6 +8,7 @@ import {
   dataTableStatusText, datePickerClassName, datePickerError,
   datePickerValueText, filterDataTableRows, questionnaireClassName,
   questionnaireProgress, questionnaireQuestionError, questionnaireStepText,
+  safeHref,
   sidebarClassName, sidebarItemLabel, sidebarToggleLabel, sortDataTableRows,
   toggleDataTableSelection, toggleQuestionnaireOption,
 } from "@wrapcraft/core";
@@ -33,7 +34,7 @@ export interface ChartProps extends Omit<HTMLAttributes<HTMLElement>, "title"> {
   emptyText?: string;
 }
 /** Labelled figure: aria-hidden bars plus a full data table alternative. */
-export const Chart = forwardRef<HTMLElement, ChartProps>(function Chart(
+export const Chart = /*#__PURE__*/ forwardRef<HTMLElement, ChartProps>(function Chart(
   { title, description, data, type = "bar", unit, emptyText = "No data to chart.",
     id, className, ...props }, ref,
 ) {
@@ -65,7 +66,7 @@ export const Chart = forwardRef<HTMLElement, ChartProps>(function Chart(
               </div>
             ))}
           </div>
-          <div className="wc-chart__table-wrap">
+          <div className="wc-chart__table-wrap" role="region" tabIndex={0} aria-label={`${title} data table`}>
             <table className="wc-chart__table">
               <caption>{title} data{unit ? ` (${unit})` : ""}</caption>
               <thead><tr>
@@ -102,12 +103,12 @@ export interface CodeBlockProps extends Omit<HTMLAttributes<HTMLElement>, "title
   onCopy?: (code: string) => void;
 }
 /** pre/code with language label and an announced copy button. */
-export const CodeBlock = forwardRef<HTMLElement, CodeBlockProps>(function CodeBlock(
+export const CodeBlock = /*#__PURE__*/ forwardRef<HTMLElement, CodeBlockProps>(function CodeBlock(
   { code, language = "text", title, showLineNumbers, copyable = true, onCopy,
     id, className, ...props }, ref,
 ) {
   const [status, setStatus] = useState("");
-  const lines = codeBlockLines(code);
+  const lines = showLineNumbers ? codeBlockLines(code) : [];
   const copy = async () => {
     try {
       if (typeof navigator === "undefined" || !navigator.clipboard?.writeText) {
@@ -132,7 +133,7 @@ export const CodeBlock = forwardRef<HTMLElement, CodeBlockProps>(function CodeBl
             onClick={() => void copy()}>Copy</button>
         ) : null}
       </div>
-      <pre className="wc-code-block__pre" tabIndex={0}
+      <pre className="wc-code-block__pre" tabIndex={0} role="region"
         aria-label={title ?? `${codeBlockLanguageLabel(language)} code`}>
         <code className={`wc-code-block__code language-${language}`}>
           {showLineNumbers ? lines.map((line, i) => (
@@ -143,8 +144,8 @@ export const CodeBlock = forwardRef<HTMLElement, CodeBlockProps>(function CodeBl
           )) : code}
         </code>
       </pre>
-      {status
-        ? <p className="wc-code-block__status" aria-live="polite">{status}</p> : null}
+      <p className={status ? "wc-code-block__status" : "wc-code-block__status wc-code-block__status--empty"}
+        aria-live="polite">{status}</p>
     </figure>
   );
 });
@@ -171,7 +172,7 @@ export interface DataTableProps extends Omit<HTMLAttributes<HTMLDivElement>, "on
   emptyText?: string;
 }
 /** Native table: aria-sort headers, checkbox selection, filter, pagination. */
-export const DataTable = forwardRef<HTMLDivElement, DataTableProps>(function DataTable(
+export const DataTable = /*#__PURE__*/ forwardRef<HTMLDivElement, DataTableProps>(function DataTable(
   { label, columns, rows, sort, defaultSort, onSortChange, selectable,
     selectedIds, defaultSelectedIds = [], onSelectionChange, searchable,
     filterLabel = "Filter rows", pageSize, page, defaultPage = 1, onPageChange,
@@ -223,7 +224,7 @@ export const DataTable = forwardRef<HTMLDivElement, DataTableProps>(function Dat
           {dataTableStatusText(visible.length, filtered.length, selected.length)}
         </p>
       </div>
-      <div className="wc-data-table__wrap">
+      <div className="wc-data-table__wrap" role="region" tabIndex={0} aria-label={label}>
         <table className="wc-data-table__table">
           <caption className="wc-data-table__caption">{label}</caption>
           <thead><tr>
@@ -327,7 +328,7 @@ export interface DatePickerProps extends Omit<HTMLAttributes<HTMLDivElement>, "o
   weekStartsOn?: 0 | 1;
 }
 /** Native date input plus a Calendar popover enhancement. */
-export const DatePicker = forwardRef<HTMLDivElement, DatePickerProps>(function DatePicker(
+export const DatePicker = /*#__PURE__*/ forwardRef<HTMLDivElement, DatePickerProps>(function DatePicker(
   { label, value, defaultValue, onValueChange, min, max, disabledDates,
     description, error, required, disabled, name, locale = "en", weekStartsOn = 1,
     id, className, ...props }, ref,
@@ -339,6 +340,7 @@ export const DatePicker = forwardRef<HTMLDivElement, DatePickerProps>(function D
   const current = value ?? internal;
   const [open, setOpen] = useState(false);
   const toggleRef = useRef<HTMLButtonElement | null>(null);
+  const rootRef = useRef<HTMLDivElement | null>(null);
   const shownError = error ?? datePickerError(current, { min, max, disabledDates });
   const describedBy = [description ? `${baseId}-description` : null,
     shownError ? `${baseId}-error` : null].filter(Boolean).join(" ") || undefined;
@@ -349,13 +351,20 @@ export const DatePicker = forwardRef<HTMLDivElement, DatePickerProps>(function D
   useEffect(() => {
     if (!open) return undefined;
     const onKey = (event: globalThis.KeyboardEvent) => {
-      if (event.key === "Escape") { setOpen(false); toggleRef.current?.focus(); }
+      // Only steal Escape/focus when the user is actually in this picker.
+      if (event.key === "Escape" && rootRef.current?.contains(document.activeElement)) {
+        setOpen(false); toggleRef.current?.focus();
+      }
     };
     document.addEventListener("keydown", onKey);
     return () => document.removeEventListener("keydown", onKey);
   }, [open ]);
   return (
-    <div {...props} ref={ref} id={id} data-state={open ? "open" : "closed"}
+    <div {...props} ref={(el) => {
+        rootRef.current = el;
+        if (typeof ref === "function") ref(el);
+        else if (ref) (ref as { current: HTMLDivElement | null }).current = el;
+      }} id={id} data-state={open ? "open" : "closed"}
       data-disabled={disabled || undefined} data-invalid={shownError ? true : undefined}
       className={datePickerClassName(className)}>
       <label className="wc-date-picker__label" htmlFor={inputId}>
@@ -373,7 +382,7 @@ export const DatePicker = forwardRef<HTMLDivElement, DatePickerProps>(function D
           onChange={(event) => setValue(event.target.value)} />
         <button type="button" ref={toggleRef} className="wc-date-picker__toggle"
           aria-haspopup="dialog" aria-expanded={open} aria-controls={panelId}
-          aria-label={`Open calendar for ${label}`} disabled={disabled}
+          aria-label={`${open ? "Close" : "Open"} calendar for ${label}`} disabled={disabled}
           onClick={() => setOpen(!open)}>
           Calendar
         </button>
@@ -415,7 +424,7 @@ export interface QuestionnaireProps extends Omit<HTMLAttributes<HTMLFormElement>
   emptyText?: string;
 }
 /** Stepped questions: fieldset/legend per step with progress text + bar. */
-export const Questionnaire = forwardRef<HTMLFormElement, QuestionnaireProps>(
+export const Questionnaire = /*#__PURE__*/ forwardRef<HTMLFormElement, QuestionnaireProps>(
   function Questionnaire(
     { title, questions, answers, defaultAnswers = {}, onAnswersChange, step,
       defaultStep = 0, onStepChange, onSubmit, submitLabel = "Submit answers",
@@ -428,7 +437,19 @@ export const Questionnaire = forwardRef<HTMLFormElement, QuestionnaireProps>(
     const [internalStep, setInternalStep] = useState(defaultStep);
     const currentStep = clampQuestionnaireStep(step ?? internalStep, questions.length);
     const [error, setError] = useState<string | null>(null);
+    const fieldsetRef = useRef<HTMLFieldSetElement | null>(null);
+    const firstStepRef = useRef(true);
     const question = questions[currentStep];
+    const describedBy = [
+      question?.description ? `${baseId}-description` : null,
+      error ? `${baseId}-error` : null,
+    ].filter(Boolean).join(" ") || undefined;
+    // A new step replaces the question under the user's focus: move focus to
+    // the fieldset so the new legend is announced (not on first mount).
+    useEffect(() => {
+      if (firstStepRef.current) { firstStepRef.current = false; return; }
+      fieldsetRef.current?.focus();
+    }, [currentStep]);
     const progress = questionnaireProgress(questions, currentAnswers);
     const setAnswers = (next: QuestionnaireAnswers) => {
       if (answers === undefined) setInternalAnswers(next);
@@ -444,7 +465,11 @@ export const Questionnaire = forwardRef<HTMLFormElement, QuestionnaireProps>(
     const advance = () => {
       if (!question) return;
       const problem = questionnaireQuestionError(question, currentAnswers);
-      if (problem) { setError(problem); return; }
+      if (problem) {
+        setError(problem);
+        fieldsetRef.current?.querySelector<HTMLElement>("input, textarea")?.focus();
+        return;
+      }
       if (currentStep >= questions.length - 1) onSubmit?.(currentAnswers);
       else setStep(currentStep + 1);
     };
@@ -469,18 +494,21 @@ export const Questionnaire = forwardRef<HTMLFormElement, QuestionnaireProps>(
               <span className="wc-questionnaire__progress-bar"
                 style={{ width: `${progress.percent}%` }} />
             </div>
-            <fieldset className="wc-questionnaire__fieldset"
-              aria-describedby={error ? `${baseId}-error` : undefined}>
+            <fieldset ref={fieldsetRef} tabIndex={-1} className="wc-questionnaire__fieldset"
+              aria-describedby={describedBy}>
               <legend className="wc-questionnaire__legend">
                 {question.label}
                 {question.required ? <span aria-hidden="true"> *</span> : null}
               </legend>
               {question.description ? (
-                <p className="wc-questionnaire__description">{question.description}</p>
+                <p id={`${baseId}-description`} className="wc-questionnaire__description">{question.description}</p>
               ) : null}
               {question.type === "text" ? (
                 <textarea className="wc-questionnaire__text"
                   aria-label={question.label} rows={3}
+                  required={question.required || undefined}
+                  aria-invalid={error ? true : undefined}
+                  aria-describedby={describedBy}
                   placeholder={question.placeholder}
                   value={typeof currentAnswers[question.id] === "string"
                     ? currentAnswers[question.id] as string : ""}
@@ -498,13 +526,21 @@ export const Questionnaire = forwardRef<HTMLFormElement, QuestionnaireProps>(
                         <input type={question.type === "multiple" ? "checkbox" : "radio"}
                           name={`${baseId}-${question.id}`} value={option.value}
                           checked={checked}
+                          required={question.required || undefined}
+                          aria-invalid={error ? true : undefined}
+                          aria-describedby={[
+                            option.description
+                              ? `${baseId}-${question.id}-${option.value}-description` : null,
+                            describedBy,
+                          ].filter(Boolean).join(" ") || undefined}
                           onChange={() => setAnswers(question.type === "multiple"
                             ? toggleQuestionnaireOption(currentAnswers, question.id, option.value)
                             : { ...currentAnswers, [question.id]: option.value })} />
                         <span className="wc-questionnaire__option-text">
                           <span>{option.label}</span>
                           {option.description ? (
-                            <span className="wc-questionnaire__option-description">
+                            <span id={`${baseId}-${question.id}-${option.value}-description`}
+                              className="wc-questionnaire__option-description" aria-hidden="true">
                               {option.description}
                             </span>
                           ) : null}
@@ -551,11 +587,12 @@ export interface SidebarProps extends Omit<HTMLAttributes<HTMLElement>, "title" 
   children?: ReactNode;
 }
 /** Nav landmark with grouped links/buttons, current page, collapse toggle. */
-export const Sidebar = forwardRef<HTMLElement, SidebarProps>(function Sidebar(
+export const Sidebar = /*#__PURE__*/ forwardRef<HTMLElement, SidebarProps>(function Sidebar(
   { label, title, groups, collapsed, defaultCollapsed = false, onCollapsedChange,
     collapsible = true, onSelect, footer, id, className, children, ...props }, ref,
 ) {
   const [internal, setInternal] = useState(defaultCollapsed);
+  const baseId = useBaseId(id, "wc-sidebar");
   const isCollapsed = collapsed ?? internal;
   const setCollapsed = (next: boolean) => {
     if (collapsed === undefined) setInternal(next);
@@ -579,12 +616,13 @@ export const Sidebar = forwardRef<HTMLElement, SidebarProps>(function Sidebar(
       {groups.map((group) => (
         <div key={group.id} className="wc-sidebar__group">
           {group.label
-            ? <p className="wc-sidebar__group-label">{group.label}</p> : null}
-          <ul className="wc-sidebar__list">
+            ? <p id={`${baseId}-${group.id}-label`} className="wc-sidebar__group-label">{group.label}</p> : null}
+          <ul className="wc-sidebar__list"
+            aria-labelledby={group.label ? `${baseId}-${group.id}-label` : undefined}>
             {group.items.map((item) => (
               <li key={item.id}>
                 {item.href && !item.disabled ? (
-                  <a className="wc-sidebar__item" href={item.href}
+                  <a className="wc-sidebar__item" href={safeHref(item.href)}
                     aria-current={item.current ? "page" : undefined}
                     aria-label={isCollapsed ? sidebarItemLabel(item, true) : undefined}
                     onClick={() => onSelect?.(item)}>

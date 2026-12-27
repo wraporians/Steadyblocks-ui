@@ -11,7 +11,7 @@ export interface InputProps extends Omit<InputHTMLAttributes<HTMLInputElement>, 
   size?: InputSize;
 }
 
-export const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
+export const Input = /*#__PURE__*/ forwardRef<HTMLInputElement, InputProps>(function Input(
   { label, description, error, size = "md", id, className, required, "aria-describedby": ariaDescribedBy, "aria-invalid": ariaInvalid, ...props },
   ref,
 ) {

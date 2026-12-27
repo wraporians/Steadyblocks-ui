@@ -8,7 +8,7 @@ import {
   bubblePositions, bubbleVariants, formatTraceDuration, messageAccessibleLabel,
   messageClassName, messageKinds, messageScrollerClassName,
   messageScrollerIsAtBottom, messageScrollerViewportClassName,
-  messageStatusLabel, messageStatuses, traceClassName, traceStepClassName,
+  messageStatusLabel, messageStatuses, safeHref, traceClassName, traceStepClassName,
   traceStepStatusLabel, traceSummary,
 } from "@wrapcraft/core";
 import type {
@@ -22,7 +22,7 @@ const validator = (values: readonly string[]) => (v: string) => values.includes(
 
 /* ------------------------------- Attachment ------------------------------- */
 
-export const Attachment = defineComponent({
+export const Attachment = /*#__PURE__*/ defineComponent({
   name: "WcAttachment",
   inheritAttrs: false,
   props: {
@@ -51,7 +51,7 @@ export const Attachment = defineComponent({
       const nameNode = props.href
         ? h("a", {
           class: "wc-attachment__name wc-attachment__link",
-          href: props.href, download: props.download,
+          href: safeHref(props.href), download: props.download,
         }, props.name)
         : h("span", { class: "wc-attachment__name" }, props.name);
       return h("div", {
@@ -85,7 +85,7 @@ export const Attachment = defineComponent({
   },
 });
 
-export const AttachmentList = defineComponent({
+export const AttachmentList = /*#__PURE__*/ defineComponent({
   name: "WcAttachmentList",
   inheritAttrs: false,
   props: { label: { type: String, default: "Attachments" } },
@@ -102,7 +102,7 @@ export const AttachmentList = defineComponent({
 
 /* --------------------------------- Bubble --------------------------------- */
 
-export const Bubble = defineComponent({
+export const Bubble = /*#__PURE__*/ defineComponent({
   name: "WcBubble",
   inheritAttrs: false,
   props: {
@@ -137,7 +137,7 @@ export const Bubble = defineComponent({
 
 /* --------------------------------- Message -------------------------------- */
 
-export const Message = defineComponent({
+export const Message = /*#__PURE__*/ defineComponent({
   name: "WcMessage",
   inheritAttrs: false,
   props: {
@@ -188,7 +188,7 @@ export const Message = defineComponent({
 
 /* ----------------------------- MessageScroller ----------------------------- */
 
-export const MessageScroller = defineComponent({
+export const MessageScroller = /*#__PURE__*/ defineComponent({
   name: "WcMessageScroller",
   inheritAttrs: false,
   props: {
@@ -249,7 +249,7 @@ export const MessageScroller = defineComponent({
 
 /* ---------------------------------- Trace ---------------------------------- */
 
-export const Trace = defineComponent({
+export const Trace = /*#__PURE__*/ defineComponent({
   name: "WcTrace",
   inheritAttrs: false,
   props: {

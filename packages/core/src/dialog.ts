@@ -40,14 +40,19 @@ export interface FocusableLike {
   disabled?: boolean;
   tabIndex?: number;
   getAttribute?: (name: string) => string | null;
+  closest?: (selector: string) => unknown;
 }
 
 export const focusableSelector =
-  'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
+  'a[href], button:not([disabled]), input:not([disabled]):not([type="hidden"]), select:not([disabled]), textarea:not([disabled]), summary, audio[controls], video[controls], [contenteditable]:not([contenteditable="false"]), [tabindex]:not([tabindex="-1"])';
 
 export function isFocusable(el: FocusableLike): boolean {
   if (el.disabled) return false;
+  if (el.getAttribute?.("type") === "hidden") return false;
   if (el.getAttribute?.("aria-hidden") === "true") return false;
+  if (el.getAttribute?.("hidden") !== null && el.getAttribute?.("hidden") !== undefined) return false;
+  // Hidden/inert ancestors: focusing them strands keyboard users on invisible UI.
+  if (el.closest?.('[hidden], [aria-hidden="true"], [inert]')) return false;
   if (typeof el.tabIndex === "number" && el.tabIndex < 0) return false;
   return true;
 }

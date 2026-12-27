@@ -1796,7 +1796,7 @@ function gettingStartedPage(registry, prefix) {
 <p class="eyebrow">Getting started</p>
 <h1>Install Wrapcraft</h1>
 <p class="lede">Detect your framework, record your theme, add components. The CLI prints the exact steps; you (or your agent) run them.</p>
-<div class="notice"><p><strong>Pre-release:</strong> nothing is on npm yet, so <code>npx wrapcraft</code> does not resolve until the first publish. Inside the repo, use the built bin: <code>node packages/cli/dist/index.js</code> after <code>pnpm build</code>. The commands below are the published form.</p></div>
+<div class="notice"><p><strong>Pre-release:</strong> nothing is on npm yet, so <code>npx @wrapcraft/cli</code> does not resolve until the first publish. Inside the repo, use the built bin: <code>node packages/cli/dist/index.js</code> after <code>pnpm build</code>. The commands below are the published form.</p></div>
 <h2>1. Initialise</h2>
 ${code(`$ wrapcraft init --palette ocean-depth --mode dark
 Wrapcraft init — framework: react (detected from react, next)

@@ -7,8 +7,10 @@ your coding agent) run the printed commands. That is deliberate: the same
 plan logic powers the MCP `install_component` tool, so humans and agents get
 identical instructions.
 
-> Pre-release: nothing is published to npm yet, so `npx wrapcraft …` will not
-> resolve until the first publish. Inside this repo, run the built bin:
+> Pre-release: nothing is published to npm yet, so `npx @wrapcraft/cli …` will not
+> resolve until the first publish. Always use the scoped package name —
+> `npx wrapcraft` would fetch an unrelated unscoped package; `wrapcraft`
+> is only the bin name inside `@wrapcraft/cli`. Inside this repo, run the built bin:
 > `node packages/cli/dist/index.js <command>` after `pnpm build`.
 
 ## Commands
@@ -22,7 +24,10 @@ React, `nuxt` to Vue, `@sveltejs/kit` to Svelte. Svelte, Angular and Solid
 are detected but their adapters are not implemented yet — init fails with a
 clear message instead of inventing imports. The package manager is detected
 from the lockfile (`pnpm-lock.yaml`, `yarn.lock`, `bun.lockb`,
-`package-lock.json`, default npm).
+`package-lock.json`, default npm). Wherever a package manager is accepted
+as input (CLI/MCP), it is allowlist-validated (`pnpm`/`npm`/`yarn`/`bun`
+only, `validatePackageManager`) before it can appear in a printed install
+command — anything else is rejected, never echoed into a command.
 
 Writes `wrapcraft.json` and prints setup steps. Refuses to overwrite an
 existing config unless `--force` is passed (recorded components are kept).

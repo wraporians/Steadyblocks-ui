@@ -3,7 +3,7 @@ import type { PropType } from "vue";
 import { describedByIds, inputClassName, inputSizes } from "@wrapcraft/core";
 import type { InputSize } from "@wrapcraft/core";
 
-export const Input = defineComponent({
+export const Input = /*#__PURE__*/ defineComponent({
   name: "WcInput",
   inheritAttrs: false,
   props: {

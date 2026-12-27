@@ -37,7 +37,7 @@ interface DropdownMenuContextValue {
   disabled?: boolean;
   setOpen: (open: boolean) => void;
 }
-const DropdownMenuContext = createContext<DropdownMenuContextValue | null>(null);
+const DropdownMenuContext = /*#__PURE__*/ createContext<DropdownMenuContextValue | null>(null);
 
 export interface DropdownMenuProps extends Omit<ViewProps, "style"> {
   open?: boolean;
@@ -71,7 +71,7 @@ export interface DropdownMenuTriggerProps extends Omit<ViewProps, "style"> {
   style?: StyleProp<ViewStyle>;
   children?: ReactNode;
 }
-export const DropdownMenuTrigger = forwardRef<View, DropdownMenuTriggerProps>(
+export const DropdownMenuTrigger = /*#__PURE__*/ forwardRef<View, DropdownMenuTriggerProps>(
   function DropdownMenuTrigger(
     { disabled, accessibilityLabel, style, children, ...props }, ref,
   ) {
@@ -138,7 +138,7 @@ export interface DropdownMenuItemProps extends Omit<ViewProps, "style"> {
   style?: StyleProp<ViewStyle>;
   children?: ReactNode;
 }
-export const DropdownMenuItem = forwardRef<View, DropdownMenuItemProps>(
+export const DropdownMenuItem = /*#__PURE__*/ forwardRef<View, DropdownMenuItemProps>(
   function DropdownMenuItem(
     { variant = "default", disabled, onSelect, onPress, accessibilityLabel, style, children, ...props },
     ref,
@@ -344,7 +344,7 @@ export function Select({
 
 /* ---------------------------------- Table --------------------------------- */
 
-const TableContext = createContext<{ size: TableSize; striped?: boolean }>(
+const TableContext = /*#__PURE__*/ createContext<{ size: TableSize; striped?: boolean }>(
   { size: "md" });
 
 export interface TableProps extends Omit<ViewProps, "style"> {
@@ -502,7 +502,7 @@ export function TableCell({ style, children, ...props }: TableCellProps) {
 
 /* ------------------------------- Pagination ------------------------------- */
 
-const PaginationContext = createContext<{ size: PaginationSize }>({ size: "md" });
+const PaginationContext = /*#__PURE__*/ createContext<{ size: PaginationSize }>({ size: "md" });
 
 export interface PaginationProps extends Omit<ViewProps, "style"> {
   size?: PaginationSize;
@@ -667,7 +667,7 @@ export function ScrollArea({
   );
 }
 
-const styles = StyleSheet.create({
+const styles = /*#__PURE__*/ StyleSheet.create({
   trigger: {
     minHeight: dataMetrics.menuTriggerMinHeight, borderWidth: 1, borderRadius: 10,
     paddingVertical: 10, paddingHorizontal: 16, flexDirection: "row",

@@ -16,7 +16,7 @@ export interface BadgeProps extends ViewProps {
   children?: ReactNode;
 }
 /** Plain text status label — never a press target; meaning must be in the text. */
-export const Badge = forwardRef<View, BadgeProps>(function Badge(
+export const Badge = /*#__PURE__*/ forwardRef<View, BadgeProps>(function Badge(
   { variant = "default", style, children, ...props }, ref,
 ) {
   const { tokens } = useWrapcraftTheme();
@@ -38,7 +38,7 @@ export interface AvatarProps extends ViewProps {
   name?: string;
   size?: AvatarSize;
 }
-export const Avatar = forwardRef<View, AvatarProps>(function Avatar(
+export const Avatar = /*#__PURE__*/ forwardRef<View, AvatarProps>(function Avatar(
   { src, name, size = "md", style, ...props }, ref,
 ) {
   const { tokens } = useWrapcraftTheme();
@@ -75,7 +75,7 @@ export interface SeparatorProps extends ViewProps {
   /** Default true: hidden from VoiceOver/TalkBack. */
   decorative?: boolean;
 }
-export const Separator = forwardRef<View, SeparatorProps>(function Separator(
+export const Separator = /*#__PURE__*/ forwardRef<View, SeparatorProps>(function Separator(
   { orientation = "horizontal", decorative = true, style, ...props }, ref,
 ) {
   const { tokens } = useWrapcraftTheme();
@@ -101,7 +101,7 @@ export interface SkeletonProps extends ViewProps {
   height?: number;
 }
 /** Decorative loading placeholder; announce loading on the region, not here. */
-export const Skeleton = forwardRef<View, SkeletonProps>(function Skeleton(
+export const Skeleton = /*#__PURE__*/ forwardRef<View, SkeletonProps>(function Skeleton(
   { variant = "rectangular", width, height, style, ...props }, ref,
 ) {
   const { tokens } = useWrapcraftTheme();
@@ -142,7 +142,7 @@ export interface SpinnerProps extends ViewProps {
   /** Accessible status label; name the actual task. */
   label?: string;
 }
-export const Spinner = forwardRef<View, SpinnerProps>(function Spinner(
+export const Spinner = /*#__PURE__*/ forwardRef<View, SpinnerProps>(function Spinner(
   { size = "md", label = "Loading", style, ...props }, ref,
 ) {
   const { tokens } = useWrapcraftTheme();
@@ -168,7 +168,7 @@ export interface ProgressProps extends ViewProps {
   /** Required accessible name, e.g. "Upload progress". */
   label: string;
 }
-export const Progress = forwardRef<View, ProgressProps>(function Progress(
+export const Progress = /*#__PURE__*/ forwardRef<View, ProgressProps>(function Progress(
   { value, max = 100, label, style, ...props }, ref,
 ) {
   const { tokens } = useWrapcraftTheme();
@@ -194,7 +194,7 @@ export const Progress = forwardRef<View, ProgressProps>(function Progress(
   );
 });
 
-const styles = StyleSheet.create({
+const styles = /*#__PURE__*/ StyleSheet.create({
   badge: {
     alignSelf: "flex-start",
     borderWidth: 1,

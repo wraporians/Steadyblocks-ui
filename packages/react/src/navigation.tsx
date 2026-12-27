@@ -15,6 +15,7 @@ import {
   menubarShortcutClassName, menubarTriggerClassName, menubarTypeaheadIndex,
   navigationMenuClassName, navigationMenuContentClassName, navigationMenuItemClassName,
   navigationMenuLinkClassName, navigationMenuListClassName, navigationMenuNextIndex,
+  safeHref, safeTargetRel,
   navigationMenuTriggerClassName, toggleGroupClassName, toggleGroupItemClassName,
   toggleGroupNextIndex, toggleGroupNextValue, trapTabTarget,
 } from "@wrapcraft/core";
@@ -90,7 +91,7 @@ interface AlertDialogContextValue {
   registerTrigger: (el: HTMLElement | null) => void;
   focusTrigger: () => void;
 }
-const AlertDialogContext = createContext<AlertDialogContextValue | null>(null);
+const AlertDialogContext = /*#__PURE__*/ createContext<AlertDialogContextValue | null>(null);
 
 export interface AlertDialogProps extends Omit<HTMLAttributes<HTMLDivElement>, "onChange"> {
   open?: boolean;
@@ -131,7 +132,7 @@ export function AlertDialog({
 export interface AlertDialogTriggerProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   children?: ReactNode;
 }
-export const AlertDialogTrigger = forwardRef<HTMLButtonElement, AlertDialogTriggerProps>(
+export const AlertDialogTrigger = /*#__PURE__*/ forwardRef<HTMLButtonElement, AlertDialogTriggerProps>(
   function AlertDialogTrigger({ className, disabled, onClick, children, ...props }, ref) {
     const ctx = useContext(AlertDialogContext);
     const triggerDisabled = disabled ?? ctx?.disabled;
@@ -162,7 +163,7 @@ export interface AlertDialogContentProps extends Omit<HTMLAttributes<HTMLDialogE
   onCancel?: () => void;
   children?: ReactNode;
 }
-export const AlertDialogContent = forwardRef<HTMLDialogElement, AlertDialogContentProps>(
+export const AlertDialogContent = /*#__PURE__*/ forwardRef<HTMLDialogElement, AlertDialogContentProps>(
   function AlertDialogContent({
     title, description, confirmLabel, cancelLabel = "Cancel", variant = "default",
     size = "md", onConfirm, onCancel, className, children, ...props
@@ -192,6 +193,11 @@ export const AlertDialogContent = forwardRef<HTMLDialogElement, AlertDialogConte
         openerRef.current = null;
       }
     }, [open]);
+    useEffect(() => () => {
+      if (openerRef.current instanceof HTMLElement && openerRef.current.isConnected) {
+        openerRef.current.focus();
+      }
+    }, []);
 
     const cancel = () => { onCancel?.(); ctx?.setOpen(false); };
     const confirm = () => { onConfirm?.(); ctx?.setOpen(false); };
@@ -199,7 +205,7 @@ export const AlertDialogContent = forwardRef<HTMLDialogElement, AlertDialogConte
     return (
       <dialog {...props} id={ctx?.contentId}
         ref={(el) => { dialogRef.current = el; if (typeof ref === "function") ref(el); else if (ref) ref.current = el; }}
-        role="alertdialog" aria-modal="true"
+        role="alertdialog" aria-modal="true" tabIndex={-1}
         aria-labelledby={titleId} aria-describedby={descriptionId}
         data-variant={variant} data-size={size}
         className={alertDialogContentClassName(size, variant, className)}
@@ -246,7 +252,7 @@ interface ContextMenuContextValue {
   focusTrigger: () => void;
   focusItem: (position: "first" | "last") => void;
 }
-const ContextMenuContext = createContext<ContextMenuContextValue | null>(null);
+const ContextMenuContext = /*#__PURE__*/ createContext<ContextMenuContextValue | null>(null);
 
 export interface ContextMenuProps extends Omit<HTMLAttributes<HTMLDivElement>, "onChange"> {
   open?: boolean;
@@ -284,7 +290,10 @@ export function ContextMenu({
   useEffect(() => {
     if (!isOpen) return;
     const onPointerDown = (event: PointerEvent) => {
-      if (rootRef.current && !rootRef.current.contains(event.target as Node)) setOpen(false);
+      if (rootRef.current && !rootRef.current.contains(event.target as Node)) {
+        if (rootRef.current.contains(document.activeElement)) triggerRef.current?.focus();
+        setOpen(false);
+      }
     };
     document.addEventListener("pointerdown", onPointerDown);
     return () => document.removeEventListener("pointerdown", onPointerDown);
@@ -312,7 +321,7 @@ export interface ContextMenuTriggerProps extends HTMLAttributes<HTMLDivElement> 
   disabled?: boolean;
   children?: ReactNode;
 }
-export const ContextMenuTrigger = forwardRef<HTMLDivElement, ContextMenuTriggerProps>(
+export const ContextMenuTrigger = /*#__PURE__*/ forwardRef<HTMLDivElement, ContextMenuTriggerProps>(
   function ContextMenuTrigger(
     { className, disabled, onContextMenu, onKeyDown, onPointerDown, onPointerUp, children, ...props },
     ref,
@@ -326,7 +335,7 @@ export const ContextMenuTrigger = forwardRef<HTMLDivElement, ContextMenuTriggerP
       ctx?.focusItem("first");
     };
     return (
-      <div {...props} id={ctx?.triggerId} tabIndex={triggerDisabled ? -1 : 0}
+      <div {...props} id={ctx?.triggerId} role="button" tabIndex={triggerDisabled ? -1 : 0}
         ref={(el) => { ctx?.registerTrigger(el); if (typeof ref === "function") ref(el); else if (ref) ref.current = el; }}
         className={contextMenuTriggerClassName(className)}
         aria-label={ctx?.label} aria-haspopup="menu"
@@ -341,7 +350,8 @@ export const ContextMenuTrigger = forwardRef<HTMLDivElement, ContextMenuTriggerP
         onKeyDown={(event) => {
           onKeyDown?.(event);
           if (triggerDisabled || event.defaultPrevented) return;
-          if (event.key === "ContextMenu" || (event.shiftKey && event.key === "F10")) {
+          if (event.key === "Enter" || event.key === " "
+            || event.key === "ContextMenu" || (event.shiftKey && event.key === "F10")) {
             event.preventDefault();
             ctx?.setOpen(true, null);
             ctx?.focusItem("first");
@@ -366,7 +376,7 @@ export const ContextMenuTrigger = forwardRef<HTMLDivElement, ContextMenuTriggerP
 export interface ContextMenuContentProps extends HTMLAttributes<HTMLDivElement> {
   children?: ReactNode;
 }
-export const ContextMenuContent = forwardRef<HTMLDivElement, ContextMenuContentProps>(
+export const ContextMenuContent = /*#__PURE__*/ forwardRef<HTMLDivElement, ContextMenuContentProps>(
   function ContextMenuContent({ className, children, onKeyDown, style, ...props }, ref) {
     const ctx = useContext(ContextMenuContext);
     const typeahead = useRef<{ query: string; at: number }>({ query: "", at: 0 });
@@ -397,7 +407,7 @@ export interface ContextMenuItemProps extends ButtonHTMLAttributes<HTMLButtonEle
   onSelect?: () => void;
   children?: ReactNode;
 }
-export const ContextMenuItem = forwardRef<HTMLButtonElement, ContextMenuItemProps>(
+export const ContextMenuItem = /*#__PURE__*/ forwardRef<HTMLButtonElement, ContextMenuItemProps>(
   function ContextMenuItem(
     { className, variant = "default", disabled, onSelect, onClick, children, ...props }, ref,
   ) {
@@ -418,19 +428,19 @@ export const ContextMenuItem = forwardRef<HTMLButtonElement, ContextMenuItemProp
 );
 
 export interface ContextMenuLabelProps extends HTMLAttributes<HTMLDivElement> { children?: ReactNode }
-export const ContextMenuLabel = forwardRef<HTMLDivElement, ContextMenuLabelProps>(
+export const ContextMenuLabel = /*#__PURE__*/ forwardRef<HTMLDivElement, ContextMenuLabelProps>(
   function ContextMenuLabel({ className, children, ...props }, ref) {
-    return <div {...props} ref={ref} className={contextMenuLabelClassName(className)}>{children}</div>;
+    return <div {...props} ref={ref} role="presentation" className={contextMenuLabelClassName(className)}>{children}</div>;
   },
 );
 export type ContextMenuSeparatorProps = HTMLAttributes<HTMLHRElement>;
-export const ContextMenuSeparator = forwardRef<HTMLHRElement, ContextMenuSeparatorProps>(
+export const ContextMenuSeparator = /*#__PURE__*/ forwardRef<HTMLHRElement, ContextMenuSeparatorProps>(
   function ContextMenuSeparator({ className, ...props }, ref) {
     return <hr {...props} ref={ref} aria-hidden="true" className={contextMenuSeparatorClassName(className)} />;
   },
 );
 export interface ContextMenuShortcutProps extends HTMLAttributes<HTMLSpanElement> { children?: ReactNode }
-export const ContextMenuShortcut = forwardRef<HTMLSpanElement, ContextMenuShortcutProps>(
+export const ContextMenuShortcut = /*#__PURE__*/ forwardRef<HTMLSpanElement, ContextMenuShortcutProps>(
   function ContextMenuShortcut({ className, children, ...props }, ref) {
     return <span {...props} ref={ref} aria-hidden="true" className={contextMenuShortcutClassName(className)}>{children}</span>;
   },
@@ -450,9 +460,9 @@ interface MenubarContextValue {
   focusItem: (value: string, position: "first" | "last") => void;
   moveTrigger: (from: string, key: string, open: boolean) => void;
 }
-const MenubarContext = createContext<MenubarContextValue | null>(null);
+const MenubarContext = /*#__PURE__*/ createContext<MenubarContextValue | null>(null);
 interface MenubarMenuContextValue { value: string; triggerId: string; contentId: string }
-const MenubarMenuContext = createContext<MenubarMenuContextValue | null>(null);
+const MenubarMenuContext = /*#__PURE__*/ createContext<MenubarMenuContextValue | null>(null);
 
 export interface MenubarProps extends Omit<HTMLAttributes<HTMLDivElement>, "onChange"> {
   /** Accessible label for the menubar. Default "Menu bar". */
@@ -493,10 +503,15 @@ export function Menubar({ label = "Menu bar", size = "md", id, className, childr
   useEffect(() => {
     if (!openValue) return;
     const onPointerDown = (event: PointerEvent) => {
-      if (rootRef.current && !rootRef.current.contains(event.target as Node)) setOpenValue(null);
+      if (rootRef.current && !rootRef.current.contains(event.target as Node)) {
+        if (rootRef.current.contains(document.activeElement) && openValue) focusTrigger(openValue);
+        setOpenValue(null);
+      }
     };
     document.addEventListener("pointerdown", onPointerDown);
     return () => document.removeEventListener("pointerdown", onPointerDown);
+    // focusTrigger identity changes per render; openValue is the real dependency.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [openValue]);
 
   const ctx: MenubarContextValue = {
@@ -533,7 +548,7 @@ export function MenubarMenu({ value, className, children, ...props }: MenubarMen
   };
   return (
     <MenubarMenuContext.Provider value={ctx}>
-      <div {...props} className={menubarMenuClassName(className)}
+      <div {...props} role="presentation" className={menubarMenuClassName(className)}
         data-state={bar?.openValue === value ? "open" : "closed"}>
         {children}
       </div>
@@ -544,7 +559,7 @@ export function MenubarMenu({ value, className, children, ...props }: MenubarMen
 export interface MenubarTriggerProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   children?: ReactNode;
 }
-export const MenubarTrigger = forwardRef<HTMLButtonElement, MenubarTriggerProps>(
+export const MenubarTrigger = /*#__PURE__*/ forwardRef<HTMLButtonElement, MenubarTriggerProps>(
   function MenubarTrigger({ className, disabled, onClick, onKeyDown, onFocus, onMouseEnter, children, ...props }, ref) {
     const bar = useContext(MenubarContext);
     const menu = useContext(MenubarMenuContext);
@@ -594,7 +609,7 @@ export const MenubarTrigger = forwardRef<HTMLButtonElement, MenubarTriggerProps>
 export interface MenubarContentProps extends HTMLAttributes<HTMLDivElement> {
   children?: ReactNode;
 }
-export const MenubarContent = forwardRef<HTMLDivElement, MenubarContentProps>(
+export const MenubarContent = /*#__PURE__*/ forwardRef<HTMLDivElement, MenubarContentProps>(
   function MenubarContent({ className, children, onKeyDown, ...props }, ref) {
     const bar = useContext(MenubarContext);
     const menu = useContext(MenubarMenuContext);
@@ -632,7 +647,7 @@ export interface MenubarItemProps extends ButtonHTMLAttributes<HTMLButtonElement
   onSelect?: () => void;
   children?: ReactNode;
 }
-export const MenubarItem = forwardRef<HTMLButtonElement, MenubarItemProps>(
+export const MenubarItem = /*#__PURE__*/ forwardRef<HTMLButtonElement, MenubarItemProps>(
   function MenubarItem(
     { className, variant = "default", disabled, onSelect, onClick, children, ...props }, ref,
   ) {
@@ -658,19 +673,19 @@ export const MenubarItem = forwardRef<HTMLButtonElement, MenubarItemProps>(
 );
 
 export interface MenubarLabelProps extends HTMLAttributes<HTMLDivElement> { children?: ReactNode }
-export const MenubarLabel = forwardRef<HTMLDivElement, MenubarLabelProps>(
+export const MenubarLabel = /*#__PURE__*/ forwardRef<HTMLDivElement, MenubarLabelProps>(
   function MenubarLabel({ className, children, ...props }, ref) {
-    return <div {...props} ref={ref} className={menubarLabelClassName(className)}>{children}</div>;
+    return <div {...props} ref={ref} role="presentation" className={menubarLabelClassName(className)}>{children}</div>;
   },
 );
 export type MenubarSeparatorProps = HTMLAttributes<HTMLHRElement>;
-export const MenubarSeparator = forwardRef<HTMLHRElement, MenubarSeparatorProps>(
+export const MenubarSeparator = /*#__PURE__*/ forwardRef<HTMLHRElement, MenubarSeparatorProps>(
   function MenubarSeparator({ className, ...props }, ref) {
     return <hr {...props} ref={ref} aria-hidden="true" className={menubarSeparatorClassName(className)} />;
   },
 );
 export interface MenubarShortcutProps extends HTMLAttributes<HTMLSpanElement> { children?: ReactNode }
-export const MenubarShortcut = forwardRef<HTMLSpanElement, MenubarShortcutProps>(
+export const MenubarShortcut = /*#__PURE__*/ forwardRef<HTMLSpanElement, MenubarShortcutProps>(
   function MenubarShortcut({ className, children, ...props }, ref) {
     return <span {...props} ref={ref} aria-hidden="true" className={menubarShortcutClassName(className)}>{children}</span>;
   },
@@ -688,9 +703,9 @@ interface NavigationMenuContextValue {
   focusFirstLink: (value: string) => void;
   moveTrigger: (from: string, key: string) => void;
 }
-const NavigationMenuContext = createContext<NavigationMenuContextValue | null>(null);
+const NavigationMenuContext = /*#__PURE__*/ createContext<NavigationMenuContextValue | null>(null);
 interface NavigationMenuItemContextValue { value: string; triggerId: string; contentId: string }
-const NavigationMenuItemContext = createContext<NavigationMenuItemContextValue | null>(null);
+const NavigationMenuItemContext = /*#__PURE__*/ createContext<NavigationMenuItemContextValue | null>(null);
 
 export interface NavigationMenuProps extends Omit<HTMLAttributes<HTMLElement>, "onChange" | "defaultValue"> {
   /** Landmark label. Default "Main"; use a distinct label per nav. */
@@ -745,7 +760,10 @@ export function NavigationMenu({
   useEffect(() => {
     if (!openValue) return;
     const onPointerDown = (event: PointerEvent) => {
-      if (rootRef.current && !rootRef.current.contains(event.target as Node)) setOpenValue(null);
+      if (rootRef.current && !rootRef.current.contains(event.target as Node)) {
+        if (rootRef.current.contains(document.activeElement) && openValue) focusTrigger(openValue);
+        setOpenValue(null);
+      }
     };
     document.addEventListener("pointerdown", onPointerDown);
     return () => document.removeEventListener("pointerdown", onPointerDown);
@@ -765,7 +783,7 @@ export function NavigationMenu({
 export interface NavigationMenuListProps extends HTMLAttributes<HTMLUListElement> {
   children?: ReactNode;
 }
-export const NavigationMenuList = forwardRef<HTMLUListElement, NavigationMenuListProps>(
+export const NavigationMenuList = /*#__PURE__*/ forwardRef<HTMLUListElement, NavigationMenuListProps>(
   function NavigationMenuList({ className, children, ...props }, ref) {
     return (
       <ul {...props} ref={ref} className={navigationMenuListClassName(className)}>{children}</ul>
@@ -797,7 +815,7 @@ export function NavigationMenuItem({ value = "", className, children, ...props }
 export interface NavigationMenuTriggerProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   children?: ReactNode;
 }
-export const NavigationMenuTrigger = forwardRef<HTMLButtonElement, NavigationMenuTriggerProps>(
+export const NavigationMenuTrigger = /*#__PURE__*/ forwardRef<HTMLButtonElement, NavigationMenuTriggerProps>(
   function NavigationMenuTrigger({ className, disabled, onClick, onKeyDown, children, ...props }, ref) {
     const nav = useContext(NavigationMenuContext);
     const item = useContext(NavigationMenuItemContext);
@@ -837,7 +855,7 @@ export const NavigationMenuTrigger = forwardRef<HTMLButtonElement, NavigationMen
 export interface NavigationMenuContentProps extends HTMLAttributes<HTMLDivElement> {
   children?: ReactNode;
 }
-export const NavigationMenuContent = forwardRef<HTMLDivElement, NavigationMenuContentProps>(
+export const NavigationMenuContent = /*#__PURE__*/ forwardRef<HTMLDivElement, NavigationMenuContentProps>(
   function NavigationMenuContent({ className, children, onKeyDown, ...props }, ref) {
     const nav = useContext(NavigationMenuContext);
     const item = useContext(NavigationMenuItemContext);
@@ -845,7 +863,7 @@ export const NavigationMenuContent = forwardRef<HTMLDivElement, NavigationMenuCo
     const open = nav?.openValue === value && value !== "";
     return (
       <div {...props} ref={ref} id={item?.contentId} data-wc-nav-content={value}
-        aria-labelledby={item?.triggerId} hidden={!open}
+        role="group" aria-labelledby={item?.triggerId} hidden={!open}
         data-state={open ? "open" : "closed"}
         className={navigationMenuContentClassName(className)}
         onKeyDown={(event) => {
@@ -867,10 +885,12 @@ export interface NavigationMenuLinkProps extends AnchorHTMLAttributes<HTMLAnchor
   active?: boolean;
   children?: ReactNode;
 }
-export const NavigationMenuLink = forwardRef<HTMLAnchorElement, NavigationMenuLinkProps>(
-  function NavigationMenuLink({ active, className, children, ...props }, ref) {
+export const NavigationMenuLink = /*#__PURE__*/ forwardRef<HTMLAnchorElement, NavigationMenuLinkProps>(
+  function NavigationMenuLink({ active, className, children, href, target, rel, ...props }, ref) {
     return (
-      <a {...props} ref={ref} aria-current={active ? "page" : undefined}
+      <a {...props} ref={ref} href={safeHref(href)} target={target}
+        rel={safeTargetRel(target, rel)}
+        aria-current={active ? "page" : undefined}
         data-active={active || undefined}
         className={navigationMenuLinkClassName(Boolean(active), className)}>
         {children}
@@ -894,7 +914,7 @@ interface ToggleGroupContextValue {
   toggle: (value: string) => void;
   moveFocus: (from: string, key: string) => void;
 }
-const ToggleGroupContext = createContext<ToggleGroupContextValue | null>(null);
+const ToggleGroupContext = /*#__PURE__*/ createContext<ToggleGroupContextValue | null>(null);
 
 interface ToggleGroupBaseProps extends Omit<HTMLAttributes<HTMLDivElement>, "onChange" | "defaultValue"> {
   /** Accessible label naming the set, e.g. "Text alignment". Required. */
@@ -960,7 +980,7 @@ export function ToggleGroup(props: ToggleGroupProps) {
   return (
     <ToggleGroupContext.Provider value={ctx}>
       <div {...divProps} ref={rootRef} role="group" aria-label={label}
-        aria-orientation={orientation} data-type={type} data-variant={variant}
+        data-type={type} data-variant={variant}
         data-size={size} data-orientation={orientation}
         className={toggleGroupClassName(variant, size, orientation, className)}>
         {children}
@@ -973,7 +993,7 @@ export interface ToggleGroupItemProps extends Omit<ButtonHTMLAttributes<HTMLButt
   value: string;
   children?: ReactNode;
 }
-export const ToggleGroupItem = forwardRef<HTMLButtonElement, ToggleGroupItemProps>(
+export const ToggleGroupItem = /*#__PURE__*/ forwardRef<HTMLButtonElement, ToggleGroupItemProps>(
   function ToggleGroupItem(
     { value, className, disabled, onClick, onKeyDown, onFocus, children, ...props }, ref,
   ) {

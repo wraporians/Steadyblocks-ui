@@ -1,4 +1,5 @@
 export * from "./spec.js";
+export * from "./safe-href.js";
 export * from "./button.js";
 export * from "./input.js";
 export * from "./dialog.js";

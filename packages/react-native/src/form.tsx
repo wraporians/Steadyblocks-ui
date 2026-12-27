@@ -18,7 +18,7 @@ export interface LabelProps extends TextProps {
  * Visible label text. React Native has no label element, so the control it
  * describes still needs its own accessibilityLabel.
  */
-export const Label = forwardRef<Text, LabelProps>(function Label(
+export const Label = /*#__PURE__*/ forwardRef<Text, LabelProps>(function Label(
   { required, disabled, style, children, ...props }, ref,
 ) {
   const { tokens } = useWrapcraftTheme();
@@ -47,7 +47,7 @@ export interface TextareaProps extends Omit<TextInputProps, "style" | "multiline
   style?: StyleProp<ViewStyle>;
   inputStyle?: StyleProp<TextStyle>;
 }
-export const Textarea = forwardRef<TextInput, TextareaProps>(function Textarea(
+export const Textarea = /*#__PURE__*/ forwardRef<TextInput, TextareaProps>(function Textarea(
   { label, description, error, size = "md", rows = 4, required, disabled, readOnly, accessibilityLabel, accessibilityHint, style, inputStyle, onFocus, onBlur, ...props },
   ref,
 ) {
@@ -118,7 +118,7 @@ export interface CheckboxProps extends Omit<ViewProps, "style"> {
   style?: StyleProp<ViewStyle>;
 }
 /** Pressable with accessibilityRole="checkbox"; whole row is a ≥44dp target. */
-export const Checkbox = forwardRef<View, CheckboxProps>(function Checkbox(
+export const Checkbox = /*#__PURE__*/ forwardRef<View, CheckboxProps>(function Checkbox(
   { label, description, error, size = "md", checked, defaultChecked, indeterminate, disabled, required, onCheckedChange, accessibilityLabel, accessibilityHint, style, ...props },
   ref,
 ) {
@@ -198,7 +198,7 @@ export interface SwitchProps extends Omit<ViewProps, "style"> {
   style?: StyleProp<ViewStyle>;
 }
 /** Native Switch (platform role/state/motion) with token track/thumb colours. */
-export const Switch = forwardRef<View, SwitchProps>(function Switch(
+export const Switch = /*#__PURE__*/ forwardRef<View, SwitchProps>(function Switch(
   { label, description, size = "md", checked, defaultChecked, disabled, onCheckedChange, accessibilityLabel, accessibilityHint, style, ...props },
   ref,
 ) {
@@ -250,7 +250,7 @@ interface RadioGroupContextValue {
   required?: boolean;
   onSelect: (value: string) => void;
 }
-const RadioGroupContext = createContext<RadioGroupContextValue | null>(null);
+const RadioGroupContext = /*#__PURE__*/ createContext<RadioGroupContextValue | null>(null);
 
 export interface RadioGroupProps extends Omit<ViewProps, "style"> {
   /** Group label, shown above the options and used as the radiogroup label. */
@@ -312,7 +312,7 @@ export interface RadioGroupItemProps extends Omit<ViewProps, "style"> {
   style?: StyleProp<ViewStyle>;
   children?: ReactNode;
 }
-export const RadioGroupItem = forwardRef<View, RadioGroupItemProps>(function RadioGroupItem(
+export const RadioGroupItem = /*#__PURE__*/ forwardRef<View, RadioGroupItemProps>(function RadioGroupItem(
   { value, label, description, disabled, accessibilityLabel, accessibilityHint, style, children, ...props },
   ref,
 ) {
@@ -349,7 +349,7 @@ export const RadioGroupItem = forwardRef<View, RadioGroupItemProps>(function Rad
   );
 });
 
-const styles = StyleSheet.create({
+const styles = /*#__PURE__*/ StyleSheet.create({
   field: { gap: 6 },
   label: { fontWeight: "600", fontSize: 15 },
   description: { fontSize: 14 },

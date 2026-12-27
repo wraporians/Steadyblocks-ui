@@ -5,6 +5,7 @@ import {
   breadcrumbItemClassName, breadcrumbLinkClassName, breadcrumbListClassName, breadcrumbPageClassName,
   breadcrumbSeparatorClassName, buttonGroupClassName, buttonGroupSeparatorClassName,
   collapseBreadcrumbItems, isBreadcrumbEllipsis, kbdClassName, kbdGroupClassName,
+  safeHref, safeTargetRel,
   typographyClassName, typographyElement,
 } from "@wrapcraft/core";
 import type {
@@ -19,7 +20,7 @@ export interface AspectRatioProps extends HTMLAttributes<HTMLDivElement> {
   children?: ReactNode;
 }
 /** Reserves the box before media loads; the child fills it (object-fit: cover). */
-export const AspectRatio = forwardRef<HTMLDivElement, AspectRatioProps>(function AspectRatio(
+export const AspectRatio = /*#__PURE__*/ forwardRef<HTMLDivElement, AspectRatioProps>(function AspectRatio(
   { ratio, className, style, children, ...props }, ref,
 ) {
   return (
@@ -49,7 +50,7 @@ export interface BreadcrumbProps extends Omit<HTMLAttributes<HTMLElement>, "chil
   children?: ReactNode;
 }
 /** nav landmark + ordered list; current page is text with aria-current="page". */
-export const Breadcrumb = forwardRef<HTMLElement, BreadcrumbProps>(function Breadcrumb(
+export const Breadcrumb = /*#__PURE__*/ forwardRef<HTMLElement, BreadcrumbProps>(function Breadcrumb(
   { label = "Breadcrumb", items, maxItems, separator = "/", className, children, ...props }, ref,
 ) {
   const entries = items ? collapseBreadcrumbItems(items, maxItems) : null;
@@ -90,29 +91,32 @@ export const Breadcrumb = forwardRef<HTMLElement, BreadcrumbProps>(function Brea
 });
 
 export interface BreadcrumbListProps extends HTMLAttributes<HTMLOListElement> { children?: ReactNode }
-export const BreadcrumbList = forwardRef<HTMLOListElement, BreadcrumbListProps>(function BreadcrumbList(
+export const BreadcrumbList = /*#__PURE__*/ forwardRef<HTMLOListElement, BreadcrumbListProps>(function BreadcrumbList(
   { className, ...props }, ref,
 ) {
   return <ol {...props} ref={ref} className={breadcrumbListClassName(className)} />;
 });
 
 export interface BreadcrumbItemProps extends LiHTMLAttributes<HTMLLIElement> { children?: ReactNode }
-export const BreadcrumbItem = forwardRef<HTMLLIElement, BreadcrumbItemProps>(function BreadcrumbItem(
+export const BreadcrumbItem = /*#__PURE__*/ forwardRef<HTMLLIElement, BreadcrumbItemProps>(function BreadcrumbItem(
   { className, ...props }, ref,
 ) {
   return <li {...props} ref={ref} className={breadcrumbItemClassName(className)} />;
 });
 
 export interface BreadcrumbLinkProps extends AnchorHTMLAttributes<HTMLAnchorElement> { children?: ReactNode }
-export const BreadcrumbLink = forwardRef<HTMLAnchorElement, BreadcrumbLinkProps>(function BreadcrumbLink(
-  { className, ...props }, ref,
+export const BreadcrumbLink = /*#__PURE__*/ forwardRef<HTMLAnchorElement, BreadcrumbLinkProps>(function BreadcrumbLink(
+  { className, href, target, rel, ...props }, ref,
 ) {
-  return <a {...props} ref={ref} className={breadcrumbLinkClassName(className)} />;
+  return (
+    <a {...props} ref={ref} href={safeHref(href)} target={target}
+      rel={safeTargetRel(target, rel)} className={breadcrumbLinkClassName(className)} />
+  );
 });
 
 export interface BreadcrumbPageProps extends HTMLAttributes<HTMLSpanElement> { children?: ReactNode }
 /** Current page: plain text, aria-current="page", never a link to itself. */
-export const BreadcrumbPage = forwardRef<HTMLSpanElement, BreadcrumbPageProps>(function BreadcrumbPage(
+export const BreadcrumbPage = /*#__PURE__*/ forwardRef<HTMLSpanElement, BreadcrumbPageProps>(function BreadcrumbPage(
   { className, ...props }, ref,
 ) {
   return <span {...props} ref={ref} aria-current="page" className={breadcrumbPageClassName(className)} />;
@@ -120,7 +124,7 @@ export const BreadcrumbPage = forwardRef<HTMLSpanElement, BreadcrumbPageProps>(f
 
 export interface BreadcrumbSeparatorProps extends LiHTMLAttributes<HTMLLIElement> { children?: ReactNode }
 /** Decorative separator between items; hidden from assistive tech. */
-export const BreadcrumbSeparator = forwardRef<HTMLLIElement, BreadcrumbSeparatorProps>(function BreadcrumbSeparator(
+export const BreadcrumbSeparator = /*#__PURE__*/ forwardRef<HTMLLIElement, BreadcrumbSeparatorProps>(function BreadcrumbSeparator(
   { className, children = "/", ...props }, ref,
 ) {
   return (
@@ -132,7 +136,7 @@ export const BreadcrumbSeparator = forwardRef<HTMLLIElement, BreadcrumbSeparator
 
 export interface BreadcrumbEllipsisProps extends HTMLAttributes<HTMLSpanElement> { children?: ReactNode }
 /** Collapsed middle of a long trail; glyph hidden, "More pages" for screen readers. */
-export const BreadcrumbEllipsis = forwardRef<HTMLSpanElement, BreadcrumbEllipsisProps>(function BreadcrumbEllipsis(
+export const BreadcrumbEllipsis = /*#__PURE__*/ forwardRef<HTMLSpanElement, BreadcrumbEllipsisProps>(function BreadcrumbEllipsis(
   { className, children = "…", ...props }, ref,
 ) {
   return (
@@ -152,7 +156,7 @@ export interface ButtonGroupProps extends HTMLAttributes<HTMLDivElement> {
   children?: ReactNode;
 }
 /** Attached buttons with shared borders/radius; role=group, natural Tab order. */
-export const ButtonGroup = forwardRef<HTMLDivElement, ButtonGroupProps>(function ButtonGroup(
+export const ButtonGroup = /*#__PURE__*/ forwardRef<HTMLDivElement, ButtonGroupProps>(function ButtonGroup(
   { orientation = "horizontal", label, className, children, ...props }, ref,
 ) {
   return (
@@ -161,7 +165,6 @@ export const ButtonGroup = forwardRef<HTMLDivElement, ButtonGroupProps>(function
       ref={ref}
       role="group"
       aria-label={label ?? props["aria-label"]}
-      aria-orientation={orientation}
       className={buttonGroupClassName(orientation, className)}
       data-orientation={orientation}
     >
@@ -172,7 +175,7 @@ export const ButtonGroup = forwardRef<HTMLDivElement, ButtonGroupProps>(function
 
 export type ButtonGroupSeparatorProps = HTMLAttributes<HTMLDivElement>;
 /** Decorative divider between attached buttons; hidden from assistive tech. */
-export const ButtonGroupSeparator = forwardRef<HTMLDivElement, ButtonGroupSeparatorProps>(function ButtonGroupSeparator(
+export const ButtonGroupSeparator = /*#__PURE__*/ forwardRef<HTMLDivElement, ButtonGroupSeparatorProps>(function ButtonGroupSeparator(
   { className, ...props }, ref,
 ) {
   return <div {...props} ref={ref} aria-hidden="true" className={buttonGroupSeparatorClassName(className)} />;
@@ -185,7 +188,7 @@ export interface KbdProps extends HTMLAttributes<HTMLElement> {
   children?: ReactNode;
 }
 /** Semantic <kbd> for a keyboard key. Plain text — never interactive. */
-export const Kbd = forwardRef<HTMLElement, KbdProps>(function Kbd(
+export const Kbd = /*#__PURE__*/ forwardRef<HTMLElement, KbdProps>(function Kbd(
   { size = "md", className, children, ...props }, ref,
 ) {
   return (
@@ -197,7 +200,7 @@ export const Kbd = forwardRef<HTMLElement, KbdProps>(function Kbd(
 
 export interface KbdGroupProps extends HTMLAttributes<HTMLSpanElement> { children?: ReactNode }
 /** Joins keys of one shortcut; put Kbd children inside, "+" separators are added by CSS gap only. */
-export const KbdGroup = forwardRef<HTMLSpanElement, KbdGroupProps>(function KbdGroup(
+export const KbdGroup = /*#__PURE__*/ forwardRef<HTMLSpanElement, KbdGroupProps>(function KbdGroup(
   { className, children, ...props }, ref,
 ) {
   return (
@@ -216,7 +219,7 @@ export interface TypographyProps extends HTMLAttributes<HTMLElement> {
   children?: ReactNode;
 }
 /** Variant picks element + scale; as decouples heading level from visual size. */
-export const Typography = forwardRef<HTMLElement, TypographyProps>(function Typography(
+export const Typography = /*#__PURE__*/ forwardRef<HTMLElement, TypographyProps>(function Typography(
   { variant = "body", as, className, children, ...props }, ref,
 ) {
   return createElement(

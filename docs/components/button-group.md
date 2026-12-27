@@ -15,7 +15,7 @@ import "@wrapcraft/tokens/button.css";
 </ButtonGroup>
 ```
 
-- Always pass `label` naming the set — the group is `role="group"` with that accessible name (`aria-orientation` matches `orientation`). The group itself is not focusable.
+- Always pass `label` naming the set — the group is `role="group"` with that accessible name (`orientation` is visual only — `aria-orientation` is not valid on `role="group"`). The group itself is not focusable.
 - Children keep their own semantics: `Button`, `Toggle` (`aria-pressed` for a chosen option), or links. Tab reaches each in order; there is no roving tabindex or arrow-key handling — switching views is Tabs, a single on/off is Toggle.
 - Attached borders/radius come from `layout.css` (square inner corners, 1px border overlap, focus ring raised above neighbours). Do not re-add gaps or margins. `ButtonGroupSeparator` is an `aria-hidden` divider between attached buttons.
 - Group 2–5 related actions; disabled belongs to the child button.
