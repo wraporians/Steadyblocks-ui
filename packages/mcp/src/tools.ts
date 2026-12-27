@@ -36,6 +36,11 @@ import {
   getNativeTokens,
   getTokens,
   paletteNames,
+  curatedPaletteNames,
+  deprecatedPaletteNames,
+  getComfortTokens,
+  comfortAttributes,
+  scalesToCssVariables,
   radius,
   spacing,
   themeSelector,
@@ -239,6 +244,9 @@ export function getTokensTool(args: Args = {}) {
       light: getNativeTokens(palette, "light"),
       dark: getNativeTokens(palette, "dark"),
       palettes: [...paletteNames],
+      curatedPalettes: [...curatedPaletteNames],
+      deprecatedPalettes: [...deprecatedPaletteNames],
+      comfort: getComfortTokens(),
     };
   }
   const mode = modeArg === "dark" ? "dark" : "light";
@@ -255,7 +263,12 @@ export function getTokensTool(args: Args = {}) {
     selector: themeSelector(palette, mode),
     htmlAttributes: { "data-wc-palette": palette, "data-wc-mode": mode },
     scales: { spacing, radius, fontSize },
+    scaleCssVariables: scalesToCssVariables(),
+    comfort: getComfortTokens(),
+    comfortAttributes: comfortAttributes(),
     palettes: [...paletteNames],
+    curatedPalettes: [...curatedPaletteNames],
+    deprecatedPalettes: [...deprecatedPaletteNames],
     defaultPalette,
     rule: "Style only through semantic tokens (--wc-surface, --wc-text, --wc-accent, --wc-focus); never hard-code colours.",
   };
@@ -1473,7 +1486,7 @@ export const toolDefinitions: Array<{
   },
   {
     name: "get_tokens",
-    description: "Get semantic token values, CSS variables and scales for a palette/mode (12 palettes, light/dark/system).",
+    description: "Get semantic token values, CSS variables and scales for a palette/mode (4 curated palettes, 8 deprecated still accepted; light/dark/system; comfort axes included).",
     inputSchema: {
       type: "object",
       properties: {

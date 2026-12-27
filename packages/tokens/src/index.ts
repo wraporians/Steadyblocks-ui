@@ -1,6 +1,9 @@
-export interface ThemeTokens { surface: string; surfaceRaised: string; text: string; muted: string; border: string; accent: string; onAccent: string; focus: string; }
+export interface PaletteTokens { surface: string; surfaceRaised: string; text: string; muted: string; border: string; accent: string; onAccent: string; focus: string; }
+export interface StatusTokens { danger: string; onDanger: string; success: string; onSuccess: string; warning: string; onWarning: string; }
+/** Full semantic contract, web and native alike: palette colours plus status colours. */
+export interface ThemeTokens extends PaletteTokens, StatusTokens {}
 export type ThemeMode = "light" | "dark";
-export interface Palette { name: string; light: ThemeTokens; dark: ThemeTokens; }
+export interface Palette { name: string; light: PaletteTokens; dark: PaletteTokens; }
 export const palettes = {
   "comfort-sage": {
     "name": "Comfort Sage",
@@ -280,22 +283,115 @@ export const palettes = {
   }
 } as const satisfies Record<string, Palette>;
 export type PaletteName = keyof typeof palettes;
+/** Every palette that still resolves, curated first in docs/CLI/MCP listings. */
 export const paletteNames = Object.keys(palettes) as PaletteName[];
+/** The four palettes we design and document against. Distinct hues, no purple default. */
+export const curatedPaletteNames = ["comfort-sage", "ocean-depth", "slate-mono", "terracotta"] as const satisfies readonly PaletteName[];
+export type CuratedPaletteName = (typeof curatedPaletteNames)[number];
+/**
+ * Remaining palettes are hue rotations of the same formula. They keep working
+ * (CSS selectors, getTokens, CLI/MCP validation) but are deprecated: do not
+ * pick them for new work; removal is a future major-version decision.
+ */
+export const deprecatedPaletteNames = paletteNames.filter(
+  (name) => !(curatedPaletteNames as readonly string[]).includes(name),
+) as Exclude<PaletteName, CuratedPaletteName>[];
 export const defaultPalette: PaletteName = "comfort-sage";
-export function getTokens(palette: PaletteName = defaultPalette, mode: ThemeMode = "light"): ThemeTokens { return palettes[palette][mode]; }
-const cssVar: Record<keyof ThemeTokens, string> = { surface: "--wc-surface", surfaceRaised: "--wc-surface-raised", text: "--wc-text", muted: "--wc-muted", border: "--wc-border", accent: "--wc-accent", onAccent: "--wc-on-accent", focus: "--wc-focus" };
-export function tokensToCssVariables(tokens: ThemeTokens): Record<string, string> { return Object.fromEntries(Object.entries(tokens).map(([k, v]) => [cssVar[k as keyof ThemeTokens], v])); }
-export function themeSelector(palette: PaletteName, mode: ThemeMode): string { return `[data-wc-palette="${palette}"][data-wc-mode="${mode}"]`; }
 
-/** Native (React Native) token export: plain JS values, no CSS variables or DOM. */
-export interface NativeTokens extends ThemeTokens { danger: string; onDanger: string; success: string; onSuccess: string; warning: string; onWarning: string; }
-export const dangerTokens: Record<ThemeMode, { danger: string; onDanger: string; success: string; onSuccess: string; warning: string; onWarning: string }> = {
+/** Status colours are mode-scoped, not palette-scoped, and AA-tested in both modes. */
+export const statusTokens: Record<ThemeMode, StatusTokens> = {
   light: { danger: "#b3261e", onDanger: "#ffffff", success: "#1b6b3a", onSuccess: "#ffffff", warning: "#8a5a00", onWarning: "#ffffff" },
   dark: { danger: "#f2b8b5", onDanger: "#3a0d0b", success: "#8fd6a8", onSuccess: "#0d2b18", warning: "#f2cf8f", onWarning: "#33240a" },
 };
-export function getNativeTokens(palette: PaletteName = defaultPalette, mode: ThemeMode = "light"): NativeTokens {
-  return { ...getTokens(palette, mode), ...dangerTokens[mode] };
+/** @deprecated Use statusTokens. Kept so existing imports keep working. */
+export const dangerTokens = statusTokens;
+
+export function getTokens(palette: PaletteName = defaultPalette, mode: ThemeMode = "light"): ThemeTokens {
+  return { ...palettes[palette][mode], ...statusTokens[mode] };
 }
+/** @deprecated ThemeTokens now includes status colours; use getTokens. */
+export type NativeTokens = ThemeTokens;
+/** @deprecated Use getTokens; native and web share one contract. */
+export function getNativeTokens(palette: PaletteName = defaultPalette, mode: ThemeMode = "light"): ThemeTokens {
+  return getTokens(palette, mode);
+}
+
 export const spacing = { xs: 4, sm: 8, md: 12, lg: 16, xl: 20, xxl: 24 } as const;
 export const radius = { sm: 6, md: 10, lg: 16, full: 999 } as const;
 export const fontSize = { sm: 14, md: 16, lg: 17, title: 18 } as const;
+
+/**
+ * Comfort axes: independent of palette/mode. Set data-wc-density,
+ * data-wc-motion and data-wc-text-size on the same root as palette/mode,
+ * or read the JS values with getComfortTokens (React Native).
+ * Compact density is for dense desktop surfaces; touch targets stay at
+ * comfortable (44px) or spacious.
+ */
+export type Density = "compact" | "comfortable" | "spacious";
+export type Motion = "full" | "reduced" | "none";
+export type TextSize = "standard" | "large" | "larger";
+export interface ComfortAxes { density?: Density; motion?: Motion; textSize?: TextSize; }
+export interface ComfortTokens {
+  density: Density; motion: Motion; textSize: TextSize;
+  controlHeight: number; controlPaddingInline: number; gap: number;
+  motionDuration: number; motionDurationFast: number;
+  fontScale: number; baseFontSize: number;
+}
+export const densityTokens: Record<Density, Pick<ComfortTokens, "controlHeight" | "controlPaddingInline" | "gap">> = {
+  compact: { controlHeight: 36, controlPaddingInline: 12, gap: 8 },
+  comfortable: { controlHeight: 44, controlPaddingInline: 16, gap: 12 },
+  spacious: { controlHeight: 52, controlPaddingInline: 20, gap: 16 },
+};
+export const motionTokens: Record<Motion, Pick<ComfortTokens, "motionDuration" | "motionDurationFast">> = {
+  full: { motionDuration: 200, motionDurationFast: 120 },
+  reduced: { motionDuration: 80, motionDurationFast: 0 },
+  none: { motionDuration: 0, motionDurationFast: 0 },
+};
+export const textSizeTokens: Record<TextSize, Pick<ComfortTokens, "fontScale" | "baseFontSize">> = {
+  standard: { fontScale: 1, baseFontSize: 16 },
+  large: { fontScale: 1.125, baseFontSize: 18 },
+  larger: { fontScale: 1.25, baseFontSize: 20 },
+};
+export const defaultComfort: Required<ComfortAxes> = { density: "comfortable", motion: "full", textSize: "standard" };
+export function getComfortTokens(axes: ComfortAxes = {}): ComfortTokens {
+  const density = axes.density ?? defaultComfort.density;
+  const motion = axes.motion ?? defaultComfort.motion;
+  const textSize = axes.textSize ?? defaultComfort.textSize;
+  return { density, motion, textSize, ...densityTokens[density], ...motionTokens[motion], ...textSizeTokens[textSize] };
+}
+export function comfortAttributes(axes: ComfortAxes = {}): Record<string, string> {
+  const c = getComfortTokens(axes);
+  return { "data-wc-density": c.density, "data-wc-motion": c.motion, "data-wc-text-size": c.textSize };
+}
+
+const cssVar: Record<keyof ThemeTokens, string> = {
+  surface: "--wc-surface", surfaceRaised: "--wc-surface-raised", text: "--wc-text", muted: "--wc-muted",
+  border: "--wc-border", accent: "--wc-accent", onAccent: "--wc-on-accent", focus: "--wc-focus",
+  danger: "--wc-danger", onDanger: "--wc-on-danger", success: "--wc-success", onSuccess: "--wc-on-success",
+  warning: "--wc-warning", onWarning: "--wc-on-warning",
+};
+/** Spacing/radius/font-size scales as CSS variables, mirroring tokens.css :root. */
+export function scalesToCssVariables(): Record<string, string> {
+  const vars: Record<string, string> = {};
+  for (const [k, v] of Object.entries(spacing)) vars[`--wc-spacing-${k}`] = `${v}px`;
+  for (const [k, v] of Object.entries(radius)) vars[`--wc-radius-${k}`] = `${v}px`;
+  for (const [k, v] of Object.entries(fontSize)) vars[`--wc-font-size-${k}`] = `${v}px`;
+  return vars;
+}
+export function comfortToCssVariables(axes: ComfortAxes = {}): Record<string, string> {
+  const c = getComfortTokens(axes);
+  return {
+    "--wc-control-height": `${c.controlHeight}px`,
+    "--wc-control-padding-inline": `${c.controlPaddingInline}px`,
+    "--wc-gap": `${c.gap}px`,
+    "--wc-motion-duration": `${c.motionDuration}ms`,
+    "--wc-motion-duration-fast": `${c.motionDurationFast}ms`,
+    "--wc-font-scale": String(c.fontScale),
+    "--wc-base-font-size": `${c.baseFontSize}px`,
+  };
+}
+export function tokensToCssVariables(tokens: ThemeTokens, comfort?: ComfortAxes): Record<string, string> {
+  const vars = Object.fromEntries(Object.entries(tokens).map(([k, v]) => [cssVar[k as keyof ThemeTokens], v]));
+  return comfort ? { ...vars, ...comfortToCssVariables(comfort) } : vars;
+}
+export function themeSelector(palette: PaletteName, mode: ThemeMode): string { return `[data-wc-palette="${palette}"][data-wc-mode="${mode}"]`; }

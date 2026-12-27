@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Theme contract: status colours (danger/success/warning + on-*) are now in `ThemeTokens` for web and native (`getNativeTokens`/`dangerTokens` kept as deprecated aliases); spacing/radius/font-size scales exist as CSS variables; comfort axes density/motion/text-size via `data-wc-*` attributes and `getComfortTokens()`; palettes curated to 4 (comfort-sage, ocean-depth, slate-mono, terracotta) with the other 8 deprecated but still resolving. See docs/theming.md.
+
 - Pre-release: nothing is published to npm yet. Registry is 60 of 66 components implemented (React/Vue; React Native all except Dialog).
 - Advanced inputs: Calendar, Carousel, Combobox, Command, Resizable across React, Vue and React Native, with `advanced-inputs.css`, CLI/MCP notes and accessibility rules, docs and stories. Registry 55 → 60 of 66. Calendar is a keyboard grid over ISO dates; Command is a modal palette (optional Cmd/Ctrl+K); Resizable handles are separators with aria-valuenow.
 - Feedback primitives: Empty, Item, Marker, Direction, Toast across React, Vue and React Native, with `feedback.css`, CLI/MCP notes and accessibility rules, docs and stories. Registry 50 → 55 of 66. Toast is a queued live-region stack (pause on hover/focus); Direction never calls I18nManager.forceRTL on React Native.

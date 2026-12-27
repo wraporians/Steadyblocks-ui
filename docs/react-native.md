@@ -23,7 +23,7 @@ export default function App() {
 
 ## Theming
 
-- `WrapcraftProvider` takes `palette` (12 palettes, default `comfort-sage`) and `mode`: `"system"` (default, follows OS Appearance via `useColorScheme`), `"light"` or `"dark"`.
+- `WrapcraftProvider` takes `palette` (4 curated, 8 deprecated still accepted, default `comfort-sage`) and `mode`: `"system"` (default, follows OS Appearance via `useColorScheme`), `"light"` or `"dark"`.
 - Components also work without a provider: Comfort Sage following the OS colour scheme.
 - `useWrapcraftTheme()` returns `{ palette, mode, tokens }`. Tokens are JS values from `@wrapcraft/tokens` (`getNativeTokens(palette, mode)`, plus `spacing`, `radius`, `fontSize`) — never hard-code colours.
 

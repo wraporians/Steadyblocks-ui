@@ -4,7 +4,7 @@ One neutral core spec per component (tokens, states, ARIA, keyboard, agent rules
 
 ## Core tokens + Button
 
-`@wrapcraft/tokens` owns 12 palettes × light/dark semantic tokens (CSS variables via `data-wc-palette`/`data-wc-mode`, plus a typed TS API) and component CSS (`button.css`). `@wrapcraft/core` owns the framework-neutral Button spec (variants, sizes, states, ARIA, keyboard, agent rules) and class-name contract. React and Vue adapters render a native `<button>` with those classes; no adapter hard-codes colours. Contrast is test-enforced at WCAG AA for every palette/mode.
+`@wrapcraft/tokens` owns the theme contract: 4 curated palettes × light/dark (8 deprecated palettes still resolve), status colours in `ThemeTokens` for web and native, spacing/radius/font-size scales as CSS variables, and comfort axes (density/motion/text size via `data-wc-density`/`data-wc-motion`/`data-wc-text-size`; see docs/theming.md) and component CSS (`button.css`). `@wrapcraft/core` owns the framework-neutral Button spec (variants, sizes, states, ARIA, keyboard, agent rules) and class-name contract. React and Vue adapters render a native `<button>` with those classes; no adapter hard-codes colours. Contrast is test-enforced at WCAG AA for every palette/mode.
 
 ## Input, Dialog, Card + Storybook
 
@@ -91,7 +91,7 @@ lockfile change). `src/site.mjs` renders home, getting started, theming,
 components index + one page per component, React Native, accessibility and
 agents/MCP pages to `apps/docs/dist/`; `pnpm docs:build` builds,
 `pnpm docs:dev` builds and serves on :4321 via a stdlib HTTP server.
-Component/availability/variant/state data and the 12 palettes come from
+Component/availability/variant/state data and the palettes (curated + deprecated) come from
 `registry/registry.json` (single source, same as CLI/MCP), and live demos use
 the real token/component CSS copied from `packages/tokens/src/` at build time,
 so the site cannot drift from the packages. Per-component prose (accessibility

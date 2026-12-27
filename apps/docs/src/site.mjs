@@ -188,7 +188,7 @@ import "@wrapcraft/tokens/button.css";
     <CardTitle as="h2">Comfort Sage</CardTitle>
     <CardDescription>Softened dark theme.</CardDescription>
   </CardHeader>
-  <CardContent>12 palettes × light/dark.</CardContent>
+  <CardContent>4 curated palettes × light/dark.</CardContent>
   <CardFooter><Button>Use theme</Button></CardFooter>
 </Card>`,
     vue: `<script setup>
@@ -199,14 +199,14 @@ import "@wrapcraft/tokens/card.css";
 <template>
   <Card as="article">
     <CardHeader><CardTitle as="h2">Comfort Sage</CardTitle></CardHeader>
-    <CardContent>12 palettes × light/dark.</CardContent>
+    <CardContent>4 curated palettes × light/dark.</CardContent>
   </Card>
 </template>`,
     rn: `import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter, Button } from "@wrapcraft/react-native";
 
 <Card>
   <CardHeader><CardTitle>Comfort Sage</CardTitle><CardDescription>Softened dark theme.</CardDescription></CardHeader>
-  <CardContent><CardDescription>12 palettes × light/dark.</CardDescription></CardContent>
+  <CardContent><CardDescription>4 curated palettes × light/dark.</CardDescription></CardContent>
   <CardFooter><Button>Use theme</Button></CardFooter>
 </Card>`,
     rnNote:
@@ -631,7 +631,7 @@ const theme = ref("comfort-sage");
     summary: "The type scale as a component: variants pick the semantic element, so headings, lead, body, small, muted and code stay in outline order.",
     a11y: ["h1-h4 render headings, lead/body/muted paragraphs, small and code their elements.", "as decouples visual size from heading level — levels never skip for styling.", "Body and lead keep a 65ch measure and comfortable leading; muted stays AA."],
     agentRules: ['Import { Typography } from the package root.', "One h1 per page; keep heading levels in order, use as for size/level mismatches.", "No inline font sizes or hard-coded colours."],
-    react: `import { Typography } from "@wrapcraft/react";\nimport "@wrapcraft/tokens/layout.css";\n\n<Typography variant="h1">Comfort tokens, honest contracts</Typography>\n<Typography variant="lead">Twelve palettes, light and dark.</Typography>`,
+    react: `import { Typography } from "@wrapcraft/react";\nimport "@wrapcraft/tokens/layout.css";\n\n<Typography variant="h1">Comfort tokens, honest contracts</Typography>\n<Typography variant="lead">Four curated palettes, light and dark.</Typography>`,
     vue: `<script setup>\nimport { Typography } from "@wrapcraft/vue";\n</script>\n<template><Typography variant="h2" as="h3">Section</Typography></template>`,
     rn: `import { Typography } from "@wrapcraft/react-native";\n\n<Typography variant="h2">Layout primitives</Typography>`,
     rnNote: "Text scale; heading variants announce as native headers, muted/lead use the muted token, code is monospace on surface.",
@@ -1080,7 +1080,7 @@ function cardDemo(prefix) {
 <div class="wc-card__footer"><button type="button" class="wc-button wc-button--secondary wc-button--md">Use theme</button></div></article>`;
   return `<div class="demo"><p class="demo__label">Live demo — variants</p>
 <div class="demo__grid">
-${card("elevated", "Comfort Sage", "12 palettes × light/dark, comfort-tuned.")}
+${card("elevated", "Comfort Sage", "4 curated palettes × light/dark, comfort-tuned.")}
 ${card("outlined", "Ocean Depth", "Softened surfaces, no pure black.")}
 ${card("flat", "Indigo Studio", "Semantic tokens only, never hard-coded colours.")}
 </div>
@@ -1604,7 +1604,7 @@ const DEMOS = { calendar: calendarDemo, carousel: carouselDemo, combobox: combob
 // --- Pages -------------------------------------------------------------------
 
 function homePage(registry, prefix) {
-  const palettes = registry.themes.palettes;
+  const palettes = registry.themes.curatedPalettes;
   return `
 <p class="eyebrow">[ registry · 60 of 66 ]</p>
 <h1>Agent-ready UI components you actually own</h1>
@@ -1619,7 +1619,7 @@ function homePage(registry, prefix) {
 <article class="wc-card wc-card--elevated"><div class="wc-card__header"><h3 class="wc-card__title">Agent-ready</h3></div>
 <div class="wc-card__content">A registry, <a href="${prefix}llms.txt">llms.txt</a>, a CLI and an MCP server all describe the same contracts, so a coding agent detects your framework first and emits the exact import, CSS and setup steps — no guessed subpaths, no copied source in <code>components/ui/</code>.</div></article>
 <article class="wc-card wc-card--elevated"><div class="wc-card__header"><h3 class="wc-card__title">Comfort tokens</h3></div>
-<div class="wc-card__content">${palettes.length} palettes × light/dark semantic tokens (<code>--wc-surface</code>, <code>--wc-text</code>, <code>--wc-accent</code>, <code>--wc-focus</code>…), comfort-tuned with softened surfaces and test-enforced WCAG AA contrast. Switch the palette at the top of this page — every demo re-themes live.</div></article>
+<div class="wc-card__content">${palettes.length} curated palettes × light/dark semantic tokens, plus density/motion/text-size comfort axes (<code>--wc-surface</code>, <code>--wc-text</code>, <code>--wc-accent</code>, <code>--wc-focus</code>…), comfort-tuned with softened surfaces and test-enforced WCAG AA contrast. Switch the palette at the top of this page — every demo re-themes live.</div></article>
 <article class="wc-card wc-card--elevated"><div class="wc-card__header"><h3 class="wc-card__title">Own your code</h3></div>
 <div class="wc-card__content">Components install as plain packages from the package root; tokens are plain CSS variables on web and plain JS values on React Native. The CLI prints steps and never installs packages or edits your source behind your back — your app, your choices, no lock-in.</div></article>
 </div>
@@ -1713,7 +1713,7 @@ ${code(`{
 }
 
 function themingPage(registry) {
-  const tiles = registry.themes.palettes
+  const tiles = registry.themes.curatedPalettes
     .map((palette) =>
       registry.themes.modes
         .map(
@@ -1730,7 +1730,7 @@ function themingPage(registry) {
     .join("");
   return `
 <p class="eyebrow">Theming</p>
-<h1>${registry.themes.palettes.length} palettes × light/dark</h1>
+<h1>${registry.themes.curatedPalettes.length} curated palettes × light/dark</h1>
 <p class="lede">Comfort-first semantic tokens: softened surfaces (no pure black), softened text, and WCAG AA contrast enforced by tests for every palette and mode.</p>
 <h2>Set palette and mode</h2>
 ${code(`import "@wrapcraft/tokens/tokens.css";
@@ -1748,10 +1748,22 @@ ${code(`import "@wrapcraft/tokens/tokens.css";
 <li><code>--wc-accent</code> — primary actions and links</li>
 <li><code>--wc-on-accent</code> — text on accent</li>
 <li><code>--wc-focus</code> — focus ring</li>
+<li><code>--wc-danger</code> / <code>--wc-on-danger</code>, <code>--wc-success</code> / <code>--wc-on-success</code>, <code>--wc-warning</code> / <code>--wc-on-warning</code> — status colours, part of the same contract on web and native</li>
+<li><code>--wc-spacing-*</code>, <code>--wc-radius-*</code>, <code>--wc-font-size-*</code> — scales, mirroring the JS exports</li>
 </ul>
-<p>Every palette/mode pair passes WCAG AA (≥4.5:1) for text, muted, accent and on-accent combinations — enforced by the token package tests, not by eye. On React Native the same palettes are plain JS values via <code>getNativeTokens(palette, mode)</code>; see the <a href="../react-native/">React Native page</a>.</p>
-<h2>All palettes</h2>
-<p>${pills(registry.themes.palettes)}</p>
+<h2>Comfort axes</h2>
+<p>Density, motion and text size are independent of palette. Set them on the same root element; defaults are comfortable / full / standard. Compact density is for dense desktop surfaces — keep touch targets at comfortable (44px) or spacious. <code>prefers-reduced-motion</code> zeroes the motion variables.</p>
+${code(`<html data-wc-palette="comfort-sage" data-wc-mode="light"
+      data-wc-density="spacious" data-wc-motion="reduced" data-wc-text-size="large">`)}
+<ul class="token-list">
+<li><code>data-wc-density</code> — compact / comfortable / spacious → <code>--wc-control-height</code> 36/44/52px, <code>--wc-control-padding-inline</code>, <code>--wc-gap</code></li>
+<li><code>data-wc-motion</code> — full / reduced / none → <code>--wc-motion-duration</code>, <code>--wc-motion-duration-fast</code></li>
+<li><code>data-wc-text-size</code> — standard / large / larger → <code>--wc-font-scale</code> 1/1.125/1.25, <code>--wc-base-font-size</code></li>
+</ul>
+<p>Every palette/mode pair passes WCAG AA (≥4.5:1) for text, muted, accent and on-accent combinations — enforced by the token package tests, not by eye. On React Native the same tokens are plain JS values via <code>getTokens(palette, mode)</code> and <code>getComfortTokens()</code>; see the <a href="../react-native/">React Native page</a>.</p>
+<h2>Curated palettes</h2>
+<p>${pills(registry.themes.curatedPalettes)}</p>
+<p>Deprecated, still resolving everywhere but not for new work: ${registry.themes.deprecatedPalettes.map((x) => `<code>${esc(x)}</code>`).join(", ")}.</p>
 <div class="palette-grid">${tiles}</div>`;
 }
 
@@ -1808,7 +1820,7 @@ function reactNativePage(registry, prefix) {
   return `
 <p class="eyebrow">React Native</p>
 <h1>Wrapcraft on React Native</h1>
-<p class="lede">The same core specs and ${registry.themes.palettes.length} comfort palettes, mapped to native primitives. No DOM, no CSS: tokens are plain JS values and accessibility uses React Native props instead of ARIA.</p>
+<p class="lede">The same core specs and ${registry.themes.curatedPalettes.length} curated comfort palettes, mapped to native primitives. No DOM, no CSS: tokens are plain JS values and accessibility uses React Native props instead of ARIA.</p>
 ${code(`import { WrapcraftProvider, Button, Input, Card, CardHeader, CardTitle, CardContent, CardFooter } from "@wrapcraft/react-native";
 
 export default function App() {
@@ -1827,7 +1839,7 @@ export default function App() {
 }`)}
 <h2>Theming</h2>
 <ul>
-<li><code>WrapcraftProvider</code> takes <code>palette</code> (${registry.themes.palettes.length} palettes, default <code>comfort-sage</code>) and <code>mode</code>: <code>"system"</code> (default, follows OS Appearance), <code>"light"</code> or <code>"dark"</code>.</li>
+<li><code>WrapcraftProvider</code> takes <code>palette</code> (${registry.themes.curatedPalettes.length} curated palettes, default <code>comfort-sage</code>; deprecated palettes still accepted) and <code>mode</code>: <code>"system"</code> (default, follows OS Appearance), <code>"light"</code> or <code>"dark"</code>.</li>
 <li>Components also work without a provider: Comfort Sage following the OS colour scheme.</li>
 <li><code>useWrapcraftTheme()</code> returns <code>{ palette, mode, tokens }</code>. Tokens are JS values from <code>@wrapcraft/tokens</code> (<code>getNativeTokens(palette, mode)</code>, plus <code>spacing</code>, <code>radius</code>, <code>fontSize</code>) — never hard-code colours, and never import CSS.</li>
 </ul>
@@ -1854,7 +1866,7 @@ function accessibilityPage(registry, prefix) {
 <ul>
 <li><strong>Native elements first.</strong> Button is a real <code>&lt;button&gt;</code>, Input a real <code>&lt;input&gt;</code> with a visible label, Dialog the native <code>&lt;dialog&gt;</code> with <code>showModal</code>. Keyboard behaviour comes from the platform, not from reimplementation.</li>
 <li><strong>Visible focus, always.</strong> A 2px <code>--wc-focus</code> outline with 2px offset on <code>:focus-visible</code>; forced-colours mode switches to <code>Highlight</code>. Outlines are never removed — the MCP accessibility check flags it.</li>
-<li><strong>Contrast is test-enforced.</strong> Every one of the ${registry.themes.palettes.length} palettes × light/dark passes WCAG AA (≥4.5:1) for text, muted, accent and on-accent pairs, checked in the token package tests.</li>
+<li><strong>Contrast is test-enforced.</strong> Every palette (curated and deprecated) × light/dark passes WCAG AA (≥4.5:1) for text, muted, accent and on-accent pairs, checked in the token package tests.</li>
 <li><strong>Never colour alone.</strong> Invalid inputs show error text with <code>role="alert"</code>; loading keeps its label and sets <code>aria-busy</code>; required is a native attribute, not just an asterisk.</li>
 <li><strong>Touch targets.</strong> 44px minimum height at md/lg on web (36px at sm for dense toolbars); ≥44dp on React Native, with <code>hitSlop</code> for sm.</li>
 <li><strong>Reduced motion and forced colours</strong> are respected in the component CSS.</li>
@@ -1928,7 +1940,7 @@ function layout({ registry, title, description, path, body }) {
       return `<li><a href="${prefix}${href}"${current}>${esc(titleCase(c.name))}</a></li>`;
     })
     .join("");
-  const paletteOptions = registry.themes.palettes
+  const paletteOptions = registry.themes.curatedPalettes
     .map((p) => `<option value="${esc(p)}">${esc(titleCase(p))}</option>`)
     .join("");
   return `<!doctype html>

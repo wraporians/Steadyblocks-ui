@@ -1,4 +1,4 @@
-/* Wrapcraft theme tokens. Set data-wc-palette and data-wc-mode on <html> or any subtree. */
+/* Wrapcraft theme tokens. Set data-wc-palette/data-wc-mode plus optional data-wc-density (compact|comfortable|spacious), data-wc-motion (full|reduced|none), data-wc-text-size (standard|large|larger) on <html> or any subtree. Curated palettes: comfort-sage, ocean-depth, slate-mono, terracotta; the other eight selectors are deprecated but kept working. */
 :root,[data-wc-palette="comfort-sage"][data-wc-mode="light"]{--wc-surface:#f6fbf9;--wc-surface-raised:#ffffff;--wc-text:#182a22;--wc-muted:#4b6c5d;--wc-border:#cce0d7;--wc-accent:#268257;--wc-on-accent:#ffffff;--wc-focus:#268257}
 [data-wc-palette="comfort-sage"][data-wc-mode="dark"]{--wc-surface:#101e17;--wc-surface-raised:#192a22;--wc-text:#d9e8e1;--wc-muted:#9fbcae;--wc-border:#304b3e;--wc-accent:#4dcb90;--wc-on-accent:#10151c;--wc-focus:#4dcb90}
 [data-wc-palette="ocean-depth"][data-wc-mode="light"]{--wc-surface:#f6f9fb;--wc-surface-raised:#ffffff;--wc-text:#18232a;--wc-muted:#4b5f6c;--wc-border:#ccd8e0;--wc-accent:#3075a6;--wc-on-accent:#ffffff;--wc-focus:#3075a6}
@@ -25,3 +25,14 @@
 [data-wc-palette="espresso"][data-wc-mode="dark"]{--wc-surface:#1e1610;--wc-surface-raised:#2a2019;--wc-text:#e8dfd9;--wc-muted:#bcab9f;--wc-border:#4b3b30;--wc-accent:#cb844d;--wc-on-accent:#10151c;--wc-focus:#cb844d}
 :root,[data-wc-mode="light"]{--wc-danger:#b3261e;--wc-on-danger:#ffffff;--wc-success:#1b6b3a;--wc-on-success:#ffffff;--wc-warning:#8a5a00;--wc-on-warning:#ffffff}
 [data-wc-mode="dark"]{--wc-danger:#f2b8b5;--wc-on-danger:#3a0d0b;--wc-success:#8fd6a8;--wc-on-success:#0d2b18;--wc-warning:#f2cf8f;--wc-on-warning:#33240a}
+:root{--wc-spacing-xs:4px;--wc-spacing-sm:8px;--wc-spacing-md:12px;--wc-spacing-lg:16px;--wc-spacing-xl:20px;--wc-spacing-xxl:24px;--wc-radius-sm:6px;--wc-radius-md:10px;--wc-radius-lg:16px;--wc-radius-full:999px;--wc-font-size-sm:14px;--wc-font-size-md:16px;--wc-font-size-lg:17px;--wc-font-size-title:18px;--wc-control-height:44px;--wc-control-padding-inline:16px;--wc-gap:12px;--wc-motion-duration:200ms;--wc-motion-duration-fast:120ms;--wc-font-scale:1;--wc-base-font-size:16px}
+[data-wc-density="compact"]{--wc-control-height:36px;--wc-control-padding-inline:12px;--wc-gap:8px}
+[data-wc-density="comfortable"]{--wc-control-height:44px;--wc-control-padding-inline:16px;--wc-gap:12px}
+[data-wc-density="spacious"]{--wc-control-height:52px;--wc-control-padding-inline:20px;--wc-gap:16px}
+[data-wc-motion="full"]{--wc-motion-duration:200ms;--wc-motion-duration-fast:120ms}
+[data-wc-motion="reduced"]{--wc-motion-duration:80ms;--wc-motion-duration-fast:0ms}
+[data-wc-motion="none"]{--wc-motion-duration:0ms;--wc-motion-duration-fast:0ms}
+@media (prefers-reduced-motion:reduce){:root{--wc-motion-duration:0ms;--wc-motion-duration-fast:0ms}}
+[data-wc-text-size="standard"]{--wc-font-scale:1;--wc-base-font-size:16px}
+[data-wc-text-size="large"]{--wc-font-scale:1.125;--wc-base-font-size:18px}
+[data-wc-text-size="larger"]{--wc-font-scale:1.25;--wc-base-font-size:20px}

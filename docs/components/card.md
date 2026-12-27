@@ -15,7 +15,7 @@ import "@wrapcraft/tokens/button.css";
     <CardTitle as="h2">Comfort Sage</CardTitle>
     <CardDescription>Softened dark theme.</CardDescription>
   </CardHeader>
-  <CardContent>12 palettes × light/dark.</CardContent>
+  <CardContent>4 curated palettes × light/dark.</CardContent>
   <CardFooter><Button>Use theme</Button></CardFooter>
 </Card>
 ```
@@ -31,7 +31,7 @@ import "@wrapcraft/tokens/card.css";
 <template>
   <Card as="article">
     <CardHeader><CardTitle as="h2">Comfort Sage</CardTitle></CardHeader>
-    <CardContent>12 palettes × light/dark.</CardContent>
+    <CardContent>4 curated palettes × light/dark.</CardContent>
   </Card>
 </template>
 ```
@@ -43,7 +43,7 @@ import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter, 
 
 <Card>
   <CardHeader><CardTitle>Comfort Sage</CardTitle><CardDescription>Softened dark theme.</CardDescription></CardHeader>
-  <CardContent><CardDescription>12 palettes × light/dark.</CardDescription></CardContent>
+  <CardContent><CardDescription>4 curated palettes × light/dark.</CardDescription></CardContent>
   <CardFooter><Button>Use theme</Button></CardFooter>
 </Card>
 ```

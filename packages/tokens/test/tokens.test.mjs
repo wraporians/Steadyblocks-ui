@@ -23,3 +23,32 @@ test("status tokens pass AA in both modes",()=>{
     for(const [fg,bg] of [["onDanger","danger"],["onSuccess","success"],["onWarning","warning"]])
       assert.ok(contrast(t[fg],t[bg])>=4.5,`${mode} ${fg} on ${bg}`);}
 });
+import { curatedPaletteNames, deprecatedPaletteNames, getComfortTokens, comfortAttributes, comfortToCssVariables, scalesToCssVariables, statusTokens } from "../dist/index.js";
+import { readFileSync } from "node:fs";
+test("4 curated palettes, 8 deprecated still resolve",()=>{
+  assert.deepEqual([...curatedPaletteNames],["comfort-sage","ocean-depth","slate-mono","terracotta"]);
+  assert.equal(deprecatedPaletteNames.length,8);
+  for(const n of deprecatedPaletteNames) assert.ok(getTokens(n,"dark").accent,n);
+});
+test("status colours are in ThemeTokens for web and native alike",()=>{
+  for(const mode of ["light","dark"]){const t=getTokens("slate-mono",mode);
+    assert.equal(t.danger,statusTokens[mode].danger); assert.equal(t.success,statusTokens[mode].success);
+    assert.equal(t.warning,statusTokens[mode].warning);
+    const v=tokensToCssVariables(t); assert.equal(v["--wc-danger"],t.danger); assert.equal(v["--wc-on-warning"],t.onWarning);}
+});
+test("comfort axes: defaults, overrides, attributes and css vars",()=>{
+  assert.deepEqual(getComfortTokens(),{density:"comfortable",motion:"full",textSize:"standard",controlHeight:44,controlPaddingInline:16,gap:12,motionDuration:200,motionDurationFast:120,fontScale:1,baseFontSize:16});
+  const c=getComfortTokens({density:"spacious",motion:"none",textSize:"larger"});
+  assert.equal(c.controlHeight,52); assert.equal(c.motionDuration,0); assert.equal(c.fontScale,1.25);
+  assert.deepEqual(comfortAttributes({density:"compact"}),{"data-wc-density":"compact","data-wc-motion":"full","data-wc-text-size":"standard"});
+  assert.equal(comfortToCssVariables({textSize:"large"})["--wc-base-font-size"],"18px");
+  assert.equal(tokensToCssVariables(getTokens(),{density:"compact"})["--wc-control-height"],"36px");
+});
+test("scales and comfort axes exist as CSS variables in tokens.css",()=>{
+  const css=readFileSync(new URL("../src/tokens.css",import.meta.url),"utf8");
+  for(const v of ["--wc-spacing-md:12px","--wc-radius-md:10px","--wc-font-size-md:16px",
+    '[data-wc-density="spacious"]','[data-wc-motion="reduced"]','[data-wc-text-size="larger"]',"prefers-reduced-motion"])
+    assert.ok(css.includes(v),v);
+  const vars=scalesToCssVariables();
+  assert.equal(vars["--wc-spacing-xxl"],"24px"); assert.equal(vars["--wc-radius-full"],"999px"); assert.equal(vars["--wc-font-size-title"],"18px");
+});

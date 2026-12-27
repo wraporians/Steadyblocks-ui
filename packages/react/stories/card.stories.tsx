@@ -6,7 +6,7 @@ export const Elevated = () => (
       <CardTitle>Comfort Sage</CardTitle>
       <CardDescription>Softened dark theme, AA contrast in every state.</CardDescription>
     </CardHeader>
-    <CardContent>12 palettes × light/dark, driven by semantic tokens.</CardContent>
+    <CardContent>4 curated palettes × light/dark, driven by semantic tokens.</CardContent>
     <CardFooter>
       <Button>Use theme</Button>
       <Button variant="ghost">Preview</Button>
