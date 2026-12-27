@@ -23,9 +23,34 @@
     "build": "node scripts/sync-registry.mjs && tsc -p tsconfig.json",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "lint": "eslint src scripts test --config ../../eslint.config.mjs",
-    "test": "node --test \"test/*.test.mjs\""
+    "test": "node --test \"test/*.test.mjs\"",
+    "prepublishOnly": "pnpm run build"
   },
   "devDependencies": {
     "@types/node": "^22.0.0"
+  },
+  "files": [
+    "dist"
+  ],
+  "keywords": [
+    "wrapcraft",
+    "cli",
+    "ui-components",
+    "agent-ready"
+  ],
+  "homepage": "https://github.com/wraporians/Wrapcraft#readme",
+  "bugs": {
+    "url": "https://github.com/wraporians/Wrapcraft/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/wraporians/Wrapcraft.git",
+    "directory": "packages/cli"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "engines": {
+    "node": ">=18"
   }
 }
