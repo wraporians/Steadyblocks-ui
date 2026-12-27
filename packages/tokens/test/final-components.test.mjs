@@ -10,26 +10,26 @@ const pkg = JSON.parse(readFileSync(join(here, "..", "package.json"), "utf8"));
 
 test("final-components.css covers every component class contract and is exported", () => {
   for (const cls of [
-    ".wc-chart", ".wc-chart--column", ".wc-chart__title", ".wc-chart__summary",
-    ".wc-chart__visual", ".wc-chart__bar-row", ".wc-chart__bar-track",
-    ".wc-chart__bar", ".wc-chart__table", ".wc-chart__empty",
-    ".wc-code-block", ".wc-code-block__header", ".wc-code-block__language",
-    ".wc-code-block__copy", ".wc-code-block__pre", ".wc-code-block__code",
-    ".wc-code-block__line-number", ".wc-code-block__status",
-    ".wc-data-table", ".wc-data-table__toolbar", ".wc-data-table__filter",
-    ".wc-data-table__status", ".wc-data-table__table", ".wc-data-table__caption",
-    ".wc-data-table__sort", ".wc-data-table__checkbox",
-    ".wc-data-table__selected-cue", ".wc-data-table__pagination",
-    ".wc-date-picker", ".wc-date-picker__label", ".wc-date-picker__input",
-    ".wc-date-picker__toggle", ".wc-date-picker__panel", ".wc-date-picker__error",
-    ".wc-questionnaire", ".wc-questionnaire__title",
-    ".wc-questionnaire__progress", ".wc-questionnaire__fieldset",
-    ".wc-questionnaire__legend", ".wc-questionnaire__option",
-    ".wc-questionnaire__text", ".wc-questionnaire__nav",
-    ".wc-sidebar", ".wc-sidebar--collapsed", ".wc-sidebar__header",
-    ".wc-sidebar__toggle", ".wc-sidebar__group-label", ".wc-sidebar__list",
-    ".wc-sidebar__item", ".wc-sidebar__badge", ".wc-sidebar__current-cue",
-    ".wc-sidebar__footer",
+    ".sb-chart", ".sb-chart--column", ".sb-chart__title", ".sb-chart__summary",
+    ".sb-chart__visual", ".sb-chart__bar-row", ".sb-chart__bar-track",
+    ".sb-chart__bar", ".sb-chart__table", ".sb-chart__empty",
+    ".sb-code-block", ".sb-code-block__header", ".sb-code-block__language",
+    ".sb-code-block__copy", ".sb-code-block__pre", ".sb-code-block__code",
+    ".sb-code-block__line-number", ".sb-code-block__status",
+    ".sb-data-table", ".sb-data-table__toolbar", ".sb-data-table__filter",
+    ".sb-data-table__status", ".sb-data-table__table", ".sb-data-table__caption",
+    ".sb-data-table__sort", ".sb-data-table__checkbox",
+    ".sb-data-table__selected-cue", ".sb-data-table__pagination",
+    ".sb-date-picker", ".sb-date-picker__label", ".sb-date-picker__input",
+    ".sb-date-picker__toggle", ".sb-date-picker__panel", ".sb-date-picker__error",
+    ".sb-questionnaire", ".sb-questionnaire__title",
+    ".sb-questionnaire__progress", ".sb-questionnaire__fieldset",
+    ".sb-questionnaire__legend", ".sb-questionnaire__option",
+    ".sb-questionnaire__text", ".sb-questionnaire__nav",
+    ".sb-sidebar", ".sb-sidebar--collapsed", ".sb-sidebar__header",
+    ".sb-sidebar__toggle", ".sb-sidebar__group-label", ".sb-sidebar__list",
+    ".sb-sidebar__item", ".sb-sidebar__badge", ".sb-sidebar__current-cue",
+    ".sb-sidebar__footer",
   ]) assert.ok(css.includes(cls), cls);
   assert.equal(pkg.exports["./final-components.css"], "./src/final-components.css");
   assert.match(css, /min-height:2\.75rem/);
@@ -37,10 +37,10 @@ test("final-components.css covers every component class contract and is exported
 });
 
 test("final-components.css: semantic tokens, focus ring, reduced motion, forced colours", () => {
-  assert.match(css, /var\(--wc-focus\)/);
-  assert.match(css, /:focus-visible\{outline:2px solid var\(--wc-focus\)/);
+  assert.match(css, /var\(--sb-focus\)/);
+  assert.match(css, /:focus-visible\{outline:2px solid var\(--sb-focus\)/);
   assert.match(css, /prefers-reduced-motion:reduce/);
   assert.match(css, /forced-colors:active/);
-  const withoutFallbacks = css.replace(/var\(--wc-[a-z-]+,#[0-9a-f]{3,8}\)/gi, "");
+  const withoutFallbacks = css.replace(/var\(--sb-[a-z-]+,#[0-9a-f]{3,8}\)/gi, "");
   assert.doesNotMatch(withoutFallbacks, /#[0-9a-f]{3,8}\b/i);
 });
