@@ -510,11 +510,41 @@ export function auditRepo(root, options = {}) {
   else pass("docs", "docs-placeholder", "No TODO/FIXME/lorem placeholder text in docs.");
 
   /* --------------------------------- 8 tests ------------------------------- */
-  warn(
-    "tests",
-    "coverage",
-    "No coverage tooling/threshold configured (tests import dist, so src coverage would mislead): honest gap — add coverage before claiming a threshold. Run `pnpm test` as part of the gate.",
-  );
+  // Coverage is measured by c8 over the built dist JS the tests actually
+  // import (plus docs/scripts .mjs), with --all so unloaded files count as
+  // uncovered instead of vanishing from the report. This audit only checks
+  // the wiring statically; it does not execute coverage.
+  const c8Config = readJson(root, ".c8rc.json");
+  const coverageProblems = [
+    ...(!rootPackage?.devDependencies?.c8 ? ["c8 is not a root devDependency"] : []),
+    ...(!rootPackage?.scripts?.["test:coverage"]?.includes("c8")
+      ? ["root test:coverage script does not run c8"] : []),
+    ...(!c8Config ? [".c8rc.json is missing"]
+      : [
+          ...(c8Config.all === true ? [] : [".c8rc.json does not set all: true (unloaded files would be hidden)"]),
+          ...(c8Config["check-coverage"] === true ? [] : [".c8rc.json does not set check-coverage: true"]),
+          ...(["lines", "statements", "branches", "functions"]
+            .filter((metric) => typeof c8Config[metric] !== "number" || c8Config[metric] <= 0)
+            .map((metric) => `.c8rc.json has no positive ${metric} threshold`)),
+        ]),
+  ];
+  if (coverageProblems.length) {
+    warn(
+      "tests",
+      "coverage",
+      `Coverage tooling/threshold not fully configured: ${coverageProblems.join("; ")}. ` +
+        "Honest gap — restore c8 + .c8rc.json thresholds before claiming a coverage gate. Run `pnpm test` as part of the gate.",
+    );
+  } else {
+    pass(
+      "tests",
+      "coverage",
+      "Coverage wired: c8 (all: true, check-coverage) over packages/*/dist JS + docs/scripts .mjs, " +
+        `thresholds lines ${c8Config.lines} / statements ${c8Config.statements} / branches ${c8Config.branches} / functions ${c8Config.functions} ` +
+        "(ratchet floors from the measured baseline; raise them as coverage improves). " +
+        "Run `pnpm test:coverage` as part of the gate; this audit checks wiring only, it does not execute coverage.",
+    );
+  }
   pass(
     "tests",
     "test-presence-summary",
