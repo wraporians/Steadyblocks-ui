@@ -1,0 +1,4 @@
+
+> @steadyblocks/storybook-react@0.0.0 typecheck /home/hatch/workspace/steadyblocks-rn-dialog/apps/storybook-react
+> tsc -p tsconfig.json --noEmit
+

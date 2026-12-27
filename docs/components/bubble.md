@@ -3,9 +3,9 @@
 Visual message surface inside a Message: variant fill + alignment, grouped corners for consecutive messages from one author. Variants: `user`, `assistant` (default), `system`, `tool`. Positions: `single` (default), `first`, `middle`, `last`. States: default plus variant/position.
 
 ```tsx
-import { Bubble, Message } from "@wrapcraft/react"; // or @wrapcraft/vue, @wrapcraft/react-native
-import "@wrapcraft/tokens/tokens.css";
-import "@wrapcraft/tokens/agent-chat.css"; // web only
+import { Bubble, Message } from "@steadyblocks/react"; // or @steadyblocks/vue, @steadyblocks/react-native
+import "@steadyblocks/tokens/tokens.css";
+import "@steadyblocks/tokens/agent-chat.css"; // web only
 
 <Message author="You" kind="user" status="read">
   <Bubble variant="user" position="first">First of three</Bubble>
@@ -20,4 +20,4 @@ import "@wrapcraft/tokens/agent-chat.css"; // web only
 - `position` first/middle/last only tightens the corner facing the neighbour and grouping spacing; it never hides the author from assistive tech — keep one Message per message.
 - Bubble itself is never focusable or clickable; links/buttons inside keep natural Tab order, and essential actions are real buttons, not hover-only affordances. Long content wraps; code/tables scroll in their own region.
 - React Native: View with token colours, `alignSelf` for alignment, corner radii from the same position rules; string children render as Text in the bubble colour.
-- Semantic tokens only (`--wc-accent`, `--wc-on-accent`, `--wc-surface-raised`, `--wc-border`, `--wc-text`); forced colours respected (user bubble uses Highlight).
+- Semantic tokens only (`--sb-accent`, `--sb-on-accent`, `--sb-surface-raised`, `--sb-border`, `--sb-text`); forced colours respected (user bubble uses Highlight).

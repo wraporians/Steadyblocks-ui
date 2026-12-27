@@ -3,9 +3,9 @@
 Reading-direction provider: sets `dir` (`ltr`/`rtl`) on its subtree and publishes it to descendants. Parts: `DirectionProvider` (alias `Direction`), `useDirection`.
 
 ```tsx
-import { DirectionProvider, useDirection } from "@wrapcraft/react"; // or @wrapcraft/vue, @wrapcraft/react-native
-import "@wrapcraft/tokens/tokens.css";
-import "@wrapcraft/tokens/feedback.css"; // web only
+import { DirectionProvider, useDirection } from "@steadyblocks/react"; // or @steadyblocks/vue, @steadyblocks/react-native
+import "@steadyblocks/tokens/tokens.css";
+import "@steadyblocks/tokens/feedback.css"; // web only
 
 <DirectionProvider dir="rtl" lang="ar">
   <p>مرحبا بالعالم</p>

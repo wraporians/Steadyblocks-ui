@@ -3,9 +3,9 @@
 Related sections that expand and collapse. Type: `single` (default, one panel open) or `multiple` (any number). States: collapsed, expanded, hover, focus-visible, disabled.
 
 ```tsx
-import { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from "@wrapcraft/react";
-import "@wrapcraft/tokens/tokens.css";
-import "@wrapcraft/tokens/disclosure.css"; // web only
+import { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from "@steadyblocks/react";
+import "@steadyblocks/tokens/tokens.css";
+import "@steadyblocks/tokens/disclosure.css"; // web only
 
 <Accordion defaultValue="shipping">
   <AccordionItem value="shipping">

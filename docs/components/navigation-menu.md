@@ -3,9 +3,9 @@
 Site navigation as a labelled `nav` landmark: real links plus disclosure triggers that open link panels. States: closed, open, hover, focus-visible, current, disabled. Orientations: `horizontal` (default), `vertical`.
 
 ```tsx
-import { NavigationMenu, NavigationMenuList, NavigationMenuItem, NavigationMenuTrigger, NavigationMenuContent, NavigationMenuLink } from "@wrapcraft/react"; // or @wrapcraft/vue (v-model), @wrapcraft/react-native
-import "@wrapcraft/tokens/tokens.css";
-import "@wrapcraft/tokens/navigation.css"; // web only
+import { NavigationMenu, NavigationMenuList, NavigationMenuItem, NavigationMenuTrigger, NavigationMenuContent, NavigationMenuLink } from "@steadyblocks/react"; // or @steadyblocks/vue (v-model), @steadyblocks/react-native
+import "@steadyblocks/tokens/tokens.css";
+import "@steadyblocks/tokens/navigation.css"; // web only
 
 <NavigationMenu label="Main">
   <NavigationMenuList>
@@ -13,7 +13,7 @@ import "@wrapcraft/tokens/navigation.css"; // web only
       <NavigationMenuTrigger>Products</NavigationMenuTrigger>
       <NavigationMenuContent>
         <ul>
-          <li><NavigationMenuLink href="/wrapcraft" active>Wrapcraft</NavigationMenuLink></li>
+          <li><NavigationMenuLink href="/steadyblocks" active>Steadyblocks</NavigationMenuLink></li>
           <li><NavigationMenuLink href="/orbit">Orbit Forge</NavigationMenuLink></li>
         </ul>
       </NavigationMenuContent>
@@ -30,4 +30,4 @@ import "@wrapcraft/tokens/navigation.css"; // web only
 - Tab moves through triggers and links in order. Enter/Space toggles a panel, ArrowDown opens it and focuses the first link, ArrowLeft/ArrowRight (ArrowUp/ArrowDown when vertical) move between triggers with Home/End, and Escape closes the panel and returns focus to its trigger.
 - Controlled open panel (`value`/`onValueChange`, Vue `v-model`; `null` closes all) or uncontrolled (`defaultValue`). Panels hold links, not forms or actions.
 - React Native: labelled list of link-role Pressables (≥44dp, `active` maps to selected state and `aria-current`); disclosure panels render inline below the trigger; navigation itself is the app's `onPress` (`href` is web parity).
-- Semantic tokens only (`--wc-surface-raised`, `--wc-text`, `--wc-accent`, `--wc-focus`); forced colours and reduced motion respected.
+- Semantic tokens only (`--sb-surface-raised`, `--sb-text`, `--sb-accent`, `--sb-focus`); forced colours and reduced motion respected.

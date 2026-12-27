@@ -1,0 +1,4 @@
+
+> @steadyblocks/docs@0.0.0 typecheck /home/hatch/workspace/steadyblocks-rn-dialog/apps/docs
+> node --check src/site.mjs && node --check src/build.mjs && node --check src/dev.mjs
+

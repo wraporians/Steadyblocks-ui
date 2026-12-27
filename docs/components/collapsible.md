@@ -3,9 +3,9 @@
 One optional region that expands and collapses. States: collapsed, expanded, hover, focus-visible, disabled.
 
 ```tsx
-import { Collapsible, CollapsibleTrigger, CollapsibleContent } from "@wrapcraft/react";
-import "@wrapcraft/tokens/tokens.css";
-import "@wrapcraft/tokens/disclosure.css"; // web only
+import { Collapsible, CollapsibleTrigger, CollapsibleContent } from "@steadyblocks/react";
+import "@steadyblocks/tokens/tokens.css";
+import "@steadyblocks/tokens/disclosure.css"; // web only
 
 <Collapsible>
   <CollapsibleTrigger>Show advanced options</CollapsibleTrigger>
