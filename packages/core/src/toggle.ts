@@ -17,12 +17,12 @@ export const toggleSpec: ComponentSpec = {
     "Tab reaches, Shift+Tab leaves; never trap focus",
   ],
   agentRules: [
-    'Import from the framework package root: import { Toggle } from "@wrapcraft/react" (or "@wrapcraft/vue", "@wrapcraft/react-native").',
+    'Import from the framework package root: import { Toggle } from "@steadyblocks/react" (or "@steadyblocks/vue", "@steadyblocks/react-native").',
     "Use Toggle for a pressed/unpressed command (Bold, Mute, Favourite); use Switch for a setting that applies immediately, Checkbox when submitted with a form.",
     "Always give a visible label, or aria-label/accessibilityLabel for icon-only toggles.",
     "Control with pressed/onPressedChange (React/RN) or v-model (Vue), or defaultPressed uncontrolled.",
     "Pressed state is fill + weight + aria-pressed — never colour alone; disabled toggles are not focusable or toggleable.",
-    "Style only through semantic tokens (--wc-accent, --wc-on-accent, --wc-border, --wc-focus); never hard-code colours.",
+    "Style only through semantic tokens (--sb-accent, --sb-on-accent, --sb-border, --sb-focus); never hard-code colours.",
   ],
 };
 
@@ -31,5 +31,5 @@ export function toggleClassName(
   size: ToggleSize = "md",
   extra?: string,
 ): string {
-  return ["wc-toggle", `wc-toggle--${variant}`, `wc-toggle--${size}`, extra].filter(Boolean).join(" ");
+  return ["sb-toggle", `sb-toggle--${variant}`, `sb-toggle--${size}`, extra].filter(Boolean).join(" ");
 }

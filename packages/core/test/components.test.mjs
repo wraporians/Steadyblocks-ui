@@ -8,10 +8,10 @@ import {
 
 test("input spec covers states, label rule and describedby", () => {
   for (const s of ["default", "focus-visible", "disabled", "readonly", "invalid", "required"]) assert.ok(inputSpec.states.includes(s), s);
-  assert.ok(inputSpec.agentRules.some((r) => r.includes("@wrapcraft/react")));
+  assert.ok(inputSpec.agentRules.some((r) => r.includes("@steadyblocks/react")));
   assert.ok(inputSpec.agentRules.some((r) => r.includes("placeholder")));
-  assert.equal(inputClassName(), "wc-input wc-input--md");
-  for (const s of inputSizes) assert.ok(inputClassName(s).includes(`wc-input--${s}`));
+  assert.equal(inputClassName(), "sb-input sb-input--md");
+  for (const s of inputSizes) assert.ok(inputClassName(s).includes(`sb-input--${s}`));
   assert.equal(describedByIds("a", undefined, "b"), "a b");
   assert.equal(describedByIds(undefined, false), undefined);
 });
@@ -21,8 +21,8 @@ test("dialog spec covers Escape, trap and focus return", () => {
   assert.ok(dialogSpec.keyboard.some((k) => k.includes("focus trap")));
   assert.ok(dialogSpec.keyboard.some((k) => k.includes("returns focus")));
   assert.equal(dialogSpec.aria["aria-modal"], "true while open");
-  assert.equal(dialogClassName(), "wc-dialog wc-dialog--md");
-  for (const s of dialogSizes) assert.ok(dialogClassName(s).includes(`wc-dialog--${s}`));
+  assert.equal(dialogClassName(), "sb-dialog sb-dialog--md");
+  for (const s of dialogSizes) assert.ok(dialogClassName(s).includes(`sb-dialog--${s}`));
 });
 
 test("focus trap cycles at both ends and recovers from outside", () => {
@@ -45,7 +45,7 @@ test("focus trap cycles at both ends and recovers from outside", () => {
 test("card spec forbids clickable card, variants and parts", () => {
   assert.ok(cardSpec.agentRules.some((r) => r.includes("Never make the whole card")));
   assert.ok(cardSpec.keyboard.some((k) => k.includes("not focusable")));
-  assert.equal(cardClassName(), "wc-card wc-card--elevated");
-  for (const v of cardVariants) assert.ok(cardClassName(v).includes(`wc-card--${v}`));
-  assert.equal(cardPartClassNames.title, "wc-card__title");
+  assert.equal(cardClassName(), "sb-card sb-card--elevated");
+  for (const v of cardVariants) assert.ok(cardClassName(v).includes(`sb-card--${v}`));
+  assert.equal(cardPartClassNames.title, "sb-card__title");
 });

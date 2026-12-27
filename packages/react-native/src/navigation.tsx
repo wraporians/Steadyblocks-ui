@@ -2,13 +2,13 @@ import { createContext, forwardRef, useContext, useState } from "react";
 import type { ReactNode } from "react";
 import { Modal, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import type { StyleProp, TextStyle, ViewProps, ViewStyle } from "react-native";
-import { toggleGroupNextValue } from "@wrapcraft/core";
+import { toggleGroupNextValue } from "@steadyblocks/core";
 import type {
   AlertDialogSize, AlertDialogVariant, ContextMenuItemVariant, MenubarItemVariant,
   MenubarSize, NavigationMenuOrientation, ToggleGroupOrientation, ToggleGroupSize,
   ToggleGroupType, ToggleGroupVariant,
-} from "@wrapcraft/core";
-import { useWrapcraftTheme } from "./theme.js";
+} from "@steadyblocks/core";
+import { useSteadyblocksTheme } from "./theme.js";
 import {
   alertDialogActionColors, menubarMetrics, navigationMenuItemColor, navigationMetrics,
   navigationTriggerAccessibilityState, toggleGroupAccessibilityState, toggleGroupItemColors,
@@ -53,7 +53,7 @@ interface AlertDialogContextValue {
   disabled?: boolean;
   setOpen: (open: boolean) => void;
 }
-const AlertDialogContext = /*#__PURE__*/ createContext<AlertDialogContextValue | null>(null);
+const AlertDialogContext = createContext<AlertDialogContextValue | null>(null);
 
 export interface AlertDialogProps extends Omit<ViewProps, "style"> {
   open?: boolean;
@@ -80,10 +80,10 @@ export interface AlertDialogTriggerProps extends Omit<ViewProps, "style"> {
   style?: StyleProp<ViewStyle>;
   children?: ReactNode;
 }
-export const AlertDialogTrigger = /*#__PURE__*/ forwardRef<View, AlertDialogTriggerProps>(
+export const AlertDialogTrigger = forwardRef<View, AlertDialogTriggerProps>(
   function AlertDialogTrigger({ disabled, accessibilityLabel, style, children, ...props }, ref) {
     const ctx = useContext(AlertDialogContext);
-    const { tokens } = useWrapcraftTheme();
+    const { tokens } = useSteadyblocksTheme();
     const triggerDisabled = disabled ?? ctx?.disabled;
     return (
       <Pressable {...props} ref={ref as never}
@@ -122,7 +122,7 @@ export function AlertDialogContent({
   size: _size, onConfirm, onCancel, accessibilityLabel, style, children, ...props
 }: AlertDialogContentProps) {
   const ctx = useContext(AlertDialogContext);
-  const { tokens } = useWrapcraftTheme();
+  const { tokens } = useSteadyblocksTheme();
   if (!ctx?.open) return null;
   const cancel = () => { onCancel?.(); ctx.setOpen(false); };
   const confirm = () => { onConfirm?.(); ctx.setOpen(false); };
@@ -173,7 +173,7 @@ interface ContextMenuContextValue {
   label: string;
   setOpen: (open: boolean) => void;
 }
-const ContextMenuContext = /*#__PURE__*/ createContext<ContextMenuContextValue | null>(null);
+const ContextMenuContext = createContext<ContextMenuContextValue | null>(null);
 
 export interface ContextMenuProps extends Omit<ViewProps, "style"> {
   open?: boolean;
@@ -203,10 +203,10 @@ export interface ContextMenuTriggerProps extends Omit<ViewProps, "style"> {
   style?: StyleProp<ViewStyle>;
   children?: ReactNode;
 }
-export const ContextMenuTrigger = /*#__PURE__*/ forwardRef<View, ContextMenuTriggerProps>(
+export const ContextMenuTrigger = forwardRef<View, ContextMenuTriggerProps>(
   function ContextMenuTrigger({ disabled, accessibilityLabel, style, children, ...props }, ref) {
     const ctx = useContext(ContextMenuContext);
-    const { tokens } = useWrapcraftTheme();
+    const { tokens } = useSteadyblocksTheme();
     const triggerDisabled = disabled ?? ctx?.disabled;
     return (
       <Pressable {...props} ref={ref as never}
@@ -235,7 +235,7 @@ export function ContextMenuContent({
   title, accessibilityLabel, style, children, ...props
 }: ContextMenuContentProps) {
   const ctx = useContext(ContextMenuContext);
-  const { tokens } = useWrapcraftTheme();
+  const { tokens } = useSteadyblocksTheme();
   if (!ctx?.open) return null;
   const close = () => ctx.setOpen(false);
   return (
@@ -264,13 +264,13 @@ export interface ContextMenuItemProps extends Omit<ViewProps, "style"> {
   style?: StyleProp<ViewStyle>;
   children?: ReactNode;
 }
-export const ContextMenuItem = /*#__PURE__*/ forwardRef<View, ContextMenuItemProps>(
+export const ContextMenuItem = forwardRef<View, ContextMenuItemProps>(
   function ContextMenuItem(
     { variant = "default", disabled, onSelect, onPress, accessibilityLabel, style, children, ...props },
     ref,
   ) {
     const ctx = useContext(ContextMenuContext);
-    const { tokens } = useWrapcraftTheme();
+    const { tokens } = useSteadyblocksTheme();
     return (
       <Pressable {...props} ref={ref as never}
         onPress={() => {
@@ -295,7 +295,7 @@ export interface ContextMenuLabelProps extends Omit<ViewProps, "style"> {
   children?: ReactNode;
 }
 export function ContextMenuLabel({ style, children, ...props }: ContextMenuLabelProps) {
-  const { tokens } = useWrapcraftTheme();
+  const { tokens } = useSteadyblocksTheme();
   return (
     <View {...props} style={[styles.menuLabel, style]}>
       {textNode(children, [styles.menuLabelText, { color: tokens.muted }])}
@@ -306,7 +306,7 @@ export interface ContextMenuSeparatorProps extends Omit<ViewProps, "style"> {
   style?: StyleProp<ViewStyle>;
 }
 export function ContextMenuSeparator({ style, ...props }: ContextMenuSeparatorProps) {
-  const { tokens } = useWrapcraftTheme();
+  const { tokens } = useSteadyblocksTheme();
   return (
     <View {...props} accessibilityElementsHidden
       importantForAccessibility="no-hide-descendants"
@@ -318,7 +318,7 @@ export interface ContextMenuShortcutProps extends Omit<ViewProps, "style"> {
   children?: ReactNode;
 }
 export function ContextMenuShortcut({ style, children, ...props }: ContextMenuShortcutProps) {
-  const { tokens } = useWrapcraftTheme();
+  const { tokens } = useSteadyblocksTheme();
   return (
     <View {...props} accessibilityElementsHidden
       importantForAccessibility="no-hide-descendants"
@@ -335,8 +335,8 @@ interface MenubarContextValue {
   size: MenubarSize;
   setOpenValue: (value: string | null) => void;
 }
-const MenubarContext = /*#__PURE__*/ createContext<MenubarContextValue | null>(null);
-const MenubarMenuContext = /*#__PURE__*/ createContext<{ value: string } | null>(null);
+const MenubarContext = createContext<MenubarContextValue | null>(null);
+const MenubarMenuContext = createContext<{ value: string } | null>(null);
 
 export interface MenubarProps extends Omit<ViewProps, "style"> {
   label?: string;
@@ -348,7 +348,7 @@ export interface MenubarProps extends Omit<ViewProps, "style"> {
 export function Menubar({
   label = "Menu bar", size = "md", accessibilityLabel, style, children, ...props
 }: MenubarProps) {
-  const { tokens } = useWrapcraftTheme();
+  const { tokens } = useSteadyblocksTheme();
   const [openValue, setOpenValue] = useState<string | null>(null);
   return (
     <MenubarContext.Provider value={{ openValue, size, setOpenValue }}>
@@ -382,11 +382,11 @@ export interface MenubarTriggerProps extends Omit<ViewProps, "style"> {
   style?: StyleProp<ViewStyle>;
   children?: ReactNode;
 }
-export const MenubarTrigger = /*#__PURE__*/ forwardRef<View, MenubarTriggerProps>(
+export const MenubarTrigger = forwardRef<View, MenubarTriggerProps>(
   function MenubarTrigger({ disabled, accessibilityLabel, style, children, ...props }, ref) {
     const bar = useContext(MenubarContext);
     const menu = useContext(MenubarMenuContext);
-    const { tokens } = useWrapcraftTheme();
+    const { tokens } = useSteadyblocksTheme();
     const value = menu?.value ?? "";
     const open = bar?.openValue === value;
     const metrics = menubarMetrics[bar?.size ?? "md"];
@@ -420,7 +420,7 @@ export function MenubarContent({
 }: MenubarContentProps) {
   const bar = useContext(MenubarContext);
   const menu = useContext(MenubarMenuContext);
-  const { tokens } = useWrapcraftTheme();
+  const { tokens } = useSteadyblocksTheme();
   const value = menu?.value ?? "";
   if (bar?.openValue !== value) return null;
   const close = () => bar.setOpenValue(null);
@@ -452,13 +452,13 @@ export interface MenubarItemProps extends Omit<ViewProps, "style"> {
   style?: StyleProp<ViewStyle>;
   children?: ReactNode;
 }
-export const MenubarItem = /*#__PURE__*/ forwardRef<View, MenubarItemProps>(
+export const MenubarItem = forwardRef<View, MenubarItemProps>(
   function MenubarItem(
     { variant = "default", disabled, onSelect, onPress, accessibilityLabel, style, children, ...props },
     ref,
   ) {
     const bar = useContext(MenubarContext);
-    const { tokens } = useWrapcraftTheme();
+    const { tokens } = useSteadyblocksTheme();
     return (
       <Pressable {...props} ref={ref as never}
         onPress={() => {
@@ -483,7 +483,7 @@ export interface MenubarLabelProps extends Omit<ViewProps, "style"> {
   children?: ReactNode;
 }
 export function MenubarLabel({ style, children, ...props }: MenubarLabelProps) {
-  const { tokens } = useWrapcraftTheme();
+  const { tokens } = useSteadyblocksTheme();
   return (
     <View {...props} style={[styles.menuLabel, style]}>
       {textNode(children, [styles.menuLabelText, { color: tokens.muted }])}
@@ -494,7 +494,7 @@ export interface MenubarSeparatorProps extends Omit<ViewProps, "style"> {
   style?: StyleProp<ViewStyle>;
 }
 export function MenubarSeparator({ style, ...props }: MenubarSeparatorProps) {
-  const { tokens } = useWrapcraftTheme();
+  const { tokens } = useSteadyblocksTheme();
   return (
     <View {...props} accessibilityElementsHidden
       importantForAccessibility="no-hide-descendants"
@@ -506,7 +506,7 @@ export interface MenubarShortcutProps extends Omit<ViewProps, "style"> {
   children?: ReactNode;
 }
 export function MenubarShortcut({ style, children, ...props }: MenubarShortcutProps) {
-  const { tokens } = useWrapcraftTheme();
+  const { tokens } = useSteadyblocksTheme();
   return (
     <View {...props} accessibilityElementsHidden
       importantForAccessibility="no-hide-descendants"
@@ -523,8 +523,8 @@ interface NavigationMenuContextValue {
   orientation: NavigationMenuOrientation;
   setOpenValue: (value: string | null) => void;
 }
-const NavigationMenuContext = /*#__PURE__*/ createContext<NavigationMenuContextValue | null>(null);
-const NavigationMenuItemContext = /*#__PURE__*/ createContext<{ value: string } | null>(null);
+const NavigationMenuContext = createContext<NavigationMenuContextValue | null>(null);
+const NavigationMenuItemContext = createContext<{ value: string } | null>(null);
 
 export interface NavigationMenuProps extends Omit<ViewProps, "style"> {
   label?: string;
@@ -558,7 +558,7 @@ export interface NavigationMenuListProps extends Omit<ViewProps, "style"> {
   style?: StyleProp<ViewStyle>;
   children?: ReactNode;
 }
-export const NavigationMenuList = /*#__PURE__*/ forwardRef<View, NavigationMenuListProps>(
+export const NavigationMenuList = forwardRef<View, NavigationMenuListProps>(
   function NavigationMenuList({ style, children, ...props }, ref) {
     const nav = useContext(NavigationMenuContext);
     return (
@@ -590,11 +590,11 @@ export interface NavigationMenuTriggerProps extends Omit<ViewProps, "style"> {
   style?: StyleProp<ViewStyle>;
   children?: ReactNode;
 }
-export const NavigationMenuTrigger = /*#__PURE__*/ forwardRef<View, NavigationMenuTriggerProps>(
+export const NavigationMenuTrigger = forwardRef<View, NavigationMenuTriggerProps>(
   function NavigationMenuTrigger({ disabled, accessibilityLabel, style, children, ...props }, ref) {
     const nav = useContext(NavigationMenuContext);
     const item = useContext(NavigationMenuItemContext);
-    const { tokens } = useWrapcraftTheme();
+    const { tokens } = useSteadyblocksTheme();
     const value = item?.value ?? "";
     const open = nav?.openValue === value && value !== "";
     return (
@@ -624,7 +624,7 @@ export interface NavigationMenuContentProps extends Omit<ViewProps, "style"> {
 export function NavigationMenuContent({ style, children, ...props }: NavigationMenuContentProps) {
   const nav = useContext(NavigationMenuContext);
   const item = useContext(NavigationMenuItemContext);
-  const { tokens } = useWrapcraftTheme();
+  const { tokens } = useSteadyblocksTheme();
   const value = item?.value ?? "";
   if (nav?.openValue !== value || value === "") return null;
   return (
@@ -645,12 +645,12 @@ export interface NavigationMenuLinkProps extends Omit<ViewProps, "style"> {
   style?: StyleProp<ViewStyle>;
   children?: ReactNode;
 }
-export const NavigationMenuLink = /*#__PURE__*/ forwardRef<View, NavigationMenuLinkProps>(
+export const NavigationMenuLink = forwardRef<View, NavigationMenuLinkProps>(
   function NavigationMenuLink(
     { href: _href, active, disabled, onPress, accessibilityLabel, style, children, ...props },
     ref,
   ) {
-    const { tokens } = useWrapcraftTheme();
+    const { tokens } = useSteadyblocksTheme();
     return (
       <Pressable {...props} ref={ref as never}
         onPress={() => { if (!disabled) onPress?.(); }}
@@ -681,7 +681,7 @@ interface ToggleGroupContextValue {
   disabled?: boolean;
   toggle: (value: string) => void;
 }
-const ToggleGroupContext = /*#__PURE__*/ createContext<ToggleGroupContextValue | null>(null);
+const ToggleGroupContext = createContext<ToggleGroupContextValue | null>(null);
 
 interface ToggleGroupBaseProps extends Omit<ViewProps, "style"> {
   /** Accessible label naming the set, e.g. "Text alignment". Required. */
@@ -705,7 +705,7 @@ export function ToggleGroup(props: ToggleGroupProps) {
     label, variant = "default", size = "md", orientation = "horizontal", disabled,
     accessibilityLabel, style, children, ...rest
   } = props;
-  const { tokens } = useWrapcraftTheme();
+  const { tokens } = useSteadyblocksTheme();
   const type: ToggleGroupType = props.type ?? "single";
   const toArray = (v: string | string[] | undefined): string[] =>
     v === undefined ? [] : Array.isArray(v) ? v : v ? [v] : [];
@@ -742,12 +742,12 @@ export interface ToggleGroupItemProps extends Omit<ViewProps, "style"> {
   style?: StyleProp<ViewStyle>;
   children?: ReactNode;
 }
-export const ToggleGroupItem = /*#__PURE__*/ forwardRef<View, ToggleGroupItemProps>(
+export const ToggleGroupItem = forwardRef<View, ToggleGroupItemProps>(
   function ToggleGroupItem(
     { value, disabled, accessibilityLabel, style, children, ...props }, ref,
   ) {
     const group = useContext(ToggleGroupContext);
-    const { tokens } = useWrapcraftTheme();
+    const { tokens } = useSteadyblocksTheme();
     const itemDisabled = disabled ?? group?.disabled;
     const pressed = group?.pressed.includes(value) ?? false;
     const metrics = toggleGroupMetrics[group?.size ?? "md"];
@@ -772,7 +772,7 @@ export const ToggleGroupItem = /*#__PURE__*/ forwardRef<View, ToggleGroupItemPro
   },
 );
 
-const styles = /*#__PURE__*/ StyleSheet.create({
+const styles = StyleSheet.create({
   trigger: {
     flexDirection: "row", alignItems: "center", gap: 8,
     minHeight: navigationMetrics.triggerMinHeight,

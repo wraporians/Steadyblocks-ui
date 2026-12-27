@@ -10,7 +10,7 @@ import {
 
 test("form specs carry agent rules with package-root imports", () => {
   for (const spec of [labelSpec, textareaSpec, checkboxSpec, switchSpec, radioGroupSpec]) {
-    assert.ok(spec.agentRules.some((r) => r.includes("@wrapcraft/react")), spec.name);
+    assert.ok(spec.agentRules.some((r) => r.includes("@steadyblocks/react")), spec.name);
     assert.ok(spec.states.length > 1, spec.name);
   }
   assert.ok(checkboxSpec.aria["aria-checked"].includes("mixed"));
@@ -20,10 +20,10 @@ test("form specs carry agent rules with package-root imports", () => {
 });
 
 test("class names cover sizes and orientations", () => {
-  assert.equal(labelClassName(), "wc-label");
-  for (const s of textareaSizes) assert.ok(textareaClassName(s).includes(`wc-textarea--${s}`));
-  for (const s of checkboxSizes) assert.ok(checkboxClassName(s).includes(`wc-checkbox--${s}`));
-  for (const s of switchSizes) assert.ok(switchClassName(s).includes(`wc-switch--${s}`));
-  for (const o of radioGroupOrientations) assert.ok(radioGroupClassName(o).includes(`wc-radio-group--${o}`));
-  assert.equal(radioClassName(), "wc-radio");
+  assert.equal(labelClassName(), "sb-label");
+  for (const s of textareaSizes) assert.ok(textareaClassName(s).includes(`sb-textarea--${s}`));
+  for (const s of checkboxSizes) assert.ok(checkboxClassName(s).includes(`sb-checkbox--${s}`));
+  for (const s of switchSizes) assert.ok(switchClassName(s).includes(`sb-switch--${s}`));
+  for (const o of radioGroupOrientations) assert.ok(radioGroupClassName(o).includes(`sb-radio-group--${o}`));
+  assert.equal(radioClassName(), "sb-radio");
 });

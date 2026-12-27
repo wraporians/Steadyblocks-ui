@@ -56,12 +56,12 @@ export const toggleGroupSpec: ComponentSpec = {
     "Disabled items are skipped by arrows and cannot be pressed",
   ],
   agentRules: [
-    'Import from the framework package root: import { ToggleGroup, ToggleGroupItem } from "@wrapcraft/react" (or "@wrapcraft/vue", "@wrapcraft/react-native").',
+    'Import from the framework package root: import { ToggleGroup, ToggleGroupItem } from "@steadyblocks/react" (or "@steadyblocks/vue", "@steadyblocks/react-native").',
     "Always pass label naming the set; icon-only items need aria-label/accessibilityLabel naming what they toggle.",
     "type=\"single\" for one-of choices that may be empty (alignment), type=\"multiple\" for independent toggles (bold/italic); use RadioGroup when exactly one value is required and submitted, Tabs for panels.",
     "Control with value/onValueChange (React, React Native; string for single, string[] for multiple) or v-model (Vue), or defaultValue uncontrolled.",
     "Pressed state is fill + weight + aria-pressed — never colour alone. React Native maps pressed to accessibilityState selected.",
-    "Style only through semantic tokens (--wc-accent, --wc-on-accent, --wc-border, --wc-focus); never hard-code colours.",
+    "Style only through semantic tokens (--sb-accent, --sb-on-accent, --sb-border, --sb-focus); never hard-code colours.",
   ],
 };
 
@@ -69,9 +69,9 @@ export function toggleGroupClassName(
   variant: ToggleGroupVariant = "default", size: ToggleGroupSize = "md",
   orientation: ToggleGroupOrientation = "horizontal", extra?: string,
 ): string {
-  return ["wc-toggle-group", `wc-toggle-group--${variant}`, `wc-toggle-group--${size}`,
-    `wc-toggle-group--${orientation}`, extra].filter(Boolean).join(" ");
+  return ["sb-toggle-group", `sb-toggle-group--${variant}`, `sb-toggle-group--${size}`,
+    `sb-toggle-group--${orientation}`, extra].filter(Boolean).join(" ");
 }
 export function toggleGroupItemClassName(extra?: string): string {
-  return ["wc-toggle-group__item", extra].filter(Boolean).join(" ");
+  return ["sb-toggle-group__item", extra].filter(Boolean).join(" ");
 }

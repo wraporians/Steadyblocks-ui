@@ -1,0 +1,4 @@
+
+> @steadyblocks/react-native@0.0.0 typecheck /home/hatch/workspace/steadyblocks-rn-dialog/packages/react-native
+> tsc -p tsconfig.json --noEmit
+

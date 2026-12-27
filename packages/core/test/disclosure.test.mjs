@@ -10,7 +10,7 @@ import {
 
 test("disclosure specs carry agent rules with package-root imports", () => {
   for (const spec of [alertSpec, accordionSpec, collapsibleSpec, tabsSpec, toggleSpec]) {
-    assert.ok(spec.agentRules.some((r) => r.includes("@wrapcraft/react")), spec.name);
+    assert.ok(spec.agentRules.some((r) => r.includes("@steadyblocks/react")), spec.name);
     assert.ok(spec.states.length > 1, spec.name);
     assert.ok(spec.keyboard.length >= 1, spec.name);
   }
@@ -22,15 +22,15 @@ test("disclosure specs carry agent rules with package-root imports", () => {
 });
 
 test("class names cover variants, sizes and orientations", () => {
-  for (const v of alertVariants) assert.ok(alertClassName(v).includes(`wc-alert--${v}`));
-  assert.equal(accordionClassName(), "wc-accordion");
+  for (const v of alertVariants) assert.ok(alertClassName(v).includes(`sb-alert--${v}`));
+  assert.equal(accordionClassName(), "sb-accordion");
   assert.deepEqual([...accordionTypes], ["single", "multiple"]);
-  assert.equal(collapsibleClassName(), "wc-collapsible");
-  for (const o of tabsOrientations) assert.ok(tabsClassName(o).includes(`wc-tabs--${o}`));
+  assert.equal(collapsibleClassName(), "sb-collapsible");
+  for (const o of tabsOrientations) assert.ok(tabsClassName(o).includes(`sb-tabs--${o}`));
   assert.deepEqual([...tabsActivationModes], ["automatic", "manual"]);
   for (const v of toggleVariants) for (const s of toggleSizes) {
-    assert.ok(toggleClassName(v, s).includes(`wc-toggle--${v}`));
-    assert.ok(toggleClassName(v, s).includes(`wc-toggle--${s}`));
+    assert.ok(toggleClassName(v, s).includes(`sb-toggle--${v}`));
+    assert.ok(toggleClassName(v, s).includes(`sb-toggle--${s}`));
   }
 });
 

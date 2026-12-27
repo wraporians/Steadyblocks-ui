@@ -9,12 +9,12 @@ import {
   attachmentMetaText, attachmentRemoveLabel, bubbleAlignForVariant,
   formatTraceDuration, messageAccessibleLabel, messageStatusLabel,
   traceStepStatusLabel, traceSummary,
-} from "@wrapcraft/core";
+} from "@steadyblocks/core";
 import type {
   AttachmentStatus, BubbleAlignment, BubblePosition, BubbleVariant,
   MessageKind, MessageStatus, TraceStepData,
-} from "@wrapcraft/core";
-import { useWrapcraftTheme } from "./theme.js";
+} from "@steadyblocks/core";
+import { useSteadyblocksTheme } from "./theme.js";
 import {
   agentChatMetrics, attachmentColors, bubbleColors, bubbleRadii,
   messageScrollerAtBottom, messageStatusColor, traceMarkerColors,
@@ -50,11 +50,11 @@ export interface AttachmentProps extends Omit<ViewProps, "style"> {
   style?: StyleProp<ViewStyle>;
   children?: ReactNode;
 }
-export const Attachment = /*#__PURE__*/ forwardRef<View, AttachmentProps>(function Attachment(
+export const Attachment = forwardRef<View, AttachmentProps>(function Attachment(
   { name, sizeBytes, mimeType, status = "ready", progress, href: _href, onPress,
     onRemove, removeLabel, disabled, accessibilityLabel, style, children, ...props }, ref,
 ) {
-  const { tokens } = useWrapcraftTheme();
+  const { tokens } = useSteadyblocksTheme();
   const colors = attachmentColors(status, tokens);
   const meta = attachmentMetaText({ mimeType, sizeBytes, status, progress });
   const body = (
@@ -125,11 +125,11 @@ export interface BubbleProps extends Omit<ViewProps, "style"> {
   style?: StyleProp<ViewStyle>;
   children?: ReactNode;
 }
-export const Bubble = /*#__PURE__*/ forwardRef<View, BubbleProps>(function Bubble(
+export const Bubble = forwardRef<View, BubbleProps>(function Bubble(
   { variant = "assistant", align, position = "single", label,
     accessibilityLabel, style, children, ...props }, ref,
 ) {
-  const { tokens } = useWrapcraftTheme();
+  const { tokens } = useSteadyblocksTheme();
   const colors = bubbleColors(variant, tokens);
   const resolvedAlign = align ?? bubbleAlignForVariant(variant);
   return (
@@ -156,11 +156,11 @@ export interface MessageProps extends Omit<ViewProps, "style"> {
   style?: StyleProp<ViewStyle>;
   children?: ReactNode;
 }
-export const Message = /*#__PURE__*/ forwardRef<View, MessageProps>(function Message(
+export const Message = forwardRef<View, MessageProps>(function Message(
   { author, kind = "assistant", time, dateTime: _dateTime, status,
     accessibilityLabel, style, children, ...props }, ref,
 ) {
-  const { tokens } = useWrapcraftTheme();
+  const { tokens } = useSteadyblocksTheme();
   const busy = status === "sending" || status === "streaming";
   return (
     <View {...props} ref={ref}
@@ -202,7 +202,7 @@ export function MessageScroller({
   scrollButtonLabel = "Scroll to latest message",
   accessibilityLabel, style, children, ...props
 }: MessageScrollerProps) {
-  const { tokens } = useWrapcraftTheme();
+  const { tokens } = useSteadyblocksTheme();
   const scrollRef = useRef<ScrollView | null>(null);
   const atBottomRef = useRef(true);
   const [atBottom, setAtBottom] = useState(true);
@@ -257,11 +257,11 @@ export interface TraceProps extends Omit<ViewProps, "style"> {
   onExpandedChange?: (expandedIds: string[]) => void;
   style?: StyleProp<ViewStyle>;
 }
-export const Trace = /*#__PURE__*/ forwardRef<View, TraceProps>(function Trace(
+export const Trace = forwardRef<View, TraceProps>(function Trace(
   { label = "Agent trace", steps, expandedIds, defaultExpandedIds,
     onExpandedChange, accessibilityLabel, style, ...props }, ref,
 ) {
-  const { tokens } = useWrapcraftTheme();
+  const { tokens } = useSteadyblocksTheme();
   const [internal, setInternal] = useState<string[]>(defaultExpandedIds ?? []);
   const expanded = expandedIds ?? internal;
   const running = steps.some((step) => step.status === "running");
@@ -331,7 +331,7 @@ export const Trace = /*#__PURE__*/ forwardRef<View, TraceProps>(function Trace(
   );
 });
 
-const styles = /*#__PURE__*/ StyleSheet.create({
+const styles = StyleSheet.create({
   bold: { fontWeight: "700" },
   attachment: {
     flexDirection: "row", alignItems: "center", gap: 10, borderWidth: 1,

@@ -12,12 +12,12 @@ import {
   questionnaireQuestionError, questionnaireStepText, sidebarItemLabel,
   sidebarToggleLabel, sortDataTableRows, toggleDataTableSelection,
   toggleQuestionnaireOption,
-} from "@wrapcraft/core";
+} from "@steadyblocks/core";
 import type {
   ChartDatum, ChartType, DataTableColumn, DataTableRow, DataTableSort,
   QuestionnaireAnswers, QuestionnaireQuestion, SidebarGroup, SidebarItem,
-} from "@wrapcraft/core";
-import { useWrapcraftTheme } from "./theme.js";
+} from "@steadyblocks/core";
+import { useSteadyblocksTheme } from "./theme.js";
 import { Calendar } from "./advanced-inputs.js";
 import {
   chartBarColors, finalComponentAccessibilityState, finalComponentCheckedState,
@@ -44,11 +44,11 @@ export interface ChartProps extends Omit<ViewProps, "style"> {
   emptyText?: string;
   style?: StyleProp<ViewStyle>;
 }
-export const Chart = /*#__PURE__*/ forwardRef<View, ChartProps>(function Chart(
+export const Chart = forwardRef<View, ChartProps>(function Chart(
   { title, description, data, type = "bar", unit, emptyText = "No data to chart.",
     accessibilityLabel, style, ...props }, ref,
 ) {
-  const { tokens } = useWrapcraftTheme();
+  const { tokens } = useSteadyblocksTheme();
   const colors = chartBarColors(tokens);
   const max = chartMaxValue(data);
   return (
@@ -106,11 +106,11 @@ export interface CodeBlockProps extends Omit<ViewProps, "style"> {
   onCopy?: (code: string) => void;
   style?: StyleProp<ViewStyle>;
 }
-export const CodeBlock = /*#__PURE__*/ forwardRef<View, CodeBlockProps>(function CodeBlock(
+export const CodeBlock = forwardRef<View, CodeBlockProps>(function CodeBlock(
   { code, language = "text", title, showLineNumbers, copyable = true, onCopy,
     accessibilityLabel, style, ...props }, ref,
 ) {
-  const { tokens } = useWrapcraftTheme();
+  const { tokens } = useSteadyblocksTheme();
   const [status, setStatus] = useState("");
   const lines = code.replace(/\n$/, "").split("\n");
   const shown = showLineNumbers
@@ -174,13 +174,13 @@ export interface DataTableProps extends Omit<ViewProps, "style"> {
   emptyText?: string;
   style?: StyleProp<ViewStyle>;
 }
-export const DataTable = /*#__PURE__*/ forwardRef<View, DataTableProps>(function DataTable(
+export const DataTable = forwardRef<View, DataTableProps>(function DataTable(
   { label, columns, rows, sort, defaultSort, onSortChange, selectable,
     selectedIds, defaultSelectedIds = [], onSelectionChange, searchable,
     filterLabel = "Filter rows", pageSize, page, defaultPage = 1, onPageChange,
     emptyText = "No rows match.", accessibilityLabel, style, ...props }, ref,
 ) {
-  const { tokens } = useWrapcraftTheme();
+  const { tokens } = useSteadyblocksTheme();
   const [internalSort, setInternalSort] = useState<DataTableSort | undefined>(defaultSort);
   const currentSort = sort ?? internalSort;
   const [internalSelected, setInternalSelected] = useState<string[]>(defaultSelectedIds);
@@ -327,12 +327,12 @@ export interface DatePickerProps extends Omit<ViewProps, "style"> {
   weekStartsOn?: 0 | 1;
   style?: StyleProp<ViewStyle>;
 }
-export const DatePicker = /*#__PURE__*/ forwardRef<View, DatePickerProps>(function DatePicker(
+export const DatePicker = forwardRef<View, DatePickerProps>(function DatePicker(
   { label, value, defaultValue, onValueChange, min, max, disabledDates,
     description, error, required, disabled, locale = "en", weekStartsOn = 1,
     accessibilityLabel, style, ...props }, ref,
 ) {
-  const { tokens } = useWrapcraftTheme();
+  const { tokens } = useSteadyblocksTheme();
   const [internal, setInternal] = useState(defaultValue ?? "");
   const current = value ?? internal;
   const [open, setOpen] = useState(false);
@@ -404,12 +404,12 @@ export interface QuestionnaireProps extends Omit<ViewProps, "style"> {
   emptyText?: string;
   style?: StyleProp<ViewStyle>;
 }
-export const Questionnaire = /*#__PURE__*/ forwardRef<View, QuestionnaireProps>(function Questionnaire(
+export const Questionnaire = forwardRef<View, QuestionnaireProps>(function Questionnaire(
   { title, questions, answers, defaultAnswers = {}, onAnswersChange, step,
     defaultStep = 0, onStepChange, onSubmit, submitLabel = "Submit answers",
     emptyText = "No questions yet.", accessibilityLabel, style, ...props }, ref,
 ) {
-  const { tokens } = useWrapcraftTheme();
+  const { tokens } = useSteadyblocksTheme();
   const colors = chartBarColors(tokens);
   const [internalAnswers, setInternalAnswers] =
     useState<QuestionnaireAnswers>(defaultAnswers);
@@ -556,12 +556,12 @@ export interface SidebarProps extends Omit<ViewProps, "style"> {
   style?: StyleProp<ViewStyle>;
   children?: ReactNode;
 }
-export const Sidebar = /*#__PURE__*/ forwardRef<View, SidebarProps>(function Sidebar(
+export const Sidebar = forwardRef<View, SidebarProps>(function Sidebar(
   { label, title, groups, collapsed, defaultCollapsed = false, onCollapsedChange,
     collapsible = true, onSelect, footer, accessibilityLabel, style, children,
     ...props }, ref,
 ) {
-  const { tokens } = useWrapcraftTheme();
+  const { tokens } = useSteadyblocksTheme();
   const [internal, setInternal] = useState(defaultCollapsed);
   const isCollapsed = collapsed ?? internal;
   const setCollapsed = (next: boolean) => {
@@ -641,7 +641,7 @@ export const Sidebar = /*#__PURE__*/ forwardRef<View, SidebarProps>(function Sid
   );
 });
 
-const styles = /*#__PURE__*/ StyleSheet.create({
+const styles = StyleSheet.create({
   card: {
     borderWidth: 1, borderRadius: finalComponentMetrics.radius, padding: 16, gap: 12,
   },

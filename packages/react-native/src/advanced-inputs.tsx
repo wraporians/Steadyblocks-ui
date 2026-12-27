@@ -13,12 +13,12 @@ import {
   comboboxSelectedOption, comboboxStatusText, filterComboboxOptions,
   filterCommandItems, isCalendarDateDisabled, resizePanels, resizableHandleLabel,
   resizableSizes, resizableValueText, sanitizeCarouselAutoPlay,
-} from "@wrapcraft/core";
+} from "@steadyblocks/core";
 import type {
   CalendarDate, CalendarMonth, CarouselItemData, ComboboxOption, CommandItemData,
   ResizableDirection, ResizablePanelData,
-} from "@wrapcraft/core";
-import { useWrapcraftTheme } from "./theme.js";
+} from "@steadyblocks/core";
+import { useSteadyblocksTheme } from "./theme.js";
 import {
   advancedInputAccessibilityState, advancedInputMetrics, calendarDayColors,
 } from "./logic.js";
@@ -55,12 +55,12 @@ export interface CalendarProps extends Omit<ViewProps, "style"> {
   disabled?: boolean;
   style?: StyleProp<ViewStyle>;
 }
-export const Calendar = /*#__PURE__*/ forwardRef<View, CalendarProps>(function Calendar(
+export const Calendar = forwardRef<View, CalendarProps>(function Calendar(
   { label = "Choose a date", value, defaultValue, onValueChange, month, defaultMonth,
     onMonthChange, min, max, disabledDates, weekStartsOn = 1, locale = "en",
     disabled, accessibilityLabel, style, ...props }, ref,
 ) {
-  const { tokens } = useWrapcraftTheme();
+  const { tokens } = useSteadyblocksTheme();
   const [internalValue, setInternalValue] = useState<CalendarDate | undefined>(defaultValue);
   const selected = value ?? internalValue;
   const [internalMonth, setInternalMonth] = useState<CalendarMonth>(
@@ -159,11 +159,11 @@ export interface CarouselProps extends Omit<ViewProps, "style"> {
   style?: StyleProp<ViewStyle>;
   children?: ReactNode;
 }
-export const Carousel = /*#__PURE__*/ forwardRef<View, CarouselProps>(function Carousel(
+export const Carousel = forwardRef<View, CarouselProps>(function Carousel(
   { label, items, index, defaultIndex = 0, onIndexChange, loop = false, autoPlay,
     renderItem, accessibilityLabel, style, children, ...props }, ref,
 ) {
-  const { tokens } = useWrapcraftTheme();
+  const { tokens } = useSteadyblocksTheme();
   const [internal, setInternal] = useState(defaultIndex);
   const [paused, setPaused] = useState(false);
   const count = items.length;
@@ -260,12 +260,12 @@ export interface ComboboxProps extends Omit<ViewProps, "style"> {
   emptyText?: string;
   style?: StyleProp<ViewStyle>;
 }
-export const Combobox = /*#__PURE__*/ forwardRef<View, ComboboxProps>(function Combobox(
+export const Combobox = forwardRef<View, ComboboxProps>(function Combobox(
   { label, options, value, defaultValue, onValueChange, placeholder = "Type to search",
     description, error, required, disabled, emptyText = "No options match",
     style, ...props }, ref,
 ) {
-  const { tokens } = useWrapcraftTheme();
+  const { tokens } = useSteadyblocksTheme();
   const [internal, setInternal] = useState(defaultValue ?? "");
   const currentValue = value ?? internal;
   const selected = comboboxSelectedOption(options, currentValue);
@@ -367,12 +367,12 @@ export interface CommandProps extends Omit<ViewProps, "style"> {
   shortcut?: boolean;
   style?: StyleProp<ViewStyle>;
 }
-export const Command = /*#__PURE__*/ forwardRef<View, CommandProps>(function Command(
+export const Command = forwardRef<View, CommandProps>(function Command(
   { title, items, open, defaultOpen = false, onOpenChange, onSelect, triggerLabel,
     placeholder = "Type a command or search", emptyText = "No commands match",
     shortcut: _shortcut, style, ...props }, ref,
 ) {
-  const { tokens } = useWrapcraftTheme();
+  const { tokens } = useSteadyblocksTheme();
   const [internalOpen, setInternalOpen] = useState(defaultOpen);
   const isOpen = open ?? internalOpen;
   const [query, setQuery] = useState("");
@@ -461,11 +461,11 @@ export interface ResizableProps extends Omit<ViewProps, "style"> {
   renderPanel?: (panel: ResizablePanelData, index: number) => ReactNode;
   style?: StyleProp<ViewStyle>;
 }
-export const Resizable = /*#__PURE__*/ forwardRef<View, ResizableProps>(function Resizable(
+export const Resizable = forwardRef<View, ResizableProps>(function Resizable(
   { label, panels, direction = "horizontal", sizes, defaultSizes, onSizesChange,
     renderPanel, accessibilityLabel, style, ...props }, ref,
 ) {
-  const { tokens } = useWrapcraftTheme();
+  const { tokens } = useSteadyblocksTheme();
   const [internal, setInternal] = useState<number[]>(
     () => resizableSizes(panels, defaultSizes));
   const current = resizableSizes(panels, sizes ?? internal);
@@ -548,7 +548,7 @@ export const Resizable = /*#__PURE__*/ forwardRef<View, ResizableProps>(function
 });
 export const ResizablePanelGroup = Resizable;
 
-const styles = /*#__PURE__*/ StyleSheet.create({
+const styles = StyleSheet.create({
   bold: { fontWeight: "600" },
   stack: { gap: 8 },
   calendar: {

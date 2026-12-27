@@ -37,18 +37,18 @@ export const typographySpec: ComponentSpec = {
   aria: {
     element: "variant picks the semantic element: h1-h4 headings, lead/body/muted paragraphs, small, code",
     heading: "heading level follows the document outline; use as to decouple visual size from level, never skip levels for styling",
-    muted: "muted is lower-emphasis text in --wc-muted (AA-tested), never the only carrier of meaning",
+    muted: "muted is lower-emphasis text in --sb-muted (AA-tested), never the only carrier of meaning",
   },
   keyboard: ["Typography is not focusable and has no keyboard behaviour; links inside keep their own"],
   agentRules: [
-    'Import from the framework package root: import { Typography } from "@wrapcraft/react" (or "@wrapcraft/vue", "@wrapcraft/react-native").',
+    'Import from the framework package root: import { Typography } from "@steadyblocks/react" (or "@steadyblocks/vue", "@steadyblocks/react-native").',
     "Variants: h1, h2, h3, h4, lead, body (default), small, muted, code. One h1 per page; heading levels must not skip.",
     "Need a different visual size than the outline level? Keep the variant for looks and set as for the element (e.g. variant=\"h2\" as=\"h3\").",
     "Body/lead keep a readable measure and comfortable leading from layout.css; do not shrink body text below the small variant.",
-    "Style only through semantic tokens (--wc-text, --wc-muted, --wc-surface, --wc-border); never hard-code colours or font sizes inline.",
+    "Style only through semantic tokens (--sb-text, --sb-muted, --sb-surface, --sb-border); never hard-code colours or font sizes inline.",
   ],
 };
 
 export function typographyClassName(variant: TypographyVariant = "body", extra?: string): string {
-  return ["wc-typography", `wc-typography--${variant}`, extra].filter(Boolean).join(" ");
+  return ["sb-typography", `sb-typography--${variant}`, extra].filter(Boolean).join(" ");
 }

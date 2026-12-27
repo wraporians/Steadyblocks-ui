@@ -2,11 +2,11 @@ import { forwardRef, useEffect, useRef, useState } from "react";
 import type { ReactNode } from "react";
 import { ActivityIndicator, Animated, Image, StyleSheet, Text, View } from "react-native";
 import type { StyleProp, ViewProps, ViewStyle } from "react-native";
-import { avatarInitials, progressPercent } from "@wrapcraft/core";
+import { avatarInitials, progressPercent } from "@steadyblocks/core";
 import type {
   AvatarSize, BadgeVariant, SeparatorOrientation, SkeletonVariant, SpinnerSize,
-} from "@wrapcraft/core";
-import { useWrapcraftTheme } from "./theme.js";
+} from "@steadyblocks/core";
+import { useSteadyblocksTheme } from "./theme.js";
 import {
   avatarMetrics, badgeColors, progressAccessibilityValue, skeletonRadius, spinnerMetrics,
 } from "./logic.js";
@@ -16,10 +16,10 @@ export interface BadgeProps extends ViewProps {
   children?: ReactNode;
 }
 /** Plain text status label — never a press target; meaning must be in the text. */
-export const Badge = /*#__PURE__*/ forwardRef<View, BadgeProps>(function Badge(
+export const Badge = forwardRef<View, BadgeProps>(function Badge(
   { variant = "default", style, children, ...props }, ref,
 ) {
-  const { tokens } = useWrapcraftTheme();
+  const { tokens } = useSteadyblocksTheme();
   const colors = badgeColors(variant, tokens);
   return (
     <View
@@ -38,10 +38,10 @@ export interface AvatarProps extends ViewProps {
   name?: string;
   size?: AvatarSize;
 }
-export const Avatar = /*#__PURE__*/ forwardRef<View, AvatarProps>(function Avatar(
+export const Avatar = forwardRef<View, AvatarProps>(function Avatar(
   { src, name, size = "md", style, ...props }, ref,
 ) {
-  const { tokens } = useWrapcraftTheme();
+  const { tokens } = useSteadyblocksTheme();
   const [failed, setFailed] = useState(false);
   const m = avatarMetrics[size];
   const showImage = Boolean(src) && !failed;
@@ -75,10 +75,10 @@ export interface SeparatorProps extends ViewProps {
   /** Default true: hidden from VoiceOver/TalkBack. */
   decorative?: boolean;
 }
-export const Separator = /*#__PURE__*/ forwardRef<View, SeparatorProps>(function Separator(
+export const Separator = forwardRef<View, SeparatorProps>(function Separator(
   { orientation = "horizontal", decorative = true, style, ...props }, ref,
 ) {
-  const { tokens } = useWrapcraftTheme();
+  const { tokens } = useSteadyblocksTheme();
   return (
     <View
       {...props}
@@ -101,10 +101,10 @@ export interface SkeletonProps extends ViewProps {
   height?: number;
 }
 /** Decorative loading placeholder; announce loading on the region, not here. */
-export const Skeleton = /*#__PURE__*/ forwardRef<View, SkeletonProps>(function Skeleton(
+export const Skeleton = forwardRef<View, SkeletonProps>(function Skeleton(
   { variant = "rectangular", width, height, style, ...props }, ref,
 ) {
-  const { tokens } = useWrapcraftTheme();
+  const { tokens } = useSteadyblocksTheme();
   const opacity = useRef(new Animated.Value(1)).current;
   useEffect(() => {
     const loop = Animated.loop(
@@ -142,10 +142,10 @@ export interface SpinnerProps extends ViewProps {
   /** Accessible status label; name the actual task. */
   label?: string;
 }
-export const Spinner = /*#__PURE__*/ forwardRef<View, SpinnerProps>(function Spinner(
+export const Spinner = forwardRef<View, SpinnerProps>(function Spinner(
   { size = "md", label = "Loading", style, ...props }, ref,
 ) {
-  const { tokens } = useWrapcraftTheme();
+  const { tokens } = useSteadyblocksTheme();
   return (
     <View
       {...props}
@@ -168,10 +168,10 @@ export interface ProgressProps extends ViewProps {
   /** Required accessible name, e.g. "Upload progress". */
   label: string;
 }
-export const Progress = /*#__PURE__*/ forwardRef<View, ProgressProps>(function Progress(
+export const Progress = forwardRef<View, ProgressProps>(function Progress(
   { value, max = 100, label, style, ...props }, ref,
 ) {
-  const { tokens } = useWrapcraftTheme();
+  const { tokens } = useSteadyblocksTheme();
   const percent = progressPercent(value, max);
   const indeterminate = percent === null;
   return (
@@ -194,7 +194,7 @@ export const Progress = /*#__PURE__*/ forwardRef<View, ProgressProps>(function P
   );
 });
 
-const styles = /*#__PURE__*/ StyleSheet.create({
+const styles = StyleSheet.create({
   badge: {
     alignSelf: "flex-start",
     borderWidth: 1,

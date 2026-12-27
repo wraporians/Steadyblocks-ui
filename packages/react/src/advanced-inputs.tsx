@@ -15,11 +15,11 @@ import {
   resizableHandleClassName, resizableHandleLabel, resizableKeyboardDelta,
   resizablePanelClassName, resizableSizes, resizableValueText,
   sanitizeCarouselAutoPlay,
-} from "@wrapcraft/core";
+} from "@steadyblocks/core";
 import type {
   CalendarDate, CalendarMonth, CarouselItemData, ComboboxOption, CommandItemData,
   ResizableDirection, ResizablePanelData,
-} from "@wrapcraft/core";
+} from "@steadyblocks/core";
 
 const useBaseId = (id: string | undefined, prefix: string) => {
   const generated = useId().replace(/[^a-zA-Z0-9_-]/g, "");
@@ -49,12 +49,12 @@ export interface CalendarProps extends Omit<HTMLAttributes<HTMLDivElement>, "onC
   disabled?: boolean;
 }
 /** Month grid date picker: role=grid, roving tabindex, full keyboard model. */
-export const Calendar = /*#__PURE__*/ forwardRef<HTMLDivElement, CalendarProps>(function Calendar(
+export const Calendar = forwardRef<HTMLDivElement, CalendarProps>(function Calendar(
   { label = "Choose a date", value, defaultValue, onValueChange, month, defaultMonth,
     onMonthChange, min, max, disabledDates, weekStartsOn = 1, locale = "en",
     disabled, id, className, ...props }, ref,
 ) {
-  const baseId = useBaseId(id, "wc-calendar");
+  const baseId = useBaseId(id, "sb-calendar");
   const [internalValue, setInternalValue] = useState<CalendarDate | undefined>(defaultValue);
   const selected = value ?? internalValue;
   const [internalMonth, setInternalMonth] = useState<CalendarMonth>(
@@ -102,31 +102,31 @@ export const Calendar = /*#__PURE__*/ forwardRef<HTMLDivElement, CalendarProps>(
   return (
     <div {...props} ref={ref} id={id} data-disabled={disabled || undefined}
       className={calendarClassName(className)}>
-      <div className="wc-calendar__header">
-        <button type="button" className="wc-calendar__nav" disabled={disabled}
+      <div className="sb-calendar__header">
+        <button type="button" className="sb-calendar__nav" disabled={disabled}
           aria-label="Previous month"
           onClick={() => setMonth(addCalendarMonths(visibleMonth, -1))}>‹</button>
-        <p id={`${baseId}-month`} className="wc-calendar__month" aria-live="polite">
+        <p id={`${baseId}-month`} className="sb-calendar__month" aria-live="polite">
           {monthLabel}
         </p>
-        <button type="button" className="wc-calendar__nav" disabled={disabled}
+        <button type="button" className="sb-calendar__nav" disabled={disabled}
           aria-label="Next month"
           onClick={() => setMonth(addCalendarMonths(visibleMonth, 1))}>›</button>
       </div>
-      <div role="grid" aria-label={`${label}, ${monthLabel}`} className="wc-calendar__grid">
-        <div role="row" className="wc-calendar__row">
+      <div role="grid" aria-label={`${label}, ${monthLabel}`} className="sb-calendar__grid">
+        <div role="row" className="sb-calendar__row">
           {weekdays.map((name) => (
-            <span key={name} role="columnheader" className="wc-calendar__weekday">{name}</span>
+            <span key={name} role="columnheader" className="sb-calendar__weekday">{name}</span>
           ))}
         </div>
         {weeks.map((week) => (
-          <div key={week[0].date} role="row" className="wc-calendar__row">
+          <div key={week[0].date} role="row" className="sb-calendar__row">
             {week.map((day) => {
               const isSelected = day.date === selected;
               const isDisabled = Boolean(disabled) || isCalendarDateDisabled(day.date, constraints);
               return (
                 <span key={day.date} role="gridcell" aria-selected={isSelected}
-                  className="wc-calendar__cell">
+                  className="sb-calendar__cell">
                   <button type="button"
                     ref={(el) => {
                       if (el) dayRefs.current.set(day.date, el);
@@ -155,7 +155,7 @@ export const Calendar = /*#__PURE__*/ forwardRef<HTMLDivElement, CalendarProps>(
         ))}
       </div>
       {selected ? (
-        <p className="wc-calendar__selected">
+        <p className="sb-calendar__selected">
           Selected: {calendarDateLabel(selected, locale)}
         </p>
       ) : null}
@@ -178,7 +178,7 @@ export interface CarouselProps extends Omit<HTMLAttributes<HTMLDivElement>, "onC
   children?: ReactNode;
 }
 /** One visible slide, prev/next + roving dot controls, polite status. */
-export const Carousel = /*#__PURE__*/ forwardRef<HTMLDivElement, CarouselProps>(function Carousel(
+export const Carousel = forwardRef<HTMLDivElement, CarouselProps>(function Carousel(
   { label, items, index, defaultIndex = 0, onIndexChange, loop = false, autoPlay,
     renderItem, id, className, children, ...props }, ref,
 ) {
@@ -227,16 +227,16 @@ export const Carousel = /*#__PURE__*/ forwardRef<HTMLDivElement, CarouselProps>(
           setHoverFocusPaused(false);
         }
       }}>
-      <div className="wc-carousel__viewport">
+      <div className="sb-carousel__viewport">
         {items.map((item, i) => (
           <div key={item.id} role="group" aria-roledescription="slide"
             aria-label={carouselSlideLabel(i, count, item.title)}
             hidden={i !== current || undefined} className={carouselSlideClassName()}>
             {renderItem ? renderItem(item, i) : (
               <>
-                <p className="wc-carousel__slide-title">{item.title}</p>
+                <p className="sb-carousel__slide-title">{item.title}</p>
                 {item.description
-                  ? <p className="wc-carousel__slide-description">{item.description}</p>
+                  ? <p className="sb-carousel__slide-description">{item.description}</p>
                   : null}
               </>
             )}
@@ -244,27 +244,27 @@ export const Carousel = /*#__PURE__*/ forwardRef<HTMLDivElement, CarouselProps>(
         ))}
         {children}
       </div>
-      <div className="wc-carousel__controls">
-        <button type="button" className="wc-carousel__button"
+      <div className="sb-carousel__controls">
+        <button type="button" className="sb-carousel__button"
           aria-label="Previous slide"
           disabled={!carouselCanGoPrevious(current, count, loop)}
           onClick={() => goTo(carouselPreviousIndex(current, count, loop))}>
           ‹ Previous
         </button>
-        <button type="button" className="wc-carousel__button" aria-label="Next slide"
+        <button type="button" className="sb-carousel__button" aria-label="Next slide"
           disabled={!carouselCanGoNext(current, count, loop)}
           onClick={() => goTo(carouselNextIndex(current, count, loop))}>
           Next ›
         </button>
         {interval ? (
-          <button type="button" className="wc-carousel__button" aria-pressed={paused}
+          <button type="button" className="sb-carousel__button" aria-pressed={paused}
             onClick={() => setPaused(!paused)}>
             {paused ? "Play" : "Pause"}
           </button>
         ) : null}
-        <span className="wc-carousel__dots" role="group" aria-label="Choose slide">
+        <span className="sb-carousel__dots" role="group" aria-label="Choose slide">
           {items.map((item, i) => (
-            <button key={item.id} type="button" className="wc-carousel__dot"
+            <button key={item.id} type="button" className="sb-carousel__dot"
               data-carousel-dot={i}
               ref={(el) => { dotRefs.current[i] = el; }}
               aria-label={`Go to ${carouselSlideLabel(i, count, item.title)}`}
@@ -277,7 +277,7 @@ export const Carousel = /*#__PURE__*/ forwardRef<HTMLDivElement, CarouselProps>(
           ))}
         </span>
       </div>
-      <p className="wc-carousel__status" aria-live="polite">
+      <p className="sb-carousel__status" aria-live="polite">
         {slide ? carouselSlideLabel(current, count, slide.title) : "No slides"}
       </p>
     </div>
@@ -301,12 +301,12 @@ export interface ComboboxProps extends Omit<HTMLAttributes<HTMLDivElement>, "onC
   name?: string;
 }
 /** Filterable single-select: combobox input + listbox, aria-activedescendant. */
-export const Combobox = /*#__PURE__*/ forwardRef<HTMLDivElement, ComboboxProps>(function Combobox(
+export const Combobox = forwardRef<HTMLDivElement, ComboboxProps>(function Combobox(
   { label, options, value, defaultValue, onValueChange, placeholder = "Type to search",
     description, error, required, disabled, emptyText = "No options match",
     name, id, className, ...props }, ref,
 ) {
-  const baseId = useBaseId(id, "wc-combobox");
+  const baseId = useBaseId(id, "sb-combobox");
   const inputId = `${baseId}-input`;
   const listboxId = `${baseId}-listbox`;
   const [internal, setInternal] = useState(defaultValue ?? "");
@@ -358,13 +358,13 @@ export const Combobox = /*#__PURE__*/ forwardRef<HTMLDivElement, ComboboxProps>(
     }} id={id} data-state={open ? "open" : "closed"}
       data-disabled={disabled || undefined} data-invalid={error ? true : undefined}
       className={comboboxClassName(className)}>
-      <label className="wc-combobox__label" htmlFor={inputId}>
+      <label className="sb-combobox__label" htmlFor={inputId}>
         {label}{required ? <span aria-hidden="true"> *</span> : null}
       </label>
       {description
-        ? <p className="wc-combobox__description" id={`${baseId}-description`}>{description}</p>
+        ? <p className="sb-combobox__description" id={`${baseId}-description`}>{description}</p>
         : null}
-      <div className="wc-combobox__control">
+      <div className="sb-combobox__control">
         <input id={inputId} className={comboboxInputClassName()} type="text"
           role="combobox" aria-expanded={open} aria-controls={listboxId}
           aria-autocomplete="list"
@@ -394,7 +394,7 @@ export const Combobox = /*#__PURE__*/ forwardRef<HTMLDivElement, ComboboxProps>(
             }
           }} />
         {currentValue && !disabled ? (
-          <button type="button" className="wc-combobox__clear"
+          <button type="button" className="sb-combobox__clear"
             aria-label={`Clear ${label}`}
             onClick={() => {
               if (value === undefined) setInternal("");
@@ -409,14 +409,14 @@ export const Combobox = /*#__PURE__*/ forwardRef<HTMLDivElement, ComboboxProps>(
       <ul id={listboxId} role="listbox" aria-label={label}
         hidden={!open || undefined} className={comboboxListboxClassName()}>
         {filtered.length === 0 ? (
-          <li className="wc-combobox__empty" role="presentation">{emptyText}</li>
+          <li className="sb-combobox__empty" role="presentation">{emptyText}</li>
         ) : filtered.map((option, i) => {
           const group = option.group && option.group !== lastGroup ? option.group : undefined;
           lastGroup = option.group;
           return (
             <li key={option.value} role="presentation">
               {group ? (
-                <div className="wc-combobox__group-label" aria-hidden="true">{group}</div>
+                <div className="sb-combobox__group-label" aria-hidden="true">{group}</div>
               ) : null}
               <div id={`${baseId}-option-${i}`} role="option"
                 aria-selected={option.value === currentValue}
@@ -427,17 +427,17 @@ export const Combobox = /*#__PURE__*/ forwardRef<HTMLDivElement, ComboboxProps>(
                 onMouseEnter={() => { if (!option.disabled) setHighlighted(i); }}>
                 <span>{option.value === currentValue ? "✓ " : ""}{option.label}</span>
                 {option.description ? (
-                  <span className="wc-combobox__option-description">{option.description}</span>
+                  <span className="sb-combobox__option-description">{option.description}</span>
                 ) : null}
               </div>
             </li>
           );
         })}
       </ul>
-      <p className="wc-combobox__status" aria-live="polite">
+      <p className="sb-combobox__status" aria-live="polite">
         {open ? comboboxStatusText(filtered.length) : ""}
       </p>
-      {error ? <p className="wc-combobox__error" id={`${baseId}-error`} role="alert">{error}</p> : null}
+      {error ? <p className="sb-combobox__error" id={`${baseId}-error`} role="alert">{error}</p> : null}
     </div>
   );
 });
@@ -458,12 +458,12 @@ export interface CommandProps extends Omit<HTMLAttributes<HTMLDivElement>, "onSe
   shortcut?: boolean;
 }
 /** Command palette: modal dialog + combobox search + listbox of commands. */
-export const Command = /*#__PURE__*/ forwardRef<HTMLDivElement, CommandProps>(function Command(
+export const Command = forwardRef<HTMLDivElement, CommandProps>(function Command(
   { title, items, open, defaultOpen = false, onOpenChange, onSelect, triggerLabel,
     placeholder = "Type a command or search", emptyText = "No commands match",
     shortcut = false, id, className, ...props }, ref,
 ) {
-  const baseId = useBaseId(id, "wc-command");
+  const baseId = useBaseId(id, "sb-command");
   const [internalOpen, setInternalOpen] = useState(defaultOpen);
   const isOpen = open ?? internalOpen;
   const [query, setQuery] = useState("");
@@ -511,7 +511,7 @@ export const Command = /*#__PURE__*/ forwardRef<HTMLDivElement, CommandProps>(fu
   return (
     <div {...props} ref={ref} id={id} className={className}>
       {triggerLabel ? (
-        <button type="button" ref={triggerRef} className="wc-command-trigger"
+        <button type="button" ref={triggerRef} className="sb-command-trigger"
           aria-haspopup="dialog" aria-expanded={isOpen}
           aria-keyshortcuts={shortcut ? "Meta+K Control+K" : undefined}
           onClick={() => setOpen(true)}>
@@ -524,9 +524,9 @@ export const Command = /*#__PURE__*/ forwardRef<HTMLDivElement, CommandProps>(fu
         onClick={(event) => {
           if (event.target === dialogRef.current) setOpen(false);
         }}>
-        <div className="wc-command__body">
-          <p id={`${baseId}-title`} className="wc-command__title">{title}</p>
-          <input ref={inputRef} className="wc-command__input" type="text"
+        <div className="sb-command__body">
+          <p id={`${baseId}-title`} className="sb-command__title">{title}</p>
+          <input ref={inputRef} className="sb-command__input" type="text"
             role="combobox" aria-expanded={isOpen} aria-controls={`${baseId}-listbox`}
             aria-autocomplete="list" aria-label={title}
             aria-activedescendant={highlighted >= 0
@@ -548,14 +548,14 @@ export const Command = /*#__PURE__*/ forwardRef<HTMLDivElement, CommandProps>(fu
               }
             }} />
           <ul id={`${baseId}-listbox`} role="listbox" aria-label={title}
-            className="wc-command__listbox">
+            className="sb-command__listbox">
             {filtered.length === 0 ? (
-              <li className="wc-command__empty" role="presentation">{emptyText}</li>
+              <li className="sb-command__empty" role="presentation">{emptyText}</li>
             ) : commandGroups(filtered).map((group) => (
               <li key={group.group ?? "commands"} role={group.group ? "group" : "presentation"}
                 aria-label={group.group}>
                 {group.group ? (
-                  <div className="wc-command__group-label" aria-hidden="true">{group.group}</div>
+                  <div className="sb-command__group-label" aria-hidden="true">{group.group}</div>
                 ) : null}
                 {group.items.map((item) => {
                   const i = flatIndex(item);
@@ -567,14 +567,14 @@ export const Command = /*#__PURE__*/ forwardRef<HTMLDivElement, CommandProps>(fu
                       className={commandItemClassName()}
                       onMouseDown={(event) => { event.preventDefault(); choose(item); }}
                       onMouseEnter={() => { if (!item.disabled) setHighlighted(i); }}>
-                      <span className="wc-command__item-text">
+                      <span className="sb-command__item-text">
                         <span>{item.label}</span>
                         {item.description ? (
-                          <span className="wc-command__item-description">{item.description}</span>
+                          <span className="sb-command__item-description">{item.description}</span>
                         ) : null}
                       </span>
                       {item.shortcut ? (
-                        <span className="wc-command__shortcut" aria-hidden="true">{item.shortcut}</span>
+                        <span className="sb-command__shortcut" aria-hidden="true">{item.shortcut}</span>
                       ) : null}
                     </div>
                   );
@@ -582,10 +582,10 @@ export const Command = /*#__PURE__*/ forwardRef<HTMLDivElement, CommandProps>(fu
               </li>
             ))}
           </ul>
-          <p className="wc-command__status" aria-live="polite">
+          <p className="sb-command__status" aria-live="polite">
             {isOpen ? comboboxStatusText(filtered.length) : ""}
           </p>
-          <button type="button" className="wc-command__close"
+          <button type="button" className="sb-command__close"
             onClick={() => setOpen(false)}>Close</button>
         </div>
       </dialog>
@@ -605,7 +605,7 @@ export interface ResizableProps extends Omit<HTMLAttributes<HTMLDivElement>, "on
   renderPanel?: (panel: ResizablePanelData, index: number) => ReactNode;
 }
 /** Split panels with focusable separator handles (drag + keyboard, aria-valuenow). */
-export const Resizable = /*#__PURE__*/ forwardRef<HTMLDivElement, ResizableProps>(function Resizable(
+export const Resizable = forwardRef<HTMLDivElement, ResizableProps>(function Resizable(
   { label, panels, direction = "horizontal", sizes, defaultSizes, onSizesChange,
     renderPanel, id, className, style, ...props }, ref,
 ) {
@@ -659,9 +659,9 @@ export const Resizable = /*#__PURE__*/ forwardRef<HTMLDivElement, ResizableProps
             style={{ flexBasis: `${current[i]}%`, flexGrow: 0, flexShrink: 1 }}>
             {renderPanel ? renderPanel(panel, i) : (
               <>
-                <p className="wc-resizable__panel-title">{panel.label}</p>
+                <p className="sb-resizable__panel-title">{panel.label}</p>
                 {panel.description
-                  ? <p className="wc-resizable__panel-description">{panel.description}</p>
+                  ? <p className="sb-resizable__panel-description">{panel.description}</p>
                   : null}
               </>
             )}

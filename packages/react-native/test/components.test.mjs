@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { getNativeTokens, paletteNames } from "@wrapcraft/tokens";
+import { getNativeTokens, paletteNames } from "@steadyblocks/tokens";
 import {
   buttonAccessibilityState, buttonColors, buttonMetrics,
   cardColors, inputAccessibilityHint, inputBorderColor, inputMetrics,

@@ -1,7 +1,7 @@
 import { forwardRef } from "react";
 import type { ButtonHTMLAttributes, ReactNode } from "react";
-import { buttonClassName } from "@wrapcraft/core";
-import type { ButtonSize, ButtonVariant } from "@wrapcraft/core";
+import { buttonClassName } from "@steadyblocks/core";
+import type { ButtonSize, ButtonVariant } from "@steadyblocks/core";
 
 export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   children: ReactNode;
@@ -10,7 +10,7 @@ export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   loading?: boolean;
 }
 
-export const Button = /*#__PURE__*/ forwardRef<HTMLButtonElement, ButtonProps>(function Button(
+export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button(
   { children, variant = "primary", size = "md", loading = false, disabled, type = "button", className, ...props },
   ref,
 ) {
@@ -26,7 +26,7 @@ export const Button = /*#__PURE__*/ forwardRef<HTMLButtonElement, ButtonProps>(f
       disabled={disabled || loading}
       aria-busy={loading || undefined}
     >
-      {loading ? <span className="wc-button__spinner" aria-hidden="true" /> : null}
+      {loading ? <span className="sb-button__spinner" aria-hidden="true" /> : null}
       {children}
     </button>
   );

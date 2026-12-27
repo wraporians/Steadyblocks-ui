@@ -13,8 +13,8 @@ import {
 
 test("advanced form specs carry agent rules with package-root imports", () => {
   for (const spec of [fieldSpec, inputGroupSpec, inputOTPSpec, nativeSelectSpec, sliderSpec]) {
-    assert.ok(spec.agentRules.some((r) => r.includes("@wrapcraft/react")), spec.name);
-    assert.ok(spec.agentRules.some((r) => r.includes("@wrapcraft/react-native")), spec.name);
+    assert.ok(spec.agentRules.some((r) => r.includes("@steadyblocks/react")), spec.name);
+    assert.ok(spec.agentRules.some((r) => r.includes("@steadyblocks/react-native")), spec.name);
     assert.ok(spec.keyboard.length >= 2, spec.name);
   }
   assert.ok(fieldSpec.aria["aria-describedby"].includes("description"));
@@ -33,14 +33,14 @@ test("field ids wire description/error and preserve existing describedby", () =>
   assert.equal(ids.errorId, "email-error");
   assert.equal(ids.describedBy, "hint email-description email-error");
   assert.equal(fieldIds("email").describedBy, undefined);
-  assert.equal(fieldClassName(), "wc-field wc-field--vertical");
-  assert.ok(fieldClassName("horizontal").includes("wc-field--horizontal"));
+  assert.equal(fieldClassName(), "sb-field sb-field--vertical");
+  assert.ok(fieldClassName("horizontal").includes("sb-field--horizontal"));
 });
 
 test("input group class names cover sizes and addon positions", () => {
   assert.deepEqual([...inputGroupSizes], ["sm", "md", "lg"]);
-  assert.equal(inputGroupClassName(), "wc-input-group wc-input-group--md");
-  assert.ok(inputGroupAddonClassName("end").includes("wc-input-group__addon--end"));
+  assert.equal(inputGroupClassName(), "sb-input-group sb-input-group--md");
+  assert.ok(inputGroupAddonClassName("end").includes("sb-input-group__addon--end"));
 });
 
 test("input otp sanitise, segments, complete, active index", () => {
@@ -56,13 +56,13 @@ test("input otp sanitise, segments, complete, active index", () => {
   assert.equal(inputOTPComplete("12345"), false);
   assert.equal(inputOTPActiveIndex("123"), 3);
   assert.equal(inputOTPActiveIndex("123456"), -1);
-  assert.equal(inputOTPClassName(), "wc-input-otp");
+  assert.equal(inputOTPClassName(), "sb-input-otp");
   assert.ok(inputOTPSegmentClassName({ filled: true, active: true }).includes("--active"));
 });
 
 test("native select option validation and placeholder handling", () => {
   assert.deepEqual([...nativeSelectSizes], ["sm", "md", "lg"]);
-  assert.equal(nativeSelectClassName("lg"), "wc-native-select wc-native-select--lg");
+  assert.equal(nativeSelectClassName("lg"), "sb-native-select sb-native-select--lg");
   assert.deepEqual(nativeSelectOptionIssues([{ value: "in", label: "India" }]), []);
   assert.ok(nativeSelectOptionIssues([]).length === 1);
   assert.ok(nativeSelectOptionIssues([{ value: "in", label: " " }])[0].includes("blank label"));
@@ -77,7 +77,7 @@ test("native select option validation and placeholder handling", () => {
 
 test("slider clamp, snap, percent, step and value text", () => {
   assert.deepEqual([...sliderSizes], ["sm", "md", "lg"]);
-  assert.equal(sliderClassName(), "wc-slider wc-slider--md");
+  assert.equal(sliderClassName(), "sb-slider sb-slider--md");
   assert.deepEqual(sliderRange(), { min: 0, max: 100, step: 1 });
   assert.deepEqual(sliderRange(10, 5, 0), { min: 10, max: 11, step: 1 });
   assert.equal(clampSliderValue(140), 100);

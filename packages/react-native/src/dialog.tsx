@@ -5,8 +5,8 @@ import {
   findNodeHandle,
 } from "react-native";
 import type { StyleProp, ViewProps, ViewStyle } from "react-native";
-import type { DialogSize } from "@wrapcraft/core";
-import { useWrapcraftTheme } from "./theme.js";
+import type { DialogSize } from "@steadyblocks/core";
+import { useSteadyblocksTheme } from "./theme.js";
 import {
   dialogAnimationType, dialogComfortMetrics, dialogMetrics, dialogPanelColors,
 } from "./logic.js";
@@ -43,7 +43,7 @@ export function Dialog({
   size = "md", closeLabel = "Close dialog",
   accessibilityLabel, accessibilityHint, style, ...props
 }: DialogProps) {
-  const { tokens, comfort } = useWrapcraftTheme();
+  const { tokens, comfort } = useSteadyblocksTheme();
   const [osReduceMotion, setOsReduceMotion] = useState(false);
   const [closeFocused, setCloseFocused] = useState(false);
   const titleRef = useRef<View>(null);

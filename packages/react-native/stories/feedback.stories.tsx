@@ -2,9 +2,9 @@ import { useState } from "react";
 import { Pressable, Text, View } from "react-native";
 import {
   DirectionProvider, Empty, Item, ItemGroup, Marker, ToastProvider,
-  WrapcraftProvider, useDirection, useToast,
+  SteadyblocksProvider, useDirection, useToast,
 } from "../src/index.js";
-import type { DirectionValue } from "@wrapcraft/core";
+import type { DirectionValue } from "@steadyblocks/core";
 
 // Storybook React Native (on-device / Expo) stories; see docs/react-native.md.
 export default { title: "Components/Feedback" };
@@ -39,7 +39,7 @@ export const Feedback = () => {
   const [dir, setDir] = useState<DirectionValue>("ltr");
   const [created, setCreated] = useState(0);
   return (
-    <WrapcraftProvider>
+    <SteadyblocksProvider>
       <ToastProvider position="bottom-end" maxToasts={3}>
         <View style={{ padding: 16, gap: 16 }}>
           <Empty variant="outline" icon="○" title="No projects yet"
@@ -47,9 +47,9 @@ export const Feedback = () => {
             actionLabel="Create project" onAction={() => setCreated(created + 1)} />
           <Text>Created: {created}</Text>
           <ItemGroup label="Projects">
-            <Item variant="outline" media="W" title="Wrapcraft"
+            <Item variant="outline" media="W" title="Steadyblocks"
               description="Agent-ready components" meta="Updated today"
-              href="#wrapcraft" selected onPress={() => {}} />
+              href="#steadyblocks" selected onPress={() => {}} />
             <Item variant="muted" title="Archived import"
               description="Read-only static row" />
           </ItemGroup>
@@ -63,8 +63,8 @@ export const Feedback = () => {
           <DirectionProvider dir={dir}>
             <DirectionReadout />
             <ItemGroup label="Direction demo">
-              <Item variant="outline" title="Wrapcraft"
-                description="Start/end flip with direction" href="#wrapcraft"
+              <Item variant="outline" title="Steadyblocks"
+                description="Start/end flip with direction" href="#steadyblocks"
                 onPress={() => {}} />
             </ItemGroup>
           </DirectionProvider>
@@ -74,6 +74,6 @@ export const Feedback = () => {
           </Text>
         </View>
       </ToastProvider>
-    </WrapcraftProvider>
+    </SteadyblocksProvider>
   );
 };

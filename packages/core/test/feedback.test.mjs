@@ -15,8 +15,8 @@ import {
 
 test("feedback specs carry agent rules with package-root imports", () => {
   for (const spec of [emptySpec, itemSpec, markerSpec, directionSpec, toastSpec]) {
-    assert.ok(spec.agentRules.some((r) => r.includes("@wrapcraft/react")), spec.name);
-    assert.ok(spec.agentRules.some((r) => r.includes("@wrapcraft/react-native")), spec.name);
+    assert.ok(spec.agentRules.some((r) => r.includes("@steadyblocks/react")), spec.name);
+    assert.ok(spec.agentRules.some((r) => r.includes("@steadyblocks/react-native")), spec.name);
     assert.ok(spec.keyboard.length >= 2, spec.name);
     assert.ok(spec.states.length >= 2, spec.name);
   }
@@ -36,7 +36,7 @@ test("empty variants, heading tag and classes", () => {
   assert.equal(emptyHeadingTag(3), "h3");
   assert.equal(emptyHeadingTag(4), "h4");
   assert.equal(emptyHeadingTag(9), "h2");
-  assert.equal(emptyClassName(), "wc-empty wc-empty--default");
+  assert.equal(emptyClassName(), "sb-empty sb-empty--default");
   assert.ok(emptyClassName("outline").includes("--outline"));
 });
 
@@ -46,10 +46,10 @@ test("item variants, sizes, kind and classes", () => {
   assert.equal(itemKind("/x"), "link");
   assert.equal(itemKind(undefined, true), "button");
   assert.equal(itemKind(), "static");
-  assert.equal(itemGroupClassName(), "wc-item-group");
-  assert.equal(itemClassName(), "wc-item wc-item--default wc-item--md");
-  assert.ok(itemClassName("outline", "lg").includes("wc-item--lg"));
-  assert.equal(itemMainClassName("link"), "wc-item__main wc-item__main--link");
+  assert.equal(itemGroupClassName(), "sb-item-group");
+  assert.equal(itemClassName(), "sb-item sb-item--default sb-item--md");
+  assert.ok(itemClassName("outline", "lg").includes("sb-item--lg"));
+  assert.equal(itemMainClassName("link"), "sb-item__main sb-item__main--link");
 });
 
 test("marker variants, sizes, icons and classes", () => {
@@ -58,8 +58,8 @@ test("marker variants, sizes, icons and classes", () => {
   assert.deepEqual([...markerSizes], ["sm", "md"]);
   assert.equal(markerIcon("success"), "✓");
   assert.equal(markerIcon("danger"), "×");
-  assert.equal(markerClassName(), "wc-marker wc-marker--default wc-marker--md");
-  assert.ok(markerClassName("warning", "sm").includes("wc-marker--sm"));
+  assert.equal(markerClassName(), "sb-marker sb-marker--default sb-marker--md");
+  assert.ok(markerClassName("warning", "sm").includes("sb-marker--sm"));
 });
 
 test("direction resolution and logical sides", () => {
@@ -73,7 +73,7 @@ test("direction resolution and logical sides", () => {
   assert.equal(directionSide("ltr", "start"), "left");
   assert.equal(directionSide("rtl", "start"), "right");
   assert.equal(directionSide("rtl", "end"), "left");
-  assert.equal(directionClassName("rtl"), "wc-direction wc-direction--rtl");
+  assert.equal(directionClassName("rtl"), "sb-direction sb-direction--rtl");
 });
 
 test("toast roles, duration sanitising and dismiss label", () => {
@@ -97,9 +97,9 @@ test("toast roles, duration sanitising and dismiss label", () => {
   assert.equal(sanitizeToastMaxVisible(), 3);
   assert.equal(sanitizeToastMaxVisible(99), 5);
   assert.equal(sanitizeToastMaxVisible(0), 1);
-  assert.equal(toastClassName(), "wc-toast wc-toast--info");
+  assert.equal(toastClassName(), "sb-toast sb-toast--info");
   assert.equal(toastViewportClassName(),
-    "wc-toast-viewport wc-toast-viewport--bottom-end");
+    "sb-toast-viewport sb-toast-viewport--bottom-end");
 });
 
 test("toast queue: replace by id, cap total, visible window FIFO", () => {
