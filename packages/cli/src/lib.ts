@@ -52,7 +52,10 @@ export interface RegistryData {
   components: RegistryComponent[];
   themes: {
     palettes: string[];
+    curatedPalettes: string[];
+    deprecatedPalettes: string[];
     modes: string[];
+    comfort: { density: string[]; motion: string[]; textSize: string[]; default: string };
     default: string;
     attributes: string[];
     native: string;
@@ -69,6 +72,8 @@ export const registryData = registry as unknown as RegistryData;
 export const version = registryData.version;
 export const configFileName = registryData.tooling.configFile;
 export const palettes: string[] = registryData.themes.palettes;
+export const curatedPalettes: string[] = registryData.themes.curatedPalettes;
+export const deprecatedPalettes: string[] = registryData.themes.deprecatedPalettes;
 export const defaultPalette = registryData.themes.default.split("/")[0] ?? "comfort-sage";
 
 export class WrapcraftError extends Error {

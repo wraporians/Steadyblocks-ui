@@ -1554,9 +1554,46 @@ export const registry = {
     "default": "comfort-sage/light",
     "attributes": [
       "data-wc-palette",
-      "data-wc-mode"
+      "data-wc-mode",
+      "data-wc-density",
+      "data-wc-motion",
+      "data-wc-text-size"
     ],
-    "native": "getNativeTokens(palette, mode) JS values via @wrapcraft/tokens; WrapcraftProvider mode=system follows Appearance"
+    "native": "getTokens(palette, mode) JS values via @wrapcraft/tokens (status colours included; getNativeTokens kept as deprecated alias); WrapcraftProvider mode=system follows Appearance",
+    "curatedPalettes": [
+      "comfort-sage",
+      "ocean-depth",
+      "slate-mono",
+      "terracotta"
+    ],
+    "deprecatedPalettes": [
+      "indigo-studio",
+      "violet-dusk",
+      "rosewood",
+      "amber-sand",
+      "teal-lagoon",
+      "crimson-signal",
+      "citrus-pop",
+      "espresso"
+    ],
+    "comfort": {
+      "density": [
+        "compact",
+        "comfortable",
+        "spacious"
+      ],
+      "motion": [
+        "full",
+        "reduced",
+        "none"
+      ],
+      "textSize": [
+        "standard",
+        "large",
+        "larger"
+      ],
+      "default": "comfortable/full/standard"
+    }
   },
   "tooling": {
     "cli": {

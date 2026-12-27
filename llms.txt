@@ -101,8 +101,8 @@
 - Resizable: label + direction horizontal/vertical + panels=[{id,label,defaultSize,minSize,maxSize}] percent, sizes/onSizesChange or v-model:sizes, separator handles aria-valuenow/valuetext, arrows/PageUp/PageDown/Home/End + drag; ResizablePanelGroup alias. RN: adjustable Pressables + drag.
 
 ## Themes
-- React Native: getNativeTokens(palette, mode) from @wrapcraft/tokens returns plain JS token values (incl. danger/onDanger, success/onSuccess, warning/onWarning); spacing/radius/fontSize scales exported too.
-- 12 palettes × light/dark. Set data-wc-palette (comfort-sage, ocean-depth, indigo-studio, violet-dusk, rosewood, terracotta, amber-sand, slate-mono, teal-lagoon, crimson-signal, citrus-pop, espresso) and data-wc-mode (light|dark) on <html>.
+- getTokens(palette, mode) from @wrapcraft/tokens returns the full ThemeTokens (palette + danger/onDanger, success/onSuccess, warning/onWarning) on web and React Native; getNativeTokens is a deprecated alias. spacing/radius/fontSize scales exported as JS and as --wc-spacing-*/--wc-radius-*/--wc-font-size-* CSS variables.
+- 4 curated palettes × light/dark: comfort-sage (default), ocean-depth, slate-mono, terracotta. 8 deprecated palettes (indigo-studio, violet-dusk, rosewood, amber-sand, teal-lagoon, crimson-signal, citrus-pop, espresso) still resolve; do not pick them for new work. Set data-wc-palette and data-wc-mode (light|dark) on <html>, plus optional comfort axes data-wc-density (compact|comfortable|spacious), data-wc-motion (full|reduced|none), data-wc-text-size (standard|large|larger); JS: getComfortTokens().
 - Style only through semantic tokens: --wc-surface, --wc-surface-raised, --wc-text, --wc-muted, --wc-border, --wc-accent, --wc-on-accent, --wc-focus, --wc-danger/--wc-on-danger, --wc-success/--wc-on-success, --wc-warning/--wc-on-warning.
 
 ## CLI

@@ -84,11 +84,16 @@ test("real token/component CSS and machine-readable files are emitted", () => {
   assert.match(read("llms.txt"), /# Wrapcraft/);
 });
 
-test("palette switcher lists every registry palette; skip link and landmarks present", () => {
+test("palette switcher lists curated palettes only; skip link and landmarks present", () => {
   const home = read("index.html");
-  for (const palette of registry.themes.palettes) {
+  for (const palette of registry.themes.curatedPalettes) {
     assert.ok(home.includes(`<option value="${palette}">`), palette);
   }
+  for (const palette of registry.themes.deprecatedPalettes) {
+    assert.ok(!home.includes(`<option value="${palette}">`), palette);
+  }
+  assert.match(read("theming/index.html"), /data-wc-density/);
+  assert.match(read("theming/index.html"), /Deprecated, still resolving/);
   assert.match(home, /class="skip-link" href="#main"/);
   assert.match(home, /<header/);
   assert.match(home, /<nav[^>]+aria-label="Documentation"/);

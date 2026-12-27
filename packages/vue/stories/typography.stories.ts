@@ -21,7 +21,7 @@ export const HeadingLevelDecoupled = () =>
 export const Article = () =>
   h("article", { style: "display:grid;gap:12px;max-width:720px" }, [
     h(Typography, { variant: "h1" }, () => "Comfort tokens, honest contracts"),
-    h(Typography, { variant: "lead" }, () => "Twelve palettes, light and dark, with accessibility in the spec — not bolted on after."),
+    h(Typography, { variant: "lead" }, () => "Four curated palettes, light and dark, with accessibility in the spec — not bolted on after."),
     h(Typography, { variant: "h2" }, () => "Why semantic tokens"),
     h(Typography, null, () => "Components reference surface, text, muted, border, accent and focus. A palette swap re-themes everything without touching component code."),
     h(Typography, { variant: "small" }, () => "Reading time: 4 minutes"),

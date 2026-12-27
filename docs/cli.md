@@ -47,8 +47,9 @@ Next steps:
 Defaults: palette `comfort-sage`; mode `light` on web, `system` on React
 Native (follows OS Appearance via `WrapcraftProvider`). `mode: "system"` on
 web is rejected — set `data-wc-mode` from your own `prefers-color-scheme`
-listener instead. All 12 palettes are listed in `registry/registry.json`
-under `themes.palettes`.
+listener instead. Curated and deprecated palettes are listed in `registry/registry.json`
+under `themes.curatedPalettes` / `themes.deprecatedPalettes` (all 12 still
+accepted; see docs/theming.md).
 
 For React Native, init prints the provider snippet instead of CSS/HTML
 steps, and the install is just the adapter (`@wrapcraft/react-native` brings

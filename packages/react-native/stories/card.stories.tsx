@@ -7,7 +7,7 @@ export const Elevated = () => (
     <View style={{ padding: 16 }}>
       <Card>
         <CardHeader><CardTitle>Comfort Sage</CardTitle><CardDescription>Softened dark theme.</CardDescription></CardHeader>
-        <CardContent><CardDescription>12 palettes × light/dark.</CardDescription></CardContent>
+        <CardContent><CardDescription>4 curated palettes × light/dark.</CardDescription></CardContent>
         <CardFooter><Button>Use theme</Button></CardFooter>
       </Card>
     </View>

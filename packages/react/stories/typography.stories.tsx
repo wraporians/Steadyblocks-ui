@@ -22,7 +22,7 @@ export const HeadingLevelDecoupled = () => (
 export const Article = () => (
   <article style={{ display: "grid", gap: 12, maxWidth: 720 }}>
     <Typography variant="h1">Comfort tokens, honest contracts</Typography>
-    <Typography variant="lead">Twelve palettes, light and dark, with accessibility in the spec — not bolted on after.</Typography>
+    <Typography variant="lead">Four curated palettes, light and dark, with accessibility in the spec — not bolted on after.</Typography>
     <Typography variant="h2">Why semantic tokens</Typography>
     <Typography>Components reference surface, text, muted, border, accent and focus. A palette swap re-themes everything without touching component code.</Typography>
     <Typography variant="small">Reading time: 4 minutes</Typography>

@@ -8,7 +8,7 @@ Rules for AI coding agents working in this repo and in consumer projects:
 - Preserve ARIA roles, labels, keyboard behaviour and focus ring from the core spec. Do not remove outlines.
 - Every interactive element needs loading, disabled, error and empty states where applicable.
 - Detect the consumer framework first (MCP `detect_framework`) before suggesting imports.
-- Button: variants primary/secondary/ghost/danger, sizes sm/md/lg; loading keeps label + aria-busy; themes via data-wc-palette/data-wc-mode (12 palettes, light/dark). See docs/components/button.md.
+- Button: variants primary/secondary/ghost/danger, sizes sm/md/lg; loading keeps label + aria-busy; themes via data-wc-palette/data-wc-mode (4 curated palettes, 8 deprecated still resolve, light/dark) plus comfort axes data-wc-density/data-wc-motion/data-wc-text-size; status colours are in ThemeTokens web+native. See docs/theming.md.
 - Input: visible label always, description/error via aria-describedby + aria-invalid; sizes sm/md/lg. See docs/components/input.md.
 - Dialog: controlled open, title required, focus trap + Escape + focus return; native <dialog>. See docs/components/dialog.md.
 - Card: never a click target; stretched link (wc-card__link) for whole-card navigation; heading level fits outline. See docs/components/card.md.
