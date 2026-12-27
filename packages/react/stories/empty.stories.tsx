@@ -13,7 +13,7 @@ export const NoResults = () => {
   );
 };
 export const SearchMiss = () => (
-  <Empty headingLevel={3} title="No results for “wrapcraft”"
+  <Empty headingLevel={3} title="No results for “steadyblocks”"
     description="Check the spelling, or clear the filters to see everything."
     actionLabel="Clear filters" href="#clear" />
 );

@@ -3,8 +3,8 @@ import type { InputHTMLAttributes, LabelHTMLAttributes, ReactNode, TextareaHTMLA
 import {
   checkboxClassName, describedByIds, labelClassName, radioClassName, radioGroupClassName,
   switchClassName, textareaClassName,
-} from "@wrapcraft/core";
-import type { CheckboxSize, RadioGroupOrientation, SwitchSize, TextareaSize } from "@wrapcraft/core";
+} from "@steadyblocks/core";
+import type { CheckboxSize, RadioGroupOrientation, SwitchSize, TextareaSize } from "@steadyblocks/core";
 
 export interface LabelProps extends LabelHTMLAttributes<HTMLLabelElement> {
   /** Shows a visual * (aria-hidden); set required on the control itself too. */
@@ -13,14 +13,14 @@ export interface LabelProps extends LabelHTMLAttributes<HTMLLabelElement> {
   children?: ReactNode;
 }
 /** Visible label for a form control. Associate with htmlFor or by wrapping. */
-export const Label = /*#__PURE__*/ forwardRef<HTMLLabelElement, LabelProps>(function Label(
+export const Label = forwardRef<HTMLLabelElement, LabelProps>(function Label(
   { required, disabled, className, children, ...props }, ref,
 ) {
   return (
     <label {...props} ref={ref} className={labelClassName(className)} data-disabled={disabled || undefined}>
       {children}
       {required ? (
-        <span className="wc-label__required" aria-hidden="true">
+        <span className="sb-label__required" aria-hidden="true">
           {" *"}
         </span>
       ) : null}
@@ -35,29 +35,29 @@ export interface TextareaProps extends Omit<TextareaHTMLAttributes<HTMLTextAreaE
   error?: ReactNode;
   size?: TextareaSize;
 }
-export const Textarea = /*#__PURE__*/ forwardRef<HTMLTextAreaElement, TextareaProps>(function Textarea(
+export const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(function Textarea(
   { label, description, error, size = "md", rows = 4, id, className, required, "aria-describedby": ariaDescribedBy, "aria-invalid": ariaInvalid, ...props },
   ref,
 ) {
   const generatedId = useId().replace(/[^a-zA-Z0-9_-]/g, "");
-  const textareaId = id ?? `wc-textarea-${generatedId}`;
+  const textareaId = id ?? `sb-textarea-${generatedId}`;
   const descriptionId = description ? `${textareaId}-description` : undefined;
   const errorId = error ? `${textareaId}-error` : undefined;
   const invalid = ariaInvalid ?? (error ? true : undefined);
   return (
-    <div className="wc-field">
+    <div className="sb-field">
       {label ? (
-        <label className="wc-field__label" htmlFor={textareaId}>
+        <label className="sb-field__label" htmlFor={textareaId}>
           {label}
           {required ? (
-            <span className="wc-field__required" aria-hidden="true">
+            <span className="sb-field__required" aria-hidden="true">
               {" *"}
             </span>
           ) : null}
         </label>
       ) : null}
       {description ? (
-        <p className="wc-field__description" id={descriptionId}>
+        <p className="sb-field__description" id={descriptionId}>
           {description}
         </p>
       ) : null}
@@ -73,7 +73,7 @@ export const Textarea = /*#__PURE__*/ forwardRef<HTMLTextAreaElement, TextareaPr
         aria-describedby={describedByIds(ariaDescribedBy, descriptionId, errorId)}
       />
       {error ? (
-        <p className="wc-field__error" id={errorId} role="alert">
+        <p className="sb-field__error" id={errorId} role="alert">
           {error}
         </p>
       ) : null}
@@ -91,12 +91,12 @@ export interface CheckboxProps extends Omit<InputHTMLAttributes<HTMLInputElement
   indeterminate?: boolean;
 }
 /** Native checkbox: Space toggles, checked state is implicit, label row is the target. */
-export const Checkbox = /*#__PURE__*/ forwardRef<HTMLInputElement, CheckboxProps>(function Checkbox(
+export const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(function Checkbox(
   { label, description, error, size = "md", indeterminate, id, className, disabled, required, "aria-describedby": ariaDescribedBy, "aria-invalid": ariaInvalid, ...props },
   ref,
 ) {
   const generatedId = useId().replace(/[^a-zA-Z0-9_-]/g, "");
-  const checkboxId = id ?? `wc-checkbox-${generatedId}`;
+  const checkboxId = id ?? `sb-checkbox-${generatedId}`;
   const descriptionId = description ? `${checkboxId}-description` : undefined;
   const errorId = error ? `${checkboxId}-error` : undefined;
   const innerRef = useRef<HTMLInputElement | null>(null);
@@ -110,8 +110,8 @@ export const Checkbox = /*#__PURE__*/ forwardRef<HTMLInputElement, CheckboxProps
     else if (ref) (ref as { current: HTMLInputElement | null }).current = node;
   };
   return (
-    <div className="wc-field">
-      <label className="wc-check" htmlFor={checkboxId} data-disabled={disabled || undefined}>
+    <div className="sb-field">
+      <label className="sb-check" htmlFor={checkboxId} data-disabled={disabled || undefined}>
         <input
           {...props}
           ref={setRef}
@@ -126,19 +126,19 @@ export const Checkbox = /*#__PURE__*/ forwardRef<HTMLInputElement, CheckboxProps
           aria-describedby={describedByIds(ariaDescribedBy, descriptionId, errorId)}
         />
         {label || description ? (
-          <span className="wc-check__text">
+          <span className="sb-check__text">
             {label ? (
-              <span className="wc-check__label">
+              <span className="sb-check__label">
                 {label}
                 {required ? (
-                  <span className="wc-field__required" aria-hidden="true">
+                  <span className="sb-field__required" aria-hidden="true">
                     {" *"}
                   </span>
                 ) : null}
               </span>
             ) : null}
             {description ? (
-              <span className="wc-check__description" id={descriptionId} aria-hidden="true">
+              <span className="sb-check__description" id={descriptionId} aria-hidden="true">
                 {description}
               </span>
             ) : null}
@@ -146,7 +146,7 @@ export const Checkbox = /*#__PURE__*/ forwardRef<HTMLInputElement, CheckboxProps
         ) : null}
       </label>
       {error ? (
-        <p className="wc-field__error" id={errorId} role="alert">
+        <p className="sb-field__error" id={errorId} role="alert">
           {error}
         </p>
       ) : null}
@@ -161,15 +161,15 @@ export interface SwitchProps extends Omit<InputHTMLAttributes<HTMLInputElement>,
   size?: SwitchSize;
 }
 /** Native checkbox with role="switch": Space toggles, announced as on/off, applies immediately. */
-export const Switch = /*#__PURE__*/ forwardRef<HTMLInputElement, SwitchProps>(function Switch(
+export const Switch = forwardRef<HTMLInputElement, SwitchProps>(function Switch(
   { label, description, size = "md", id, className, disabled, checked, "aria-describedby": ariaDescribedBy, ...props },
   ref,
 ) {
   const generatedId = useId().replace(/[^a-zA-Z0-9_-]/g, "");
-  const switchId = id ?? `wc-switch-${generatedId}`;
+  const switchId = id ?? `sb-switch-${generatedId}`;
   const descriptionId = description ? `${switchId}-description` : undefined;
   return (
-    <label className="wc-check" htmlFor={switchId} data-disabled={disabled || undefined}>
+    <label className="sb-check" htmlFor={switchId} data-disabled={disabled || undefined}>
       <input
         {...props}
         ref={ref}
@@ -184,10 +184,10 @@ export const Switch = /*#__PURE__*/ forwardRef<HTMLInputElement, SwitchProps>(fu
         aria-describedby={describedByIds(ariaDescribedBy, descriptionId)}
       />
       {label || description ? (
-        <span className="wc-check__text">
-          {label ? <span className="wc-check__label">{label}</span> : null}
+        <span className="sb-check__text">
+          {label ? <span className="sb-check__label">{label}</span> : null}
           {description ? (
-            <span className="wc-check__description" id={descriptionId} aria-hidden="true">
+            <span className="sb-check__description" id={descriptionId} aria-hidden="true">
               {description}
             </span>
           ) : null}
@@ -206,7 +206,7 @@ interface RadioGroupContextValue {
   errorId?: string;
   onSelect: (value: string) => void;
 }
-const RadioGroupContext = /*#__PURE__*/ createContext<RadioGroupContextValue | null>(null);
+const RadioGroupContext = createContext<RadioGroupContextValue | null>(null);
 
 export interface RadioGroupProps {
   /** Group label, rendered as the fieldset legend. Required for accessibility. */
@@ -229,7 +229,7 @@ export function RadioGroup({
   orientation = "vertical", disabled, required, className, children,
 }: RadioGroupProps) {
   const generatedId = useId().replace(/[^a-zA-Z0-9_-]/g, "");
-  const groupName = name ?? `wc-radio-${generatedId}`;
+  const groupName = name ?? `sb-radio-${generatedId}`;
   const descriptionId = description ? `${groupName}-description` : undefined;
   const errorId = error ? `${groupName}-error` : undefined;
   const [internal, setInternal] = useState(defaultValue);
@@ -246,22 +246,22 @@ export function RadioGroup({
         disabled={disabled}
         aria-describedby={describedByIds(descriptionId, errorId)}
       >
-        <legend className="wc-radio-group__legend">
+        <legend className="sb-radio-group__legend">
           {label}
           {required ? (
-            <span className="wc-field__required" aria-hidden="true">
+            <span className="sb-field__required" aria-hidden="true">
               {" *"}
             </span>
           ) : null}
         </legend>
         {description ? (
-          <p className="wc-field__description" id={descriptionId}>
+          <p className="sb-field__description" id={descriptionId}>
             {description}
           </p>
         ) : null}
-        <div className="wc-radio-group__options">{children}</div>
+        <div className="sb-radio-group__options">{children}</div>
         {error ? (
-          <p className="wc-field__error" id={errorId} role="alert">
+          <p className="sb-field__error" id={errorId} role="alert">
             {error}
           </p>
         ) : null}
@@ -276,17 +276,17 @@ export interface RadioGroupItemProps extends Omit<InputHTMLAttributes<HTMLInputE
   label?: ReactNode;
   description?: ReactNode;
 }
-export const RadioGroupItem = /*#__PURE__*/ forwardRef<HTMLInputElement, RadioGroupItemProps>(function RadioGroupItem(
+export const RadioGroupItem = forwardRef<HTMLInputElement, RadioGroupItemProps>(function RadioGroupItem(
   { value, label, description, id, className, disabled, onChange, children, ...props }, ref,
 ) {
   const group = useContext(RadioGroupContext);
   const generatedId = useId().replace(/[^a-zA-Z0-9_-]/g, "");
-  const itemId = id ?? `wc-radio-item-${generatedId}`;
+  const itemId = id ?? `sb-radio-item-${generatedId}`;
   const descriptionId = description ? `${itemId}-description` : undefined;
   const itemDisabled = disabled ?? group?.disabled;
   const optionLabel = label ?? children;
   return (
-    <label className="wc-radio-option" htmlFor={itemId} data-disabled={itemDisabled || undefined}>
+    <label className="sb-radio-option" htmlFor={itemId} data-disabled={itemDisabled || undefined}>
       <input
         {...props}
         ref={ref}
@@ -306,10 +306,10 @@ export const RadioGroupItem = /*#__PURE__*/ forwardRef<HTMLInputElement, RadioGr
         }}
       />
       {optionLabel || description ? (
-        <span className="wc-check__text">
-          {optionLabel ? <span className="wc-check__label">{optionLabel}</span> : null}
+        <span className="sb-check__text">
+          {optionLabel ? <span className="sb-check__label">{optionLabel}</span> : null}
           {description ? (
-            <span className="wc-check__description" id={descriptionId} aria-hidden="true">
+            <span className="sb-check__description" id={descriptionId} aria-hidden="true">
               {description}
             </span>
           ) : null}

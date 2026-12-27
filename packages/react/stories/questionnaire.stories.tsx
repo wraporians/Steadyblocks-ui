@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Questionnaire } from "../src/index.js";
-import type { QuestionnaireAnswers } from "@wrapcraft/core";
+import type { QuestionnaireAnswers } from "@steadyblocks/core";
 export default { title: "Components/Questionnaire", component: Questionnaire };
 export const Stepped = () => {
   const [result, setResult] = useState("");

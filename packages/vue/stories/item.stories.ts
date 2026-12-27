@@ -2,17 +2,17 @@ import { h, ref } from "vue";
 import { Item, ItemGroup } from "../src/index.js";
 export default { title: "Components/Item", component: Item };
 export const ProjectList = () => {
-  const selected = ref("wrapcraft");
+  const selected = ref("steadyblocks");
   return () => h("div", { style: "display:grid;gap:12px" }, [
     h(ItemGroup, { label: "Projects" }, () => [
       h(Item, {
-        variant: "outline", title: "Wrapcraft",
+        variant: "outline", title: "Steadyblocks",
         description: "Agent-ready components", meta: "Updated today",
-        href: "#wrapcraft", selected: selected.value === "wrapcraft",
+        href: "#steadyblocks", selected: selected.value === "steadyblocks",
       }, {
         media: () => ["W"],
         actions: () => [h("button", {
-          type: "button", onClick: () => { selected.value = "wrapcraft"; },
+          type: "button", onClick: () => { selected.value = "steadyblocks"; },
         }, "Select")],
       }),
       h(Item, {

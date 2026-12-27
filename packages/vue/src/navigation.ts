@@ -15,17 +15,16 @@ import {
   menubarSeparatorClassName, menubarShortcutClassName, menubarSizes, menubarTriggerClassName,
   menubarTypeaheadIndex, navigationMenuClassName, navigationMenuContentClassName,
   navigationMenuItemClassName, navigationMenuLinkClassName, navigationMenuListClassName,
-  safeHref, safeTargetRel,
   navigationMenuNextIndex, navigationMenuOrientations, navigationMenuTriggerClassName,
   toggleGroupClassName, toggleGroupItemClassName, toggleGroupNextIndex, toggleGroupNextValue,
   toggleGroupOrientations, toggleGroupSizes, toggleGroupTypes, toggleGroupVariants,
   trapTabTarget,
-} from "@wrapcraft/core";
+} from "@steadyblocks/core";
 import type {
   AlertDialogSize, AlertDialogVariant, ContextMenuItemVariant, MenubarItemVariant,
   MenubarSize, NavigationMenuOrientation, ToggleGroupOrientation, ToggleGroupSize,
   ToggleGroupType, ToggleGroupVariant,
-} from "@wrapcraft/core";
+} from "@steadyblocks/core";
 
 /**
  * Navigation primitives (Vue). Same contracts as React: AlertDialog is a
@@ -96,9 +95,9 @@ interface AlertDialogContextValue {
   registerTrigger: (el: HTMLElement | null) => void;
 }
 const alertDialogKey: InjectionKey<ComputedRef<AlertDialogContextValue>> =
-  Symbol("wc-alert-dialog");
+  Symbol("sb-alert-dialog");
 
-export const AlertDialog = /*#__PURE__*/ defineComponent({
+export const AlertDialog = defineComponent({
   name: "WcAlertDialog",
   inheritAttrs: false,
   props: {
@@ -110,7 +109,7 @@ export const AlertDialog = /*#__PURE__*/ defineComponent({
   emits: ["update:open"],
   setup(props, { attrs, emit, slots }) {
     const generatedId = useId().replace(/[^a-zA-Z0-9_-]/g, "");
-    const baseId = computed(() => props.id ?? `wc-alert-dialog-${generatedId}`);
+    const baseId = computed(() => props.id ?? `sb-alert-dialog-${generatedId}`);
     const internal = ref(Boolean(props.defaultOpen));
     const isOpen = computed(() => props.open ?? internal.value);
     let triggerEl: HTMLElement | null = null;
@@ -136,7 +135,7 @@ export const AlertDialog = /*#__PURE__*/ defineComponent({
   },
 });
 
-export const AlertDialogTrigger = /*#__PURE__*/ defineComponent({
+export const AlertDialogTrigger = defineComponent({
   name: "WcAlertDialogTrigger",
   inheritAttrs: false,
   props: { disabled: { type: Boolean, default: false } },
@@ -163,7 +162,7 @@ export const AlertDialogTrigger = /*#__PURE__*/ defineComponent({
   },
 });
 
-export const AlertDialogContent = /*#__PURE__*/ defineComponent({
+export const AlertDialogContent = defineComponent({
   name: "WcAlertDialogContent",
   inheritAttrs: false,
   props: {
@@ -208,7 +207,7 @@ export const AlertDialogContent = /*#__PURE__*/ defineComponent({
     const confirm = () => { emit("confirm"); ctx?.value.setOpen(false); };
     return () => {
       const { class: _class, ...rest } = attrs;
-      const baseId = ctx?.value.contentId ?? "wc-alert-dialog-content";
+      const baseId = ctx?.value.contentId ?? "sb-alert-dialog-content";
       const titleId = `${baseId}-title`;
       const descriptionId = `${baseId}-description`;
       return h("dialog", {
@@ -238,7 +237,7 @@ export const AlertDialogContent = /*#__PURE__*/ defineComponent({
         h("p", { class: alertDialogDescriptionClassName(), id: descriptionId },
           slots.description?.() ?? props.description),
         slots.default
-          ? h("div", { class: "wc-alert-dialog__body" }, slots.default()) : null,
+          ? h("div", { class: "sb-alert-dialog__body" }, slots.default()) : null,
         h("div", { class: alertDialogFooterClassName() }, [
           h("button", {
             type: "button", ref: cancelRef, class: alertDialogCancelClassName(),
@@ -270,9 +269,9 @@ interface ContextMenuContextValue {
   focusItem: (position: "first" | "last") => void;
 }
 const contextMenuKey: InjectionKey<ComputedRef<ContextMenuContextValue>> =
-  Symbol("wc-context-menu");
+  Symbol("sb-context-menu");
 
-export const ContextMenu = /*#__PURE__*/ defineComponent({
+export const ContextMenu = defineComponent({
   name: "WcContextMenu",
   inheritAttrs: false,
   props: {
@@ -285,7 +284,7 @@ export const ContextMenu = /*#__PURE__*/ defineComponent({
   emits: ["update:open"],
   setup(props, { attrs, emit, slots }) {
     const generatedId = useId().replace(/[^a-zA-Z0-9_-]/g, "");
-    const baseId = computed(() => props.id ?? `wc-context-menu-${generatedId}`);
+    const baseId = computed(() => props.id ?? `sb-context-menu-${generatedId}`);
     const internal = ref(Boolean(props.defaultOpen));
     const isOpen = computed(() => props.open ?? internal.value);
     const position = ref<{ x: number; y: number } | null>(null);
@@ -332,7 +331,7 @@ export const ContextMenu = /*#__PURE__*/ defineComponent({
   },
 });
 
-export const ContextMenuTrigger = /*#__PURE__*/ defineComponent({
+export const ContextMenuTrigger = defineComponent({
   name: "WcContextMenuTrigger",
   inheritAttrs: false,
   props: { disabled: { type: Boolean, default: false } },
@@ -385,7 +384,7 @@ export const ContextMenuTrigger = /*#__PURE__*/ defineComponent({
   },
 });
 
-export const ContextMenuContent = /*#__PURE__*/ defineComponent({
+export const ContextMenuContent = defineComponent({
   name: "WcContextMenuContent",
   inheritAttrs: false,
   setup(_props, { attrs, slots }) {
@@ -419,7 +418,7 @@ export const ContextMenuContent = /*#__PURE__*/ defineComponent({
   },
 });
 
-export const ContextMenuItem = /*#__PURE__*/ defineComponent({
+export const ContextMenuItem = defineComponent({
   name: "WcContextMenuItem",
   inheritAttrs: false,
   props: {
@@ -454,7 +453,7 @@ export const ContextMenuItem = /*#__PURE__*/ defineComponent({
   },
 });
 
-export const ContextMenuLabel = /*#__PURE__*/ defineComponent({
+export const ContextMenuLabel = defineComponent({
   name: "WcContextMenuLabel", inheritAttrs: false,
   setup(_props, { attrs, slots }) {
     return () => {
@@ -464,7 +463,7 @@ export const ContextMenuLabel = /*#__PURE__*/ defineComponent({
     };
   },
 });
-export const ContextMenuSeparator = /*#__PURE__*/ defineComponent({
+export const ContextMenuSeparator = defineComponent({
   name: "WcContextMenuSeparator", inheritAttrs: false,
   setup(_props, { attrs }) {
     return () => {
@@ -476,7 +475,7 @@ export const ContextMenuSeparator = /*#__PURE__*/ defineComponent({
     };
   },
 });
-export const ContextMenuShortcut = /*#__PURE__*/ defineComponent({
+export const ContextMenuShortcut = defineComponent({
   name: "WcContextMenuShortcut", inheritAttrs: false,
   setup(_props, { attrs, slots }) {
     return () => {
@@ -503,12 +502,12 @@ interface MenubarContextValue {
   focusItem: (value: string, position: "first" | "last") => void;
   moveTrigger: (from: string, key: string, open: boolean) => void;
 }
-const menubarKey: InjectionKey<ComputedRef<MenubarContextValue>> = Symbol("wc-menubar");
+const menubarKey: InjectionKey<ComputedRef<MenubarContextValue>> = Symbol("sb-menubar");
 interface MenubarMenuContextValue { value: string; triggerId: string; contentId: string }
 const menubarMenuKey: InjectionKey<ComputedRef<MenubarMenuContextValue>> =
-  Symbol("wc-menubar-menu");
+  Symbol("sb-menubar-menu");
 
-export const Menubar = /*#__PURE__*/ defineComponent({
+export const Menubar = defineComponent({
   name: "WcMenubar",
   inheritAttrs: false,
   props: {
@@ -521,7 +520,7 @@ export const Menubar = /*#__PURE__*/ defineComponent({
   },
   setup(props, { attrs, slots }) {
     const generatedId = useId().replace(/[^a-zA-Z0-9_-]/g, "");
-    const baseId = computed(() => props.id ?? `wc-menubar-${generatedId}`);
+    const baseId = computed(() => props.id ?? `sb-menubar-${generatedId}`);
     const openValue = ref<string | null>(null);
     const focusedValue = ref<string | undefined>(undefined);
     const registry: { value: string; disabled: boolean }[] = [];
@@ -529,12 +528,12 @@ export const Menubar = /*#__PURE__*/ defineComponent({
     const focusTrigger = (value: string) => {
       focusedValue.value = value;
       rootRef.value?.querySelector<HTMLElement>(
-        `[data-wc-menubar-trigger="${value}"]`)?.focus();
+        `[data-sb-menubar-trigger="${value}"]`)?.focus();
     };
     const focusItem = (value: string, position: "first" | "last") => {
       requestAnimationFrame(() => {
         const content = rootRef.value?.querySelector<HTMLElement>(
-          `[data-wc-menubar-content="${value}"]`);
+          `[data-sb-menubar-content="${value}"]`);
         const items = menuItems(content ?? null).filter((el) => !el.hasAttribute("disabled"));
         (position === "first" ? items[0] : items[items.length - 1])?.focus();
       });
@@ -582,14 +581,14 @@ export const Menubar = /*#__PURE__*/ defineComponent({
   },
 });
 
-export const MenubarMenu = /*#__PURE__*/ defineComponent({
+export const MenubarMenu = defineComponent({
   name: "WcMenubarMenu",
   inheritAttrs: false,
   props: { value: { type: String, required: true } },
   setup(props, { attrs, slots }) {
     const bar = inject(menubarKey, undefined);
     provide(menubarMenuKey, computed<MenubarMenuContextValue>(() => {
-      const base = `${bar?.value.baseId ?? "wc-menubar"}-${props.value}`;
+      const base = `${bar?.value.baseId ?? "sb-menubar"}-${props.value}`;
       return { value: props.value, triggerId: `${base}-trigger`, contentId: `${base}-content` };
     }));
     return () => {
@@ -602,7 +601,7 @@ export const MenubarMenu = /*#__PURE__*/ defineComponent({
   },
 });
 
-export const MenubarTrigger = /*#__PURE__*/ defineComponent({
+export const MenubarTrigger = defineComponent({
   name: "WcMenubarTrigger",
   inheritAttrs: false,
   props: { disabled: { type: Boolean, default: false } },
@@ -621,7 +620,7 @@ export const MenubarTrigger = /*#__PURE__*/ defineComponent({
       };
       return h("button", {
         ...rest, type: "button", role: "menuitem", id: menu?.value.triggerId,
-        "data-wc-menubar-trigger": value,
+        "data-sb-menubar-trigger": value,
         class: menubarTriggerClassName(attrClass(attrs)),
         "aria-haspopup": "menu", "aria-expanded": String(open),
         "aria-controls": menu?.value.contentId,
@@ -656,7 +655,7 @@ export const MenubarTrigger = /*#__PURE__*/ defineComponent({
   },
 });
 
-export const MenubarContent = /*#__PURE__*/ defineComponent({
+export const MenubarContent = defineComponent({
   name: "WcMenubarContent",
   inheritAttrs: false,
   setup(_props, { attrs, slots }) {
@@ -670,7 +669,7 @@ export const MenubarContent = /*#__PURE__*/ defineComponent({
       return h("div", {
         ...rest, id: menu?.value.contentId, role: "menu",
         "aria-labelledby": menu?.value.triggerId,
-        "data-wc-menubar-content": value,
+        "data-sb-menubar-content": value,
         hidden: !open || undefined, "data-state": open ? "open" : "closed",
         class: menubarContentClassName(attrClass(attrs)),
         onKeydown: (event: KeyboardEvent) => {
@@ -692,7 +691,7 @@ export const MenubarContent = /*#__PURE__*/ defineComponent({
   },
 });
 
-export const MenubarItem = /*#__PURE__*/ defineComponent({
+export const MenubarItem = defineComponent({
   name: "WcMenubarItem",
   inheritAttrs: false,
   props: {
@@ -728,7 +727,7 @@ export const MenubarItem = /*#__PURE__*/ defineComponent({
   },
 });
 
-export const MenubarLabel = /*#__PURE__*/ defineComponent({
+export const MenubarLabel = defineComponent({
   name: "WcMenubarLabel", inheritAttrs: false,
   setup(_props, { attrs, slots }) {
     return () => {
@@ -738,7 +737,7 @@ export const MenubarLabel = /*#__PURE__*/ defineComponent({
     };
   },
 });
-export const MenubarSeparator = /*#__PURE__*/ defineComponent({
+export const MenubarSeparator = defineComponent({
   name: "WcMenubarSeparator", inheritAttrs: false,
   setup(_props, { attrs }) {
     return () => {
@@ -750,7 +749,7 @@ export const MenubarSeparator = /*#__PURE__*/ defineComponent({
     };
   },
 });
-export const MenubarShortcut = /*#__PURE__*/ defineComponent({
+export const MenubarShortcut = defineComponent({
   name: "WcMenubarShortcut", inheritAttrs: false,
   setup(_props, { attrs, slots }) {
     return () => {
@@ -776,12 +775,12 @@ interface NavigationMenuContextValue {
   moveTrigger: (from: string, key: string) => void;
 }
 const navigationMenuKey: InjectionKey<ComputedRef<NavigationMenuContextValue>> =
-  Symbol("wc-navigation-menu");
+  Symbol("sb-navigation-menu");
 interface NavigationMenuItemContextValue { value: string; triggerId: string; contentId: string }
 const navigationMenuItemKey: InjectionKey<ComputedRef<NavigationMenuItemContextValue>> =
-  Symbol("wc-navigation-menu-item");
+  Symbol("sb-navigation-menu-item");
 
-export const NavigationMenu = /*#__PURE__*/ defineComponent({
+export const NavigationMenu = defineComponent({
   name: "WcNavigationMenu",
   inheritAttrs: false,
   props: {
@@ -797,7 +796,7 @@ export const NavigationMenu = /*#__PURE__*/ defineComponent({
   emits: ["update:modelValue"],
   setup(props, { attrs, emit, slots }) {
     const generatedId = useId().replace(/[^a-zA-Z0-9_-]/g, "");
-    const baseId = computed(() => props.id ?? `wc-navigation-menu-${generatedId}`);
+    const baseId = computed(() => props.id ?? `sb-navigation-menu-${generatedId}`);
     const internal = ref<string | null>(props.defaultValue);
     const openValue = computed(() =>
       props.modelValue !== undefined ? props.modelValue : internal.value);
@@ -809,7 +808,7 @@ export const NavigationMenu = /*#__PURE__*/ defineComponent({
     };
     const focusTrigger = (value: string) => {
       rootRef.value?.querySelector<HTMLElement>(
-        `[data-wc-nav-trigger="${value}"]`)?.focus();
+        `[data-sb-nav-trigger="${value}"]`)?.focus();
     };
     provide(navigationMenuKey, computed<NavigationMenuContextValue>(() => ({
       openValue: openValue.value, orientation: props.orientation,
@@ -823,7 +822,7 @@ export const NavigationMenu = /*#__PURE__*/ defineComponent({
       focusFirstLink: (value) => {
         requestAnimationFrame(() => {
           rootRef.value?.querySelector<HTMLElement>(
-            `[data-wc-nav-content="${value}"] a[href]`)?.focus();
+            `[data-sb-nav-content="${value}"] a[href]`)?.focus();
         });
       },
       moveTrigger: (from, key) => {
@@ -853,7 +852,7 @@ export const NavigationMenu = /*#__PURE__*/ defineComponent({
   },
 });
 
-export const NavigationMenuList = /*#__PURE__*/ defineComponent({
+export const NavigationMenuList = defineComponent({
   name: "WcNavigationMenuList", inheritAttrs: false,
   setup(_props, { attrs, slots }) {
     return () => {
@@ -864,14 +863,14 @@ export const NavigationMenuList = /*#__PURE__*/ defineComponent({
   },
 });
 
-export const NavigationMenuItem = /*#__PURE__*/ defineComponent({
+export const NavigationMenuItem = defineComponent({
   name: "WcNavigationMenuItem",
   inheritAttrs: false,
   props: { value: { type: String, default: "" } },
   setup(props, { attrs, slots }) {
     const nav = inject(navigationMenuKey, undefined);
     provide(navigationMenuItemKey, computed<NavigationMenuItemContextValue>(() => {
-      const base = `${nav?.value.baseId ?? "wc-navigation-menu"}-${props.value}`;
+      const base = `${nav?.value.baseId ?? "sb-navigation-menu"}-${props.value}`;
       return { value: props.value, triggerId: `${base}-trigger`, contentId: `${base}-content` };
     }));
     return () => {
@@ -884,7 +883,7 @@ export const NavigationMenuItem = /*#__PURE__*/ defineComponent({
   },
 });
 
-export const NavigationMenuTrigger = /*#__PURE__*/ defineComponent({
+export const NavigationMenuTrigger = defineComponent({
   name: "WcNavigationMenuTrigger",
   inheritAttrs: false,
   props: { disabled: { type: Boolean, default: false } },
@@ -901,7 +900,7 @@ export const NavigationMenuTrigger = /*#__PURE__*/ defineComponent({
         : ["ArrowRight", "ArrowLeft", "Home", "End"];
       return h("button", {
         ...rest, type: "button", id: item?.value.triggerId,
-        "data-wc-nav-trigger": value,
+        "data-sb-nav-trigger": value,
         class: navigationMenuTriggerClassName(attrClass(attrs)),
         "aria-expanded": String(open), "aria-controls": item?.value.contentId,
         disabled: props.disabled || undefined,
@@ -927,7 +926,7 @@ export const NavigationMenuTrigger = /*#__PURE__*/ defineComponent({
   },
 });
 
-export const NavigationMenuContent = /*#__PURE__*/ defineComponent({
+export const NavigationMenuContent = defineComponent({
   name: "WcNavigationMenuContent",
   inheritAttrs: false,
   setup(_props, { attrs, slots }) {
@@ -938,7 +937,7 @@ export const NavigationMenuContent = /*#__PURE__*/ defineComponent({
       const value = item?.value.value ?? "";
       const open = nav?.value.openValue === value && value !== "";
       return h("div", {
-        ...rest, id: item?.value.contentId, "data-wc-nav-content": value,
+        ...rest, id: item?.value.contentId, "data-sb-nav-content": value,
         "aria-labelledby": item?.value.triggerId,
         hidden: !open || undefined, "data-state": open ? "open" : "closed",
         class: navigationMenuContentClassName(attrClass(attrs)),
@@ -955,7 +954,7 @@ export const NavigationMenuContent = /*#__PURE__*/ defineComponent({
   },
 });
 
-export const NavigationMenuLink = /*#__PURE__*/ defineComponent({
+export const NavigationMenuLink = defineComponent({
   name: "WcNavigationMenuLink",
   inheritAttrs: false,
   props: {
@@ -966,8 +965,7 @@ export const NavigationMenuLink = /*#__PURE__*/ defineComponent({
     return () => {
       const { class: _class, ...rest } = attrs;
       return h("a", {
-        ...rest, href: safeHref(props.href),
-        rel: safeTargetRel(rest.target as string | undefined, rest.rel as string | undefined),
+        ...rest, href: props.href,
         "aria-current": props.active ? "page" : undefined,
         "data-active": props.active || undefined,
         class: navigationMenuLinkClassName(props.active, attrClass(attrs)),
@@ -990,9 +988,9 @@ interface ToggleGroupContextValue {
   moveFocus: (from: string, key: string) => void;
 }
 const toggleGroupKey: InjectionKey<ComputedRef<ToggleGroupContextValue>> =
-  Symbol("wc-toggle-group");
+  Symbol("sb-toggle-group");
 
-export const ToggleGroup = /*#__PURE__*/ defineComponent({
+export const ToggleGroup = defineComponent({
   name: "WcToggleGroup",
   inheritAttrs: false,
   props: {
@@ -1055,7 +1053,7 @@ export const ToggleGroup = /*#__PURE__*/ defineComponent({
         if (!next) return;
         focusedValue.value = next;
         rootRef.value?.querySelector<HTMLElement>(
-          `[data-wc-toggle-group-item="${next}"]`)?.focus();
+          `[data-sb-toggle-group-item="${next}"]`)?.focus();
       },
     })));
     return () => {
@@ -1072,7 +1070,7 @@ export const ToggleGroup = /*#__PURE__*/ defineComponent({
   },
 });
 
-export const ToggleGroupItem = /*#__PURE__*/ defineComponent({
+export const ToggleGroupItem = defineComponent({
   name: "WcToggleGroupItem",
   inheritAttrs: false,
   props: {
@@ -1091,7 +1089,7 @@ export const ToggleGroupItem = /*#__PURE__*/ defineComponent({
         ? ["ArrowDown", "ArrowUp", "Home", "End"]
         : ["ArrowRight", "ArrowLeft", "Home", "End"];
       return h("button", {
-        ...rest, type: "button", "data-wc-toggle-group-item": props.value,
+        ...rest, type: "button", "data-sb-toggle-group-item": props.value,
         class: toggleGroupItemClassName(attrClass(attrs)),
         "aria-pressed": String(pressed), "data-state": pressed ? "on" : "off",
         tabindex: tabbable && !disabled ? 0 : -1,

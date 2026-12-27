@@ -14,10 +14,10 @@ test("chart: labelled figure, aria-hidden bars, data table, summary, empty", () 
       { label: "Week 2", value: 67 },
     ],
   }));
-  assert.match(out, /<figure[^>]*aria-labelledby="[^"]+-title"[^>]*class="wc-chart wc-chart--bar">/);
+  assert.match(out, /<figure[^>]*aria-labelledby="[^"]+-title"[^>]*class="sb-chart sb-chart--bar">/);
   assert.match(out, /<figcaption[^>]*>Signups by week<\/figcaption>/);
   assert.match(out, /Highest: Week 2: 67 signups\. Lowest: Week 1: 42 signups\./);
-  assert.match(out, /class="wc-chart__visual" aria-hidden="true"/);
+  assert.match(out, /class="sb-chart__visual" aria-hidden="true"/);
   assert.match(out, /<caption>Signups by week data \(signups\)<\/caption>/);
   assert.match(out, /<th scope="col">Value \(signups\)<\/th>/);
   assert.match(out, /<th scope="row">Week 1<\/th><td>42<\/td><td>Launch week<\/td>/);
@@ -28,18 +28,18 @@ test("chart: labelled figure, aria-hidden bars, data table, summary, empty", () 
 test("code-block: language header, copy button, pre/code, line numbers", () => {
   const out = renderToStaticMarkup(h(CodeBlock, {
     title: "install.ts", language: "ts", showLineNumbers: true,
-    code: 'import { Button } from "@wrapcraft/react";\nconst x = 1;',
+    code: 'import { Button } from "@steadyblocks/react";\nconst x = 1;',
   }));
-  assert.match(out, /wc-code-block__title">install\.ts<\/span>/);
-  assert.match(out, /wc-code-block__language">TypeScript<\/span>/);
+  assert.match(out, /sb-code-block__title">install\.ts<\/span>/);
+  assert.match(out, /sb-code-block__language">TypeScript<\/span>/);
   assert.match(out, /aria-label="Copy code: install\.ts">Copy<\/button>/);
-  assert.match(out, /<pre class="wc-code-block__pre" tabindex="0" role="region" aria-label="install\.ts">/);
-  assert.match(out, /class="wc-code-block__code language-ts"/);
-  assert.match(out, /wc-code-block__line-number" aria-hidden="true">1<\/span>/);
+  assert.match(out, /<pre class="sb-code-block__pre" tabindex="0" role="region" aria-label="install\.ts">/);
+  assert.match(out, /class="sb-code-block__code language-ts"/);
+  assert.match(out, /sb-code-block__line-number" aria-hidden="true">1<\/span>/);
   const plain = renderToStaticMarkup(h(CodeBlock, {
     language: "sh", copyable: false, code: "pnpm build",
   }));
-  assert.doesNotMatch(plain, /wc-code-block__copy/);
+  assert.doesNotMatch(plain, /sb-code-block__copy/);
   assert.match(plain, /aria-label="Shell code"/);
 });
 
@@ -59,15 +59,15 @@ test("data-table: caption, aria-sort, selection, filter, pagination", () => {
     pageSize: 2, defaultSelectedIds: ["b"],
     defaultSort: { key: "stars", direction: "descending" },
   }));
-  assert.match(out, /<caption class="wc-data-table__caption">Projects<\/caption>/);
-  assert.match(out, /aria-sort="descending"><button type="button" class="wc-data-table__sort" aria-label="Sort by Stars">/);
-  assert.match(out, /<label class="wc-data-table__filter-label" for="[^"]+-filter">Filter rows/);
+  assert.match(out, /<caption class="sb-data-table__caption">Projects<\/caption>/);
+  assert.match(out, /aria-sort="descending"><button type="button" class="sb-data-table__sort" aria-label="Sort by Stars">/);
+  assert.match(out, /<label class="sb-data-table__filter-label" for="[^"]+-filter">Filter rows/);
   assert.match(out, /aria-label="Select all rows on this page"/);
   assert.match(out, /aria-label="Select row Beta" checked=""/);
-  assert.match(out, /wc-data-table__selected-cue"> Selected<\/span>/);
+  assert.match(out, /sb-data-table__selected-cue"> Selected<\/span>/);
   assert.match(out, /data-selected="true"/);
   assert.match(out, /aria-live="polite">2 of 3 rows, 1 selected<\/p>/);
-  assert.match(out, /<nav class="wc-data-table__pagination" aria-label="Projects pagination">/);
+  assert.match(out, /<nav class="sb-data-table__pagination" aria-label="Projects pagination">/);
   assert.match(out, /Page 1 of 2/);
   // Sorted descending: Beta (67) renders before Alpha (42) on page 1.
   assert.ok(out.indexOf("Beta") < out.indexOf("Alpha"));
@@ -81,8 +81,8 @@ test("date-picker: label, native input, calendar toggle, value words, error", ()
     min: "2026-12-01", max: "2027-01-31", required: true,
     description: "Pick a weekday.",
   }));
-  assert.match(out, /<label class="wc-date-picker__label" for="[^"]+-input">Delivery date/);
-  assert.match(out, /<input id="[^"]+-input" class="wc-date-picker__input" type="date" min="2026-12-01" max="2027-01-31" required=""/);
+  assert.match(out, /<label class="sb-date-picker__label" for="[^"]+-input">Delivery date/);
+  assert.match(out, /<input id="[^"]+-input" class="sb-date-picker__input" type="date" min="2026-12-01" max="2027-01-31" required=""/);
   assert.match(out, /value="2026-12-21"\/>/);
   assert.match(out, /aria-haspopup="dialog" aria-expanded="false" aria-controls="[^"]+-panel" aria-label="Open calendar for Delivery date"/);
   assert.match(out, /role="dialog" aria-label="Delivery date calendar" hidden=""/);
@@ -107,11 +107,11 @@ test("questionnaire: title, progress, fieldset/legend, options, nav", () => {
     ],
     defaultAnswers: { role: "dev" },
   }));
-  assert.match(out, /<h2[^>]*class="wc-questionnaire__title">Onboarding questions<\/h2>/);
+  assert.match(out, /<h2[^>]*class="sb-questionnaire__title">Onboarding questions<\/h2>/);
   assert.match(out, /aria-live="polite">Question 1 of 2 · 1 of 2 answered<\/p>/);
   assert.match(out, /role="progressbar" aria-label="Onboarding questions progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"/);
-  assert.match(out, /<fieldset tabindex="-1" class="wc-questionnaire__fieldset">/);
-  assert.match(out, /<legend class="wc-questionnaire__legend">Your role\?/);
+  assert.match(out, /<fieldset tabindex="-1" class="sb-questionnaire__fieldset">/);
+  assert.match(out, /<legend class="sb-questionnaire__legend">Your role\?/);
   assert.match(out, /<input type="radio" required="" name="[^"]+-role" checked="" value="dev"\/>/);
   assert.match(out, /disabled="">Back<\/button>/);
   assert.match(out, />Next<\/button>/);
@@ -131,20 +131,20 @@ test("sidebar: nav landmark, groups, current, badge, collapse toggle", () => {
     ] },
   ];
   const out = renderToStaticMarkup(h(Sidebar, {
-    label: "Primary", title: "Wrapcraft", groups, footer: "Signed in",
+    label: "Primary", title: "Steadyblocks", groups, footer: "Signed in",
   }));
-  assert.match(out, /<nav aria-label="Primary" class="wc-sidebar">/);
+  assert.match(out, /<nav aria-label="Primary" class="sb-sidebar">/);
   assert.match(out, /aria-expanded="true" aria-label="Collapse Primary"/);
-  assert.match(out, /wc-sidebar__group-label">Main<\/p>/);
-  assert.match(out, /<a class="wc-sidebar__item" href="\/" aria-current="page">/);
-  assert.match(out, /wc-sidebar__current-cue">Current<\/span>/);
-  assert.match(out, /wc-sidebar__badge">3<\/span>/);
-  assert.match(out, /<button type="button" class="wc-sidebar__item" disabled="">/);
-  assert.match(out, /wc-sidebar__footer">Signed in<\/div>/);
+  assert.match(out, /sb-sidebar__group-label">Main<\/p>/);
+  assert.match(out, /<a class="sb-sidebar__item" href="\/" aria-current="page">/);
+  assert.match(out, /sb-sidebar__current-cue">Current<\/span>/);
+  assert.match(out, /sb-sidebar__badge">3<\/span>/);
+  assert.match(out, /<button type="button" class="sb-sidebar__item" disabled="">/);
+  assert.match(out, /sb-sidebar__footer">Signed in<\/div>/);
   const collapsed = renderToStaticMarkup(h(Sidebar, {
     label: "Primary", groups, defaultCollapsed: true,
   }));
-  assert.match(collapsed, /data-collapsed="true" class="wc-sidebar wc-sidebar--collapsed"/);
+  assert.match(collapsed, /data-collapsed="true" class="sb-sidebar sb-sidebar--collapsed"/);
   assert.match(collapsed, /aria-expanded="false" aria-label="Expand Primary"/);
   assert.match(collapsed, /aria-label="Inbox, 3"/);
 });

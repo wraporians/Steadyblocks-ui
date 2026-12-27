@@ -11,7 +11,7 @@ export const Scale = () =>
     h(Typography, { variant: "body" }, () => "Body text keeps a readable measure (65ch) and 1.65 leading so long paragraphs stay comfortable in every palette, light or dark."),
     h(Typography, { variant: "small" }, () => "Small text for captions and dense metadata."),
     h(Typography, { variant: "muted" }, () => "Muted text for lower-emphasis supporting detail — still AA contrast."),
-    h(Typography, null, () => ["Inline code looks like ", h(Typography, { variant: "code" }, () => 'import { Button } from "@wrapcraft/vue"'), " inside a sentence."]),
+    h(Typography, null, () => ["Inline code looks like ", h(Typography, { variant: "code" }, () => 'import { Button } from "@steadyblocks/vue"'), " inside a sentence."]),
   ]);
 export const HeadingLevelDecoupled = () =>
   h("div", { style: "display:grid;gap:8px" }, [

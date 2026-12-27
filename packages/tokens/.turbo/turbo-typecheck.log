@@ -1,0 +1,4 @@
+
+> @steadyblocks/tokens@0.0.0 typecheck /home/hatch/workspace/steadyblocks-rn-dialog/packages/tokens
+> tsc -p tsconfig.json --noEmit
+

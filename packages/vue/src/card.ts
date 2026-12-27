@@ -1,9 +1,9 @@
 import { defineComponent, h } from "vue";
 import type { PropType } from "vue";
-import { cardClassName, cardPartClassNames, cardVariants } from "@wrapcraft/core";
-import type { CardVariant } from "@wrapcraft/core";
+import { cardClassName, cardPartClassNames, cardVariants } from "@steadyblocks/core";
+import type { CardVariant } from "@steadyblocks/core";
 
-export const Card = /*#__PURE__*/ defineComponent({
+export const Card = defineComponent({
   name: "WcCard",
   inheritAttrs: false,
   props: {
@@ -44,7 +44,7 @@ export const CardContent = part("content");
 export const CardFooter = part("footer");
 export const CardDescription = part("description", "p");
 
-export const CardTitle = /*#__PURE__*/ defineComponent({
+export const CardTitle = defineComponent({
   name: "WcCardTitle",
   inheritAttrs: false,
   props: {

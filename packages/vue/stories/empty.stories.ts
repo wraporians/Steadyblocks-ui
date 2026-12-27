@@ -14,7 +14,7 @@ export const NoResults = () => {
   ]);
 };
 export const SearchMiss = () => h(Empty, {
-  headingLevel: 3, title: "No results for “wrapcraft”",
+  headingLevel: 3, title: "No results for “steadyblocks”",
   description: "Check the spelling, or clear the filters.",
   actionLabel: "Clear filters", href: "#clear",
 });

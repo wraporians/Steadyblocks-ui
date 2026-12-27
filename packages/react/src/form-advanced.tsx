@@ -9,11 +9,11 @@ import {
   inputOTPLength, inputOTPSegmentClassName, inputOTPSegments, nativeSelectClassName,
   nativeSelectPlaceholderOption, sanitiseInputOTP, sliderClassName, sliderPercent,
   sliderRange, sliderValueText,
-} from "@wrapcraft/core";
+} from "@steadyblocks/core";
 import type {
   FieldOrientation, InputGroupAddonPosition, InputGroupSize, NativeSelectOption,
   NativeSelectSize, SliderSize,
-} from "@wrapcraft/core";
+} from "@steadyblocks/core";
 
 function generated(base: string): string {
   return base.replace(/[^a-zA-Z0-9_-]/g, "");
@@ -36,19 +36,19 @@ function chrome(
   return (
     <>
       {label ? (
-        <label className="wc-field__label" id={ids.labelId} htmlFor={controlId}>
+        <label className="sb-field__label" id={ids.labelId} htmlFor={controlId}>
           {label}
           {required ? (
-            <span className="wc-field__required" aria-hidden="true">{" *"}</span>
+            <span className="sb-field__required" aria-hidden="true">{" *"}</span>
           ) : null}
         </label>
       ) : null}
       {description ? (
-        <p className="wc-field__description" id={ids.descriptionId}>{description}</p>
+        <p className="sb-field__description" id={ids.descriptionId}>{description}</p>
       ) : null}
       {control}
       {error ? (
-        <p className="wc-field__error" id={ids.errorId} role="alert">{error}</p>
+        <p className="sb-field__error" id={ids.errorId} role="alert">{error}</p>
       ) : null}
     </>
   );
@@ -86,7 +86,7 @@ export function Field({
   const childId = isValidElement(single)
     ? (single.props as { id?: string }).id
     : undefined;
-  const controlId = htmlFor ?? childId ?? `wc-field-${gen}`;
+  const controlId = htmlFor ?? childId ?? `sb-field-${gen}`;
   const ids = fieldIds(controlId, {
     description: Boolean(description),
     error: Boolean(error),
@@ -127,14 +127,14 @@ export function Field({
     >
       {orientation === "horizontal" && label ? (
         <>
-          <label className="wc-field__label" id={ids.labelId} htmlFor={controlId}>
+          <label className="sb-field__label" id={ids.labelId} htmlFor={controlId}>
             {label}
-            {required ? <span className="wc-field__required" aria-hidden="true">{" *"}</span> : null}
+            {required ? <span className="sb-field__required" aria-hidden="true">{" *"}</span> : null}
           </label>
-          <div className="wc-field__control">
-            {description ? <p className="wc-field__description" id={ids.descriptionId}>{description}</p> : null}
+          <div className="sb-field__control">
+            {description ? <p className="sb-field__description" id={ids.descriptionId}>{description}</p> : null}
             {control}
-            {error ? <p className="wc-field__error" id={ids.errorId} role="alert">{error}</p> : null}
+            {error ? <p className="sb-field__error" id={ids.errorId} role="alert">{error}</p> : null}
           </div>
         </>
       ) : body}
@@ -159,7 +159,7 @@ export interface InputGroupProps
 }
 
 /** Input with start/end addons as one labelled group; the input keeps its name. */
-export const InputGroup = /*#__PURE__*/ forwardRef<HTMLInputElement, InputGroupProps>(function InputGroup(
+export const InputGroup = forwardRef<HTMLInputElement, InputGroupProps>(function InputGroup(
   {
     label, description, error, required, disabled, size = "md", prefix, suffix,
     prefixLabel, suffixLabel, groupLabel, id, className, children,
@@ -170,7 +170,7 @@ export const InputGroup = /*#__PURE__*/ forwardRef<HTMLInputElement, InputGroupP
   const gen = generated(useId());
   const single = Children.count(children) === 1 ? Children.only(children) : null;
   const childId = isValidElement(single) ? (single.props as { id?: string }).id : undefined;
-  const inputId = id ?? childId ?? `wc-input-group-${gen}`;
+  const inputId = id ?? childId ?? `sb-input-group-${gen}`;
   const prefixLabelId = prefix && prefixLabel ? `${inputId}-prefix` : undefined;
   const suffixLabelId = suffix && suffixLabel ? `${inputId}-suffix` : undefined;
   const ids = fieldIds(inputId, { description: Boolean(description), error: Boolean(error) });
@@ -188,7 +188,7 @@ export const InputGroup = /*#__PURE__*/ forwardRef<HTMLInputElement, InputGroupP
         }}
       >
         <span aria-hidden={addonLabel ? true : undefined}>{content}</span>
-        {addonLabel ? <span className="wc-sr-only" id={addonId}>{addonLabel}</span> : null}
+        {addonLabel ? <span className="sb-sr-only" id={addonId}>{addonLabel}</span> : null}
       </span>
     ) : null;
 
@@ -197,7 +197,7 @@ export const InputGroup = /*#__PURE__*/ forwardRef<HTMLInputElement, InputGroupP
     const childProps = single.props as Record<string, unknown>;
     control = cloneElement(single as ReactElement<Record<string, unknown>>, {
       id: inputId,
-      className: ["wc-input-group__input", childProps.className as string | undefined].filter(Boolean).join(" "),
+      className: ["sb-input-group__input", childProps.className as string | undefined].filter(Boolean).join(" "),
       "aria-describedby": describedByIds(childProps["aria-describedby"] as string | undefined, describedBy),
       "aria-invalid": childProps["aria-invalid"] ?? ariaInvalid ?? (error ? true : undefined),
       required: childProps.required ?? (required || undefined),
@@ -213,7 +213,7 @@ export const InputGroup = /*#__PURE__*/ forwardRef<HTMLInputElement, InputGroupP
         id={inputId}
         required={required}
         disabled={disabled}
-        className="wc-input-group__input"
+        className="sb-input-group__input"
         aria-invalid={ariaInvalid ?? (error ? true : undefined)}
         aria-describedby={describedBy}
       />
@@ -221,7 +221,7 @@ export const InputGroup = /*#__PURE__*/ forwardRef<HTMLInputElement, InputGroupP
   }
 
   return (
-    <div className="wc-field">
+    <div className="sb-field">
       {chrome(inputId, { label, description, error, required }, (
         <div
           className={inputGroupClassName(size, className)}
@@ -258,7 +258,7 @@ export interface InputOTPProps
  * One-time code as ONE native input (autocomplete=one-time-code, numeric
  * keyboard, paste fills all) over aria-hidden segment boxes. Never traps.
  */
-export const InputOTP = /*#__PURE__*/ forwardRef<HTMLInputElement, InputOTPProps>(function InputOTP(
+export const InputOTP = forwardRef<HTMLInputElement, InputOTPProps>(function InputOTP(
   {
     label, description, error, required, disabled, length: lengthProp = 6,
     value, defaultValue, onValueChange, onComplete, onChange, onPaste, onFocus, onBlur,
@@ -269,7 +269,7 @@ export const InputOTP = /*#__PURE__*/ forwardRef<HTMLInputElement, InputOTPProps
   ref,
 ) {
   const gen = generated(useId());
-  const inputId = id ?? `wc-input-otp-${gen}`;
+  const inputId = id ?? `sb-input-otp-${gen}`;
   const length = inputOTPLength(lengthProp);
   const [internal, setInternal] = useState(() => sanitiseInputOTP(defaultValue ?? "", length));
   const [focused, setFocused] = useState(false);
@@ -285,7 +285,7 @@ export const InputOTP = /*#__PURE__*/ forwardRef<HTMLInputElement, InputOTPProps
   };
 
   return (
-    <div className="wc-field">
+    <div className="sb-field">
       {chrome(inputId, { label, description, error, required }, (
         <div
           className={inputOTPClassName(className)}
@@ -294,7 +294,7 @@ export const InputOTP = /*#__PURE__*/ forwardRef<HTMLInputElement, InputOTPProps
           data-invalid={error ? true : undefined}
           data-complete={inputOTPComplete(current, length) || undefined}
         >
-          <div className="wc-input-otp__segments" aria-hidden="true">
+          <div className="sb-input-otp__segments" aria-hidden="true">
             {inputOTPSegments(current, length).map((segment, index) => (
               <span
                 key={index}
@@ -313,7 +313,7 @@ export const InputOTP = /*#__PURE__*/ forwardRef<HTMLInputElement, InputOTPProps
             id={inputId}
             name={name}
             type="text"
-            className="wc-input-otp__input"
+            className="sb-input-otp__input"
             value={current}
             maxLength={length}
             required={required}
@@ -357,7 +357,7 @@ export interface NativeSelectProps
 }
 
 /** Real native <select>: platform picker, type-ahead and keyboard behaviour. */
-export const NativeSelect = /*#__PURE__*/ forwardRef<HTMLSelectElement, NativeSelectProps>(function NativeSelect(
+export const NativeSelect = forwardRef<HTMLSelectElement, NativeSelectProps>(function NativeSelect(
   {
     label, description, error, required, disabled, size = "md", options, placeholder,
     value, defaultValue, onValueChange, onChange, id, className, children,
@@ -366,14 +366,14 @@ export const NativeSelect = /*#__PURE__*/ forwardRef<HTMLSelectElement, NativeSe
   ref,
 ) {
   const gen = generated(useId());
-  const selectId = id ?? `wc-native-select-${gen}`;
+  const selectId = id ?? `sb-native-select-${gen}`;
   const [internal, setInternal] = useState(defaultValue ?? (placeholder !== undefined ? "" : undefined));
   const current = value ?? internal;
   const ids = fieldIds(selectId, { description: Boolean(description), error: Boolean(error) });
   return (
-    <div className="wc-field">
+    <div className="sb-field">
       {chrome(selectId, { label, description, error, required }, (
-        <span className="wc-native-select-wrap">
+        <span className="sb-native-select-wrap">
           <select
             {...props}
             ref={ref}
@@ -434,7 +434,7 @@ export interface SliderProps
 }
 
 /** Native input[type=range]: arrows/Home/End/PageUp/PageDown come from the platform. */
-export const Slider = /*#__PURE__*/ forwardRef<HTMLInputElement, SliderProps>(function Slider(
+export const Slider = forwardRef<HTMLInputElement, SliderProps>(function Slider(
   {
     label, description, error, size = "md", min, max, step, value, defaultValue,
     onValueChange, onChange, unit, valueText, showValue = true, disabled,
@@ -444,7 +444,7 @@ export const Slider = /*#__PURE__*/ forwardRef<HTMLInputElement, SliderProps>(fu
   ref,
 ) {
   const gen = generated(useId());
-  const sliderId = id ?? `wc-slider-${gen}`;
+  const sliderId = id ?? `sb-slider-${gen}`;
   const range = sliderRange(min, max, step);
   const [internal, setInternal] = useState(() =>
     clampSliderValue(defaultValue ?? range.min, range.min, range.max, range.step));
@@ -455,27 +455,27 @@ export const Slider = /*#__PURE__*/ forwardRef<HTMLInputElement, SliderProps>(fu
     : valueText ?? sliderValueText(current, unit, range.min, range.max, range.step);
   const fillStyle = {
     ...style,
-    "--wc-slider-fill": `${sliderPercent(current, range.min, range.max, range.step)}%`,
+    "--sb-slider-fill": `${sliderPercent(current, range.min, range.max, range.step)}%`,
   } as CSSProperties;
   return (
     <div className={sliderClassName(size, className)} data-size={size} data-disabled={disabled || undefined}>
       {label || showValue ? (
-        <div className="wc-slider__header">
+        <div className="sb-slider__header">
           {label ? (
-            <label className="wc-field__label" id={ids.labelId} htmlFor={sliderId}>{label}</label>
+            <label className="sb-field__label" id={ids.labelId} htmlFor={sliderId}>{label}</label>
           ) : <span />}
           {showValue ? (
-            <output className="wc-slider__value" htmlFor={sliderId} aria-hidden="true">{formatted}</output>
+            <output className="sb-slider__value" htmlFor={sliderId} aria-hidden="true">{formatted}</output>
           ) : null}
         </div>
       ) : null}
-      {description ? <p className="wc-field__description" id={ids.descriptionId}>{description}</p> : null}
+      {description ? <p className="sb-field__description" id={ids.descriptionId}>{description}</p> : null}
       <input
         {...props}
         ref={ref}
         id={sliderId}
         type="range"
-        className="wc-slider__input"
+        className="sb-slider__input"
         style={fillStyle}
         min={range.min}
         max={range.max}
@@ -492,7 +492,7 @@ export const Slider = /*#__PURE__*/ forwardRef<HTMLInputElement, SliderProps>(fu
           onChange?.(event);
         }}
       />
-      {error ? <p className="wc-field__error" id={ids.errorId} role="alert">{error}</p> : null}
+      {error ? <p className="sb-field__error" id={ids.errorId} role="alert">{error}</p> : null}
     </div>
   );
 });

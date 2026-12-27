@@ -1,0 +1,41 @@
+
+> @steadyblocks/tokens@0.0.0 test /home/hatch/workspace/steadyblocks-rn-dialog/packages/tokens
+> node --test "test/*.test.mjs"
+
+✔ advanced-inputs.css covers every component class contract and is exported (1.670827ms)
+✔ advanced-inputs.css: semantic tokens, focus ring, reduced motion, forced colours (11.033168ms)
+✔ agent-chat.css covers every component class contract and is exported (10.714289ms)
+✔ agent-chat.css: semantic tokens, focus ring, reduced motion, forced colours (3.350639ms)
+✔ data.css covers every component class contract and is exported (7.997162ms)
+✔ data.css: semantic tokens, focus ring, reduced motion, forced colours (5.440915ms)
+✔ disclosure.css covers every component class contract (2.734484ms)
+✔ disclosure.css: semantic tokens, focus ring, reduced motion, forced colours (0.73995ms)
+✔ feedback.css covers every component class contract and is exported (20.315828ms)
+✔ feedback.css: semantic tokens, focus ring, reduced motion, forced colours (77.981888ms)
+✔ final-components.css covers every component class contract and is exported (78.225634ms)
+✔ final-components.css: semantic tokens, focus ring, reduced motion, forced colours (7.342449ms)
+✔ form-advanced.css covers every component class contract and is exported (5.006163ms)
+✔ form-advanced.css: semantic tokens, focus ring, reduced motion, forced colours (10.641209ms)
+✔ layout.css covers every component class contract and is exported (11.010994ms)
+✔ layout.css: semantic tokens, focus ring, reduced motion, forced colours (0.928904ms)
+✔ navigation.css covers every component class contract and is exported (9.634469ms)
+✔ navigation.css: semantic tokens, focus ring, reduced motion, forced colours (8.703141ms)
+✔ overlay.css covers every component class contract and is exported (9.158694ms)
+✔ overlay.css: semantic tokens, focus ring, reduced motion, forced colours (5.894766ms)
+✔ 12 palettes, each light and dark (21.795528ms)
+✔ all palettes pass WCAG AA text contrast in both modes (101.778058ms)
+✔ css variables use semantic names (0.560561ms)
+✔ native tokens are plain JS for every palette/mode, danger AA (73.281694ms)
+✔ status tokens pass AA in both modes (0.47313ms)
+✔ 4 curated palettes, 8 deprecated still resolve (1.440792ms)
+✔ status colours are in ThemeTokens for web and native alike (9.518956ms)
+✔ comfort axes: defaults, overrides, attributes and css vars (0.751898ms)
+✔ scales and comfort axes exist as CSS variables in tokens.css (0.907432ms)
+ℹ tests 29
+ℹ suites 0
+ℹ pass 29
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 5110.467967

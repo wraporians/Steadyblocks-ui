@@ -1,18 +1,18 @@
 {
-  "name": "wrapcraft",
+  "name": "steadyblocks",
   "version": "0.0.0",
   "components": [
     {
       "name": "button",
-      "spec": "@wrapcraft/core/button",
+      "spec": "@steadyblocks/core/button",
       "implementations": {
-        "react": "@wrapcraft/react",
-        "vue": "@wrapcraft/vue",
-        "react-native": "@wrapcraft/react-native"
+        "react": "@steadyblocks/react",
+        "vue": "@steadyblocks/vue",
+        "react-native": "@steadyblocks/react-native"
       },
       "styles": [
-        "@wrapcraft/tokens/tokens.css",
-        "@wrapcraft/tokens/button.css"
+        "@steadyblocks/tokens/tokens.css",
+        "@steadyblocks/tokens/button.css"
       ],
       "variants": [
         "primary",
@@ -37,15 +37,15 @@
     },
     {
       "name": "input",
-      "spec": "@wrapcraft/core/input",
+      "spec": "@steadyblocks/core/input",
       "implementations": {
-        "react": "@wrapcraft/react",
-        "vue": "@wrapcraft/vue",
-        "react-native": "@wrapcraft/react-native"
+        "react": "@steadyblocks/react",
+        "vue": "@steadyblocks/vue",
+        "react-native": "@steadyblocks/react-native"
       },
       "styles": [
-        "@wrapcraft/tokens/tokens.css",
-        "@wrapcraft/tokens/input.css"
+        "@steadyblocks/tokens/tokens.css",
+        "@steadyblocks/tokens/input.css"
       ],
       "status": "implemented",
       "sizes": [
@@ -65,15 +65,15 @@
     },
     {
       "name": "dialog",
-      "spec": "@wrapcraft/core/dialog",
+      "spec": "@steadyblocks/core/dialog",
       "implementations": {
-        "react": "@wrapcraft/react",
-        "vue": "@wrapcraft/vue",
-        "react-native": "@wrapcraft/react-native"
+        "react": "@steadyblocks/react",
+        "vue": "@steadyblocks/vue",
+        "react-native": "@steadyblocks/react-native"
       },
       "styles": [
-        "@wrapcraft/tokens/tokens.css",
-        "@wrapcraft/tokens/dialog.css"
+        "@steadyblocks/tokens/tokens.css",
+        "@steadyblocks/tokens/dialog.css"
       ],
       "status": "implemented",
       "sizes": [
@@ -89,15 +89,15 @@
     },
     {
       "name": "card",
-      "spec": "@wrapcraft/core/card",
+      "spec": "@steadyblocks/core/card",
       "implementations": {
-        "react": "@wrapcraft/react",
-        "vue": "@wrapcraft/vue",
-        "react-native": "@wrapcraft/react-native"
+        "react": "@steadyblocks/react",
+        "vue": "@steadyblocks/vue",
+        "react-native": "@steadyblocks/react-native"
       },
       "styles": [
-        "@wrapcraft/tokens/tokens.css",
-        "@wrapcraft/tokens/card.css"
+        "@steadyblocks/tokens/tokens.css",
+        "@steadyblocks/tokens/card.css"
       ],
       "status": "implemented",
       "variants": [
@@ -112,15 +112,15 @@
     },
     {
       "name": "badge",
-      "spec": "@wrapcraft/core/badge",
+      "spec": "@steadyblocks/core/badge",
       "implementations": {
-        "react": "@wrapcraft/react",
-        "vue": "@wrapcraft/vue",
-        "react-native": "@wrapcraft/react-native"
+        "react": "@steadyblocks/react",
+        "vue": "@steadyblocks/vue",
+        "react-native": "@steadyblocks/react-native"
       },
       "styles": [
-        "@wrapcraft/tokens/tokens.css",
-        "@wrapcraft/tokens/display.css"
+        "@steadyblocks/tokens/tokens.css",
+        "@steadyblocks/tokens/display.css"
       ],
       "status": "implemented",
       "variants": [
@@ -137,15 +137,15 @@
     },
     {
       "name": "avatar",
-      "spec": "@wrapcraft/core/avatar",
+      "spec": "@steadyblocks/core/avatar",
       "implementations": {
-        "react": "@wrapcraft/react",
-        "vue": "@wrapcraft/vue",
-        "react-native": "@wrapcraft/react-native"
+        "react": "@steadyblocks/react",
+        "vue": "@steadyblocks/vue",
+        "react-native": "@steadyblocks/react-native"
       },
       "styles": [
-        "@wrapcraft/tokens/tokens.css",
-        "@wrapcraft/tokens/display.css"
+        "@steadyblocks/tokens/tokens.css",
+        "@steadyblocks/tokens/display.css"
       ],
       "status": "implemented",
       "sizes": [
@@ -160,15 +160,15 @@
     },
     {
       "name": "separator",
-      "spec": "@wrapcraft/core/separator",
+      "spec": "@steadyblocks/core/separator",
       "implementations": {
-        "react": "@wrapcraft/react",
-        "vue": "@wrapcraft/vue",
-        "react-native": "@wrapcraft/react-native"
+        "react": "@steadyblocks/react",
+        "vue": "@steadyblocks/vue",
+        "react-native": "@steadyblocks/react-native"
       },
       "styles": [
-        "@wrapcraft/tokens/tokens.css",
-        "@wrapcraft/tokens/display.css"
+        "@steadyblocks/tokens/tokens.css",
+        "@steadyblocks/tokens/display.css"
       ],
       "status": "implemented",
       "variants": [
@@ -182,15 +182,15 @@
     },
     {
       "name": "skeleton",
-      "spec": "@wrapcraft/core/skeleton",
+      "spec": "@steadyblocks/core/skeleton",
       "implementations": {
-        "react": "@wrapcraft/react",
-        "vue": "@wrapcraft/vue",
-        "react-native": "@wrapcraft/react-native"
+        "react": "@steadyblocks/react",
+        "vue": "@steadyblocks/vue",
+        "react-native": "@steadyblocks/react-native"
       },
       "styles": [
-        "@wrapcraft/tokens/tokens.css",
-        "@wrapcraft/tokens/display.css"
+        "@steadyblocks/tokens/tokens.css",
+        "@steadyblocks/tokens/display.css"
       ],
       "status": "implemented",
       "variants": [
@@ -204,15 +204,15 @@
     },
     {
       "name": "spinner",
-      "spec": "@wrapcraft/core/spinner",
+      "spec": "@steadyblocks/core/spinner",
       "implementations": {
-        "react": "@wrapcraft/react",
-        "vue": "@wrapcraft/vue",
-        "react-native": "@wrapcraft/react-native"
+        "react": "@steadyblocks/react",
+        "vue": "@steadyblocks/vue",
+        "react-native": "@steadyblocks/react-native"
       },
       "styles": [
-        "@wrapcraft/tokens/tokens.css",
-        "@wrapcraft/tokens/display.css"
+        "@steadyblocks/tokens/tokens.css",
+        "@steadyblocks/tokens/display.css"
       ],
       "status": "implemented",
       "sizes": [
@@ -226,15 +226,15 @@
     },
     {
       "name": "progress",
-      "spec": "@wrapcraft/core/progress",
+      "spec": "@steadyblocks/core/progress",
       "implementations": {
-        "react": "@wrapcraft/react",
-        "vue": "@wrapcraft/vue",
-        "react-native": "@wrapcraft/react-native"
+        "react": "@steadyblocks/react",
+        "vue": "@steadyblocks/vue",
+        "react-native": "@steadyblocks/react-native"
       },
       "styles": [
-        "@wrapcraft/tokens/tokens.css",
-        "@wrapcraft/tokens/display.css"
+        "@steadyblocks/tokens/tokens.css",
+        "@steadyblocks/tokens/display.css"
       ],
       "status": "implemented",
       "states": [
@@ -244,15 +244,15 @@
     },
     {
       "name": "label",
-      "spec": "@wrapcraft/core/label",
+      "spec": "@steadyblocks/core/label",
       "implementations": {
-        "react": "@wrapcraft/react",
-        "vue": "@wrapcraft/vue",
-        "react-native": "@wrapcraft/react-native"
+        "react": "@steadyblocks/react",
+        "vue": "@steadyblocks/vue",
+        "react-native": "@steadyblocks/react-native"
       },
       "styles": [
-        "@wrapcraft/tokens/tokens.css",
-        "@wrapcraft/tokens/form.css"
+        "@steadyblocks/tokens/tokens.css",
+        "@steadyblocks/tokens/form.css"
       ],
       "status": "implemented",
       "states": [
@@ -263,15 +263,15 @@
     },
     {
       "name": "textarea",
-      "spec": "@wrapcraft/core/textarea",
+      "spec": "@steadyblocks/core/textarea",
       "implementations": {
-        "react": "@wrapcraft/react",
-        "vue": "@wrapcraft/vue",
-        "react-native": "@wrapcraft/react-native"
+        "react": "@steadyblocks/react",
+        "vue": "@steadyblocks/vue",
+        "react-native": "@steadyblocks/react-native"
       },
       "styles": [
-        "@wrapcraft/tokens/tokens.css",
-        "@wrapcraft/tokens/form.css"
+        "@steadyblocks/tokens/tokens.css",
+        "@steadyblocks/tokens/form.css"
       ],
       "status": "implemented",
       "sizes": [
@@ -291,15 +291,15 @@
     },
     {
       "name": "checkbox",
-      "spec": "@wrapcraft/core/checkbox",
+      "spec": "@steadyblocks/core/checkbox",
       "implementations": {
-        "react": "@wrapcraft/react",
-        "vue": "@wrapcraft/vue",
-        "react-native": "@wrapcraft/react-native"
+        "react": "@steadyblocks/react",
+        "vue": "@steadyblocks/vue",
+        "react-native": "@steadyblocks/react-native"
       },
       "styles": [
-        "@wrapcraft/tokens/tokens.css",
-        "@wrapcraft/tokens/form.css"
+        "@steadyblocks/tokens/tokens.css",
+        "@steadyblocks/tokens/form.css"
       ],
       "status": "implemented",
       "sizes": [
@@ -320,15 +320,15 @@
     },
     {
       "name": "switch",
-      "spec": "@wrapcraft/core/switch",
+      "spec": "@steadyblocks/core/switch",
       "implementations": {
-        "react": "@wrapcraft/react",
-        "vue": "@wrapcraft/vue",
-        "react-native": "@wrapcraft/react-native"
+        "react": "@steadyblocks/react",
+        "vue": "@steadyblocks/vue",
+        "react-native": "@steadyblocks/react-native"
       },
       "styles": [
-        "@wrapcraft/tokens/tokens.css",
-        "@wrapcraft/tokens/form.css"
+        "@steadyblocks/tokens/tokens.css",
+        "@steadyblocks/tokens/form.css"
       ],
       "status": "implemented",
       "sizes": [
@@ -346,15 +346,15 @@
     },
     {
       "name": "radio-group",
-      "spec": "@wrapcraft/core/radio-group",
+      "spec": "@steadyblocks/core/radio-group",
       "implementations": {
-        "react": "@wrapcraft/react",
-        "vue": "@wrapcraft/vue",
-        "react-native": "@wrapcraft/react-native"
+        "react": "@steadyblocks/react",
+        "vue": "@steadyblocks/vue",
+        "react-native": "@steadyblocks/react-native"
       },
       "styles": [
-        "@wrapcraft/tokens/tokens.css",
-        "@wrapcraft/tokens/form.css"
+        "@steadyblocks/tokens/tokens.css",
+        "@steadyblocks/tokens/form.css"
       ],
       "status": "implemented",
       "variants": [
@@ -373,15 +373,15 @@
     },
     {
       "name": "alert",
-      "spec": "@wrapcraft/core/alert",
+      "spec": "@steadyblocks/core/alert",
       "implementations": {
-        "react": "@wrapcraft/react",
-        "vue": "@wrapcraft/vue",
-        "react-native": "@wrapcraft/react-native"
+        "react": "@steadyblocks/react",
+        "vue": "@steadyblocks/vue",
+        "react-native": "@steadyblocks/react-native"
       },
       "styles": [
-        "@wrapcraft/tokens/tokens.css",
-        "@wrapcraft/tokens/disclosure.css"
+        "@steadyblocks/tokens/tokens.css",
+        "@steadyblocks/tokens/disclosure.css"
       ],
       "status": "implemented",
       "variants": [
@@ -399,15 +399,15 @@
     },
     {
       "name": "accordion",
-      "spec": "@wrapcraft/core/accordion",
+      "spec": "@steadyblocks/core/accordion",
       "implementations": {
-        "react": "@wrapcraft/react",
-        "vue": "@wrapcraft/vue",
-        "react-native": "@wrapcraft/react-native"
+        "react": "@steadyblocks/react",
+        "vue": "@steadyblocks/vue",
+        "react-native": "@steadyblocks/react-native"
       },
       "styles": [
-        "@wrapcraft/tokens/tokens.css",
-        "@wrapcraft/tokens/disclosure.css"
+        "@steadyblocks/tokens/tokens.css",
+        "@steadyblocks/tokens/disclosure.css"
       ],
       "status": "implemented",
       "variants": [
@@ -424,15 +424,15 @@
     },
     {
       "name": "collapsible",
-      "spec": "@wrapcraft/core/collapsible",
+      "spec": "@steadyblocks/core/collapsible",
       "implementations": {
-        "react": "@wrapcraft/react",
-        "vue": "@wrapcraft/vue",
-        "react-native": "@wrapcraft/react-native"
+        "react": "@steadyblocks/react",
+        "vue": "@steadyblocks/vue",
+        "react-native": "@steadyblocks/react-native"
       },
       "styles": [
-        "@wrapcraft/tokens/tokens.css",
-        "@wrapcraft/tokens/disclosure.css"
+        "@steadyblocks/tokens/tokens.css",
+        "@steadyblocks/tokens/disclosure.css"
       ],
       "status": "implemented",
       "states": [
@@ -445,15 +445,15 @@
     },
     {
       "name": "tabs",
-      "spec": "@wrapcraft/core/tabs",
+      "spec": "@steadyblocks/core/tabs",
       "implementations": {
-        "react": "@wrapcraft/react",
-        "vue": "@wrapcraft/vue",
-        "react-native": "@wrapcraft/react-native"
+        "react": "@steadyblocks/react",
+        "vue": "@steadyblocks/vue",
+        "react-native": "@steadyblocks/react-native"
       },
       "styles": [
-        "@wrapcraft/tokens/tokens.css",
-        "@wrapcraft/tokens/disclosure.css"
+        "@steadyblocks/tokens/tokens.css",
+        "@steadyblocks/tokens/disclosure.css"
       ],
       "status": "implemented",
       "variants": [
@@ -470,15 +470,15 @@
     },
     {
       "name": "toggle",
-      "spec": "@wrapcraft/core/toggle",
+      "spec": "@steadyblocks/core/toggle",
       "implementations": {
-        "react": "@wrapcraft/react",
-        "vue": "@wrapcraft/vue",
-        "react-native": "@wrapcraft/react-native"
+        "react": "@steadyblocks/react",
+        "vue": "@steadyblocks/vue",
+        "react-native": "@steadyblocks/react-native"
       },
       "styles": [
-        "@wrapcraft/tokens/tokens.css",
-        "@wrapcraft/tokens/disclosure.css"
+        "@steadyblocks/tokens/tokens.css",
+        "@steadyblocks/tokens/disclosure.css"
       ],
       "status": "implemented",
       "variants": [
@@ -501,15 +501,15 @@
     },
     {
       "name": "aspect-ratio",
-      "spec": "@wrapcraft/core/aspect-ratio",
+      "spec": "@steadyblocks/core/aspect-ratio",
       "implementations": {
-        "react": "@wrapcraft/react",
-        "vue": "@wrapcraft/vue",
-        "react-native": "@wrapcraft/react-native"
+        "react": "@steadyblocks/react",
+        "vue": "@steadyblocks/vue",
+        "react-native": "@steadyblocks/react-native"
       },
       "styles": [
-        "@wrapcraft/tokens/tokens.css",
-        "@wrapcraft/tokens/layout.css"
+        "@steadyblocks/tokens/tokens.css",
+        "@steadyblocks/tokens/layout.css"
       ],
       "status": "implemented",
       "states": [
@@ -519,15 +519,15 @@
     },
     {
       "name": "breadcrumb",
-      "spec": "@wrapcraft/core/breadcrumb",
+      "spec": "@steadyblocks/core/breadcrumb",
       "implementations": {
-        "react": "@wrapcraft/react",
-        "vue": "@wrapcraft/vue",
-        "react-native": "@wrapcraft/react-native"
+        "react": "@steadyblocks/react",
+        "vue": "@steadyblocks/vue",
+        "react-native": "@steadyblocks/react-native"
       },
       "styles": [
-        "@wrapcraft/tokens/tokens.css",
-        "@wrapcraft/tokens/layout.css"
+        "@steadyblocks/tokens/tokens.css",
+        "@steadyblocks/tokens/layout.css"
       ],
       "status": "implemented",
       "states": [
@@ -539,15 +539,15 @@
     },
     {
       "name": "button-group",
-      "spec": "@wrapcraft/core/button-group",
+      "spec": "@steadyblocks/core/button-group",
       "implementations": {
-        "react": "@wrapcraft/react",
-        "vue": "@wrapcraft/vue",
-        "react-native": "@wrapcraft/react-native"
+        "react": "@steadyblocks/react",
+        "vue": "@steadyblocks/vue",
+        "react-native": "@steadyblocks/react-native"
       },
       "styles": [
-        "@wrapcraft/tokens/tokens.css",
-        "@wrapcraft/tokens/layout.css"
+        "@steadyblocks/tokens/tokens.css",
+        "@steadyblocks/tokens/layout.css"
       ],
       "status": "implemented",
       "variants": [
@@ -563,15 +563,15 @@
     },
     {
       "name": "kbd",
-      "spec": "@wrapcraft/core/kbd",
+      "spec": "@steadyblocks/core/kbd",
       "implementations": {
-        "react": "@wrapcraft/react",
-        "vue": "@wrapcraft/vue",
-        "react-native": "@wrapcraft/react-native"
+        "react": "@steadyblocks/react",
+        "vue": "@steadyblocks/vue",
+        "react-native": "@steadyblocks/react-native"
       },
       "styles": [
-        "@wrapcraft/tokens/tokens.css",
-        "@wrapcraft/tokens/layout.css"
+        "@steadyblocks/tokens/tokens.css",
+        "@steadyblocks/tokens/layout.css"
       ],
       "status": "implemented",
       "sizes": [
@@ -585,15 +585,15 @@
     },
     {
       "name": "typography",
-      "spec": "@wrapcraft/core/typography",
+      "spec": "@steadyblocks/core/typography",
       "implementations": {
-        "react": "@wrapcraft/react",
-        "vue": "@wrapcraft/vue",
-        "react-native": "@wrapcraft/react-native"
+        "react": "@steadyblocks/react",
+        "vue": "@steadyblocks/vue",
+        "react-native": "@steadyblocks/react-native"
       },
       "styles": [
-        "@wrapcraft/tokens/tokens.css",
-        "@wrapcraft/tokens/layout.css"
+        "@steadyblocks/tokens/tokens.css",
+        "@steadyblocks/tokens/layout.css"
       ],
       "status": "implemented",
       "variants": [
@@ -613,15 +613,15 @@
     },
     {
       "name": "popover",
-      "spec": "@wrapcraft/core/popover",
+      "spec": "@steadyblocks/core/popover",
       "implementations": {
-        "react": "@wrapcraft/react",
-        "vue": "@wrapcraft/vue",
-        "react-native": "@wrapcraft/react-native"
+        "react": "@steadyblocks/react",
+        "vue": "@steadyblocks/vue",
+        "react-native": "@steadyblocks/react-native"
       },
       "styles": [
-        "@wrapcraft/tokens/tokens.css",
-        "@wrapcraft/tokens/overlay.css"
+        "@steadyblocks/tokens/tokens.css",
+        "@steadyblocks/tokens/overlay.css"
       ],
       "status": "implemented",
       "variants": [
@@ -640,15 +640,15 @@
     },
     {
       "name": "tooltip",
-      "spec": "@wrapcraft/core/tooltip",
+      "spec": "@steadyblocks/core/tooltip",
       "implementations": {
-        "react": "@wrapcraft/react",
-        "vue": "@wrapcraft/vue",
-        "react-native": "@wrapcraft/react-native"
+        "react": "@steadyblocks/react",
+        "vue": "@steadyblocks/vue",
+        "react-native": "@steadyblocks/react-native"
       },
       "styles": [
-        "@wrapcraft/tokens/tokens.css",
-        "@wrapcraft/tokens/overlay.css"
+        "@steadyblocks/tokens/tokens.css",
+        "@steadyblocks/tokens/overlay.css"
       ],
       "status": "implemented",
       "variants": [
@@ -667,15 +667,15 @@
     },
     {
       "name": "hover-card",
-      "spec": "@wrapcraft/core/hover-card",
+      "spec": "@steadyblocks/core/hover-card",
       "implementations": {
-        "react": "@wrapcraft/react",
-        "vue": "@wrapcraft/vue",
-        "react-native": "@wrapcraft/react-native"
+        "react": "@steadyblocks/react",
+        "vue": "@steadyblocks/vue",
+        "react-native": "@steadyblocks/react-native"
       },
       "styles": [
-        "@wrapcraft/tokens/tokens.css",
-        "@wrapcraft/tokens/overlay.css"
+        "@steadyblocks/tokens/tokens.css",
+        "@steadyblocks/tokens/overlay.css"
       ],
       "status": "implemented",
       "variants": [
@@ -693,15 +693,15 @@
     },
     {
       "name": "sheet",
-      "spec": "@wrapcraft/core/sheet",
+      "spec": "@steadyblocks/core/sheet",
       "implementations": {
-        "react": "@wrapcraft/react",
-        "vue": "@wrapcraft/vue",
-        "react-native": "@wrapcraft/react-native"
+        "react": "@steadyblocks/react",
+        "vue": "@steadyblocks/vue",
+        "react-native": "@steadyblocks/react-native"
       },
       "styles": [
-        "@wrapcraft/tokens/tokens.css",
-        "@wrapcraft/tokens/overlay.css"
+        "@steadyblocks/tokens/tokens.css",
+        "@steadyblocks/tokens/overlay.css"
       ],
       "status": "implemented",
       "variants": [
@@ -720,15 +720,15 @@
     },
     {
       "name": "drawer",
-      "spec": "@wrapcraft/core/drawer",
+      "spec": "@steadyblocks/core/drawer",
       "implementations": {
-        "react": "@wrapcraft/react",
-        "vue": "@wrapcraft/vue",
-        "react-native": "@wrapcraft/react-native"
+        "react": "@steadyblocks/react",
+        "vue": "@steadyblocks/vue",
+        "react-native": "@steadyblocks/react-native"
       },
       "styles": [
-        "@wrapcraft/tokens/tokens.css",
-        "@wrapcraft/tokens/overlay.css"
+        "@steadyblocks/tokens/tokens.css",
+        "@steadyblocks/tokens/overlay.css"
       ],
       "status": "implemented",
       "variants": [
@@ -747,15 +747,15 @@
     },
     {
       "name": "field",
-      "spec": "@wrapcraft/core/field",
+      "spec": "@steadyblocks/core/field",
       "implementations": {
-        "react": "@wrapcraft/react",
-        "vue": "@wrapcraft/vue",
-        "react-native": "@wrapcraft/react-native"
+        "react": "@steadyblocks/react",
+        "vue": "@steadyblocks/vue",
+        "react-native": "@steadyblocks/react-native"
       },
       "styles": [
-        "@wrapcraft/tokens/tokens.css",
-        "@wrapcraft/tokens/form-advanced.css"
+        "@steadyblocks/tokens/tokens.css",
+        "@steadyblocks/tokens/form-advanced.css"
       ],
       "status": "implemented",
       "variants": [
@@ -771,15 +771,15 @@
     },
     {
       "name": "input-group",
-      "spec": "@wrapcraft/core/input-group",
+      "spec": "@steadyblocks/core/input-group",
       "implementations": {
-        "react": "@wrapcraft/react",
-        "vue": "@wrapcraft/vue",
-        "react-native": "@wrapcraft/react-native"
+        "react": "@steadyblocks/react",
+        "vue": "@steadyblocks/vue",
+        "react-native": "@steadyblocks/react-native"
       },
       "styles": [
-        "@wrapcraft/tokens/tokens.css",
-        "@wrapcraft/tokens/form-advanced.css"
+        "@steadyblocks/tokens/tokens.css",
+        "@steadyblocks/tokens/form-advanced.css"
       ],
       "status": "implemented",
       "sizes": [
@@ -799,15 +799,15 @@
     },
     {
       "name": "input-otp",
-      "spec": "@wrapcraft/core/input-otp",
+      "spec": "@steadyblocks/core/input-otp",
       "implementations": {
-        "react": "@wrapcraft/react",
-        "vue": "@wrapcraft/vue",
-        "react-native": "@wrapcraft/react-native"
+        "react": "@steadyblocks/react",
+        "vue": "@steadyblocks/vue",
+        "react-native": "@steadyblocks/react-native"
       },
       "styles": [
-        "@wrapcraft/tokens/tokens.css",
-        "@wrapcraft/tokens/form-advanced.css"
+        "@steadyblocks/tokens/tokens.css",
+        "@steadyblocks/tokens/form-advanced.css"
       ],
       "status": "implemented",
       "states": [
@@ -821,15 +821,15 @@
     },
     {
       "name": "native-select",
-      "spec": "@wrapcraft/core/native-select",
+      "spec": "@steadyblocks/core/native-select",
       "implementations": {
-        "react": "@wrapcraft/react",
-        "vue": "@wrapcraft/vue",
-        "react-native": "@wrapcraft/react-native"
+        "react": "@steadyblocks/react",
+        "vue": "@steadyblocks/vue",
+        "react-native": "@steadyblocks/react-native"
       },
       "styles": [
-        "@wrapcraft/tokens/tokens.css",
-        "@wrapcraft/tokens/form-advanced.css"
+        "@steadyblocks/tokens/tokens.css",
+        "@steadyblocks/tokens/form-advanced.css"
       ],
       "status": "implemented",
       "sizes": [
@@ -848,15 +848,15 @@
     },
     {
       "name": "slider",
-      "spec": "@wrapcraft/core/slider",
+      "spec": "@steadyblocks/core/slider",
       "implementations": {
-        "react": "@wrapcraft/react",
-        "vue": "@wrapcraft/vue",
-        "react-native": "@wrapcraft/react-native"
+        "react": "@steadyblocks/react",
+        "vue": "@steadyblocks/vue",
+        "react-native": "@steadyblocks/react-native"
       },
       "styles": [
-        "@wrapcraft/tokens/tokens.css",
-        "@wrapcraft/tokens/form-advanced.css"
+        "@steadyblocks/tokens/tokens.css",
+        "@steadyblocks/tokens/form-advanced.css"
       ],
       "status": "implemented",
       "sizes": [
@@ -874,15 +874,15 @@
     },
     {
       "name": "dropdown-menu",
-      "spec": "@wrapcraft/core/dropdown-menu",
+      "spec": "@steadyblocks/core/dropdown-menu",
       "implementations": {
-        "react": "@wrapcraft/react",
-        "vue": "@wrapcraft/vue",
-        "react-native": "@wrapcraft/react-native"
+        "react": "@steadyblocks/react",
+        "vue": "@steadyblocks/vue",
+        "react-native": "@steadyblocks/react-native"
       },
       "styles": [
-        "@wrapcraft/tokens/tokens.css",
-        "@wrapcraft/tokens/data.css"
+        "@steadyblocks/tokens/tokens.css",
+        "@steadyblocks/tokens/data.css"
       ],
       "status": "implemented",
       "variants": [
@@ -900,15 +900,15 @@
     },
     {
       "name": "select",
-      "spec": "@wrapcraft/core/select",
+      "spec": "@steadyblocks/core/select",
       "implementations": {
-        "react": "@wrapcraft/react",
-        "vue": "@wrapcraft/vue",
-        "react-native": "@wrapcraft/react-native"
+        "react": "@steadyblocks/react",
+        "vue": "@steadyblocks/vue",
+        "react-native": "@steadyblocks/react-native"
       },
       "styles": [
-        "@wrapcraft/tokens/tokens.css",
-        "@wrapcraft/tokens/data.css"
+        "@steadyblocks/tokens/tokens.css",
+        "@steadyblocks/tokens/data.css"
       ],
       "status": "implemented",
       "sizes": [
@@ -928,15 +928,15 @@
     },
     {
       "name": "table",
-      "spec": "@wrapcraft/core/table",
+      "spec": "@steadyblocks/core/table",
       "implementations": {
-        "react": "@wrapcraft/react",
-        "vue": "@wrapcraft/vue",
-        "react-native": "@wrapcraft/react-native"
+        "react": "@steadyblocks/react",
+        "vue": "@steadyblocks/vue",
+        "react-native": "@steadyblocks/react-native"
       },
       "styles": [
-        "@wrapcraft/tokens/tokens.css",
-        "@wrapcraft/tokens/data.css"
+        "@steadyblocks/tokens/tokens.css",
+        "@steadyblocks/tokens/data.css"
       ],
       "status": "implemented",
       "sizes": [
@@ -955,15 +955,15 @@
     },
     {
       "name": "pagination",
-      "spec": "@wrapcraft/core/pagination",
+      "spec": "@steadyblocks/core/pagination",
       "implementations": {
-        "react": "@wrapcraft/react",
-        "vue": "@wrapcraft/vue",
-        "react-native": "@wrapcraft/react-native"
+        "react": "@steadyblocks/react",
+        "vue": "@steadyblocks/vue",
+        "react-native": "@steadyblocks/react-native"
       },
       "styles": [
-        "@wrapcraft/tokens/tokens.css",
-        "@wrapcraft/tokens/data.css"
+        "@steadyblocks/tokens/tokens.css",
+        "@steadyblocks/tokens/data.css"
       ],
       "status": "implemented",
       "sizes": [
@@ -981,15 +981,15 @@
     },
     {
       "name": "scroll-area",
-      "spec": "@wrapcraft/core/scroll-area",
+      "spec": "@steadyblocks/core/scroll-area",
       "implementations": {
-        "react": "@wrapcraft/react",
-        "vue": "@wrapcraft/vue",
-        "react-native": "@wrapcraft/react-native"
+        "react": "@steadyblocks/react",
+        "vue": "@steadyblocks/vue",
+        "react-native": "@steadyblocks/react-native"
       },
       "styles": [
-        "@wrapcraft/tokens/tokens.css",
-        "@wrapcraft/tokens/data.css"
+        "@steadyblocks/tokens/tokens.css",
+        "@steadyblocks/tokens/data.css"
       ],
       "status": "implemented",
       "variants": [
@@ -1006,15 +1006,15 @@
     },
     {
       "name": "alert-dialog",
-      "spec": "@wrapcraft/core/alert-dialog",
+      "spec": "@steadyblocks/core/alert-dialog",
       "implementations": {
-        "react": "@wrapcraft/react",
-        "vue": "@wrapcraft/vue",
-        "react-native": "@wrapcraft/react-native"
+        "react": "@steadyblocks/react",
+        "vue": "@steadyblocks/vue",
+        "react-native": "@steadyblocks/react-native"
       },
       "styles": [
-        "@wrapcraft/tokens/tokens.css",
-        "@wrapcraft/tokens/navigation.css"
+        "@steadyblocks/tokens/tokens.css",
+        "@steadyblocks/tokens/navigation.css"
       ],
       "status": "implemented",
       "variants": [
@@ -1035,15 +1035,15 @@
     },
     {
       "name": "context-menu",
-      "spec": "@wrapcraft/core/context-menu",
+      "spec": "@steadyblocks/core/context-menu",
       "implementations": {
-        "react": "@wrapcraft/react",
-        "vue": "@wrapcraft/vue",
-        "react-native": "@wrapcraft/react-native"
+        "react": "@steadyblocks/react",
+        "vue": "@steadyblocks/vue",
+        "react-native": "@steadyblocks/react-native"
       },
       "styles": [
-        "@wrapcraft/tokens/tokens.css",
-        "@wrapcraft/tokens/navigation.css"
+        "@steadyblocks/tokens/tokens.css",
+        "@steadyblocks/tokens/navigation.css"
       ],
       "status": "implemented",
       "variants": [
@@ -1061,15 +1061,15 @@
     },
     {
       "name": "menubar",
-      "spec": "@wrapcraft/core/menubar",
+      "spec": "@steadyblocks/core/menubar",
       "implementations": {
-        "react": "@wrapcraft/react",
-        "vue": "@wrapcraft/vue",
-        "react-native": "@wrapcraft/react-native"
+        "react": "@steadyblocks/react",
+        "vue": "@steadyblocks/vue",
+        "react-native": "@steadyblocks/react-native"
       },
       "styles": [
-        "@wrapcraft/tokens/tokens.css",
-        "@wrapcraft/tokens/navigation.css"
+        "@steadyblocks/tokens/tokens.css",
+        "@steadyblocks/tokens/navigation.css"
       ],
       "status": "implemented",
       "variants": [
@@ -1092,15 +1092,15 @@
     },
     {
       "name": "navigation-menu",
-      "spec": "@wrapcraft/core/navigation-menu",
+      "spec": "@steadyblocks/core/navigation-menu",
       "implementations": {
-        "react": "@wrapcraft/react",
-        "vue": "@wrapcraft/vue",
-        "react-native": "@wrapcraft/react-native"
+        "react": "@steadyblocks/react",
+        "vue": "@steadyblocks/vue",
+        "react-native": "@steadyblocks/react-native"
       },
       "styles": [
-        "@wrapcraft/tokens/tokens.css",
-        "@wrapcraft/tokens/navigation.css"
+        "@steadyblocks/tokens/tokens.css",
+        "@steadyblocks/tokens/navigation.css"
       ],
       "status": "implemented",
       "variants": [
@@ -1118,15 +1118,15 @@
     },
     {
       "name": "toggle-group",
-      "spec": "@wrapcraft/core/toggle-group",
+      "spec": "@steadyblocks/core/toggle-group",
       "implementations": {
-        "react": "@wrapcraft/react",
-        "vue": "@wrapcraft/vue",
-        "react-native": "@wrapcraft/react-native"
+        "react": "@steadyblocks/react",
+        "vue": "@steadyblocks/vue",
+        "react-native": "@steadyblocks/react-native"
       },
       "styles": [
-        "@wrapcraft/tokens/tokens.css",
-        "@wrapcraft/tokens/navigation.css"
+        "@steadyblocks/tokens/tokens.css",
+        "@steadyblocks/tokens/navigation.css"
       ],
       "status": "implemented",
       "variants": [
@@ -1150,15 +1150,15 @@
     },
     {
       "name": "attachment",
-      "spec": "@wrapcraft/core/attachment",
+      "spec": "@steadyblocks/core/attachment",
       "implementations": {
-        "react": "@wrapcraft/react",
-        "vue": "@wrapcraft/vue",
-        "react-native": "@wrapcraft/react-native"
+        "react": "@steadyblocks/react",
+        "vue": "@steadyblocks/vue",
+        "react-native": "@steadyblocks/react-native"
       },
       "styles": [
-        "@wrapcraft/tokens/tokens.css",
-        "@wrapcraft/tokens/agent-chat.css"
+        "@steadyblocks/tokens/tokens.css",
+        "@steadyblocks/tokens/agent-chat.css"
       ],
       "status": "implemented",
       "variants": [
@@ -1178,15 +1178,15 @@
     },
     {
       "name": "bubble",
-      "spec": "@wrapcraft/core/bubble",
+      "spec": "@steadyblocks/core/bubble",
       "implementations": {
-        "react": "@wrapcraft/react",
-        "vue": "@wrapcraft/vue",
-        "react-native": "@wrapcraft/react-native"
+        "react": "@steadyblocks/react",
+        "vue": "@steadyblocks/vue",
+        "react-native": "@steadyblocks/react-native"
       },
       "styles": [
-        "@wrapcraft/tokens/tokens.css",
-        "@wrapcraft/tokens/agent-chat.css"
+        "@steadyblocks/tokens/tokens.css",
+        "@steadyblocks/tokens/agent-chat.css"
       ],
       "status": "implemented",
       "variants": [
@@ -1209,15 +1209,15 @@
     },
     {
       "name": "message",
-      "spec": "@wrapcraft/core/message",
+      "spec": "@steadyblocks/core/message",
       "implementations": {
-        "react": "@wrapcraft/react",
-        "vue": "@wrapcraft/vue",
-        "react-native": "@wrapcraft/react-native"
+        "react": "@steadyblocks/react",
+        "vue": "@steadyblocks/vue",
+        "react-native": "@steadyblocks/react-native"
       },
       "styles": [
-        "@wrapcraft/tokens/tokens.css",
-        "@wrapcraft/tokens/agent-chat.css"
+        "@steadyblocks/tokens/tokens.css",
+        "@steadyblocks/tokens/agent-chat.css"
       ],
       "status": "implemented",
       "variants": [
@@ -1238,15 +1238,15 @@
     },
     {
       "name": "message-scroller",
-      "spec": "@wrapcraft/core/message-scroller",
+      "spec": "@steadyblocks/core/message-scroller",
       "implementations": {
-        "react": "@wrapcraft/react",
-        "vue": "@wrapcraft/vue",
-        "react-native": "@wrapcraft/react-native"
+        "react": "@steadyblocks/react",
+        "vue": "@steadyblocks/vue",
+        "react-native": "@steadyblocks/react-native"
       },
       "styles": [
-        "@wrapcraft/tokens/tokens.css",
-        "@wrapcraft/tokens/agent-chat.css"
+        "@steadyblocks/tokens/tokens.css",
+        "@steadyblocks/tokens/agent-chat.css"
       ],
       "status": "implemented",
       "states": [
@@ -1258,15 +1258,15 @@
     },
     {
       "name": "trace",
-      "spec": "@wrapcraft/core/trace",
+      "spec": "@steadyblocks/core/trace",
       "implementations": {
-        "react": "@wrapcraft/react",
-        "vue": "@wrapcraft/vue",
-        "react-native": "@wrapcraft/react-native"
+        "react": "@steadyblocks/react",
+        "vue": "@steadyblocks/vue",
+        "react-native": "@steadyblocks/react-native"
       },
       "styles": [
-        "@wrapcraft/tokens/tokens.css",
-        "@wrapcraft/tokens/agent-chat.css"
+        "@steadyblocks/tokens/tokens.css",
+        "@steadyblocks/tokens/agent-chat.css"
       ],
       "status": "implemented",
       "states": [
@@ -1281,15 +1281,15 @@
     },
     {
       "name": "empty",
-      "spec": "@wrapcraft/core/empty",
+      "spec": "@steadyblocks/core/empty",
       "implementations": {
-        "react": "@wrapcraft/react",
-        "vue": "@wrapcraft/vue",
-        "react-native": "@wrapcraft/react-native"
+        "react": "@steadyblocks/react",
+        "vue": "@steadyblocks/vue",
+        "react-native": "@steadyblocks/react-native"
       },
       "styles": [
-        "@wrapcraft/tokens/tokens.css",
-        "@wrapcraft/tokens/feedback.css"
+        "@steadyblocks/tokens/tokens.css",
+        "@steadyblocks/tokens/feedback.css"
       ],
       "status": "implemented",
       "variants": [
@@ -1305,15 +1305,15 @@
     },
     {
       "name": "item",
-      "spec": "@wrapcraft/core/item",
+      "spec": "@steadyblocks/core/item",
       "implementations": {
-        "react": "@wrapcraft/react",
-        "vue": "@wrapcraft/vue",
-        "react-native": "@wrapcraft/react-native"
+        "react": "@steadyblocks/react",
+        "vue": "@steadyblocks/vue",
+        "react-native": "@steadyblocks/react-native"
       },
       "styles": [
-        "@wrapcraft/tokens/tokens.css",
-        "@wrapcraft/tokens/feedback.css"
+        "@steadyblocks/tokens/tokens.css",
+        "@steadyblocks/tokens/feedback.css"
       ],
       "status": "implemented",
       "variants": [
@@ -1336,15 +1336,15 @@
     },
     {
       "name": "marker",
-      "spec": "@wrapcraft/core/marker",
+      "spec": "@steadyblocks/core/marker",
       "implementations": {
-        "react": "@wrapcraft/react",
-        "vue": "@wrapcraft/vue",
-        "react-native": "@wrapcraft/react-native"
+        "react": "@steadyblocks/react",
+        "vue": "@steadyblocks/vue",
+        "react-native": "@steadyblocks/react-native"
       },
       "styles": [
-        "@wrapcraft/tokens/tokens.css",
-        "@wrapcraft/tokens/feedback.css"
+        "@steadyblocks/tokens/tokens.css",
+        "@steadyblocks/tokens/feedback.css"
       ],
       "status": "implemented",
       "variants": [
@@ -1368,15 +1368,15 @@
     },
     {
       "name": "direction",
-      "spec": "@wrapcraft/core/direction",
+      "spec": "@steadyblocks/core/direction",
       "implementations": {
-        "react": "@wrapcraft/react",
-        "vue": "@wrapcraft/vue",
-        "react-native": "@wrapcraft/react-native"
+        "react": "@steadyblocks/react",
+        "vue": "@steadyblocks/vue",
+        "react-native": "@steadyblocks/react-native"
       },
       "styles": [
-        "@wrapcraft/tokens/tokens.css",
-        "@wrapcraft/tokens/feedback.css"
+        "@steadyblocks/tokens/tokens.css",
+        "@steadyblocks/tokens/feedback.css"
       ],
       "status": "implemented",
       "variants": [
@@ -1390,15 +1390,15 @@
     },
     {
       "name": "toast",
-      "spec": "@wrapcraft/core/toast",
+      "spec": "@steadyblocks/core/toast",
       "implementations": {
-        "react": "@wrapcraft/react",
-        "vue": "@wrapcraft/vue",
-        "react-native": "@wrapcraft/react-native"
+        "react": "@steadyblocks/react",
+        "vue": "@steadyblocks/vue",
+        "react-native": "@steadyblocks/react-native"
       },
       "styles": [
-        "@wrapcraft/tokens/tokens.css",
-        "@wrapcraft/tokens/feedback.css"
+        "@steadyblocks/tokens/tokens.css",
+        "@steadyblocks/tokens/feedback.css"
       ],
       "status": "implemented",
       "variants": [
@@ -1419,15 +1419,15 @@
     },
     {
       "name": "calendar",
-      "spec": "@wrapcraft/core/calendar",
+      "spec": "@steadyblocks/core/calendar",
       "implementations": {
-        "react": "@wrapcraft/react",
-        "vue": "@wrapcraft/vue",
-        "react-native": "@wrapcraft/react-native"
+        "react": "@steadyblocks/react",
+        "vue": "@steadyblocks/vue",
+        "react-native": "@steadyblocks/react-native"
       },
       "styles": [
-        "@wrapcraft/tokens/tokens.css",
-        "@wrapcraft/tokens/advanced-inputs.css"
+        "@steadyblocks/tokens/tokens.css",
+        "@steadyblocks/tokens/advanced-inputs.css"
       ],
       "status": "implemented",
       "states": [
@@ -1441,15 +1441,15 @@
     },
     {
       "name": "carousel",
-      "spec": "@wrapcraft/core/carousel",
+      "spec": "@steadyblocks/core/carousel",
       "implementations": {
-        "react": "@wrapcraft/react",
-        "vue": "@wrapcraft/vue",
-        "react-native": "@wrapcraft/react-native"
+        "react": "@steadyblocks/react",
+        "vue": "@steadyblocks/vue",
+        "react-native": "@steadyblocks/react-native"
       },
       "styles": [
-        "@wrapcraft/tokens/tokens.css",
-        "@wrapcraft/tokens/advanced-inputs.css"
+        "@steadyblocks/tokens/tokens.css",
+        "@steadyblocks/tokens/advanced-inputs.css"
       ],
       "status": "implemented",
       "states": [
@@ -1463,15 +1463,15 @@
     },
     {
       "name": "combobox",
-      "spec": "@wrapcraft/core/combobox",
+      "spec": "@steadyblocks/core/combobox",
       "implementations": {
-        "react": "@wrapcraft/react",
-        "vue": "@wrapcraft/vue",
-        "react-native": "@wrapcraft/react-native"
+        "react": "@steadyblocks/react",
+        "vue": "@steadyblocks/vue",
+        "react-native": "@steadyblocks/react-native"
       },
       "styles": [
-        "@wrapcraft/tokens/tokens.css",
-        "@wrapcraft/tokens/advanced-inputs.css"
+        "@steadyblocks/tokens/tokens.css",
+        "@steadyblocks/tokens/advanced-inputs.css"
       ],
       "status": "implemented",
       "states": [
@@ -1486,15 +1486,15 @@
     },
     {
       "name": "command",
-      "spec": "@wrapcraft/core/command",
+      "spec": "@steadyblocks/core/command",
       "implementations": {
-        "react": "@wrapcraft/react",
-        "vue": "@wrapcraft/vue",
-        "react-native": "@wrapcraft/react-native"
+        "react": "@steadyblocks/react",
+        "vue": "@steadyblocks/vue",
+        "react-native": "@steadyblocks/react-native"
       },
       "styles": [
-        "@wrapcraft/tokens/tokens.css",
-        "@wrapcraft/tokens/advanced-inputs.css"
+        "@steadyblocks/tokens/tokens.css",
+        "@steadyblocks/tokens/advanced-inputs.css"
       ],
       "status": "implemented",
       "states": [
@@ -1507,15 +1507,15 @@
     },
     {
       "name": "resizable",
-      "spec": "@wrapcraft/core/resizable",
+      "spec": "@steadyblocks/core/resizable",
       "implementations": {
-        "react": "@wrapcraft/react",
-        "vue": "@wrapcraft/vue",
-        "react-native": "@wrapcraft/react-native"
+        "react": "@steadyblocks/react",
+        "vue": "@steadyblocks/vue",
+        "react-native": "@steadyblocks/react-native"
       },
       "styles": [
-        "@wrapcraft/tokens/tokens.css",
-        "@wrapcraft/tokens/advanced-inputs.css"
+        "@steadyblocks/tokens/tokens.css",
+        "@steadyblocks/tokens/advanced-inputs.css"
       ],
       "status": "implemented",
       "variants": [
@@ -1532,15 +1532,15 @@
     },
     {
       "name": "chart",
-      "spec": "@wrapcraft/core/chart",
+      "spec": "@steadyblocks/core/chart",
       "implementations": {
-        "react": "@wrapcraft/react",
-        "vue": "@wrapcraft/vue",
-        "react-native": "@wrapcraft/react-native"
+        "react": "@steadyblocks/react",
+        "vue": "@steadyblocks/vue",
+        "react-native": "@steadyblocks/react-native"
       },
       "styles": [
-        "@wrapcraft/tokens/tokens.css",
-        "@wrapcraft/tokens/final-components.css"
+        "@steadyblocks/tokens/tokens.css",
+        "@steadyblocks/tokens/final-components.css"
       ],
       "status": "implemented",
       "variants": [
@@ -1554,15 +1554,15 @@
     },
     {
       "name": "code-block",
-      "spec": "@wrapcraft/core/code-block",
+      "spec": "@steadyblocks/core/code-block",
       "implementations": {
-        "react": "@wrapcraft/react",
-        "vue": "@wrapcraft/vue",
-        "react-native": "@wrapcraft/react-native"
+        "react": "@steadyblocks/react",
+        "vue": "@steadyblocks/vue",
+        "react-native": "@steadyblocks/react-native"
       },
       "styles": [
-        "@wrapcraft/tokens/tokens.css",
-        "@wrapcraft/tokens/final-components.css"
+        "@steadyblocks/tokens/tokens.css",
+        "@steadyblocks/tokens/final-components.css"
       ],
       "status": "implemented",
       "states": [
@@ -1573,15 +1573,15 @@
     },
     {
       "name": "data-table",
-      "spec": "@wrapcraft/core/data-table",
+      "spec": "@steadyblocks/core/data-table",
       "implementations": {
-        "react": "@wrapcraft/react",
-        "vue": "@wrapcraft/vue",
-        "react-native": "@wrapcraft/react-native"
+        "react": "@steadyblocks/react",
+        "vue": "@steadyblocks/vue",
+        "react-native": "@steadyblocks/react-native"
       },
       "styles": [
-        "@wrapcraft/tokens/tokens.css",
-        "@wrapcraft/tokens/final-components.css"
+        "@steadyblocks/tokens/tokens.css",
+        "@steadyblocks/tokens/final-components.css"
       ],
       "status": "implemented",
       "states": [
@@ -1596,15 +1596,15 @@
     },
     {
       "name": "date-picker",
-      "spec": "@wrapcraft/core/date-picker",
+      "spec": "@steadyblocks/core/date-picker",
       "implementations": {
-        "react": "@wrapcraft/react",
-        "vue": "@wrapcraft/vue",
-        "react-native": "@wrapcraft/react-native"
+        "react": "@steadyblocks/react",
+        "vue": "@steadyblocks/vue",
+        "react-native": "@steadyblocks/react-native"
       },
       "styles": [
-        "@wrapcraft/tokens/tokens.css",
-        "@wrapcraft/tokens/final-components.css"
+        "@steadyblocks/tokens/tokens.css",
+        "@steadyblocks/tokens/final-components.css"
       ],
       "status": "implemented",
       "states": [
@@ -1619,15 +1619,15 @@
     },
     {
       "name": "questionnaire",
-      "spec": "@wrapcraft/core/questionnaire",
+      "spec": "@steadyblocks/core/questionnaire",
       "implementations": {
-        "react": "@wrapcraft/react",
-        "vue": "@wrapcraft/vue",
-        "react-native": "@wrapcraft/react-native"
+        "react": "@steadyblocks/react",
+        "vue": "@steadyblocks/vue",
+        "react-native": "@steadyblocks/react-native"
       },
       "styles": [
-        "@wrapcraft/tokens/tokens.css",
-        "@wrapcraft/tokens/final-components.css"
+        "@steadyblocks/tokens/tokens.css",
+        "@steadyblocks/tokens/final-components.css"
       ],
       "status": "implemented",
       "variants": [
@@ -1645,15 +1645,15 @@
     },
     {
       "name": "sidebar",
-      "spec": "@wrapcraft/core/sidebar",
+      "spec": "@steadyblocks/core/sidebar",
       "implementations": {
-        "react": "@wrapcraft/react",
-        "vue": "@wrapcraft/vue",
-        "react-native": "@wrapcraft/react-native"
+        "react": "@steadyblocks/react",
+        "vue": "@steadyblocks/vue",
+        "react-native": "@steadyblocks/react-native"
       },
       "styles": [
-        "@wrapcraft/tokens/tokens.css",
-        "@wrapcraft/tokens/final-components.css"
+        "@steadyblocks/tokens/tokens.css",
+        "@steadyblocks/tokens/final-components.css"
       ],
       "status": "implemented",
       "states": [
@@ -1685,13 +1685,13 @@
     ],
     "default": "comfort-sage/light",
     "attributes": [
-      "data-wc-palette",
-      "data-wc-mode",
-      "data-wc-density",
-      "data-wc-motion",
-      "data-wc-text-size"
+      "data-sb-palette",
+      "data-sb-mode",
+      "data-sb-density",
+      "data-sb-motion",
+      "data-sb-text-size"
     ],
-    "native": "getTokens(palette, mode) JS values via @wrapcraft/tokens (status colours included; getNativeTokens kept as deprecated alias); WrapcraftProvider mode=system follows Appearance",
+    "native": "getTokens(palette, mode) JS values via @steadyblocks/tokens (status colours included; getNativeTokens kept as deprecated alias); SteadyblocksProvider mode=system follows Appearance",
     "curatedPalettes": [
       "comfort-sage",
       "ocean-depth",
@@ -1729,8 +1729,8 @@
   },
   "tooling": {
     "cli": {
-      "package": "@wrapcraft/cli",
-      "bin": "wrapcraft",
+      "package": "@steadyblocks/cli",
+      "bin": "steadyblocks",
       "commands": [
         "init",
         "add",
@@ -1738,8 +1738,8 @@
       ]
     },
     "mcp": {
-      "package": "@wrapcraft/mcp",
-      "bin": "wrapcraft-mcp",
+      "package": "@steadyblocks/mcp",
+      "bin": "steadyblocks-mcp",
       "transport": "stdio (JSON-RPC)",
       "tools": [
         "detect_framework",
@@ -1752,7 +1752,7 @@
         "upgrade_diff"
       ]
     },
-    "configFile": "wrapcraft.json",
+    "configFile": "steadyblocks.json",
     "note": "migration_plan and upgrade_diff return structured not-yet results; no migration/upgrade engine yet."
   }
 }

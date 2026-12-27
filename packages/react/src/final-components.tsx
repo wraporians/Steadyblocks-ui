@@ -8,14 +8,13 @@ import {
   dataTableStatusText, datePickerClassName, datePickerError,
   datePickerValueText, filterDataTableRows, questionnaireClassName,
   questionnaireProgress, questionnaireQuestionError, questionnaireStepText,
-  safeHref,
   sidebarClassName, sidebarItemLabel, sidebarToggleLabel, sortDataTableRows,
   toggleDataTableSelection, toggleQuestionnaireOption,
-} from "@wrapcraft/core";
+} from "@steadyblocks/core";
 import type {
   ChartDatum, ChartType, DataTableColumn, DataTableRow, DataTableSort,
   QuestionnaireAnswers, QuestionnaireQuestion, SidebarGroup, SidebarItem,
-} from "@wrapcraft/core";
+} from "@steadyblocks/core";
 import { Calendar } from "./advanced-inputs.js";
 
 const useBaseId = (id: string | undefined, prefix: string) => {
@@ -34,40 +33,40 @@ export interface ChartProps extends Omit<HTMLAttributes<HTMLElement>, "title"> {
   emptyText?: string;
 }
 /** Labelled figure: aria-hidden bars plus a full data table alternative. */
-export const Chart = /*#__PURE__*/ forwardRef<HTMLElement, ChartProps>(function Chart(
+export const Chart = forwardRef<HTMLElement, ChartProps>(function Chart(
   { title, description, data, type = "bar", unit, emptyText = "No data to chart.",
     id, className, ...props }, ref,
 ) {
-  const baseId = useBaseId(id, "wc-chart");
+  const baseId = useBaseId(id, "sb-chart");
   const max = chartMaxValue(data);
   return (
     <figure {...props} ref={ref} id={id} aria-labelledby={`${baseId}-title`}
       aria-describedby={description ? `${baseId}-description` : undefined}
       data-type={type} className={chartClassName(type, className)}>
-      <figcaption id={`${baseId}-title`} className="wc-chart__title">{title}</figcaption>
+      <figcaption id={`${baseId}-title`} className="sb-chart__title">{title}</figcaption>
       {description
-        ? <p id={`${baseId}-description`} className="wc-chart__description">{description}</p>
+        ? <p id={`${baseId}-description`} className="sb-chart__description">{description}</p>
         : null}
-      <p className="wc-chart__summary">{chartSummaryText(data, unit)}</p>
+      <p className="sb-chart__summary">{chartSummaryText(data, unit)}</p>
       {data.length ? (
         <>
-          <div className="wc-chart__visual" aria-hidden="true">
+          <div className="sb-chart__visual" aria-hidden="true">
             {data.map((datum) => (
-              <div key={datum.label} className="wc-chart__bar-row">
-                <span className="wc-chart__bar-label">{datum.label}</span>
-                <span className="wc-chart__bar-track">
-                  <span className="wc-chart__bar" style={type === "column"
+              <div key={datum.label} className="sb-chart__bar-row">
+                <span className="sb-chart__bar-label">{datum.label}</span>
+                <span className="sb-chart__bar-track">
+                  <span className="sb-chart__bar" style={type === "column"
                     ? { height: `${chartBarPercent(datum.value, max)}%` }
                     : { width: `${chartBarPercent(datum.value, max)}%` }} />
                 </span>
-                <span className="wc-chart__bar-value">
+                <span className="sb-chart__bar-value">
                   {datum.value}{unit ? ` ${unit}` : ""}
                 </span>
               </div>
             ))}
           </div>
-          <div className="wc-chart__table-wrap" role="region" tabIndex={0} aria-label={`${title} data table`}>
-            <table className="wc-chart__table">
+          <div className="sb-chart__table-wrap" role="region" tabIndex={0} aria-label={`${title} data table`}>
+            <table className="sb-chart__table">
               <caption>{title} data{unit ? ` (${unit})` : ""}</caption>
               <thead><tr>
                 <th scope="col">Label</th>
@@ -87,7 +86,7 @@ export const Chart = /*#__PURE__*/ forwardRef<HTMLElement, ChartProps>(function 
             </table>
           </div>
         </>
-      ) : <p className="wc-chart__empty">{emptyText}</p>}
+      ) : <p className="sb-chart__empty">{emptyText}</p>}
     </figure>
   );
 });
@@ -103,12 +102,12 @@ export interface CodeBlockProps extends Omit<HTMLAttributes<HTMLElement>, "title
   onCopy?: (code: string) => void;
 }
 /** pre/code with language label and an announced copy button. */
-export const CodeBlock = /*#__PURE__*/ forwardRef<HTMLElement, CodeBlockProps>(function CodeBlock(
+export const CodeBlock = forwardRef<HTMLElement, CodeBlockProps>(function CodeBlock(
   { code, language = "text", title, showLineNumbers, copyable = true, onCopy,
     id, className, ...props }, ref,
 ) {
   const [status, setStatus] = useState("");
-  const lines = showLineNumbers ? codeBlockLines(code) : [];
+  const lines = codeBlockLines(code);
   const copy = async () => {
     try {
       if (typeof navigator === "undefined" || !navigator.clipboard?.writeText) {
@@ -124,27 +123,27 @@ export const CodeBlock = /*#__PURE__*/ forwardRef<HTMLElement, CodeBlockProps>(f
   return (
     <figure {...props} ref={ref} id={id} data-language={language}
       className={codeBlockClassName(className)}>
-      <div className="wc-code-block__header">
-        {title ? <span className="wc-code-block__title">{title}</span> : null}
-        <span className="wc-code-block__language">{codeBlockLanguageLabel(language)}</span>
+      <div className="sb-code-block__header">
+        {title ? <span className="sb-code-block__title">{title}</span> : null}
+        <span className="sb-code-block__language">{codeBlockLanguageLabel(language)}</span>
         {copyable ? (
-          <button type="button" className="wc-code-block__copy"
+          <button type="button" className="sb-code-block__copy"
             aria-label={codeBlockCopyLabel(title, language)}
             onClick={() => void copy()}>Copy</button>
         ) : null}
       </div>
-      <pre className="wc-code-block__pre" tabIndex={0} role="region"
+      <pre className="sb-code-block__pre" tabIndex={0} role="region"
         aria-label={title ?? `${codeBlockLanguageLabel(language)} code`}>
-        <code className={`wc-code-block__code language-${language}`}>
+        <code className={`sb-code-block__code language-${language}`}>
           {showLineNumbers ? lines.map((line, i) => (
-            <span key={i} className="wc-code-block__line">
-              <span className="wc-code-block__line-number" aria-hidden="true">{i + 1}</span>
+            <span key={i} className="sb-code-block__line">
+              <span className="sb-code-block__line-number" aria-hidden="true">{i + 1}</span>
               {line || " "}
             </span>
           )) : code}
         </code>
       </pre>
-      <p className={status ? "wc-code-block__status" : "wc-code-block__status wc-code-block__status--empty"}
+      <p className={status ? "sb-code-block__status" : "sb-code-block__status sb-code-block__status--empty"}
         aria-live="polite">{status}</p>
     </figure>
   );
@@ -172,13 +171,13 @@ export interface DataTableProps extends Omit<HTMLAttributes<HTMLDivElement>, "on
   emptyText?: string;
 }
 /** Native table: aria-sort headers, checkbox selection, filter, pagination. */
-export const DataTable = /*#__PURE__*/ forwardRef<HTMLDivElement, DataTableProps>(function DataTable(
+export const DataTable = forwardRef<HTMLDivElement, DataTableProps>(function DataTable(
   { label, columns, rows, sort, defaultSort, onSortChange, selectable,
     selectedIds, defaultSelectedIds = [], onSelectionChange, searchable,
     filterLabel = "Filter rows", pageSize, page, defaultPage = 1, onPageChange,
     emptyText = "No rows match.", id, className, ...props }, ref,
 ) {
-  const baseId = useBaseId(id, "wc-data-table");
+  const baseId = useBaseId(id, "sb-data-table");
   const [internalSort, setInternalSort] = useState<DataTableSort | undefined>(defaultSort);
   const currentSort = sort ?? internalSort;
   const [internalSelected, setInternalSelected] = useState<string[]>(defaultSelectedIds);
@@ -211,26 +210,26 @@ export const DataTable = /*#__PURE__*/ forwardRef<HTMLDivElement, DataTableProps
     String(row.cells[columns[0]?.key] ?? row.id);
   return (
     <div {...props} ref={ref} id={id} className={dataTableClassName(className)}>
-      <div className="wc-data-table__toolbar">
+      <div className="sb-data-table__toolbar">
         {searchable ? (
-          <label className="wc-data-table__filter-label" htmlFor={`${baseId}-filter`}>
+          <label className="sb-data-table__filter-label" htmlFor={`${baseId}-filter`}>
             {filterLabel}
-            <input id={`${baseId}-filter`} className="wc-data-table__filter"
+            <input id={`${baseId}-filter`} className="sb-data-table__filter"
               type="search" value={query}
               onChange={(event) => { setQuery(event.target.value); setPage(1); }} />
           </label>
         ) : null}
-        <p className="wc-data-table__status" aria-live="polite">
+        <p className="sb-data-table__status" aria-live="polite">
           {dataTableStatusText(visible.length, filtered.length, selected.length)}
         </p>
       </div>
-      <div className="wc-data-table__wrap" role="region" tabIndex={0} aria-label={label}>
-        <table className="wc-data-table__table">
-          <caption className="wc-data-table__caption">{label}</caption>
+      <div className="sb-data-table__wrap" role="region" tabIndex={0} aria-label={label}>
+        <table className="sb-data-table__table">
+          <caption className="sb-data-table__caption">{label}</caption>
           <thead><tr>
             {selectable ? (
-              <th scope="col" className="wc-data-table__head">
-                <input type="checkbox" className="wc-data-table__checkbox"
+              <th scope="col" className="sb-data-table__head">
+                <input type="checkbox" className="sb-data-table__checkbox"
                   aria-label="Select all rows on this page"
                   checked={visible.length > 0 && visibleSelected === visible.length}
                   ref={(el) => {
@@ -243,12 +242,12 @@ export const DataTable = /*#__PURE__*/ forwardRef<HTMLDivElement, DataTableProps
               </th>
             ) : null}
             {columns.map((column) => (
-              <th key={column.key} scope="col" className="wc-data-table__head"
+              <th key={column.key} scope="col" className="sb-data-table__head"
                 data-align={column.align}
                 aria-sort={currentSort?.key === column.key
                   ? currentSort.direction : undefined}>
                 {column.sortable ? (
-                  <button type="button" className="wc-data-table__sort"
+                  <button type="button" className="sb-data-table__sort"
                     aria-label={`Sort by ${column.label}`}
                     onClick={() => setSort(column.key)}>
                     {column.label}
@@ -265,41 +264,41 @@ export const DataTable = /*#__PURE__*/ forwardRef<HTMLDivElement, DataTableProps
             {visible.length ? visible.map((row) => {
               const isSelected = selected.includes(row.id);
               return (
-                <tr key={row.id} className="wc-data-table__row"
+                <tr key={row.id} className="sb-data-table__row"
                   data-selected={isSelected || undefined}>
                   {selectable ? (
-                    <td className="wc-data-table__cell">
-                      <input type="checkbox" className="wc-data-table__checkbox"
+                    <td className="sb-data-table__cell">
+                      <input type="checkbox" className="sb-data-table__checkbox"
                         aria-label={`Select row ${rowName(row)}`}
                         checked={isSelected}
                         onChange={() => setSelected(
                           toggleDataTableSelection(selected, row.id))} />
                       {isSelected
-                        ? <span className="wc-data-table__selected-cue"> Selected</span>
+                        ? <span className="sb-data-table__selected-cue"> Selected</span>
                         : null}
                     </td>
                   ) : null}
                   {columns.map((column) => (
-                    <td key={column.key} className="wc-data-table__cell"
+                    <td key={column.key} className="sb-data-table__cell"
                       data-align={column.align}>{row.cells[column.key] ?? ""}</td>
                   ))}
                 </tr>
               );
             }) : (
-              <tr><td className="wc-data-table__empty"
+              <tr><td className="sb-data-table__empty"
                 colSpan={columns.length + (selectable ? 1 : 0)}>{emptyText}</td></tr>
             )}
           </tbody>
         </table>
       </div>
       {pageSize && totalPages > 1 ? (
-        <nav className="wc-data-table__pagination" aria-label={`${label} pagination`}>
-          <button type="button" className="wc-data-table__page-button"
+        <nav className="sb-data-table__pagination" aria-label={`${label} pagination`}>
+          <button type="button" className="sb-data-table__page-button"
             disabled={currentPage <= 1} onClick={() => setPage(currentPage - 1)}>
             Previous
           </button>
           <span aria-live="polite">Page {currentPage} of {totalPages}</span>
-          <button type="button" className="wc-data-table__page-button"
+          <button type="button" className="sb-data-table__page-button"
             disabled={currentPage >= totalPages} onClick={() => setPage(currentPage + 1)}>
             Next
           </button>
@@ -328,12 +327,12 @@ export interface DatePickerProps extends Omit<HTMLAttributes<HTMLDivElement>, "o
   weekStartsOn?: 0 | 1;
 }
 /** Native date input plus a Calendar popover enhancement. */
-export const DatePicker = /*#__PURE__*/ forwardRef<HTMLDivElement, DatePickerProps>(function DatePicker(
+export const DatePicker = forwardRef<HTMLDivElement, DatePickerProps>(function DatePicker(
   { label, value, defaultValue, onValueChange, min, max, disabledDates,
     description, error, required, disabled, name, locale = "en", weekStartsOn = 1,
     id, className, ...props }, ref,
 ) {
-  const baseId = useBaseId(id, "wc-date-picker");
+  const baseId = useBaseId(id, "sb-date-picker");
   const inputId = `${baseId}-input`;
   const panelId = `${baseId}-panel`;
   const [internal, setInternal] = useState(defaultValue ?? "");
@@ -367,20 +366,20 @@ export const DatePicker = /*#__PURE__*/ forwardRef<HTMLDivElement, DatePickerPro
       }} id={id} data-state={open ? "open" : "closed"}
       data-disabled={disabled || undefined} data-invalid={shownError ? true : undefined}
       className={datePickerClassName(className)}>
-      <label className="wc-date-picker__label" htmlFor={inputId}>
+      <label className="sb-date-picker__label" htmlFor={inputId}>
         {label}{required ? <span aria-hidden="true"> *</span> : null}
       </label>
       {description
-        ? <p className="wc-date-picker__description" id={`${baseId}-description`}>{description}</p>
+        ? <p className="sb-date-picker__description" id={`${baseId}-description`}>{description}</p>
         : null}
-      <div className="wc-date-picker__control">
-        <input id={inputId} className="wc-date-picker__input" type="date"
+      <div className="sb-date-picker__control">
+        <input id={inputId} className="sb-date-picker__input" type="date"
           name={name} value={current} min={min} max={max}
           required={required} disabled={disabled}
           aria-describedby={describedBy} aria-invalid={shownError ? true : undefined}
           aria-required={required || undefined}
           onChange={(event) => setValue(event.target.value)} />
-        <button type="button" ref={toggleRef} className="wc-date-picker__toggle"
+        <button type="button" ref={toggleRef} className="sb-date-picker__toggle"
           aria-haspopup="dialog" aria-expanded={open} aria-controls={panelId}
           aria-label={`${open ? "Close" : "Open"} calendar for ${label}`} disabled={disabled}
           onClick={() => setOpen(!open)}>
@@ -388,7 +387,7 @@ export const DatePicker = /*#__PURE__*/ forwardRef<HTMLDivElement, DatePickerPro
         </button>
       </div>
       <div id={panelId} role="dialog" aria-label={`${label} calendar`}
-        hidden={!open || undefined} className="wc-date-picker__panel">
+        hidden={!open || undefined} className="sb-date-picker__panel">
         {open ? (
           <Calendar label={label} value={current || undefined}
             onValueChange={(next) => { setValue(next); setOpen(false); toggleRef.current?.focus(); }}
@@ -396,11 +395,11 @@ export const DatePicker = /*#__PURE__*/ forwardRef<HTMLDivElement, DatePickerPro
             locale={locale} weekStartsOn={weekStartsOn} disabled={disabled} />
         ) : null}
       </div>
-      <p className="wc-date-picker__value" aria-live="polite">
+      <p className="sb-date-picker__value" aria-live="polite">
         {datePickerValueText(current, locale)}
       </p>
       {shownError ? (
-        <p className="wc-date-picker__error" id={`${baseId}-error`} role="alert">
+        <p className="sb-date-picker__error" id={`${baseId}-error`} role="alert">
           {shownError}
         </p>
       ) : null}
@@ -424,13 +423,13 @@ export interface QuestionnaireProps extends Omit<HTMLAttributes<HTMLFormElement>
   emptyText?: string;
 }
 /** Stepped questions: fieldset/legend per step with progress text + bar. */
-export const Questionnaire = /*#__PURE__*/ forwardRef<HTMLFormElement, QuestionnaireProps>(
+export const Questionnaire = forwardRef<HTMLFormElement, QuestionnaireProps>(
   function Questionnaire(
     { title, questions, answers, defaultAnswers = {}, onAnswersChange, step,
       defaultStep = 0, onStepChange, onSubmit, submitLabel = "Submit answers",
       emptyText = "No questions yet.", id, className, ...props }, ref,
   ) {
-    const baseId = useBaseId(id, "wc-questionnaire");
+    const baseId = useBaseId(id, "sb-questionnaire");
     const [internalAnswers, setInternalAnswers] =
       useState<QuestionnaireAnswers>(defaultAnswers);
     const currentAnswers = answers ?? internalAnswers;
@@ -480,31 +479,31 @@ export const Questionnaire = /*#__PURE__*/ forwardRef<HTMLFormElement, Questionn
     return (
       <form {...props} ref={ref} id={id} noValidate onSubmit={handleSubmit}
         aria-labelledby={`${baseId}-title`} className={questionnaireClassName(className)}>
-        <h2 id={`${baseId}-title`} className="wc-questionnaire__title">{title}</h2>
+        <h2 id={`${baseId}-title`} className="sb-questionnaire__title">{title}</h2>
         {question ? (
           <>
-            <p className="wc-questionnaire__progress-text" aria-live="polite">
+            <p className="sb-questionnaire__progress-text" aria-live="polite">
               {questionnaireStepText(currentStep, questions.length)} ·{" "}
               {progress.answered} of {progress.total} answered
             </p>
-            <div className="wc-questionnaire__progress" role="progressbar"
+            <div className="sb-questionnaire__progress" role="progressbar"
               aria-label={`${title} progress`} aria-valuemin={0} aria-valuemax={100}
               aria-valuenow={progress.percent}
               aria-valuetext={`${progress.answered} of ${progress.total} answered`}>
-              <span className="wc-questionnaire__progress-bar"
+              <span className="sb-questionnaire__progress-bar"
                 style={{ width: `${progress.percent}%` }} />
             </div>
-            <fieldset ref={fieldsetRef} tabIndex={-1} className="wc-questionnaire__fieldset"
+            <fieldset ref={fieldsetRef} tabIndex={-1} className="sb-questionnaire__fieldset"
               aria-describedby={describedBy}>
-              <legend className="wc-questionnaire__legend">
+              <legend className="sb-questionnaire__legend">
                 {question.label}
                 {question.required ? <span aria-hidden="true"> *</span> : null}
               </legend>
               {question.description ? (
-                <p id={`${baseId}-description`} className="wc-questionnaire__description">{question.description}</p>
+                <p id={`${baseId}-description`} className="sb-questionnaire__description">{question.description}</p>
               ) : null}
               {question.type === "text" ? (
-                <textarea className="wc-questionnaire__text"
+                <textarea className="sb-questionnaire__text"
                   aria-label={question.label} rows={3}
                   required={question.required || undefined}
                   aria-invalid={error ? true : undefined}
@@ -515,14 +514,14 @@ export const Questionnaire = /*#__PURE__*/ forwardRef<HTMLFormElement, Questionn
                   onChange={(event) => setAnswers(
                     { ...currentAnswers, [question.id]: event.target.value })} />
               ) : (
-                <div className="wc-questionnaire__options">
+                <div className="sb-questionnaire__options">
                   {(question.options ?? []).map((option) => {
                     const checked = question.type === "multiple"
                       ? Array.isArray(currentAnswers[question.id])
                         && (currentAnswers[question.id] as string[]).includes(option.value)
                       : currentAnswers[question.id] === option.value;
                     return (
-                      <label key={option.value} className="wc-questionnaire__option">
+                      <label key={option.value} className="sb-questionnaire__option">
                         <input type={question.type === "multiple" ? "checkbox" : "radio"}
                           name={`${baseId}-${question.id}`} value={option.value}
                           checked={checked}
@@ -536,11 +535,11 @@ export const Questionnaire = /*#__PURE__*/ forwardRef<HTMLFormElement, Questionn
                           onChange={() => setAnswers(question.type === "multiple"
                             ? toggleQuestionnaireOption(currentAnswers, question.id, option.value)
                             : { ...currentAnswers, [question.id]: option.value })} />
-                        <span className="wc-questionnaire__option-text">
+                        <span className="sb-questionnaire__option-text">
                           <span>{option.label}</span>
                           {option.description ? (
                             <span id={`${baseId}-${question.id}-${option.value}-description`}
-                              className="wc-questionnaire__option-description" aria-hidden="true">
+                              className="sb-questionnaire__option-description" aria-hidden="true">
                               {option.description}
                             </span>
                           ) : null}
@@ -552,22 +551,22 @@ export const Questionnaire = /*#__PURE__*/ forwardRef<HTMLFormElement, Questionn
               )}
             </fieldset>
             {error ? (
-              <p className="wc-questionnaire__error" id={`${baseId}-error`} role="alert">
+              <p className="sb-questionnaire__error" id={`${baseId}-error`} role="alert">
                 {error}
               </p>
             ) : null}
-            <div className="wc-questionnaire__nav">
-              <button type="button" className="wc-questionnaire__button"
+            <div className="sb-questionnaire__nav">
+              <button type="button" className="sb-questionnaire__button"
                 disabled={currentStep === 0} onClick={() => setStep(currentStep - 1)}>
                 Back
               </button>
               <button type="submit"
-                className="wc-questionnaire__button wc-questionnaire__button--primary">
+                className="sb-questionnaire__button sb-questionnaire__button--primary">
                 {currentStep >= questions.length - 1 ? submitLabel : "Next"}
               </button>
             </div>
           </>
-        ) : <p className="wc-questionnaire__empty">{emptyText}</p>}
+        ) : <p className="sb-questionnaire__empty">{emptyText}</p>}
       </form>
     );
   });
@@ -587,12 +586,12 @@ export interface SidebarProps extends Omit<HTMLAttributes<HTMLElement>, "title" 
   children?: ReactNode;
 }
 /** Nav landmark with grouped links/buttons, current page, collapse toggle. */
-export const Sidebar = /*#__PURE__*/ forwardRef<HTMLElement, SidebarProps>(function Sidebar(
+export const Sidebar = forwardRef<HTMLElement, SidebarProps>(function Sidebar(
   { label, title, groups, collapsed, defaultCollapsed = false, onCollapsedChange,
     collapsible = true, onSelect, footer, id, className, children, ...props }, ref,
 ) {
   const [internal, setInternal] = useState(defaultCollapsed);
-  const baseId = useBaseId(id, "wc-sidebar");
+  const baseId = useBaseId(id, "sb-sidebar");
   const isCollapsed = collapsed ?? internal;
   const setCollapsed = (next: boolean) => {
     if (collapsed === undefined) setInternal(next);
@@ -602,10 +601,10 @@ export const Sidebar = /*#__PURE__*/ forwardRef<HTMLElement, SidebarProps>(funct
     <nav {...props} ref={ref} id={id} aria-label={label}
       data-collapsed={isCollapsed || undefined}
       className={sidebarClassName(isCollapsed, className)}>
-      <div className="wc-sidebar__header">
-        {title ? <p className="wc-sidebar__title">{title}</p> : null}
+      <div className="sb-sidebar__header">
+        {title ? <p className="sb-sidebar__title">{title}</p> : null}
         {collapsible ? (
-          <button type="button" className="wc-sidebar__toggle"
+          <button type="button" className="sb-sidebar__toggle"
             aria-expanded={!isCollapsed}
             aria-label={sidebarToggleLabel(isCollapsed, label)}
             onClick={() => setCollapsed(!isCollapsed)}>
@@ -614,35 +613,35 @@ export const Sidebar = /*#__PURE__*/ forwardRef<HTMLElement, SidebarProps>(funct
         ) : null}
       </div>
       {groups.map((group) => (
-        <div key={group.id} className="wc-sidebar__group">
+        <div key={group.id} className="sb-sidebar__group">
           {group.label
-            ? <p id={`${baseId}-${group.id}-label`} className="wc-sidebar__group-label">{group.label}</p> : null}
-          <ul className="wc-sidebar__list"
+            ? <p id={`${baseId}-${group.id}-label`} className="sb-sidebar__group-label">{group.label}</p> : null}
+          <ul className="sb-sidebar__list"
             aria-labelledby={group.label ? `${baseId}-${group.id}-label` : undefined}>
             {group.items.map((item) => (
               <li key={item.id}>
                 {item.href && !item.disabled ? (
-                  <a className="wc-sidebar__item" href={safeHref(item.href)}
+                  <a className="sb-sidebar__item" href={item.href}
                     aria-current={item.current ? "page" : undefined}
                     aria-label={isCollapsed ? sidebarItemLabel(item, true) : undefined}
                     onClick={() => onSelect?.(item)}>
-                    <span className="wc-sidebar__item-label">{item.label}</span>
+                    <span className="sb-sidebar__item-label">{item.label}</span>
                     {item.current
-                      ? <span className="wc-sidebar__current-cue">Current</span> : null}
+                      ? <span className="sb-sidebar__current-cue">Current</span> : null}
                     {item.badge
-                      ? <span className="wc-sidebar__badge">{item.badge}</span> : null}
+                      ? <span className="sb-sidebar__badge">{item.badge}</span> : null}
                   </a>
                 ) : (
-                  <button type="button" className="wc-sidebar__item"
+                  <button type="button" className="sb-sidebar__item"
                     disabled={item.disabled}
                     aria-current={item.current ? "page" : undefined}
                     aria-label={isCollapsed ? sidebarItemLabel(item, true) : undefined}
                     onClick={() => onSelect?.(item)}>
-                    <span className="wc-sidebar__item-label">{item.label}</span>
+                    <span className="sb-sidebar__item-label">{item.label}</span>
                     {item.current
-                      ? <span className="wc-sidebar__current-cue">Current</span> : null}
+                      ? <span className="sb-sidebar__current-cue">Current</span> : null}
                     {item.badge
-                      ? <span className="wc-sidebar__badge">{item.badge}</span> : null}
+                      ? <span className="sb-sidebar__badge">{item.badge}</span> : null}
                   </button>
                 )}
               </li>
@@ -651,7 +650,7 @@ export const Sidebar = /*#__PURE__*/ forwardRef<HTMLElement, SidebarProps>(funct
         </div>
       ))}
       {children}
-      {footer ? <div className="wc-sidebar__footer">{footer}</div> : null}
+      {footer ? <div className="sb-sidebar__footer">{footer}</div> : null}
     </nav>
   );
 });

@@ -2,9 +2,9 @@ import { useState } from "react";
 import {
   Table, TableBody, TableCell, TableFooter, TableHead, TableHeader, TableRow,
 } from "../src/index.js";
-import type { TableSortDirection } from "@wrapcraft/core";
+import type { TableSortDirection } from "@steadyblocks/core";
 const rows = [
-  { name: "Wrapcraft", status: "Active", owner: "Suraj" },
+  { name: "Steadyblocks", status: "Active", owner: "Suraj" },
   { name: "Orbit Forge", status: "Paused", owner: "Suraj" },
   { name: "Asphalt Rivals", status: "Prototype", owner: "Suraj" },
 ];
@@ -37,7 +37,7 @@ export const Sizes = () => (
     {(["sm", "md", "lg"] as const).map((size) => (
       <Table key={size} caption={`Density ${size}`} size={size}>
         <TableHeader><TableRow><TableHead>Name</TableHead><TableHead>Status</TableHead></TableRow></TableHeader>
-        <TableBody><TableRow><TableCell>Wrapcraft</TableCell><TableCell>Active</TableCell></TableRow></TableBody>
+        <TableBody><TableRow><TableCell>Steadyblocks</TableCell><TableCell>Active</TableCell></TableRow></TableBody>
       </Table>
     ))}
   </div>
@@ -63,6 +63,6 @@ export const Sortable = () => {
 export const Empty = () => (
   <Table caption="Projects">
     <TableHeader><TableRow><TableHead>Name</TableHead><TableHead>Status</TableHead></TableRow></TableHeader>
-    <TableBody><TableRow><TableCell colSpan={2} className="wc-table__empty">No projects yet.</TableCell></TableRow></TableBody>
+    <TableBody><TableRow><TableCell colSpan={2} className="sb-table__empty">No projects yet.</TableCell></TableRow></TableBody>
   </Table>
 );

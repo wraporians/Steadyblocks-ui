@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Trace } from "../src/index.js";
-import type { TraceStepData } from "@wrapcraft/core";
+import type { TraceStepData } from "@steadyblocks/core";
 export default { title: "Components/Trace", component: Trace };
 const steps: TraceStepData[] = [
   { id: "search", label: "Search docs", status: "succeeded", durationMs: 800,

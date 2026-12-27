@@ -1,5 +1,5 @@
 {
-  "name": "wrapcraft",
+  "name": "steadyblocks",
   "private": true,
   "packageManager": "pnpm@9.15.0",
   "scripts": {
@@ -10,10 +10,10 @@
     "test:coverage": "turbo run build && c8 node --test \"packages/*/test/*.test.mjs\" \"apps/docs/test/*.test.mjs\" \"scripts/test/*.test.mjs\"",
     "typecheck": "turbo run typecheck",
     "build-storybook": "turbo run build-storybook",
-    "storybook:react": "pnpm --filter @wrapcraft/storybook-react storybook",
-    "storybook:vue": "pnpm --filter @wrapcraft/storybook-vue storybook",
-    "docs:dev": "pnpm --filter @wrapcraft/docs dev",
-    "docs:build": "pnpm --filter @wrapcraft/docs build",
+    "storybook:react": "pnpm --filter @steadyblocks/storybook-react storybook",
+    "storybook:vue": "pnpm --filter @steadyblocks/storybook-vue storybook",
+    "docs:dev": "pnpm --filter @steadyblocks/docs dev",
+    "docs:build": "pnpm --filter @steadyblocks/docs build",
     "audit:prepublish": "node scripts/audit-prepublish.mjs",
     "release": "node scripts/release.mjs",
     "test:scripts": "node --test \"scripts/test/*.test.mjs\"",

@@ -1,40 +1,38 @@
-# Wrapcraft
+# Steadyblocks
 
 Agent-ready, framework-agnostic UI components. Comfort-first tokens, accessible by contract, installed correctly by AI coding agents.
 
 ```tsx
-import { Button } from "@wrapcraft/react";
+import { Button } from "@steadyblocks/react";
 ```
 
 ## Packages
 
 | Package | Purpose |
 | --- | --- |
-| `@wrapcraft/core` | Framework-neutral specs: states, ARIA, keyboard, agent rules |
-| `@wrapcraft/tokens` | Theme token combinations (CSS variables, Tailwind, JSON) |
-| `@wrapcraft/react` | React adapter |
-| `@wrapcraft/vue` | Vue 3 adapter |
-| `@wrapcraft/react-native` | React Native adapter (Pressable/TextInput/View, Appearance themes) |
-| `@wrapcraft/cli` | `wrapcraft init/add/list` — framework detection, `wrapcraft.json`, exact install/import steps |
-| `@wrapcraft/mcp` | MCP server (stdio) for AI coding agents: detect/list/get/install-plan/a11y-check tools |
+| `@steadyblocks/core` | Framework-neutral specs: states, ARIA, keyboard, agent rules |
+| `@steadyblocks/tokens` | Theme token combinations (CSS variables, Tailwind, JSON) |
+| `@steadyblocks/react` | React adapter |
+| `@steadyblocks/vue` | Vue 3 adapter |
+| `@steadyblocks/react-native` | React Native adapter (Pressable/TextInput/View, Appearance themes) |
+| `@steadyblocks/cli` | `steadyblocks init/add/list` — framework detection, `steadyblocks.json`, exact install/import steps |
+| `@steadyblocks/mcp` | MCP server (stdio) for AI coding agents: detect/list/get/install-plan/a11y-check tools |
 
-Status: pre-release. Nothing is published to npm yet, so `npx @wrapcraft/cli` does not resolve until the first publish; in-repo, use the built bins (`node packages/cli/dist/index.js`, `node packages/mcp/dist/index.js`).
+Status: pre-release. Nothing is published to npm yet, so `npx steadyblocks` does not resolve until the first publish; in-repo, use the built bins (`node packages/cli/dist/index.js`, `node packages/mcp/dist/index.js`).
 
 ## CLI + MCP
 
 ```console
-$ wrapcraft init --palette ocean-depth --mode dark   # detects framework, writes wrapcraft.json
-$ wrapcraft add button                               # prints install/import/CSS steps, records the component
-$ wrapcraft list                                     # components × framework availability
+$ steadyblocks init --palette ocean-depth --mode dark   # detects framework, writes steadyblocks.json
+$ steadyblocks add button                               # prints install/import/CSS steps, records the component
+$ steadyblocks list                                     # components × framework availability
 ```
 
-Once published, run it as `npx @wrapcraft/cli …` (scoped name only —
-never `npx wrapcraft`; `wrapcraft` is the bin inside `@wrapcraft/cli`).
 The CLI prints steps instead of running installs or editing source; the MCP
 server returns the same plans to coding agents (`detect_framework`,
 `list_components`, `get_component`, `get_tokens`, `install_component`,
 `check_accessibility`). `migration_plan` / `upgrade_diff` (and
-`wrapcraft migrate`) are not implemented yet and say so. See `docs/cli.md`
+`steadyblocks migrate`) are not implemented yet and say so. See `docs/cli.md`
 and `docs/mcp.md`.
 
 ## Components (implemented): 66 of 66 — Button, Input, Dialog, Card, Badge, Avatar, Separator, Skeleton, Spinner, Progress, Label, Textarea, Checkbox, Switch, Radio Group, Alert, Accordion, Collapsible, Tabs, Toggle, Aspect Ratio, Breadcrumb, Button Group, Kbd, Typography, Popover, Tooltip, Hover Card, Sheet, Drawer, Field, Input Group, Input OTP, Native Select, Slider, Dropdown Menu, Select, Table, Pagination, Scroll Area, Alert Dialog, Context Menu, Menubar, Navigation Menu, Toggle Group, Attachment, Bubble, Message, Message Scroller, Trace, Empty, Item, Marker, Direction, Toast, Calendar, Carousel, Combobox, Command, Resizable, Chart, Code Block, Data Table, Date Picker, Questionnaire, Sidebar — in React, Vue and React Native
@@ -42,31 +40,31 @@ and `docs/mcp.md`.
 Button, Input, Dialog, Card, the display primitives (Badge, Avatar, Separator, Skeleton, Spinner, Progress), the form primitives (Label, Textarea, Checkbox, Switch, Radio Group), the disclosure primitives (Alert, Accordion, Collapsible, Tabs, Toggle) the layout primitives (Aspect Ratio, Breadcrumb, Button Group, Kbd, Typography), the overlay primitives (Popover, Tooltip, Hover Card, Sheet, Drawer) the advanced form primitives (Field, Input Group, Input OTP, Native Select, Slider) the data/navigation primitives (Dropdown Menu, Select, Table, Pagination, Scroll Area) and the navigation primitives (Alert Dialog, Context Menu, Menubar, Navigation Menu, Toggle Group) the agent/chat primitives (Attachment, Bubble, Message, Message Scroller, Trace) the feedback primitives (Empty, Item, Marker, Direction, Toast) the advanced inputs (Calendar, Carousel, Combobox, Command, Resizable) and the final components (Chart, Code Block, Data Table, Date Picker, Questionnaire, Sidebar) ship in React, Vue and React Native from the package root, driven by 4 curated comfort palettes × light/dark semantic tokens (8 deprecated palettes still resolve; docs/theming.md):
 
 ```tsx
-import { Button, Input, Dialog, Card, Badge, Avatar, Separator, Skeleton, Spinner, Progress, Label, Textarea, Checkbox, Switch, RadioGroup, RadioGroupItem, Alert, AlertTitle, AlertDescription, Accordion, AccordionItem, AccordionTrigger, AccordionContent, Collapsible, CollapsibleTrigger, CollapsibleContent, Tabs, TabsList, TabsTrigger, TabsContent, Toggle, AspectRatio, Breadcrumb, BreadcrumbList, BreadcrumbItem, BreadcrumbLink, BreadcrumbPage, BreadcrumbSeparator, BreadcrumbEllipsis, ButtonGroup, ButtonGroupSeparator, Kbd, KbdGroup, Typography, Popover, PopoverTrigger, PopoverContent, PopoverClose, Tooltip, TooltipTrigger, TooltipContent, HoverCard, HoverCardTrigger, HoverCardContent, Sheet, SheetTrigger, SheetContent, SheetClose, Drawer, DrawerTrigger, DrawerContent, DrawerClose, Field, InputGroup, InputOTP, NativeSelect, Slider, DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuShortcut, Select, Table, TableCaption, TableHeader, TableBody, TableFooter, TableRow, TableHead, TableCell, Pagination, PaginationContent, PaginationItem, PaginationLink, PaginationPrevious, PaginationNext, PaginationEllipsis, ScrollArea, AlertDialog, AlertDialogTrigger, AlertDialogContent, ContextMenu, ContextMenuTrigger, ContextMenuContent, ContextMenuItem, ContextMenuLabel, ContextMenuSeparator, ContextMenuShortcut, Menubar, MenubarMenu, MenubarTrigger, MenubarContent, MenubarItem, MenubarLabel, MenubarSeparator, MenubarShortcut, NavigationMenu, NavigationMenuList, NavigationMenuItem, NavigationMenuTrigger, NavigationMenuContent, NavigationMenuLink, ToggleGroup, ToggleGroupItem, Attachment, AttachmentList, Bubble, Message, MessageScroller, Trace, Empty, EmptyAction, Item, ItemGroup, ItemMedia, ItemContent, ItemTitle, ItemDescription, ItemActions, Marker, Direction, DirectionProvider, useDirection, Toast, ToastViewport, ToastProvider, useToast, Calendar, Carousel, Combobox, Command, Resizable, ResizablePanelGroup, Chart, CodeBlock, DataTable, DatePicker, Questionnaire, Sidebar } from "@wrapcraft/react";
-import "@wrapcraft/tokens/tokens.css";
-import "@wrapcraft/tokens/button.css";
-import "@wrapcraft/tokens/input.css";
-import "@wrapcraft/tokens/dialog.css";
-import "@wrapcraft/tokens/card.css";
-import "@wrapcraft/tokens/display.css";
-import "@wrapcraft/tokens/form.css";
-import "@wrapcraft/tokens/disclosure.css";
-import "@wrapcraft/tokens/layout.css";
-import "@wrapcraft/tokens/overlay.css";
-import "@wrapcraft/tokens/form-advanced.css";
-import "@wrapcraft/tokens/data.css";
-import "@wrapcraft/tokens/navigation.css";
-import "@wrapcraft/tokens/agent-chat.css";
-import "@wrapcraft/tokens/feedback.css";
-import "@wrapcraft/tokens/advanced-inputs.css";
-import "@wrapcraft/tokens/final-components.css";
+import { Button, Input, Dialog, Card, Badge, Avatar, Separator, Skeleton, Spinner, Progress, Label, Textarea, Checkbox, Switch, RadioGroup, RadioGroupItem, Alert, AlertTitle, AlertDescription, Accordion, AccordionItem, AccordionTrigger, AccordionContent, Collapsible, CollapsibleTrigger, CollapsibleContent, Tabs, TabsList, TabsTrigger, TabsContent, Toggle, AspectRatio, Breadcrumb, BreadcrumbList, BreadcrumbItem, BreadcrumbLink, BreadcrumbPage, BreadcrumbSeparator, BreadcrumbEllipsis, ButtonGroup, ButtonGroupSeparator, Kbd, KbdGroup, Typography, Popover, PopoverTrigger, PopoverContent, PopoverClose, Tooltip, TooltipTrigger, TooltipContent, HoverCard, HoverCardTrigger, HoverCardContent, Sheet, SheetTrigger, SheetContent, SheetClose, Drawer, DrawerTrigger, DrawerContent, DrawerClose, Field, InputGroup, InputOTP, NativeSelect, Slider, DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuShortcut, Select, Table, TableCaption, TableHeader, TableBody, TableFooter, TableRow, TableHead, TableCell, Pagination, PaginationContent, PaginationItem, PaginationLink, PaginationPrevious, PaginationNext, PaginationEllipsis, ScrollArea, AlertDialog, AlertDialogTrigger, AlertDialogContent, ContextMenu, ContextMenuTrigger, ContextMenuContent, ContextMenuItem, ContextMenuLabel, ContextMenuSeparator, ContextMenuShortcut, Menubar, MenubarMenu, MenubarTrigger, MenubarContent, MenubarItem, MenubarLabel, MenubarSeparator, MenubarShortcut, NavigationMenu, NavigationMenuList, NavigationMenuItem, NavigationMenuTrigger, NavigationMenuContent, NavigationMenuLink, ToggleGroup, ToggleGroupItem, Attachment, AttachmentList, Bubble, Message, MessageScroller, Trace, Empty, EmptyAction, Item, ItemGroup, ItemMedia, ItemContent, ItemTitle, ItemDescription, ItemActions, Marker, Direction, DirectionProvider, useDirection, Toast, ToastViewport, ToastProvider, useToast, Calendar, Carousel, Combobox, Command, Resizable, ResizablePanelGroup, Chart, CodeBlock, DataTable, DatePicker, Questionnaire, Sidebar } from "@steadyblocks/react";
+import "@steadyblocks/tokens/tokens.css";
+import "@steadyblocks/tokens/button.css";
+import "@steadyblocks/tokens/input.css";
+import "@steadyblocks/tokens/dialog.css";
+import "@steadyblocks/tokens/card.css";
+import "@steadyblocks/tokens/display.css";
+import "@steadyblocks/tokens/form.css";
+import "@steadyblocks/tokens/disclosure.css";
+import "@steadyblocks/tokens/layout.css";
+import "@steadyblocks/tokens/overlay.css";
+import "@steadyblocks/tokens/form-advanced.css";
+import "@steadyblocks/tokens/data.css";
+import "@steadyblocks/tokens/navigation.css";
+import "@steadyblocks/tokens/agent-chat.css";
+import "@steadyblocks/tokens/feedback.css";
+import "@steadyblocks/tokens/advanced-inputs.css";
+import "@steadyblocks/tokens/final-components.css";
 ```
 
-Set `data-wc-palette` / `data-wc-mode` on `<html>` to theme. See `docs/components/` (button, input, dialog, card, badge, avatar, separator, skeleton, spinner, progress, label, textarea, checkbox, switch, radio-group, alert, accordion, collapsible, tabs, toggle, aspect-ratio, breadcrumb, button-group, kbd, typography, popover, tooltip, hover-card, sheet, drawer, field, input-group, input-otp, native-select, slider, dropdown-menu, select, table, pagination, scroll-area, alert-dialog, context-menu, menubar, navigation-menu, toggle-group, attachment, bubble, message, message-scroller, trace, empty, item, marker, direction, toast, calendar, carousel, combobox, command, resizable, chart, code-block, data-table, date-picker, questionnaire, sidebar). Display primitives share `display.css`, form primitives share `form.css`, disclosure primitives share `disclosure.css`, layout primitives share `layout.css`, overlay primitives share `overlay.css`, advanced form primitives share `form-advanced.css` data/navigation primitives share `data.css`, navigation primitives share `navigation.css` agent/chat primitives share `agent-chat.css` feedback primitives share `feedback.css` advanced inputs share `advanced-inputs.css` and final components share `final-components.css` on web.
+Set `data-sb-palette` / `data-sb-mode` on `<html>` to theme. See `docs/components/` (button, input, dialog, card, badge, avatar, separator, skeleton, spinner, progress, label, textarea, checkbox, switch, radio-group, alert, accordion, collapsible, tabs, toggle, aspect-ratio, breadcrumb, button-group, kbd, typography, popover, tooltip, hover-card, sheet, drawer, field, input-group, input-otp, native-select, slider, dropdown-menu, select, table, pagination, scroll-area, alert-dialog, context-menu, menubar, navigation-menu, toggle-group, attachment, bubble, message, message-scroller, trace, empty, item, marker, direction, toast, calendar, carousel, combobox, command, resizable, chart, code-block, data-table, date-picker, questionnaire, sidebar). Display primitives share `display.css`, form primitives share `form.css`, disclosure primitives share `disclosure.css`, layout primitives share `layout.css`, overlay primitives share `overlay.css`, advanced form primitives share `form-advanced.css` data/navigation primitives share `data.css`, navigation primitives share `navigation.css` agent/chat primitives share `agent-chat.css` feedback primitives share `feedback.css` advanced inputs share `advanced-inputs.css` and final components share `final-components.css` on web.
 
 Storybook: `pnpm storybook:react` (6006) / `pnpm storybook:vue` (6007); `pnpm build-storybook` builds both static sites.
 
-React Native: `import { WrapcraftProvider, Button, Input, Dialog, Card, Badge, Avatar, Separator, Skeleton, Spinner, Progress, Label, Textarea, Checkbox, Switch, RadioGroup, RadioGroupItem, Alert, AlertTitle, AlertDescription, Accordion, AccordionItem, AccordionTrigger, AccordionContent, Collapsible, CollapsibleTrigger, CollapsibleContent, Tabs, TabsList, TabsTrigger, TabsContent, Toggle, AspectRatio, Breadcrumb, BreadcrumbList, BreadcrumbItem, BreadcrumbLink, BreadcrumbPage, BreadcrumbSeparator, BreadcrumbEllipsis, ButtonGroup, ButtonGroupSeparator, Kbd, KbdGroup, Typography, Popover, PopoverTrigger, PopoverContent, PopoverClose, Tooltip, TooltipTrigger, TooltipContent, HoverCard, HoverCardTrigger, HoverCardContent, Sheet, SheetTrigger, SheetContent, SheetClose, Drawer, DrawerTrigger, DrawerContent, DrawerClose, Field, InputGroup, InputOTP, NativeSelect, Slider, DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuShortcut, Select, Table, TableCaption, TableHeader, TableBody, TableFooter, TableRow, TableHead, TableCell, Pagination, PaginationContent, PaginationItem, PaginationLink, PaginationPrevious, PaginationNext, PaginationEllipsis, ScrollArea, AlertDialog, AlertDialogTrigger, AlertDialogContent, ContextMenu, ContextMenuTrigger, ContextMenuContent, ContextMenuItem, ContextMenuLabel, ContextMenuSeparator, ContextMenuShortcut, Menubar, MenubarMenu, MenubarTrigger, MenubarContent, MenubarItem, MenubarLabel, MenubarSeparator, MenubarShortcut, NavigationMenu, NavigationMenuList, NavigationMenuItem, NavigationMenuTrigger, NavigationMenuContent, NavigationMenuLink, ToggleGroup, ToggleGroupItem, Attachment, AttachmentList, Bubble, Message, MessageScroller, Trace, Empty, EmptyAction, Item, ItemGroup, ItemMedia, ItemContent, ItemTitle, ItemDescription, ItemActions, Marker, Direction, DirectionProvider, useDirection, Toast, ToastViewport, ToastProvider, useToast, Calendar, Carousel, Combobox, Command, Resizable, ResizablePanelGroup, Chart, CodeBlock, DataTable, DatePicker, Questionnaire, Sidebar } from "@wrapcraft/react-native"` — no CSS imports; `mode="system"` follows OS Appearance. See `docs/react-native.md`.
+React Native: `import { SteadyblocksProvider, Button, Input, Dialog, Card, Badge, Avatar, Separator, Skeleton, Spinner, Progress, Label, Textarea, Checkbox, Switch, RadioGroup, RadioGroupItem, Alert, AlertTitle, AlertDescription, Accordion, AccordionItem, AccordionTrigger, AccordionContent, Collapsible, CollapsibleTrigger, CollapsibleContent, Tabs, TabsList, TabsTrigger, TabsContent, Toggle, AspectRatio, Breadcrumb, BreadcrumbList, BreadcrumbItem, BreadcrumbLink, BreadcrumbPage, BreadcrumbSeparator, BreadcrumbEllipsis, ButtonGroup, ButtonGroupSeparator, Kbd, KbdGroup, Typography, Popover, PopoverTrigger, PopoverContent, PopoverClose, Tooltip, TooltipTrigger, TooltipContent, HoverCard, HoverCardTrigger, HoverCardContent, Sheet, SheetTrigger, SheetContent, SheetClose, Drawer, DrawerTrigger, DrawerContent, DrawerClose, Field, InputGroup, InputOTP, NativeSelect, Slider, DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuShortcut, Select, Table, TableCaption, TableHeader, TableBody, TableFooter, TableRow, TableHead, TableCell, Pagination, PaginationContent, PaginationItem, PaginationLink, PaginationPrevious, PaginationNext, PaginationEllipsis, ScrollArea, AlertDialog, AlertDialogTrigger, AlertDialogContent, ContextMenu, ContextMenuTrigger, ContextMenuContent, ContextMenuItem, ContextMenuLabel, ContextMenuSeparator, ContextMenuShortcut, Menubar, MenubarMenu, MenubarTrigger, MenubarContent, MenubarItem, MenubarLabel, MenubarSeparator, MenubarShortcut, NavigationMenu, NavigationMenuList, NavigationMenuItem, NavigationMenuTrigger, NavigationMenuContent, NavigationMenuLink, ToggleGroup, ToggleGroupItem, Attachment, AttachmentList, Bubble, Message, MessageScroller, Trace, Empty, EmptyAction, Item, ItemGroup, ItemMedia, ItemContent, ItemTitle, ItemDescription, ItemActions, Marker, Direction, DirectionProvider, useDirection, Toast, ToastViewport, ToastProvider, useToast, Calendar, Carousel, Combobox, Command, Resizable, ResizablePanelGroup, Chart, CodeBlock, DataTable, DatePicker, Questionnaire, Sidebar } from "@steadyblocks/react-native"` — no CSS imports; `mode="system"` follows OS Appearance. See `docs/react-native.md`.
 
 ## Docs site
 

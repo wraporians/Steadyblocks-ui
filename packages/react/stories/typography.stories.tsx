@@ -10,7 +10,7 @@ export const Scale = () => (
     <Typography variant="body">Body text keeps a readable measure (65ch) and 1.65 leading so long paragraphs stay comfortable in every palette, light or dark.</Typography>
     <Typography variant="small">Small text for captions and dense metadata.</Typography>
     <Typography variant="muted">Muted text for lower-emphasis supporting detail — still AA contrast.</Typography>
-    <Typography>Inline code looks like <Typography variant="code">import {"{ Button }"} from "@wrapcraft/react"</Typography> inside a sentence.</Typography>
+    <Typography>Inline code looks like <Typography variant="code">import {"{ Button }"} from "@steadyblocks/react"</Typography> inside a sentence.</Typography>
   </div>
 );
 export const HeadingLevelDecoupled = () => (

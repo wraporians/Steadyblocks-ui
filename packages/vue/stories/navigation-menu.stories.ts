@@ -11,8 +11,8 @@ export const Default = () => h("div", { style: "min-height:220px" }, [
         h(NavigationMenuTrigger, null, () => ["Products"]),
         h(NavigationMenuContent, null, () => [
           h("ul", null, [
-            h("li", null, [h(NavigationMenuLink, { href: "#wrapcraft", active: true },
-              () => ["Wrapcraft (current)"])]),
+            h("li", null, [h(NavigationMenuLink, { href: "#steadyblocks", active: true },
+              () => ["Steadyblocks (current)"])]),
             h("li", null, [h(NavigationMenuLink, { href: "#orbit" }, () => ["Orbit Forge"])]),
           ]),
         ]),
@@ -29,7 +29,7 @@ export const Vertical = () => h(NavigationMenu, { label: "Sidebar", orientation:
     h(NavigationMenuItem, { value: "products" }, () => [
       h(NavigationMenuTrigger, null, () => ["Products"]),
       h(NavigationMenuContent, null, () => [
-        h(NavigationMenuLink, { href: "#wrapcraft", active: true }, () => ["Wrapcraft"]),
+        h(NavigationMenuLink, { href: "#steadyblocks", active: true }, () => ["Steadyblocks"]),
       ]),
     ]),
     h(NavigationMenuItem, null, () => [
@@ -48,7 +48,7 @@ export const Controlled = () => {
         h(NavigationMenuItem, { value: "products" }, () => [
           h(NavigationMenuTrigger, null, () => ["Products"]),
           h(NavigationMenuContent, null, () => [
-            h(NavigationMenuLink, { href: "#wrapcraft" }, () => ["Wrapcraft"]),
+            h(NavigationMenuLink, { href: "#steadyblocks" }, () => ["Steadyblocks"]),
           ]),
         ]),
       ]),
