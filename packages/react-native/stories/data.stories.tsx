@@ -5,9 +5,9 @@ import {
   DropdownMenuSeparator, DropdownMenuTrigger, Pagination, PaginationContent,
   PaginationEllipsis, PaginationItem, PaginationLink, PaginationNext,
   PaginationPrevious, ScrollArea, Select, Table, TableBody, TableCell,
-  TableHead, TableHeader, TableRow, WrapcraftProvider,
+  TableHead, TableHeader, TableRow, SteadyblocksProvider,
 } from "../src/index.js";
-import { paginationRange } from "@wrapcraft/core";
+import { paginationRange } from "@steadyblocks/core";
 
 const countries = [
   { value: "in", label: "India", group: "Asia" },
@@ -15,7 +15,7 @@ const countries = [
   { value: "us", label: "United States", group: "Americas" },
 ];
 const rows = [
-  { name: "Wrapcraft", status: "Active" },
+  { name: "Steadyblocks", status: "Active" },
   { name: "Orbit Forge", status: "Paused" },
 ];
 
@@ -25,7 +25,7 @@ export const All = () => {
   const [page, setPage] = useState(5);
   const [last, setLast] = useState("none");
   return (
-    <WrapcraftProvider>
+    <SteadyblocksProvider>
       <View style={{ padding: 16, gap: 16 }}>
         <DropdownMenu>
           <DropdownMenuTrigger>Actions</DropdownMenuTrigger>
@@ -79,11 +79,11 @@ export const All = () => {
         </ScrollArea>
         <Text>Country {country} · Page {page} · Last action {last}</Text>
       </View>
-    </WrapcraftProvider>
+    </SteadyblocksProvider>
   );
 };
 export const States = () => (
-  <WrapcraftProvider>
+  <SteadyblocksProvider>
     <View style={{ padding: 16, gap: 16 }}>
       <DropdownMenu disabled>
         <DropdownMenuTrigger>Actions (disabled)</DropdownMenuTrigger>
@@ -100,10 +100,10 @@ export const States = () => (
         <Text>Horizontal scroll content with several cards in a row.</Text>
       </ScrollArea>
     </View>
-  </WrapcraftProvider>
+  </SteadyblocksProvider>
 );
 export const Dark = () => (
-  <WrapcraftProvider palette="ocean-depth" mode="dark">
+  <SteadyblocksProvider palette="ocean-depth" mode="dark">
     <View style={{ padding: 16, gap: 16 }}>
       <Select label="Country" options={countries} defaultValue="us" />
       <Pagination aria-label="Dark pages">
@@ -114,5 +114,5 @@ export const Dark = () => (
         </PaginationContent>
       </Pagination>
     </View>
-  </WrapcraftProvider>
+  </SteadyblocksProvider>
 );

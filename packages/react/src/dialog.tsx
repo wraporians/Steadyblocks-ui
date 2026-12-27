@@ -1,7 +1,7 @@
 import { useEffect, useId, useRef } from "react";
 import type { KeyboardEvent, MouseEvent, ReactNode } from "react";
-import { dialogClassName, focusableSelector, trapTabTarget } from "@wrapcraft/core";
-import type { DialogSize } from "@wrapcraft/core";
+import { dialogClassName, focusableSelector, trapTabTarget } from "@steadyblocks/core";
+import type { DialogSize } from "@steadyblocks/core";
 
 export interface DialogProps {
   open: boolean;
@@ -29,8 +29,8 @@ export function Dialog({
   const ref = useRef<HTMLDialogElement>(null);
   const openerRef = useRef<Element | null>(null);
   const generatedId = useId().replace(/[^a-zA-Z0-9_-]/g, "");
-  const titleId = `wc-dialog-${generatedId}-title`;
-  const descriptionId = description ? `wc-dialog-${generatedId}-description` : undefined;
+  const titleId = `sb-dialog-${generatedId}-title`;
+  const descriptionId = description ? `sb-dialog-${generatedId}-description` : undefined;
 
   useEffect(() => {
     const dialog = ref.current;
@@ -90,23 +90,23 @@ export function Dialog({
       onKeyDown={handleKeyDown}
       onClick={handleClick}
     >
-      <div className="wc-dialog__header">
+      <div className="sb-dialog__header">
         <div>
-          <h2 className="wc-dialog__title" id={titleId}>
+          <h2 className="sb-dialog__title" id={titleId}>
             {title}
           </h2>
           {description ? (
-            <p className="wc-dialog__description" id={descriptionId}>
+            <p className="sb-dialog__description" id={descriptionId}>
               {description}
             </p>
           ) : null}
         </div>
-        <button type="button" className="wc-dialog__close" aria-label={closeLabel} onClick={onClose}>
+        <button type="button" className="sb-dialog__close" aria-label={closeLabel} onClick={onClose}>
           <span aria-hidden="true">×</span>
         </button>
       </div>
-      {children ? <div className="wc-dialog__body">{children}</div> : null}
-      {footer ? <div className="wc-dialog__footer">{footer}</div> : null}
+      {children ? <div className="sb-dialog__body">{children}</div> : null}
+      {footer ? <div className="sb-dialog__footer">{footer}</div> : null}
     </dialog>
   );
 }

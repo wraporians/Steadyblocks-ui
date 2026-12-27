@@ -16,8 +16,8 @@ import {
 test("navigation specs carry agent rules with package-root imports", () => {
   for (const spec of [alertDialogSpec, contextMenuSpec, menubarSpec,
     navigationMenuSpec, toggleGroupSpec]) {
-    assert.ok(spec.agentRules.some((r) => r.includes("@wrapcraft/react")), spec.name);
-    assert.ok(spec.agentRules.some((r) => r.includes("@wrapcraft/react-native")), spec.name);
+    assert.ok(spec.agentRules.some((r) => r.includes("@steadyblocks/react")), spec.name);
+    assert.ok(spec.agentRules.some((r) => r.includes("@steadyblocks/react-native")), spec.name);
     assert.ok(spec.keyboard.length >= 2, spec.name);
   }
   assert.ok(alertDialogSpec.aria.role.includes("alertdialog"));
@@ -29,7 +29,7 @@ test("navigation specs carry agent rules with package-root imports", () => {
 
 test("alert dialog sizes, classes and copy issues", () => {
   assert.deepEqual([...alertDialogSizes], ["sm", "md", "lg"]);
-  assert.equal(alertDialogClassName(), "wc-alert-dialog");
+  assert.equal(alertDialogClassName(), "sb-alert-dialog");
   assert.ok(alertDialogContentClassName("sm", "destructive").includes("--destructive"));
   assert.ok(alertDialogActionClassName("destructive").includes("--destructive"));
   assert.deepEqual(alertDialogIssues({
@@ -50,7 +50,7 @@ test("context menu reuses menu navigation and type-ahead", () => {
     { label: "Rename" }, { label: "Duplicate", disabled: true },
     { label: "Archive" }, { label: "Delete" },
   ];
-  assert.equal(contextMenuClassName(), "wc-context-menu");
+  assert.equal(contextMenuClassName(), "sb-context-menu");
   assert.ok(contextMenuItemClassName("destructive").includes("--destructive"));
   assert.equal(contextMenuNextIndex(items, 0, "ArrowDown"), 2);
   assert.equal(contextMenuNextIndex(items, 3, "ArrowDown"), 0);
@@ -61,7 +61,7 @@ test("context menu reuses menu navigation and type-ahead", () => {
 test("menubar trigger navigation wraps and skips disabled", () => {
   const triggers = [{ label: "File" }, { label: "Edit", disabled: true }, { label: "View" }];
   assert.deepEqual([...menubarSizes], ["sm", "md", "lg"]);
-  assert.equal(menubarClassName(), "wc-menubar wc-menubar--md");
+  assert.equal(menubarClassName(), "sb-menubar sb-menubar--md");
   assert.equal(menubarNextIndex(triggers, 0, "ArrowRight"), 2);
   assert.equal(menubarNextIndex(triggers, 2, "ArrowRight"), 0);
   assert.equal(menubarNextIndex(triggers, 0, "ArrowLeft"), 2);
@@ -74,7 +74,7 @@ test("menubar trigger navigation wraps and skips disabled", () => {
 test("navigation menu orientations and trigger navigation", () => {
   const triggers = [{ label: "Products" }, { label: "Docs", disabled: true }, { label: "Company" }];
   assert.deepEqual([...navigationMenuOrientations], ["horizontal", "vertical"]);
-  assert.equal(navigationMenuClassName(), "wc-navigation-menu wc-navigation-menu--horizontal");
+  assert.equal(navigationMenuClassName(), "sb-navigation-menu sb-navigation-menu--horizontal");
   assert.ok(navigationMenuLinkClassName(true).includes("--active"));
   assert.equal(navigationMenuNextIndex(triggers, 0, "ArrowRight"), 2);
   assert.equal(navigationMenuNextIndex(triggers, 0, "ArrowDown", "vertical"), 2);

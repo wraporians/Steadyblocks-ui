@@ -32,40 +32,40 @@ export const tableSpec: ComponentSpec = {
     "Wide tables scroll horizontally inside their region; page scroll is never hijacked",
   ],
   agentRules: [
-    'Import from the framework package root: import { Table, TableHeader, TableBody, TableRow, TableHead, TableCell, TableCaption } from "@wrapcraft/react" (or "@wrapcraft/vue", "@wrapcraft/react-native").',
+    'Import from the framework package root: import { Table, TableHeader, TableBody, TableRow, TableHead, TableCell, TableCaption } from "@steadyblocks/react" (or "@steadyblocks/vue", "@steadyblocks/react-native").',
     "Use Table for tabular data with row/column relationships; use a list or Card grid for non-tabular content.",
     "Always give a caption naming the data, scope=\"col\" headers, and text for empty/loading states.",
     "Mark selected rows with selected and a text cue, never colour alone; sortable headers expose aria-sort.",
     "Sizes sm/md/lg set density; striped is a reading aid only and never encodes meaning.",
-    "Style only through semantic tokens (--wc-surface, --wc-text, --wc-border, --wc-focus); never hard-code colours.",
+    "Style only through semantic tokens (--sb-surface, --sb-text, --sb-border, --sb-focus); never hard-code colours.",
   ],
 };
 
 export function tableClassName(size: TableSize = "md", striped?: boolean, extra?: string): string {
-  return ["wc-table", `wc-table--${size}`, striped ? "wc-table--striped" : undefined, extra]
+  return ["sb-table", `sb-table--${size}`, striped ? "sb-table--striped" : undefined, extra]
     .filter(Boolean).join(" ");
 }
 export function tableWrapperClassName(extra?: string): string {
-  return ["wc-table__wrapper", extra].filter(Boolean).join(" ");
+  return ["sb-table__wrapper", extra].filter(Boolean).join(" ");
 }
 export function tableCaptionClassName(extra?: string): string {
-  return ["wc-table__caption", extra].filter(Boolean).join(" ");
+  return ["sb-table__caption", extra].filter(Boolean).join(" ");
 }
 export function tableHeaderClassName(extra?: string): string {
-  return ["wc-table__header", extra].filter(Boolean).join(" ");
+  return ["sb-table__header", extra].filter(Boolean).join(" ");
 }
 export function tableBodyClassName(extra?: string): string {
-  return ["wc-table__body", extra].filter(Boolean).join(" ");
+  return ["sb-table__body", extra].filter(Boolean).join(" ");
 }
 export function tableFooterClassName(extra?: string): string {
-  return ["wc-table__footer", extra].filter(Boolean).join(" ");
+  return ["sb-table__footer", extra].filter(Boolean).join(" ");
 }
 export function tableRowClassName(extra?: string): string {
-  return ["wc-table__row", extra].filter(Boolean).join(" ");
+  return ["sb-table__row", extra].filter(Boolean).join(" ");
 }
 export function tableHeadClassName(extra?: string): string {
-  return ["wc-table__head", extra].filter(Boolean).join(" ");
+  return ["sb-table__head", extra].filter(Boolean).join(" ");
 }
 export function tableCellClassName(extra?: string): string {
-  return ["wc-table__cell", extra].filter(Boolean).join(" ");
+  return ["sb-table__cell", extra].filter(Boolean).join(" ");
 }

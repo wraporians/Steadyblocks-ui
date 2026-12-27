@@ -1,7 +1,7 @@
 {
-  "name": "@wrapcraft/mcp",
+  "name": "@steadyblocks/mcp",
   "version": "0.0.0",
-  "description": "Wrapcraft MCP server (stdio, JSON-RPC) for AI coding agents",
+  "description": "Steadyblocks MCP server (stdio, JSON-RPC) for AI coding agents",
   "license": "MIT",
   "type": "module",
   "main": "./dist/index.js",
@@ -17,7 +17,7 @@
     }
   },
   "bin": {
-    "wrapcraft-mcp": "./dist/index.js"
+    "steadyblocks-mcp": "./dist/index.js"
   },
   "scripts": {
     "build": "tsc -p tsconfig.json",
@@ -27,9 +27,9 @@
     "prepublishOnly": "pnpm run build"
   },
   "dependencies": {
-    "@wrapcraft/cli": "workspace:*",
-    "@wrapcraft/core": "workspace:*",
-    "@wrapcraft/tokens": "workspace:*"
+    "@steadyblocks/cli": "workspace:*",
+    "@steadyblocks/core": "workspace:*",
+    "@steadyblocks/tokens": "workspace:*"
   },
   "devDependencies": {
     "@types/node": "^22.0.0"
@@ -38,7 +38,7 @@
     "dist"
   ],
   "keywords": [
-    "wrapcraft",
+    "steadyblocks",
     "mcp",
     "model-context-protocol",
     "ai-agents"

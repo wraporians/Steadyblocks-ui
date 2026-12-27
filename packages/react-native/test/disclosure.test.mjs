@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { getNativeTokens } from "@wrapcraft/tokens";
+import { getNativeTokens } from "@steadyblocks/tokens";
 import {
   alertColors, alertLiveRegion, expandedAccessibilityState, tabAccessibilityState,
   toggleAccessibilityState, toggleColors, toggleMetrics,

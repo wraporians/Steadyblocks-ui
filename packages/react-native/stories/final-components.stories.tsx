@@ -2,7 +2,7 @@ import { useState } from "react";
 import { ScrollView, Text, View } from "react-native";
 import {
   Chart, CodeBlock, DataTable, DatePicker, Questionnaire, Sidebar,
-  WrapcraftProvider,
+  SteadyblocksProvider,
 } from "../src/index.js";
 
 // Storybook React Native (on-device / Expo) stories; see docs/react-native.md.
@@ -13,7 +13,7 @@ export const FinalComponents = () => {
   const [copied, setCopied] = useState("(not copied)");
   const [answers, setAnswers] = useState("(not submitted)");
   return (
-    <WrapcraftProvider>
+    <SteadyblocksProvider>
       <ScrollView>
         <View style={{ padding: 16, gap: 16 }}>
           <Chart title="Signups by week" unit="signups" data={[
@@ -21,7 +21,7 @@ export const FinalComponents = () => {
             { label: "Week 2", value: 67 },
           ]} />
           <CodeBlock title="install.ts" language="ts"
-            code={'import { Button } from "@wrapcraft/react-native";'}
+            code={'import { Button } from "@steadyblocks/react-native";'}
             onCopy={() => setCopied("App clipboard callback fired.")} />
           <Text>{copied}</Text>
           <DataTable label="Projects" searchable selectable pageSize={2}
@@ -47,7 +47,7 @@ export const FinalComponents = () => {
               { id: "notes", label: "Anything else?", type: "text" },
             ]} />
           <Text>{answers}</Text>
-          <Sidebar label="Primary" title="Wrapcraft" groups={[
+          <Sidebar label="Primary" title="Steadyblocks" groups={[
             { id: "main", label: "Main", items: [
               { id: "home", label: "Home", href: "/", current: true },
               { id: "inbox", label: "Inbox", href: "/inbox", badge: "3" },
@@ -60,6 +60,6 @@ export const FinalComponents = () => {
           </Text>
         </View>
       </ScrollView>
-    </WrapcraftProvider>
+    </SteadyblocksProvider>
   );
 };

@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { getComfortTokens, getNativeTokens } from "@wrapcraft/tokens";
+import { getComfortTokens, getNativeTokens } from "@steadyblocks/tokens";
 import {
   dialogAnimationType, dialogComfortMetrics, dialogMetrics, dialogPanelColors,
 } from "../dist/logic.js";

@@ -2,8 +2,8 @@ import { forwardRef } from "react";
 import type { ReactNode } from "react";
 import { ActivityIndicator, Pressable, StyleSheet, Text } from "react-native";
 import type { PressableProps, StyleProp, TextStyle, View, ViewStyle } from "react-native";
-import type { ButtonSize, ButtonVariant } from "@wrapcraft/core";
-import { useWrapcraftTheme } from "./theme.js";
+import type { ButtonSize, ButtonVariant } from "@steadyblocks/core";
+import { useSteadyblocksTheme } from "./theme.js";
 import { buttonAccessibilityState, buttonColors, buttonMetrics } from "./logic.js";
 
 export interface ButtonProps extends Omit<PressableProps, "children" | "style"> {
@@ -15,11 +15,11 @@ export interface ButtonProps extends Omit<PressableProps, "children" | "style"> 
   textStyle?: StyleProp<TextStyle>;
 }
 
-export const Button = /*#__PURE__*/ forwardRef<View, ButtonProps>(function Button(
+export const Button = forwardRef<View, ButtonProps>(function Button(
   { children, variant = "primary", size = "md", loading = false, disabled, accessibilityLabel, style, textStyle, ...props },
   ref,
 ) {
-  const { tokens } = useWrapcraftTheme();
+  const { tokens } = useSteadyblocksTheme();
   const colors = buttonColors(variant, tokens);
   const metrics = buttonMetrics[size];
   const label = accessibilityLabel ?? (typeof children === "string" ? children : undefined);
@@ -55,7 +55,7 @@ export const Button = /*#__PURE__*/ forwardRef<View, ButtonProps>(function Butto
   );
 });
 
-const styles = /*#__PURE__*/ StyleSheet.create({
+const styles = StyleSheet.create({
   base: {
     flexDirection: "row",
     alignItems: "center",

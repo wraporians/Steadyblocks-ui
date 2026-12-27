@@ -1,0 +1,59 @@
+
+> @steadyblocks/react-native@0.0.0 test /home/hatch/workspace/steadyblocks-rn-dialog/packages/react-native
+> node --test "test/*.test.mjs"
+
+✔ advanced-input pressable targets are >=44dp (77.65006ms)
+✔ advanced-input accessibility state and day colours from tokens (11.073448ms)
+✔ agent/chat pressable targets are >=44dp (1.360862ms)
+✔ bubble colours and grouped radii (0.624377ms)
+✔ attachment/message/trace status colours and state (1.275003ms)
+✔ message scroller at-bottom from RN scroll metrics (94.62259ms)
+✔ button variant colours come from semantic tokens in both modes (82.516793ms)
+✔ button touch targets: md/lg >= 44dp, sm reaches 44dp via hitSlop (0.41277ms)
+✔ button accessibility state: loading disables and sets busy (16.100371ms)
+✔ input border: error beats focus beats default; hint carries error text (0.555884ms)
+✔ card colours: flat uses surface, elevated/outlined use raised (62.19075ms)
+✔ native tokens exist for all 12 palettes, plain JS hex values (6.577481ms)
+✔ data targets are >=44dp where pressable (1.180952ms)
+✔ dropdown menu + select accessibility state and colours (1.270297ms)
+✔ pagination colours/state and scroll direction (0.654552ms)
+✔ dialog sizes mirror the web max-widths (24/32/44rem) (6.314246ms)
+✔ dialog colours come from native tokens in both modes (0.448363ms)
+✔ dialog comfort: close target stays >=44dp, text-size scales type (0.572249ms)
+✔ dialog animation honours comfort motion and OS reduce-motion (0.18032ms)
+✔ alert colours and live region follow variant urgency (12.68036ms)
+✔ toggle colours, metrics and selected accessibilityState (15.882294ms)
+✔ disclosure and tab accessibilityState (71.794512ms)
+✔ badge colours per variant from native tokens (7.919415ms)
+✔ avatar/spinner/skeleton metrics (1.274943ms)
+✔ progress accessibilityValue clamps, indeterminate omits now (0.365058ms)
+✔ feedback pressable targets are >=44dp (1.413301ms)
+✔ item/marker/toast colours from tokens (6.284702ms)
+✔ direction style and toast viewport logical anchoring (2.680533ms)
+✔ final-component pressable targets are >=44dp (18.344539ms)
+✔ final-component accessibility state and colours from tokens (7.179043ms)
+✔ advanced form targets are >=44dp where pressable/adjustable (4.892382ms)
+✔ slider adjustable value, actions and tap ratio (16.126331ms)
+✔ native select trigger/option accessibility state (0.445028ms)
+✔ checkbox/radio/switch colours come from native tokens (1.320141ms)
+✔ form metrics and checkbox accessibilityState (1.33245ms)
+✔ native aspect ratio sanitises like core (1.291779ms)
+✔ breadcrumb targets are >=44dp, current page selected state (1.409205ms)
+✔ button group direction and attached-corner radii (0.369855ms)
+✔ kbd metrics scale with size (0.157977ms)
+✔ typography metrics, header role and muted colour (0.313981ms)
+✔ navigation targets are >=44dp where pressable (1.35896ms)
+✔ alert dialog + menu item colours and trigger state (6.119854ms)
+✔ toggle group pressed colours and selected state (2.727303ms)
+✔ overlay targets are >=44dp and handle is visual-only sized (70.250455ms)
+✔ panel alignment anchors to the requested edge (0.373951ms)
+✔ panel radius rounds only the inner edge (5.2174ms)
+✔ expanded accessibility state and tooltip hint (1.395594ms)
+ℹ tests 47
+ℹ suites 0
+ℹ pass 47
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 9966.325669

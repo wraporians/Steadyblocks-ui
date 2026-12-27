@@ -2,8 +2,8 @@ import { forwardRef } from "react";
 import type { ReactNode } from "react";
 import { StyleSheet, Text, View } from "react-native";
 import type { StyleProp, TextProps, ViewProps, ViewStyle } from "react-native";
-import type { CardVariant } from "@wrapcraft/core";
-import { useWrapcraftTheme } from "./theme.js";
+import type { CardVariant } from "@steadyblocks/core";
+import { useSteadyblocksTheme } from "./theme.js";
 import { cardColors } from "./logic.js";
 
 export interface CardProps extends ViewProps {
@@ -12,8 +12,8 @@ export interface CardProps extends ViewProps {
 }
 
 /** Never a press target: put a real Button/Pressable inside for navigation. */
-export const Card = /*#__PURE__*/ forwardRef<View, CardProps>(function Card({ variant = "elevated", style, children, ...props }, ref) {
-  const { tokens } = useWrapcraftTheme();
+export const Card = forwardRef<View, CardProps>(function Card({ variant = "elevated", style, children, ...props }, ref) {
+  const { tokens } = useSteadyblocksTheme();
   const colors = cardColors(variant, tokens);
   return (
     <View
@@ -31,27 +31,27 @@ export const Card = /*#__PURE__*/ forwardRef<View, CardProps>(function Card({ va
   );
 });
 
-export const CardHeader = /*#__PURE__*/ forwardRef<View, ViewProps>(function CardHeader({ style, ...props }, ref) {
+export const CardHeader = forwardRef<View, ViewProps>(function CardHeader({ style, ...props }, ref) {
   return <View {...props} ref={ref} style={[styles.header, style]} />;
 });
-export const CardContent = /*#__PURE__*/ forwardRef<View, ViewProps>(function CardContent({ style, ...props }, ref) {
+export const CardContent = forwardRef<View, ViewProps>(function CardContent({ style, ...props }, ref) {
   return <View {...props} ref={ref} style={[styles.content, style]} />;
 });
-export const CardFooter = /*#__PURE__*/ forwardRef<View, ViewProps>(function CardFooter({ style, ...props }, ref) {
+export const CardFooter = forwardRef<View, ViewProps>(function CardFooter({ style, ...props }, ref) {
   return <View {...props} ref={ref} style={[styles.footer, style]} />;
 });
 
-export const CardTitle = /*#__PURE__*/ forwardRef<Text, TextProps>(function CardTitle({ style, ...props }, ref) {
-  const { tokens } = useWrapcraftTheme();
+export const CardTitle = forwardRef<Text, TextProps>(function CardTitle({ style, ...props }, ref) {
+  const { tokens } = useSteadyblocksTheme();
   return <Text {...props} ref={ref} accessibilityRole="header" style={[styles.title, { color: tokens.text }, style]} />;
 });
 
-export const CardDescription = /*#__PURE__*/ forwardRef<Text, TextProps>(function CardDescription({ style, ...props }, ref) {
-  const { tokens } = useWrapcraftTheme();
+export const CardDescription = forwardRef<Text, TextProps>(function CardDescription({ style, ...props }, ref) {
+  const { tokens } = useSteadyblocksTheme();
   return <Text {...props} ref={ref} style={[styles.description, { color: tokens.muted }, style]} />;
 });
 
-const styles = /*#__PURE__*/ StyleSheet.create({
+const styles = StyleSheet.create({
   card: { borderWidth: 1, borderRadius: 16 },
   elevated: {
     shadowColor: "#000000",

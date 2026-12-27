@@ -9,12 +9,12 @@ import {
   enqueueToast, isRtl, itemKind, markerIcon, resolveDirection,
   sanitizeToastDuration, toastDismissLabel, toastIcon, toastLive,
   toastQueueState,
-} from "@wrapcraft/core";
+} from "@steadyblocks/core";
 import type {
   DirectionValue, EmptyHeadingLevel, EmptyVariant, ItemSize, ItemVariant,
   MarkerSize, MarkerVariant, ToastData, ToastPosition, ToastVariant,
-} from "@wrapcraft/core";
-import { useWrapcraftTheme } from "./theme.js";
+} from "@steadyblocks/core";
+import { useSteadyblocksTheme } from "./theme.js";
 import {
   directionStyle, feedbackMetrics, itemAccessibilityState, itemColors,
   itemMetrics, markerColor, toastColors, toastViewportAnchor,
@@ -47,12 +47,12 @@ export interface EmptyProps extends Omit<ViewProps, "style"> {
   style?: StyleProp<ViewStyle>;
   children?: ReactNode;
 }
-export const Empty = /*#__PURE__*/ forwardRef<View, EmptyProps>(function Empty(
+export const Empty = forwardRef<View, EmptyProps>(function Empty(
   { title, description, variant = "default", headingLevel: _headingLevel,
     icon, actionLabel, onAction, href, accessibilityLabel, style, children,
     ...props }, ref,
 ) {
-  const { tokens } = useWrapcraftTheme();
+  const { tokens } = useSteadyblocksTheme();
   return (
     <View {...props} ref={ref}
       accessibilityLabel={accessibilityLabel ?? title}
@@ -128,12 +128,12 @@ export interface ItemProps extends Omit<ViewProps, "style"> {
   style?: StyleProp<ViewStyle>;
   children?: ReactNode;
 }
-export const Item = /*#__PURE__*/ forwardRef<View, ItemProps>(function Item(
+export const Item = forwardRef<View, ItemProps>(function Item(
   { title, description, meta, media, variant = "default", size = "md", href,
     onPress, selected, disabled, actions, accessibilityLabel, style, children,
     ...props }, ref,
 ) {
-  const { tokens } = useWrapcraftTheme();
+  const { tokens } = useSteadyblocksTheme();
   const kind = itemKind(href, Boolean(onPress));
   const colors = itemColors(variant, selected, tokens);
   const metrics = itemMetrics[size];
@@ -196,7 +196,7 @@ function itemTextPart(fontWeight: "600" | "400", muted = false) {
   }: Omit<ViewProps, "style"> & {
     style?: StyleProp<TextStyle>; children?: ReactNode;
   }) {
-    const { tokens } = useWrapcraftTheme();
+    const { tokens } = useSteadyblocksTheme();
     return (
       <Text {...props}
         style={[{ fontWeight, color: muted ? tokens.muted : tokens.text }, style]}>
@@ -210,7 +210,7 @@ export const ItemDescription = itemTextPart("400", true);
 export function ItemMedia({
   style, children, ...props
 }: Omit<ViewProps, "style"> & { style?: StyleProp<ViewStyle>; children?: ReactNode }) {
-  const { tokens } = useWrapcraftTheme();
+  const { tokens } = useSteadyblocksTheme();
   return (
     <View {...props} accessibilityElementsHidden
       importantForAccessibility="no-hide-descendants"
@@ -240,11 +240,11 @@ export interface MarkerProps extends Omit<ViewProps, "style"> {
   style?: StyleProp<ViewStyle>;
   children?: ReactNode;
 }
-export const Marker = /*#__PURE__*/ forwardRef<View, MarkerProps>(function Marker(
+export const Marker = forwardRef<View, MarkerProps>(function Marker(
   { label, variant = "default", size = "md", accessibilityLabel, style,
     children, ...props }, ref,
 ) {
-  const { tokens } = useWrapcraftTheme();
+  const { tokens } = useSteadyblocksTheme();
   const color = markerColor(variant, tokens);
   const text = label ?? (typeof children === "string" ? children : undefined);
   return (
@@ -267,7 +267,7 @@ export const Marker = /*#__PURE__*/ forwardRef<View, MarkerProps>(function Marke
 /* --------------------------------- Direction --------------------------------- */
 
 export interface DirectionContextValue { dir: DirectionValue; isRTL: boolean }
-const DirectionContext = /*#__PURE__*/ createContext<DirectionContextValue | null>(null);
+const DirectionContext = createContext<DirectionContextValue | null>(null);
 
 export interface DirectionProviderProps extends Omit<ViewProps, "style"> {
   /**
@@ -319,11 +319,11 @@ export interface ToastProps extends Omit<ViewProps, "style"> {
  * Live-region toast. No hover on native: the timer pauses while the
  * action/dismiss control is focused or pressed, then resumes.
  */
-export const Toast = /*#__PURE__*/ forwardRef<View, ToastProps>(function Toast(
+export const Toast = forwardRef<View, ToastProps>(function Toast(
   { title, description, variant = "info", duration, dismissLabel, onDismiss,
     actionLabel, onAction, accessibilityLabel, style, children, ...props }, ref,
 ) {
-  const { tokens } = useWrapcraftTheme();
+  const { tokens } = useSteadyblocksTheme();
   const colors = toastColors(variant, tokens);
   const total = sanitizeToastDuration(duration);
   const [paused, setPaused] = useState(false);
@@ -439,7 +439,7 @@ export interface ToastContextValue {
   toasts: ToastData[];
   queuedCount: number;
 }
-const ToastContext = /*#__PURE__*/ createContext<ToastContextValue | null>(null);
+const ToastContext = createContext<ToastContextValue | null>(null);
 
 export interface ToastProviderProps {
   position?: ToastPosition;
@@ -462,7 +462,7 @@ export function ToastProvider({
   }, []);
   const toast = useCallback((input: ToastInput): string => {
     counterRef.current += 1;
-    const id = input.id ?? `wc-toast-${counterRef.current}`;
+    const id = input.id ?? `sb-toast-${counterRef.current}`;
     const { onAction, onDismiss, ...data } = input;
     callbacksRef.current.set(id, { onAction, onDismiss });
     setToasts((current) => enqueueToast(current, { ...data, id }));
@@ -495,7 +495,7 @@ export function useToast(): ToastContextValue {
   return ctx;
 }
 
-const styles = /*#__PURE__*/ StyleSheet.create({
+const styles = StyleSheet.create({
   bold: { fontWeight: "700" },
   empty: {
     alignItems: "center", gap: 8, paddingVertical: 32, paddingHorizontal: 24,

@@ -2,11 +2,11 @@ import { Children, Fragment, cloneElement, forwardRef, isValidElement } from "re
 import type { ReactElement, ReactNode } from "react";
 import { Pressable, StyleSheet, Text, View } from "react-native";
 import type { PressableProps, StyleProp, TextProps, TextStyle, ViewProps, ViewStyle } from "react-native";
-import { collapseBreadcrumbItems, isBreadcrumbEllipsis } from "@wrapcraft/core";
+import { collapseBreadcrumbItems, isBreadcrumbEllipsis } from "@steadyblocks/core";
 import type {
   BreadcrumbItemLike, ButtonGroupOrientation, KbdSize, TypographyElement, TypographyVariant,
-} from "@wrapcraft/core";
-import { useWrapcraftTheme } from "./theme.js";
+} from "@steadyblocks/core";
+import { useSteadyblocksTheme } from "./theme.js";
 import {
   breadcrumbMetrics, breadcrumbPageAccessibilityState, buttonGroupChildRadius, buttonGroupDirection,
   kbdMetrics, nativeAspectRatio, typographyAccessibilityRole, typographyColor, typographyMetrics,
@@ -21,10 +21,10 @@ export interface AspectRatioProps extends Omit<ViewProps, "style"> {
   children?: ReactNode;
 }
 /** Reserves the box before media loads; children fill it. */
-export const AspectRatio = /*#__PURE__*/ forwardRef<View, AspectRatioProps>(function AspectRatio(
+export const AspectRatio = forwardRef<View, AspectRatioProps>(function AspectRatio(
   { ratio, style, children, ...props }, ref,
 ) {
-  const { tokens } = useWrapcraftTheme();
+  const { tokens } = useSteadyblocksTheme();
   return (
     <View
       {...props}
@@ -55,7 +55,7 @@ export interface BreadcrumbProps extends Omit<ViewProps, "style"> {
   style?: StyleProp<ViewStyle>;
   children?: ReactNode;
 }
-export const Breadcrumb = /*#__PURE__*/ forwardRef<View, BreadcrumbProps>(function Breadcrumb(
+export const Breadcrumb = forwardRef<View, BreadcrumbProps>(function Breadcrumb(
   { label = "Breadcrumb", items, maxItems, separator = "/", onNavigate, accessibilityLabel, style, children, ...props },
   ref,
 ) {
@@ -100,7 +100,7 @@ export interface BreadcrumbListProps extends Omit<ViewProps, "style"> {
   style?: StyleProp<ViewStyle>;
   children?: ReactNode;
 }
-export const BreadcrumbList = /*#__PURE__*/ forwardRef<View, BreadcrumbListProps>(function BreadcrumbList(
+export const BreadcrumbList = forwardRef<View, BreadcrumbListProps>(function BreadcrumbList(
   { style, children, ...props }, ref,
 ) {
   return (
@@ -114,7 +114,7 @@ export interface BreadcrumbItemProps extends Omit<ViewProps, "style"> {
   style?: StyleProp<ViewStyle>;
   children?: ReactNode;
 }
-export const BreadcrumbItem = /*#__PURE__*/ forwardRef<View, BreadcrumbItemProps>(function BreadcrumbItem(
+export const BreadcrumbItem = forwardRef<View, BreadcrumbItemProps>(function BreadcrumbItem(
   { style, children, ...props }, ref,
 ) {
   return (
@@ -130,10 +130,10 @@ export interface BreadcrumbLinkProps extends Omit<PressableProps, "children" | "
   children?: ReactNode;
 }
 /** Real link target: Pressable, accessibilityRole link, >=44dp. */
-export const BreadcrumbLink = /*#__PURE__*/ forwardRef<View, BreadcrumbLinkProps>(function BreadcrumbLink(
+export const BreadcrumbLink = forwardRef<View, BreadcrumbLinkProps>(function BreadcrumbLink(
   { accessibilityLabel, style, textStyle, children, ...props }, ref,
 ) {
-  const { tokens } = useWrapcraftTheme();
+  const { tokens } = useSteadyblocksTheme();
   const label = accessibilityLabel ?? (typeof children === "string" ? children : undefined);
   return (
     <Pressable
@@ -158,10 +158,10 @@ export interface BreadcrumbPageProps extends Omit<ViewProps, "style"> {
   children?: ReactNode;
 }
 /** Current page: text, selected state + "Current page" hint, not pressable. */
-export const BreadcrumbPage = /*#__PURE__*/ forwardRef<View, BreadcrumbPageProps>(function BreadcrumbPage(
+export const BreadcrumbPage = forwardRef<View, BreadcrumbPageProps>(function BreadcrumbPage(
   { accessibilityLabel, style, textStyle, children, ...props }, ref,
 ) {
-  const { tokens } = useWrapcraftTheme();
+  const { tokens } = useSteadyblocksTheme();
   const label = accessibilityLabel ?? (typeof children === "string" ? children : undefined);
   return (
     <View
@@ -182,10 +182,10 @@ export const BreadcrumbPage = /*#__PURE__*/ forwardRef<View, BreadcrumbPageProps
 
 export interface BreadcrumbSeparatorProps extends TextProps { children?: ReactNode }
 /** Decorative separator; hidden from VoiceOver/TalkBack. */
-export const BreadcrumbSeparator = /*#__PURE__*/ forwardRef<Text, BreadcrumbSeparatorProps>(function BreadcrumbSeparator(
+export const BreadcrumbSeparator = forwardRef<Text, BreadcrumbSeparatorProps>(function BreadcrumbSeparator(
   { style, children = "/", ...props }, ref,
 ) {
-  const { tokens } = useWrapcraftTheme();
+  const { tokens } = useSteadyblocksTheme();
   return (
     <Text
       {...props}
@@ -204,10 +204,10 @@ export interface BreadcrumbEllipsisProps extends Omit<ViewProps, "style"> {
   children?: ReactNode;
 }
 /** Collapsed middle of a long trail; announced as "More pages". */
-export const BreadcrumbEllipsis = /*#__PURE__*/ forwardRef<View, BreadcrumbEllipsisProps>(function BreadcrumbEllipsis(
+export const BreadcrumbEllipsis = forwardRef<View, BreadcrumbEllipsisProps>(function BreadcrumbEllipsis(
   { style, children = "…", ...props }, ref,
 ) {
-  const { tokens } = useWrapcraftTheme();
+  const { tokens } = useSteadyblocksTheme();
   return (
     <View
       {...props}
@@ -232,10 +232,10 @@ export interface ButtonGroupProps extends Omit<ViewProps, "style"> {
 }
 /**
  * Attached buttons: outer corners rounded, inner corners square, borders
- * overlap by 1dp. Children must accept a style prop (Wrapcraft Button/Toggle
+ * overlap by 1dp. Children must accept a style prop (Steadyblocks Button/Toggle
  * do) and keep their own >=44dp targets and semantics.
  */
-export const ButtonGroup = /*#__PURE__*/ forwardRef<View, ButtonGroupProps>(function ButtonGroup(
+export const ButtonGroup = forwardRef<View, ButtonGroupProps>(function ButtonGroup(
   { orientation = "horizontal", label, accessibilityLabel, style, children, ...props }, ref,
 ) {
   const kids = Children.toArray(children);
@@ -273,10 +273,10 @@ export interface ButtonGroupSeparatorProps extends Omit<ViewProps, "style"> {
   style?: StyleProp<ViewStyle>;
 }
 /** Decorative divider between attached buttons; hidden from assistive tech. */
-export const ButtonGroupSeparator = /*#__PURE__*/ forwardRef<View, ButtonGroupSeparatorProps>(function ButtonGroupSeparator(
+export const ButtonGroupSeparator = forwardRef<View, ButtonGroupSeparatorProps>(function ButtonGroupSeparator(
   { orientation = "horizontal", style, ...props }, ref,
 ) {
-  const { tokens } = useWrapcraftTheme();
+  const { tokens } = useSteadyblocksTheme();
   return (
     <View
       {...props}
@@ -301,10 +301,10 @@ export interface KbdProps extends Omit<ViewProps, "style"> {
   children?: ReactNode;
 }
 /** Keyboard key label. Plain text in a key cap — never a press target. */
-export const Kbd = /*#__PURE__*/ forwardRef<View, KbdProps>(function Kbd(
+export const Kbd = forwardRef<View, KbdProps>(function Kbd(
   { size = "md", accessibilityLabel, style, textStyle, children, ...props }, ref,
 ) {
-  const { tokens } = useWrapcraftTheme();
+  const { tokens } = useSteadyblocksTheme();
   const metrics = kbdMetrics[size];
   const label = accessibilityLabel ?? (typeof children === "string" ? children : undefined);
   return (
@@ -340,7 +340,7 @@ export interface KbdGroupProps extends Omit<ViewProps, "style"> {
   style?: StyleProp<ViewStyle>;
   children?: ReactNode;
 }
-export const KbdGroup = /*#__PURE__*/ forwardRef<View, KbdGroupProps>(function KbdGroup(
+export const KbdGroup = forwardRef<View, KbdGroupProps>(function KbdGroup(
   { style, children, ...props }, ref,
 ) {
   return (
@@ -360,10 +360,10 @@ export interface TypographyProps extends Omit<TextProps, "style"> {
   children?: ReactNode;
 }
 /** Variant picks scale + colour; heading variants announce as native headers. */
-export const Typography = /*#__PURE__*/ forwardRef<Text, TypographyProps>(function Typography(
+export const Typography = forwardRef<Text, TypographyProps>(function Typography(
   { variant = "body", as, accessibilityRole, style, children, ...props }, ref,
 ) {
-  const { tokens } = useWrapcraftTheme();
+  const { tokens } = useSteadyblocksTheme();
   const metrics = typographyMetrics[variant];
   return (
     <Text
@@ -398,7 +398,7 @@ export const Typography = /*#__PURE__*/ forwardRef<Text, TypographyProps>(functi
   );
 });
 
-const styles = /*#__PURE__*/ StyleSheet.create({
+const styles = StyleSheet.create({
   aspectRatio: { position: "relative", width: "100%", overflow: "hidden" },
   breadcrumbList: { flexDirection: "row", flexWrap: "wrap", alignItems: "center", gap: 4 },
   breadcrumbItem: { flexDirection: "row", alignItems: "center", gap: 4 },

@@ -12,13 +12,13 @@ export const spinnerSpec: ComponentSpec = {
   },
   keyboard: ["Spinner is not focusable and has no keyboard behaviour"],
   agentRules: [
-    'Import from the framework package root: import { Spinner } from "@wrapcraft/react" (or "@wrapcraft/vue", "@wrapcraft/react-native").',
+    'Import from the framework package root: import { Spinner } from "@steadyblocks/react" (or "@steadyblocks/vue", "@steadyblocks/react-native").',
     "Give the label the actual task (\"Saving\", \"Loading projects\") instead of a generic spinner.",
     "Inside a loading Button the spinner is already aria-hidden; do not add a second status.",
-    "Style only through semantic tokens (--wc-accent); never hard-code colours.",
+    "Style only through semantic tokens (--sb-accent); never hard-code colours.",
   ],
 };
 
 export function spinnerClassName(size: SpinnerSize = "md", extra?: string): string {
-  return ["wc-spinner", `wc-spinner--${size}`, extra].filter(Boolean).join(" ");
+  return ["sb-spinner", `sb-spinner--${size}`, extra].filter(Boolean).join(" ");
 }

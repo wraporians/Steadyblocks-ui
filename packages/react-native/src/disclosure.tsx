@@ -4,11 +4,11 @@ import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import type { StyleProp, TextProps, TextStyle, ViewProps, ViewStyle } from "react-native";
 import {
   accordionOpenValues, alertIcon, nextAccordionValue,
-} from "@wrapcraft/core";
+} from "@steadyblocks/core";
 import type {
   AccordionType, AlertVariant, TabLike, TabsOrientation, ToggleSize, ToggleVariant,
-} from "@wrapcraft/core";
-import { useWrapcraftTheme } from "./theme.js";
+} from "@steadyblocks/core";
+import { useSteadyblocksTheme } from "./theme.js";
 import {
   alertColors, alertLiveRegion, expandedAccessibilityState, tabAccessibilityState,
   toggleAccessibilityState, toggleColors, toggleMetrics,
@@ -25,10 +25,10 @@ export interface AlertProps extends Omit<ViewProps, "style"> {
   children?: ReactNode;
 }
 /** Live-region message: warning/danger assertive, info/success polite. */
-export const Alert = /*#__PURE__*/ forwardRef<View, AlertProps>(function Alert(
+export const Alert = forwardRef<View, AlertProps>(function Alert(
   { variant = "info", title, description, accessibilityLabel, style, children, ...props }, ref,
 ) {
-  const { tokens } = useWrapcraftTheme();
+  const { tokens } = useSteadyblocksTheme();
   const colors = alertColors(variant, tokens);
   return (
     <View
@@ -61,10 +61,10 @@ export const Alert = /*#__PURE__*/ forwardRef<View, AlertProps>(function Alert(
 });
 
 export interface AlertTitleProps extends TextProps { children?: ReactNode }
-export const AlertTitle = /*#__PURE__*/ forwardRef<Text, AlertTitleProps>(function AlertTitle(
+export const AlertTitle = forwardRef<Text, AlertTitleProps>(function AlertTitle(
   { style, children, ...props }, ref,
 ) {
-  const { tokens } = useWrapcraftTheme();
+  const { tokens } = useSteadyblocksTheme();
   return (
     <Text {...props} ref={ref} style={[styles.alertTitle, { color: tokens.text }, style as StyleProp<TextStyle>]}>
       {children}
@@ -73,10 +73,10 @@ export const AlertTitle = /*#__PURE__*/ forwardRef<Text, AlertTitleProps>(functi
 });
 
 export interface AlertDescriptionProps extends TextProps { children?: ReactNode }
-export const AlertDescription = /*#__PURE__*/ forwardRef<Text, AlertDescriptionProps>(function AlertDescription(
+export const AlertDescription = forwardRef<Text, AlertDescriptionProps>(function AlertDescription(
   { style, children, ...props }, ref,
 ) {
-  const { tokens } = useWrapcraftTheme();
+  const { tokens } = useSteadyblocksTheme();
   return (
     <Text {...props} ref={ref} style={[styles.alertDescription, { color: tokens.muted }, style as StyleProp<TextStyle>]}>
       {children}
@@ -91,7 +91,7 @@ interface AccordionContextValue {
   disabled?: boolean;
   toggle: (value: string) => void;
 }
-const AccordionContext = /*#__PURE__*/ createContext<AccordionContextValue | null>(null);
+const AccordionContext = createContext<AccordionContextValue | null>(null);
 
 export interface AccordionProps extends Omit<ViewProps, "style"> {
   type?: AccordionType;
@@ -107,7 +107,7 @@ export function Accordion({
   type = "single", value, defaultValue, onValueChange, collapsible = true,
   disabled, style, children, ...props
 }: AccordionProps) {
-  const { tokens } = useWrapcraftTheme();
+  const { tokens } = useSteadyblocksTheme();
   const [internal, setInternal] = useState<string | string[] | undefined>(defaultValue);
   const current = value ?? internal;
   const toggle = (item: string) => {
@@ -128,7 +128,7 @@ export function Accordion({
 }
 
 interface AccordionItemContextValue { value: string; open: boolean; disabled?: boolean }
-const AccordionItemContext = /*#__PURE__*/ createContext<AccordionItemContextValue | null>(null);
+const AccordionItemContext = createContext<AccordionItemContextValue | null>(null);
 
 export interface AccordionItemProps extends Omit<ViewProps, "style"> {
   value: string;
@@ -137,7 +137,7 @@ export interface AccordionItemProps extends Omit<ViewProps, "style"> {
   children?: ReactNode;
 }
 export function AccordionItem({ value, disabled, style, children, ...props }: AccordionItemProps) {
-  const { tokens } = useWrapcraftTheme();
+  const { tokens } = useSteadyblocksTheme();
   const accordion = useContext(AccordionContext);
   const itemDisabled = disabled ?? accordion?.disabled;
   const open = accordion?.openValues.includes(value) ?? false;
@@ -156,10 +156,10 @@ export interface AccordionTriggerProps extends Omit<ViewProps, "style"> {
   children?: ReactNode;
 }
 /** Pressable trigger: accessibilityState expanded carries the state. */
-export const AccordionTrigger = /*#__PURE__*/ forwardRef<View, AccordionTriggerProps>(function AccordionTrigger(
+export const AccordionTrigger = forwardRef<View, AccordionTriggerProps>(function AccordionTrigger(
   { disabled, accessibilityLabel, style, children, ...props }, ref,
 ) {
-  const { tokens } = useWrapcraftTheme();
+  const { tokens } = useSteadyblocksTheme();
   const accordion = useContext(AccordionContext);
   const item = useContext(AccordionItemContext);
   const triggerDisabled = disabled ?? item?.disabled;
@@ -204,14 +204,14 @@ export function AccordionContent({ style, children, ...props }: AccordionContent
 }
 
 function ContentText({ children }: { children: ReactNode }) {
-  const { tokens } = useWrapcraftTheme();
+  const { tokens } = useSteadyblocksTheme();
   return <Text style={{ color: tokens.text, fontSize: 15, lineHeight: 22 }}>{children}</Text>;
 }
 
 /* ------------------------------- Collapsible ------------------------------ */
 
 interface CollapsibleContextValue { open: boolean; disabled?: boolean; toggle: () => void }
-const CollapsibleContext = /*#__PURE__*/ createContext<CollapsibleContextValue | null>(null);
+const CollapsibleContext = createContext<CollapsibleContextValue | null>(null);
 
 export interface CollapsibleProps extends Omit<ViewProps, "style"> {
   open?: boolean;
@@ -224,7 +224,7 @@ export interface CollapsibleProps extends Omit<ViewProps, "style"> {
 export function Collapsible({
   open, defaultOpen, onOpenChange, disabled, style, children, ...props
 }: CollapsibleProps) {
-  const { tokens } = useWrapcraftTheme();
+  const { tokens } = useSteadyblocksTheme();
   const [internal, setInternal] = useState(Boolean(defaultOpen));
   const isOpen = open ?? internal;
   const toggle = () => {
@@ -250,10 +250,10 @@ export interface CollapsibleTriggerProps extends Omit<ViewProps, "style"> {
   style?: StyleProp<ViewStyle>;
   children?: ReactNode;
 }
-export const CollapsibleTrigger = /*#__PURE__*/ forwardRef<View, CollapsibleTriggerProps>(function CollapsibleTrigger(
+export const CollapsibleTrigger = forwardRef<View, CollapsibleTriggerProps>(function CollapsibleTrigger(
   { disabled, accessibilityLabel, style, children, ...props }, ref,
 ) {
-  const { tokens } = useWrapcraftTheme();
+  const { tokens } = useSteadyblocksTheme();
   const collapsible = useContext(CollapsibleContext);
   const triggerDisabled = disabled ?? collapsible?.disabled;
   const label = accessibilityLabel ?? (typeof children === "string" ? children : undefined);
@@ -305,7 +305,7 @@ interface TabsContextValue {
   register: (tab: TabLike) => TabLike[];
   tabs: () => TabLike[];
 }
-const TabsContext = /*#__PURE__*/ createContext<TabsContextValue | null>(null);
+const TabsContext = createContext<TabsContextValue | null>(null);
 
 function effectiveSelected(tabs: TabsContextValue | null, registered: TabLike[]): string | undefined {
   if (tabs?.selected !== undefined) return tabs.selected;
@@ -356,7 +356,7 @@ export interface TabsListProps extends Omit<ViewProps, "style"> {
   children?: ReactNode;
 }
 export function TabsList({ label, accessibilityLabel, style, children, ...props }: TabsListProps) {
-  const { tokens } = useWrapcraftTheme();
+  const { tokens } = useSteadyblocksTheme();
   const tabs = useContext(TabsContext);
   const vertical = tabs?.orientation === "vertical";
   const list = (
@@ -386,10 +386,10 @@ export interface TabsTriggerProps extends Omit<ViewProps, "style"> {
   style?: StyleProp<ViewStyle>;
   children?: ReactNode;
 }
-export const TabsTrigger = /*#__PURE__*/ forwardRef<View, TabsTriggerProps>(function TabsTrigger(
+export const TabsTrigger = forwardRef<View, TabsTriggerProps>(function TabsTrigger(
   { value, disabled, accessibilityLabel, style, children, ...props }, ref,
 ) {
-  const { tokens } = useWrapcraftTheme();
+  const { tokens } = useSteadyblocksTheme();
   const tabs = useContext(TabsContext);
   const registered = tabs ? tabs.register({ value, disabled: Boolean(disabled) }) : [{ value, disabled: Boolean(disabled) }];
   const selected = effectiveSelected(tabs, registered) === value;
@@ -459,11 +459,11 @@ export interface ToggleProps extends Omit<ViewProps, "style"> {
   children?: ReactNode;
 }
 /** Pressed/unpressed command: accessibilityState selected carries the state. */
-export const Toggle = /*#__PURE__*/ forwardRef<View, ToggleProps>(function Toggle(
+export const Toggle = forwardRef<View, ToggleProps>(function Toggle(
   { pressed, defaultPressed, onPressedChange, variant = "default", size = "md", disabled, accessibilityLabel, style, children, ...props },
   ref,
 ) {
-  const { tokens } = useWrapcraftTheme();
+  const { tokens } = useSteadyblocksTheme();
   const [internal, setInternal] = useState(Boolean(defaultPressed));
   const isPressed = pressed ?? internal;
   const colors = toggleColors(variant, isPressed, tokens);
@@ -503,7 +503,7 @@ export const Toggle = /*#__PURE__*/ forwardRef<View, ToggleProps>(function Toggl
   );
 });
 
-const styles = /*#__PURE__*/ StyleSheet.create({
+const styles = StyleSheet.create({
   alert: {
     flexDirection: "row", gap: 12, alignItems: "flex-start", padding: 16,
     borderWidth: 1, borderLeftWidth: 4, borderRadius: 10,

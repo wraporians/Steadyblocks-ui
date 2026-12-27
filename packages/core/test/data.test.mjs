@@ -13,8 +13,8 @@ import {
 
 test("data specs carry agent rules with package-root imports", () => {
   for (const spec of [dropdownMenuSpec, selectSpec, tableSpec, paginationSpec, scrollAreaSpec]) {
-    assert.ok(spec.agentRules.some((r) => r.includes("@wrapcraft/react")), spec.name);
-    assert.ok(spec.agentRules.some((r) => r.includes("@wrapcraft/react-native")), spec.name);
+    assert.ok(spec.agentRules.some((r) => r.includes("@steadyblocks/react")), spec.name);
+    assert.ok(spec.agentRules.some((r) => r.includes("@steadyblocks/react-native")), spec.name);
     assert.ok(spec.keyboard.length >= 2, spec.name);
   }
   assert.ok(dropdownMenuSpec.aria.role.includes("menuitem"));
@@ -29,7 +29,7 @@ test("dropdown menu navigation skips disabled, wraps, type-ahead matches", () =>
     { label: "Rename" }, { label: "Duplicate", disabled: true },
     { label: "Archive" }, { label: "Delete" },
   ];
-  assert.equal(dropdownMenuClassName(), "wc-dropdown-menu");
+  assert.equal(dropdownMenuClassName(), "sb-dropdown-menu");
   assert.ok(dropdownMenuContentClassName("end").includes("--end"));
   assert.ok(dropdownMenuItemClassName("destructive").includes("--destructive"));
   assert.equal(dropdownMenuNextIndex(items, 0, "ArrowDown"), 2);
@@ -49,7 +49,7 @@ test("select options, navigation and trigger text", () => {
     { value: "us", label: "United States" },
   ];
   assert.deepEqual([...selectSizes], ["sm", "md", "lg"]);
-  assert.equal(selectClassName("lg"), "wc-select wc-select--lg");
+  assert.equal(selectClassName("lg"), "sb-select sb-select--lg");
   assert.deepEqual(selectOptionIssues(options), []);
   assert.ok(selectOptionIssues([]).length === 1);
   assert.ok(selectOptionIssues([{ value: "in", label: " " }])[0].includes("blank label"));
@@ -65,8 +65,8 @@ test("select options, navigation and trigger text", () => {
 
 test("table sizes, aria-sort and sort cycle", () => {
   assert.deepEqual([...tableSizes], ["sm", "md", "lg"]);
-  assert.equal(tableClassName(), "wc-table wc-table--md");
-  assert.ok(tableClassName("sm", true).includes("wc-table--striped"));
+  assert.equal(tableClassName(), "sb-table sb-table--md");
+  assert.ok(tableClassName("sm", true).includes("sb-table--striped"));
   assert.equal(tableAriaSort("ascending"), "ascending");
   assert.equal(tableAriaSort("none"), undefined);
   assert.equal(tableAriaSort(undefined), undefined);
@@ -77,7 +77,7 @@ test("table sizes, aria-sort and sort cycle", () => {
 
 test("pagination range collapses gaps and clamps pages", () => {
   assert.deepEqual([...paginationSizes], ["sm", "md", "lg"]);
-  assert.equal(paginationClassName(), "wc-pagination wc-pagination--md");
+  assert.equal(paginationClassName(), "sb-pagination sb-pagination--md");
   assert.deepEqual(paginationRange(1, 5), [1, 2, "ellipsis", 5]);
   assert.deepEqual(paginationRange(5, 10), [1, "ellipsis", 4, 5, 6, "ellipsis", 10]);
   assert.deepEqual(paginationRange(10, 10), [1, "ellipsis", 9, 10]);
@@ -92,7 +92,7 @@ test("pagination range collapses gaps and clamps pages", () => {
 
 test("scroll area orientations and overflow", () => {
   assert.deepEqual([...scrollAreaOrientations], ["vertical", "horizontal", "both"]);
-  assert.equal(scrollAreaClassName(), "wc-scroll-area wc-scroll-area--vertical");
+  assert.equal(scrollAreaClassName(), "sb-scroll-area sb-scroll-area--vertical");
   assert.deepEqual(scrollAreaOverflow("vertical"), { overflowX: "hidden", overflowY: "auto" });
   assert.deepEqual(scrollAreaOverflow("horizontal"), { overflowX: "auto", overflowY: "hidden" });
   assert.deepEqual(scrollAreaOverflow("both"), { overflowX: "auto", overflowY: "auto" });
