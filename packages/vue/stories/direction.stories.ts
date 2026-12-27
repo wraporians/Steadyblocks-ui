@@ -1,6 +1,6 @@
 import { defineComponent, h, ref } from "vue";
 import { DirectionProvider, Item, ItemGroup, Marker, useDirection } from "../src/index.js";
-import type { DirectionValue } from "@wrapcraft/core";
+import type { DirectionValue } from "@steadyblocks/core";
 export default { title: "Components/Direction", component: DirectionProvider };
 const Readout = defineComponent({
   setup() {
@@ -21,8 +21,8 @@ export const Toggle = () => {
         h(Readout),
         h(ItemGroup, { label: "Projects" }, () => [
           h(Item, {
-            variant: "outline", title: "Wrapcraft",
-            description: "Logical start/end flip with dir", href: "#wrapcraft",
+            variant: "outline", title: "Steadyblocks",
+            description: "Logical start/end flip with dir", href: "#steadyblocks",
           }),
         ]),
         h("p", null, ["Status ", h(Marker, { variant: "success", label: "Saved" })]),

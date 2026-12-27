@@ -19,8 +19,8 @@ export const Collapsed = () => (
     maxItems={4}
     items={[
       { label: "Home", href: "/" }, { label: "Projects", href: "/projects" },
-      { label: "Wrapcraft", href: "/projects/wrapcraft" }, { label: "Settings", href: "/projects/wrapcraft/settings" },
-      { label: "Billing", href: "/projects/wrapcraft/settings/billing" }, { label: "Invoices", current: true },
+      { label: "Steadyblocks", href: "/projects/steadyblocks" }, { label: "Settings", href: "/projects/steadyblocks/settings" },
+      { label: "Billing", href: "/projects/steadyblocks/settings/billing" }, { label: "Invoices", current: true },
     ]}
   />
 );

@@ -4,15 +4,15 @@ import {
   avatarClassName, avatarInitials, avatarSizes, badgeClassName, badgeVariants, progressClassName,
   progressPercent, separatorClassName, separatorOrientations, skeletonClassName, skeletonVariants,
   spinnerClassName, spinnerSizes,
-} from "@wrapcraft/core";
+} from "@steadyblocks/core";
 import type {
   AvatarSize, BadgeVariant, SeparatorOrientation, SkeletonVariant, SpinnerSize,
-} from "@wrapcraft/core";
+} from "@steadyblocks/core";
 
 const cls = (base: string, attrs: Record<string, unknown>) =>
   [base, typeof attrs.class === "string" ? attrs.class : undefined].filter(Boolean).join(" ");
 
-export const Badge = /*#__PURE__*/ defineComponent({
+export const Badge = defineComponent({
   name: "WcBadge",
   inheritAttrs: false,
   props: {
@@ -23,7 +23,7 @@ export const Badge = /*#__PURE__*/ defineComponent({
   },
 });
 
-export const Avatar = /*#__PURE__*/ defineComponent({
+export const Avatar = defineComponent({
   name: "WcAvatar",
   inheritAttrs: false,
   props: {
@@ -49,10 +49,9 @@ export const Avatar = /*#__PURE__*/ defineComponent({
           h("span", { "aria-hidden": "true" }, avatarInitials(props.name)),
           showImage
             ? h("img", {
-                class: "wc-avatar__img",
+                class: "sb-avatar__img",
                 src: props.src,
                 alt: props.alt ?? props.name ?? "",
-                referrerpolicy: "no-referrer",
                 onError: () => { failed.value = true; },
               })
             : null,
@@ -62,7 +61,7 @@ export const Avatar = /*#__PURE__*/ defineComponent({
   },
 });
 
-export const Separator = /*#__PURE__*/ defineComponent({
+export const Separator = defineComponent({
   name: "WcSeparator",
   inheritAttrs: false,
   props: {
@@ -86,7 +85,7 @@ export const Separator = /*#__PURE__*/ defineComponent({
   },
 });
 
-export const Skeleton = /*#__PURE__*/ defineComponent({
+export const Skeleton = defineComponent({
   name: "WcSkeleton",
   inheritAttrs: false,
   props: {
@@ -108,7 +107,7 @@ export const Skeleton = /*#__PURE__*/ defineComponent({
   },
 });
 
-export const Spinner = /*#__PURE__*/ defineComponent({
+export const Spinner = defineComponent({
   name: "WcSpinner",
   inheritAttrs: false,
   props: {
@@ -128,7 +127,7 @@ export const Spinner = /*#__PURE__*/ defineComponent({
   },
 });
 
-export const Progress = /*#__PURE__*/ defineComponent({
+export const Progress = defineComponent({
   name: "WcProgress",
   inheritAttrs: false,
   props: {
@@ -150,9 +149,9 @@ export const Progress = /*#__PURE__*/ defineComponent({
           "aria-valuemax": props.max,
           "aria-valuenow": indeterminate ? undefined : Math.min(props.max, Math.max(0, props.value as number)),
           "aria-valuetext": indeterminate ? undefined : `${Math.round(percent)}%`,
-          class: [cls(progressClassName(), attrs), indeterminate ? "wc-progress--indeterminate" : undefined].filter(Boolean).join(" "),
+          class: [cls(progressClassName(), attrs), indeterminate ? "sb-progress--indeterminate" : undefined].filter(Boolean).join(" "),
         },
-        [h("span", { class: "wc-progress__bar", style: indeterminate ? undefined : { width: `${percent}%` } })],
+        [h("span", { class: "sb-progress__bar", style: indeterminate ? undefined : { width: `${percent}%` } })],
       );
     };
   },

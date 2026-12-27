@@ -6,10 +6,10 @@ import {
   collapsibleClassName, collapsibleContentClassName, collapsibleTriggerClassName, nextAccordionValue,
   nextTabValue, tabsActivationModes, tabsClassName, tabsContentClassName, tabsListClassName,
   tabsOrientations, tabsTriggerClassName, toggleClassName, toggleSizes, toggleVariants,
-} from "@wrapcraft/core";
+} from "@steadyblocks/core";
 import type {
   AccordionType, AlertVariant, TabLike, TabsActivationMode, TabsOrientation, ToggleSize, ToggleVariant,
-} from "@wrapcraft/core";
+} from "@steadyblocks/core";
 
 const sanitize = (value: string) => value.replace(/[^a-zA-Z0-9_-]/g, "-");
 const attrClass = (attrs: Record<string, unknown>) =>
@@ -18,7 +18,7 @@ const validator = (values: readonly string[]) => (v: string) => values.includes(
 
 /* ---------------------------------- Alert --------------------------------- */
 
-export const Alert = /*#__PURE__*/ defineComponent({
+export const Alert = defineComponent({
   name: "WcAlert",
   inheritAttrs: false,
   props: {
@@ -37,13 +37,13 @@ export const Alert = /*#__PURE__*/ defineComponent({
           "data-variant": props.variant,
         },
         [
-          h("span", { class: "wc-alert__icon", "aria-hidden": "true" }, alertIcon(props.variant)),
-          h("div", { class: "wc-alert__body" }, [
+          h("span", { class: "sb-alert__icon", "aria-hidden": "true" }, alertIcon(props.variant)),
+          h("div", { class: "sb-alert__body" }, [
             props.title || slots.title
-              ? h("p", { class: "wc-alert__title" }, slots.title?.() ?? props.title)
+              ? h("p", { class: "sb-alert__title" }, slots.title?.() ?? props.title)
               : null,
             props.description || slots.description
-              ? h("p", { class: "wc-alert__description" }, slots.description?.() ?? props.description)
+              ? h("p", { class: "sb-alert__description" }, slots.description?.() ?? props.description)
               : null,
             ...(slots.default?.() ?? []),
           ]),
@@ -52,19 +52,19 @@ export const Alert = /*#__PURE__*/ defineComponent({
   },
 });
 
-export const AlertTitle = /*#__PURE__*/ defineComponent({
+export const AlertTitle = defineComponent({
   name: "WcAlertTitle",
   inheritAttrs: false,
   setup(_props, { attrs, slots }) {
-    return () => h("p", { ...attrs, class: ["wc-alert__title", attrClass(attrs)].filter(Boolean).join(" ") }, slots.default?.());
+    return () => h("p", { ...attrs, class: ["sb-alert__title", attrClass(attrs)].filter(Boolean).join(" ") }, slots.default?.());
   },
 });
 
-export const AlertDescription = /*#__PURE__*/ defineComponent({
+export const AlertDescription = defineComponent({
   name: "WcAlertDescription",
   inheritAttrs: false,
   setup(_props, { attrs, slots }) {
-    return () => h("p", { ...attrs, class: ["wc-alert__description", attrClass(attrs)].filter(Boolean).join(" ") }, slots.default?.());
+    return () => h("p", { ...attrs, class: ["sb-alert__description", attrClass(attrs)].filter(Boolean).join(" ") }, slots.default?.());
   },
 });
 
@@ -77,9 +77,9 @@ interface AccordionContextValue {
   baseId: string;
   toggle: (value: string) => void;
 }
-const accordionKey: InjectionKey<ComputedRef<AccordionContextValue>> = Symbol("wc-accordion");
+const accordionKey: InjectionKey<ComputedRef<AccordionContextValue>> = Symbol("sb-accordion");
 
-export const Accordion = /*#__PURE__*/ defineComponent({
+export const Accordion = defineComponent({
   name: "WcAccordion",
   inheritAttrs: false,
   props: {
@@ -94,7 +94,7 @@ export const Accordion = /*#__PURE__*/ defineComponent({
   emits: ["update:modelValue"],
   setup(props, { attrs, emit, slots }) {
     const generatedId = useId().replace(/[^a-zA-Z0-9_-]/g, "");
-    const baseId = computed(() => props.id ?? `wc-accordion-${generatedId}`);
+    const baseId = computed(() => props.id ?? `sb-accordion-${generatedId}`);
     const internal = ref<string | string[] | undefined>(props.defaultValue);
     const current = computed(() => props.modelValue ?? internal.value);
     const toggle = (item: string) => {
@@ -116,7 +116,7 @@ export const Accordion = /*#__PURE__*/ defineComponent({
       if (!["ArrowDown", "ArrowUp", "Home", "End"].includes(event.key)) return;
       const root = event.currentTarget as HTMLElement;
       const triggers = Array.from(
-        root.querySelectorAll<HTMLButtonElement>("[data-wc-accordion-trigger]:not(:disabled)"),
+        root.querySelectorAll<HTMLButtonElement>("[data-sb-accordion-trigger]:not(:disabled)"),
       );
       const index = triggers.indexOf(document.activeElement as HTMLButtonElement);
       if (index === -1 || !triggers.length) return;
@@ -145,9 +145,9 @@ interface AccordionItemContextValue {
   triggerId: string;
   contentId: string;
 }
-const accordionItemKey: InjectionKey<ComputedRef<AccordionItemContextValue>> = Symbol("wc-accordion-item");
+const accordionItemKey: InjectionKey<ComputedRef<AccordionItemContextValue>> = Symbol("sb-accordion-item");
 
-export const AccordionItem = /*#__PURE__*/ defineComponent({
+export const AccordionItem = defineComponent({
   name: "WcAccordionItem",
   inheritAttrs: false,
   props: {
@@ -157,7 +157,7 @@ export const AccordionItem = /*#__PURE__*/ defineComponent({
   setup(props, { attrs, slots }) {
     const accordion = inject(accordionKey, undefined);
     const item = computed<AccordionItemContextValue>(() => {
-      const base = accordion?.value.baseId ?? "wc-accordion";
+      const base = accordion?.value.baseId ?? "sb-accordion";
       const slug = sanitize(props.value);
       return {
         value: props.value,
@@ -184,7 +184,7 @@ export const AccordionItem = /*#__PURE__*/ defineComponent({
   },
 });
 
-export const AccordionTrigger = /*#__PURE__*/ defineComponent({
+export const AccordionTrigger = defineComponent({
   name: "WcAccordionTrigger",
   inheritAttrs: false,
   props: { disabled: { type: Boolean, default: false } },
@@ -196,14 +196,14 @@ export const AccordionTrigger = /*#__PURE__*/ defineComponent({
       const { class: _class, onClick, ...rest } = attrs as Record<string, unknown> & {
         onClick?: (event: MouseEvent) => void;
       };
-      return h(`h${accordion?.value.headingLevel ?? 3}`, { class: "wc-accordion__heading" }, [
+      return h(`h${accordion?.value.headingLevel ?? 3}`, { class: "sb-accordion__heading" }, [
         h(
           "button",
           {
             ...rest,
             type: "button",
             id: item?.value.triggerId,
-            "data-wc-accordion-trigger": "",
+            "data-sb-accordion-trigger": "",
             class: accordionTriggerClassName(attrClass(attrs)),
             "aria-expanded": String(item?.value.open ?? false),
             "aria-controls": item?.value.contentId,
@@ -215,7 +215,7 @@ export const AccordionTrigger = /*#__PURE__*/ defineComponent({
           },
           [
             h("span", null, slots.default?.()),
-            h("span", { class: "wc-accordion__chevron", "aria-hidden": "true" }, "▾"),
+            h("span", { class: "sb-accordion__chevron", "aria-hidden": "true" }, "▾"),
           ],
         ),
       ]);
@@ -223,7 +223,7 @@ export const AccordionTrigger = /*#__PURE__*/ defineComponent({
   },
 });
 
-export const AccordionContent = /*#__PURE__*/ defineComponent({
+export const AccordionContent = defineComponent({
   name: "WcAccordionContent",
   inheritAttrs: false,
   setup(_props, { attrs, slots }) {
@@ -256,9 +256,9 @@ interface CollapsibleContextValue {
   contentId: string;
   toggle: () => void;
 }
-const collapsibleKey: InjectionKey<ComputedRef<CollapsibleContextValue>> = Symbol("wc-collapsible");
+const collapsibleKey: InjectionKey<ComputedRef<CollapsibleContextValue>> = Symbol("sb-collapsible");
 
-export const Collapsible = /*#__PURE__*/ defineComponent({
+export const Collapsible = defineComponent({
   name: "WcCollapsible",
   inheritAttrs: false,
   props: {
@@ -270,7 +270,7 @@ export const Collapsible = /*#__PURE__*/ defineComponent({
   emits: ["update:open"],
   setup(props, { attrs, emit, slots }) {
     const generatedId = useId().replace(/[^a-zA-Z0-9_-]/g, "");
-    const baseId = computed(() => props.id ?? `wc-collapsible-${generatedId}`);
+    const baseId = computed(() => props.id ?? `sb-collapsible-${generatedId}`);
     const internal = ref(props.defaultOpen);
     const isOpen = computed(() => props.open ?? internal.value);
     const toggle = () => {
@@ -306,7 +306,7 @@ export const Collapsible = /*#__PURE__*/ defineComponent({
   },
 });
 
-export const CollapsibleTrigger = /*#__PURE__*/ defineComponent({
+export const CollapsibleTrigger = defineComponent({
   name: "WcCollapsibleTrigger",
   inheritAttrs: false,
   props: { disabled: { type: Boolean, default: false } },
@@ -334,14 +334,14 @@ export const CollapsibleTrigger = /*#__PURE__*/ defineComponent({
         },
         [
           h("span", null, slots.default?.()),
-          h("span", { class: "wc-collapsible__chevron", "aria-hidden": "true" }, "▾"),
+          h("span", { class: "sb-collapsible__chevron", "aria-hidden": "true" }, "▾"),
         ],
       );
     };
   },
 });
 
-export const CollapsibleContent = /*#__PURE__*/ defineComponent({
+export const CollapsibleContent = defineComponent({
   name: "WcCollapsibleContent",
   inheritAttrs: false,
   setup(_props, { attrs, slots }) {
@@ -378,14 +378,14 @@ interface TabsContextValue {
   register: (tab: TabLike) => TabLike[];
   tabs: () => TabLike[];
 }
-const tabsKey: InjectionKey<ComputedRef<TabsContextValue>> = Symbol("wc-tabs");
+const tabsKey: InjectionKey<ComputedRef<TabsContextValue>> = Symbol("sb-tabs");
 
 function effectiveSelected(tabs: TabsContextValue | undefined, registered: TabLike[]): string | undefined {
   if (tabs?.selected !== undefined) return tabs.selected;
   return registered.find((t) => !t.disabled)?.value;
 }
 
-export const Tabs = /*#__PURE__*/ defineComponent({
+export const Tabs = defineComponent({
   name: "WcTabs",
   inheritAttrs: false,
   props: {
@@ -398,7 +398,7 @@ export const Tabs = /*#__PURE__*/ defineComponent({
   emits: ["update:modelValue"],
   setup(props, { attrs, emit, slots }) {
     const generatedId = useId().replace(/[^a-zA-Z0-9_-]/g, "");
-    const baseId = computed(() => props.id ?? `wc-tabs-${generatedId}`);
+    const baseId = computed(() => props.id ?? `sb-tabs-${generatedId}`);
     const internal = ref<string | undefined>(props.defaultValue);
     const focused = ref<string | undefined>(undefined);
     const registry: TabLike[] = [];
@@ -436,7 +436,7 @@ export const Tabs = /*#__PURE__*/ defineComponent({
   },
 });
 
-export const TabsList = /*#__PURE__*/ defineComponent({
+export const TabsList = defineComponent({
   name: "WcTabsList",
   inheritAttrs: false,
   props: { label: { type: String, default: undefined } },
@@ -459,7 +459,7 @@ export const TabsList = /*#__PURE__*/ defineComponent({
   },
 });
 
-export const TabsTrigger = /*#__PURE__*/ defineComponent({
+export const TabsTrigger = defineComponent({
   name: "WcTabsTrigger",
   inheritAttrs: false,
   props: {
@@ -474,7 +474,7 @@ export const TabsTrigger = /*#__PURE__*/ defineComponent({
       const selected = effectiveSelected(ctx, registered) === props.value;
       const tabbable = (ctx?.focused ?? effectiveSelected(ctx, registered)) === props.value;
       const slug = sanitize(props.value);
-      const base = ctx?.baseId ?? "wc-tabs";
+      const base = ctx?.baseId ?? "sb-tabs";
       const { class: _class, onClick, onKeydown, onFocus, ...rest } = attrs as Record<string, unknown> & {
         onClick?: (event: MouseEvent) => void;
         onKeydown?: (event: KeyboardEvent) => void;
@@ -487,7 +487,7 @@ export const TabsTrigger = /*#__PURE__*/ defineComponent({
           type: "button",
           role: "tab",
           id: `${base}-${slug}-tab`,
-          "data-wc-tab-value": props.value,
+          "data-sb-tab-value": props.value,
           class: tabsTriggerClassName(attrClass(attrs)),
           "aria-selected": String(selected),
           "aria-controls": `${base}-${slug}-panel`,
@@ -506,8 +506,8 @@ export const TabsTrigger = /*#__PURE__*/ defineComponent({
             event.preventDefault();
             ctx.setFocused(next);
             if (ctx.activationMode === "automatic") ctx.select(next);
-            const root = (event.currentTarget as HTMLElement).closest(".wc-tabs");
-            const el = Array.from(root?.querySelectorAll<HTMLButtonElement>("[data-wc-tab-value]") ?? [])
+            const root = (event.currentTarget as HTMLElement).closest(".sb-tabs");
+            const el = Array.from(root?.querySelectorAll<HTMLButtonElement>("[data-sb-tab-value]") ?? [])
               .find((node) => node.dataset.wcTabValue === next);
             el?.focus();
           },
@@ -518,7 +518,7 @@ export const TabsTrigger = /*#__PURE__*/ defineComponent({
   },
 });
 
-export const TabsContent = /*#__PURE__*/ defineComponent({
+export const TabsContent = defineComponent({
   name: "WcTabsContent",
   inheritAttrs: false,
   props: { value: { type: String, required: true } },
@@ -528,7 +528,7 @@ export const TabsContent = /*#__PURE__*/ defineComponent({
       const ctx = tabs?.value;
       const selected = effectiveSelected(ctx, ctx?.tabs() ?? []) === props.value;
       const slug = sanitize(props.value);
-      const base = ctx?.baseId ?? "wc-tabs";
+      const base = ctx?.baseId ?? "sb-tabs";
       const { class: _class, ...rest } = attrs;
       return h(
         "div",
@@ -550,7 +550,7 @@ export const TabsContent = /*#__PURE__*/ defineComponent({
 
 /* --------------------------------- Toggle --------------------------------- */
 
-export const Toggle = /*#__PURE__*/ defineComponent({
+export const Toggle = defineComponent({
   name: "WcToggle",
   inheritAttrs: false,
   props: {

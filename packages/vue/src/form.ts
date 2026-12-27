@@ -4,13 +4,13 @@ import {
   checkboxClassName, checkboxSizes, describedByIds, labelClassName, radioClassName,
   radioGroupClassName, radioGroupOrientations, switchClassName, switchSizes,
   textareaClassName, textareaSizes,
-} from "@wrapcraft/core";
-import type { CheckboxSize, RadioGroupOrientation, SwitchSize, TextareaSize } from "@wrapcraft/core";
+} from "@steadyblocks/core";
+import type { CheckboxSize, RadioGroupOrientation, SwitchSize, TextareaSize } from "@steadyblocks/core";
 
 const cls = (base: string, attrs: Record<string, unknown>) =>
   [base, typeof attrs.class === "string" ? attrs.class : undefined].filter(Boolean).join(" ");
 
-export const Label = /*#__PURE__*/ defineComponent({
+export const Label = defineComponent({
   name: "WcLabel",
   inheritAttrs: false,
   props: {
@@ -30,13 +30,13 @@ export const Label = /*#__PURE__*/ defineComponent({
         },
         [
           ...(slots.default?.() ?? []),
-          props.required ? h("span", { class: "wc-label__required", "aria-hidden": "true" }, " *") : null,
+          props.required ? h("span", { class: "sb-label__required", "aria-hidden": "true" }, " *") : null,
         ],
       );
   },
 });
 
-export const Textarea = /*#__PURE__*/ defineComponent({
+export const Textarea = defineComponent({
   name: "WcTextarea",
   inheritAttrs: false,
   props: {
@@ -55,21 +55,21 @@ export const Textarea = /*#__PURE__*/ defineComponent({
   setup(props, { attrs, emit, slots }) {
     const generatedId = useId().replace(/[^a-zA-Z0-9_-]/g, "");
     return () => {
-      const textareaId = props.id ?? `wc-textarea-${generatedId}`;
+      const textareaId = props.id ?? `sb-textarea-${generatedId}`;
       const hasDescription = Boolean(props.description || slots.description);
       const hasError = Boolean(props.error || slots.error);
       const descriptionId = hasDescription ? `${textareaId}-description` : undefined;
       const errorId = hasError ? `${textareaId}-error` : undefined;
       const { class: attrClass, "aria-describedby": ariaDescribedBy, "aria-invalid": ariaInvalid, ...rest } = attrs;
-      return h("div", { class: "wc-field" }, [
+      return h("div", { class: "sb-field" }, [
         props.label || slots.label
-          ? h("label", { class: "wc-field__label", for: textareaId }, [
+          ? h("label", { class: "sb-field__label", for: textareaId }, [
               ...(slots.label?.() ?? [props.label]),
-              props.required ? h("span", { class: "wc-field__required", "aria-hidden": "true" }, " *") : null,
+              props.required ? h("span", { class: "sb-field__required", "aria-hidden": "true" }, " *") : null,
             ])
           : null,
         hasDescription
-          ? h("p", { class: "wc-field__description", id: descriptionId }, slots.description?.() ?? props.description)
+          ? h("p", { class: "sb-field__description", id: descriptionId }, slots.description?.() ?? props.description)
           : null,
         h("textarea", {
           ...rest,
@@ -89,7 +89,7 @@ export const Textarea = /*#__PURE__*/ defineComponent({
           ),
           onInput: (event: Event) => emit("update:modelValue", (event.target as HTMLTextAreaElement).value),
         }),
-        hasError ? h("p", { class: "wc-field__error", id: errorId, role: "alert" }, slots.error?.() ?? props.error) : null,
+        hasError ? h("p", { class: "sb-field__error", id: errorId, role: "alert" }, slots.error?.() ?? props.error) : null,
       ]);
     };
   },
@@ -99,18 +99,18 @@ function checkText(label: string | undefined, description: string | undefined, d
   const labelContent = slots.label?.() ?? (label ? [label] : null);
   const descriptionContent = slots.description?.() ?? (description ? [description] : null);
   if (!labelContent && !descriptionContent) return null;
-  return h("span", { class: "wc-check__text" }, [
+  return h("span", { class: "sb-check__text" }, [
     labelContent
-      ? h("span", { class: "wc-check__label" }, [
+      ? h("span", { class: "sb-check__label" }, [
           ...labelContent,
-          required ? h("span", { class: "wc-field__required", "aria-hidden": "true" }, " *") : null,
+          required ? h("span", { class: "sb-field__required", "aria-hidden": "true" }, " *") : null,
         ])
       : null,
-    descriptionContent ? h("span", { class: "wc-check__description", id: descriptionId }, descriptionContent) : null,
+    descriptionContent ? h("span", { class: "sb-check__description", id: descriptionId }, descriptionContent) : null,
   ]);
 }
 
-export const Checkbox = /*#__PURE__*/ defineComponent({
+export const Checkbox = defineComponent({
   name: "WcCheckbox",
   inheritAttrs: false,
   props: {
@@ -128,14 +128,14 @@ export const Checkbox = /*#__PURE__*/ defineComponent({
   setup(props, { attrs, emit, slots }) {
     const generatedId = useId().replace(/[^a-zA-Z0-9_-]/g, "");
     return () => {
-      const checkboxId = props.id ?? `wc-checkbox-${generatedId}`;
+      const checkboxId = props.id ?? `sb-checkbox-${generatedId}`;
       const hasDescription = Boolean(props.description || slots.description);
       const hasError = Boolean(props.error || slots.error);
       const descriptionId = hasDescription ? `${checkboxId}-description` : undefined;
       const errorId = hasError ? `${checkboxId}-error` : undefined;
       const { class: attrClass, "aria-describedby": ariaDescribedBy, "aria-invalid": ariaInvalid, ...rest } = attrs;
-      return h("div", { class: "wc-field" }, [
-        h("label", { class: "wc-check", for: checkboxId, "data-disabled": props.disabled || undefined }, [
+      return h("div", { class: "sb-field" }, [
+        h("label", { class: "sb-check", for: checkboxId, "data-disabled": props.disabled || undefined }, [
           h("input", {
             ...rest,
             ref: (node: unknown) => {
@@ -159,13 +159,13 @@ export const Checkbox = /*#__PURE__*/ defineComponent({
           }),
           checkText(props.label, props.description, descriptionId, props.required, slots),
         ]),
-        hasError ? h("p", { class: "wc-field__error", id: errorId, role: "alert" }, slots.error?.() ?? props.error) : null,
+        hasError ? h("p", { class: "sb-field__error", id: errorId, role: "alert" }, slots.error?.() ?? props.error) : null,
       ]);
     };
   },
 });
 
-export const Switch = /*#__PURE__*/ defineComponent({
+export const Switch = defineComponent({
   name: "WcSwitch",
   inheritAttrs: false,
   props: {
@@ -180,11 +180,11 @@ export const Switch = /*#__PURE__*/ defineComponent({
   setup(props, { attrs, emit, slots }) {
     const generatedId = useId().replace(/[^a-zA-Z0-9_-]/g, "");
     return () => {
-      const switchId = props.id ?? `wc-switch-${generatedId}`;
+      const switchId = props.id ?? `sb-switch-${generatedId}`;
       const hasDescription = Boolean(props.description || slots.description);
       const descriptionId = hasDescription ? `${switchId}-description` : undefined;
       const { class: attrClass, "aria-describedby": ariaDescribedBy, ...rest } = attrs;
-      return h("label", { class: "wc-check", for: switchId, "data-disabled": props.disabled || undefined }, [
+      return h("label", { class: "sb-check", for: switchId, "data-disabled": props.disabled || undefined }, [
         h("input", {
           ...rest,
           type: "checkbox",
@@ -214,9 +214,9 @@ interface RadioGroupContextValue {
   required?: boolean;
   onSelect: (value: string) => void;
 }
-const radioGroupKey: InjectionKey<ComputedRef<RadioGroupContextValue>> = Symbol("wc-radio-group");
+const radioGroupKey: InjectionKey<ComputedRef<RadioGroupContextValue>> = Symbol("sb-radio-group");
 
-export const RadioGroup = /*#__PURE__*/ defineComponent({
+export const RadioGroup = defineComponent({
   name: "WcRadioGroup",
   inheritAttrs: false,
   props: {
@@ -232,7 +232,7 @@ export const RadioGroup = /*#__PURE__*/ defineComponent({
   emits: ["update:modelValue"],
   setup(props, { attrs, emit, slots }) {
     const generatedId = useId().replace(/[^a-zA-Z0-9_-]/g, "");
-    const groupName = computed(() => props.name ?? `wc-radio-${generatedId}`);
+    const groupName = computed(() => props.name ?? `sb-radio-${generatedId}`);
     provide(
       radioGroupKey,
       computed<RadioGroupContextValue>(() => ({
@@ -260,22 +260,22 @@ export const RadioGroup = /*#__PURE__*/ defineComponent({
           "aria-describedby": describedByIds(descriptionId, errorId),
         },
         [
-          h("legend", { class: "wc-radio-group__legend" }, [
+          h("legend", { class: "sb-radio-group__legend" }, [
             props.label,
-            props.required ? h("span", { class: "wc-field__required", "aria-hidden": "true" }, " *") : null,
+            props.required ? h("span", { class: "sb-field__required", "aria-hidden": "true" }, " *") : null,
           ]),
           hasDescription
-            ? h("p", { class: "wc-field__description", id: descriptionId }, slots.description?.() ?? props.description)
+            ? h("p", { class: "sb-field__description", id: descriptionId }, slots.description?.() ?? props.description)
             : null,
-          h("div", { class: "wc-radio-group__options" }, slots.default?.()),
-          hasError ? h("p", { class: "wc-field__error", id: errorId, role: "alert" }, slots.error?.() ?? props.error) : null,
+          h("div", { class: "sb-radio-group__options" }, slots.default?.()),
+          hasError ? h("p", { class: "sb-field__error", id: errorId, role: "alert" }, slots.error?.() ?? props.error) : null,
         ],
       );
     };
   },
 });
 
-export const RadioGroupItem = /*#__PURE__*/ defineComponent({
+export const RadioGroupItem = defineComponent({
   name: "WcRadioGroupItem",
   inheritAttrs: false,
   props: {
@@ -289,13 +289,13 @@ export const RadioGroupItem = /*#__PURE__*/ defineComponent({
     const group = inject(radioGroupKey, undefined);
     const generatedId = useId().replace(/[^a-zA-Z0-9_-]/g, "");
     return () => {
-      const itemId = props.id ?? `wc-radio-item-${generatedId}`;
+      const itemId = props.id ?? `sb-radio-item-${generatedId}`;
       const hasDescription = Boolean(props.description || slots.description);
       const descriptionId = hasDescription ? `${itemId}-description` : undefined;
       const itemDisabled = props.disabled || group?.value.disabled;
       const { class: attrClass, ...rest } = attrs;
       const labelSlots = { label: slots.label ?? slots.default, description: slots.description };
-      return h("label", { class: "wc-radio-option", for: itemId, "data-disabled": itemDisabled || undefined }, [
+      return h("label", { class: "sb-radio-option", for: itemId, "data-disabled": itemDisabled || undefined }, [
         h("input", {
           ...rest,
           type: "radio",

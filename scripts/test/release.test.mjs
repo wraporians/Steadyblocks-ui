@@ -60,12 +60,12 @@ test("release plan covers every package, registry, changelog and tag", () => {
 });
 
 test("dry-run CLI leaves the tree unchanged", () => {
-  const dir = mkdtempSync(join(tmpdir(), "wrapcraft-release-"));
+  const dir = mkdtempSync(join(tmpdir(), "steadyblocks-release-"));
   mkdirSync(join(dir, "registry"), { recursive: true });
   writeFileSync(join(dir, "registry/registry.json"), JSON.stringify({ version: "0.0.0", components: [] }));
   for (const name of PACKAGE_DIRS) {
     mkdirSync(join(dir, "packages", name), { recursive: true });
-    writeFileSync(join(dir, "packages", name, "package.json"), JSON.stringify({ name: `@wrapcraft/${name}`, version: "0.0.0" }));
+    writeFileSync(join(dir, "packages", name, "package.json"), JSON.stringify({ name: `@steadyblocks/${name}`, version: "0.0.0" }));
   }
   const before = PACKAGE_DIRS.map((name) => readFileSync(join(dir, "packages", name, "package.json"), "utf8"));
   const out = execFileSync(

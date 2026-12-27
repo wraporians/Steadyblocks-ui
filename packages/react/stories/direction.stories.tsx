@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { DirectionProvider, Item, ItemGroup, Marker, useDirection } from "../src/index.js";
-import type { DirectionValue } from "@wrapcraft/core";
+import type { DirectionValue } from "@steadyblocks/core";
 export default { title: "Components/Direction", component: DirectionProvider };
 const Readout = () => {
   const { dir, isRTL } = useDirection();
@@ -16,7 +16,7 @@ export const Toggle = () => {
       <DirectionProvider dir={dir} lang={dir === "rtl" ? "ar" : "en"}>
         <Readout />
         <ItemGroup label="Projects">
-          <Item variant="outline" title="Wrapcraft" description="Logical start/end flip with dir" href="#wrapcraft" />
+          <Item variant="outline" title="Steadyblocks" description="Logical start/end flip with dir" href="#steadyblocks" />
         </ItemGroup>
         <p>Status <Marker variant="success" label="Saved" /></p>
       </DirectionProvider>

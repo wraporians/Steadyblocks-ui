@@ -2,14 +2,14 @@ import { useState } from "react";
 import { Item, ItemGroup } from "../src/index.js";
 export default { title: "Components/Item", component: Item };
 export const ProjectList = () => {
-  const [selected, setSelected] = useState("wrapcraft");
+  const [selected, setSelected] = useState("steadyblocks");
   return (
     <div style={{ display: "grid", gap: 12 }}>
       <ItemGroup label="Projects">
-        <Item variant="outline" media="W" title="Wrapcraft"
+        <Item variant="outline" media="W" title="Steadyblocks"
           description="Agent-ready components" meta="Updated today"
-          href="#wrapcraft" selected={selected === "wrapcraft"}
-          actions={<button type="button" onClick={() => setSelected("wrapcraft")}>Select</button>} />
+          href="#steadyblocks" selected={selected === "steadyblocks"}
+          actions={<button type="button" onClick={() => setSelected("steadyblocks")}>Select</button>} />
         <Item variant="outline" media="O" title="Orbit Forge"
           description="Idle merge tycoon" meta="Paused"
           onClick={() => setSelected("orbit")} selected={selected === "orbit"} />
