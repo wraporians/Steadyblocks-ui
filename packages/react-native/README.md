@@ -6,7 +6,7 @@ Part of [Steadyblocks](https://steadyblocks.dev) — 66 components for React,
 Vue 3, and React Native from one framework-neutral spec per component.
 Full docs: https://steadyblocks.dev · Agent index: https://steadyblocks.dev/llms.txt
 
-> Status: pre-release, `0.0.0`, not published to npm yet. APIs can change
+> Status: pre-release, `0.1.0`, not published to npm yet. APIs can change
 > before `1.0.0`.
 
 ## Install
