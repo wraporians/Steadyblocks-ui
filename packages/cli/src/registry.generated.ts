@@ -2,6 +2,7 @@
 // Edit registry/registry.json and run `pnpm --filter @steadyblocks/cli build`.
 export const registry = {
   "name": "steadyblocks",
+  "homepage": "https://steadyblocks.dev",
   "version": "0.0.0",
   "components": [
     {
@@ -1668,14 +1669,18 @@ export const registry = {
   ],
   "themes": {
     "palettes": [
+      "level",
+      "harbour",
+      "graphite",
+      "kiln",
       "comfort-sage",
       "ocean-depth",
+      "slate-mono",
+      "terracotta",
       "indigo-studio",
       "violet-dusk",
       "rosewood",
-      "terracotta",
       "amber-sand",
-      "slate-mono",
       "teal-lagoon",
       "crimson-signal",
       "citrus-pop",
@@ -1685,7 +1690,7 @@ export const registry = {
       "light",
       "dark"
     ],
-    "default": "comfort-sage/light",
+    "default": "level/light",
     "attributes": [
       "data-sb-palette",
       "data-sb-mode",
@@ -1693,14 +1698,18 @@ export const registry = {
       "data-sb-motion",
       "data-sb-text-size"
     ],
-    "native": "getTokens(palette, mode) JS values via @steadyblocks/tokens (status colours included; getNativeTokens kept as deprecated alias); SteadyblocksProvider mode=system follows Appearance",
+    "native": "getTokens(palette, mode) JS values via @steadyblocks/tokens (status colours incl. info; getNativeTokens kept as deprecated alias); SteadyblocksProvider palette/mode/comfort props (density/motion/textSize also accepted individually), mode=system follows Appearance",
     "curatedPalettes": [
+      "level",
+      "harbour",
+      "graphite",
+      "kiln"
+    ],
+    "deprecatedPalettes": [
       "comfort-sage",
       "ocean-depth",
       "slate-mono",
-      "terracotta"
-    ],
-    "deprecatedPalettes": [
+      "terracotta",
       "indigo-studio",
       "violet-dusk",
       "rosewood",
@@ -1727,6 +1736,12 @@ export const registry = {
         "larger"
       ],
       "default": "comfortable/full/standard"
+    },
+    "paletteAliases": {
+      "comfort-sage": "level",
+      "ocean-depth": "harbour",
+      "slate-mono": "graphite",
+      "terracotta": "kiln"
     }
   },
   "tooling": {

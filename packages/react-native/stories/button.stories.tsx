@@ -14,5 +14,5 @@ export const Sizes = () => wrap(<><Button size="sm">Small</Button><Button>Medium
 export const Loading = () => wrap(<Button loading>Saving</Button>);
 export const Disabled = () => wrap(<Button disabled>Unavailable</Button>);
 export const DarkOcean = () => (
-  <SteadyblocksProvider palette="ocean-depth" mode="dark"><View style={{ gap: 12, padding: 16 }}><Button>Save changes</Button></View></SteadyblocksProvider>
+  <SteadyblocksProvider palette="harbour" mode="dark"><View style={{ gap: 12, padding: 16 }}><Button>Save changes</Button></View></SteadyblocksProvider>
 );

@@ -4,7 +4,7 @@ import { ActivityIndicator, Pressable, StyleSheet, Text } from "react-native";
 import type { PressableProps, StyleProp, TextStyle, View, ViewStyle } from "react-native";
 import type { ButtonSize, ButtonVariant } from "@steadyblocks/core";
 import { useSteadyblocksTheme } from "./theme.js";
-import { buttonAccessibilityState, buttonColors, buttonMetrics } from "./logic.js";
+import { buttonAccessibilityState, buttonColors, comfortControlMetrics } from "./logic.js";
 
 export interface ButtonProps extends Omit<PressableProps, "children" | "style"> {
   children: ReactNode;
@@ -19,9 +19,9 @@ export const Button = forwardRef<View, ButtonProps>(function Button(
   { children, variant = "primary", size = "md", loading = false, disabled, accessibilityLabel, style, textStyle, ...props },
   ref,
 ) {
-  const { tokens } = useSteadyblocksTheme();
+  const { tokens, comfort } = useSteadyblocksTheme();
   const colors = buttonColors(variant, tokens);
-  const metrics = buttonMetrics[size];
+  const metrics = comfortControlMetrics(size, comfort);
   const label = accessibilityLabel ?? (typeof children === "string" ? children : undefined);
   return (
     <Pressable
@@ -62,7 +62,7 @@ const styles = StyleSheet.create({
     justifyContent: "center",
     gap: 8,
     borderWidth: 1,
-    borderRadius: 10,
+    borderRadius: 8,
     alignSelf: "flex-start",
   },
   label: { fontWeight: "600" },

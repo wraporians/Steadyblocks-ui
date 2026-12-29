@@ -84,7 +84,7 @@ export const States = () => (
   </SteadyblocksProvider>
 );
 export const Dark = () => (
-  <SteadyblocksProvider palette="ocean-depth" mode="dark">
+  <SteadyblocksProvider palette="harbour" mode="dark">
     <View style={{ padding: 16, gap: 16 }}>
       <Breadcrumb items={[{ label: "Home", href: "/" }, { label: "Profile", current: true }]} onNavigate={() => {}} />
       <Typography variant="h2">Dark palette</Typography>

@@ -26,7 +26,7 @@ test("feedback.css covers every component class contract and is exported", () =>
     ".sb-toast__action", ".sb-toast__dismiss",
   ]) assert.ok(css.includes(cls), cls);
   assert.equal(pkg.exports["./feedback.css"], "./src/feedback.css");
-  assert.match(css, /min-height:2\.75rem/);
+  assert.match(css, /min-height:var\(--sb-control-height\)/);
   assert.match(css, /inset-inline-end/);
   assert.match(css, /border-inline-start/);
 });

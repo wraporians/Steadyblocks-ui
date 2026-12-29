@@ -8,8 +8,8 @@ import "@steadyblocks/tokens/tokens.css";
 import "@steadyblocks/tokens/form.css"; // web only
 
 <RadioGroup label="Theme" value={theme} onValueChange={setTheme} required>
-  <RadioGroupItem value="comfort-sage" label="Comfort Sage" description="Soft green." />
-  <RadioGroupItem value="ocean-depth" label="Ocean Depth" />
+  <RadioGroupItem value="level" label="Level" description="Spruce green." />
+  <RadioGroupItem value="harbour" label="Harbour" />
 </RadioGroup>
 ```
 

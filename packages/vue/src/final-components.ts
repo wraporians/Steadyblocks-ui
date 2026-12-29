@@ -493,7 +493,7 @@ export const Questionnaire = defineComponent({
           "aria-valuetext": `${progress.answered} of ${progress.total} answered`,
         }, [h("span", {
           class: "sb-questionnaire__progress-bar",
-          style: { width: `${progress.percent}%` },
+          style: { transform: `scaleX(${progress.percent / 100})` },
         })]) : null,
         question ? h("fieldset", {
           class: "sb-questionnaire__fieldset",

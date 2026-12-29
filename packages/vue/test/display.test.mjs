@@ -26,7 +26,7 @@ test("progress determinate and indeterminate", async () => {
   const out = await render(h(Progress, { label: "Upload progress", value: 40 }));
   assert.match(out, /role="progressbar" aria-label="Upload progress"/);
   assert.match(out, /aria-valuenow="40"/);
-  assert.match(out, /width:40%/);
+  assert.match(out, /transform:scaleX\(0\.4\)/);
   const ind = await render(h(Progress, { label: "Loading" }));
   assert.match(ind, /sb-progress--indeterminate/);
   assert.doesNotMatch(ind, /aria-valuenow/);

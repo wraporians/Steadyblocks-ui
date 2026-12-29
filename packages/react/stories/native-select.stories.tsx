@@ -28,8 +28,8 @@ export const Controlled = () => {
   );
 };
 export const OptionChildren = () => (
-  <NativeSelect label="Theme" defaultValue="comfort-sage">
-    <option value="comfort-sage">Comfort Sage</option>
-    <option value="ocean-depth">Ocean Depth</option>
+  <NativeSelect label="Theme" defaultValue="level">
+    <option value="level">Level</option>
+    <option value="harbour">Harbour</option>
   </NativeSelect>
 );

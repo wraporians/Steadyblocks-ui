@@ -10,5 +10,5 @@ export const WithDescription = () => wrap(<Input label="Email" description="Work
 export const WithError = () => wrap(<Input label="Email" error="Enter a valid email address." required />);
 export const Disabled = () => wrap(<Input label="Email" disabled value="you@example.com" />);
 export const DarkOcean = () => (
-  <SteadyblocksProvider palette="ocean-depth" mode="dark"><View style={{ padding: 16 }}><Input label="Email" error="Enter a valid email address." /></View></SteadyblocksProvider>
+  <SteadyblocksProvider palette="harbour" mode="dark"><View style={{ padding: 16 }}><Input label="Email" error="Enter a valid email address." /></View></SteadyblocksProvider>
 );

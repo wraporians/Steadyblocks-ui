@@ -103,7 +103,7 @@ export const States = () => (
   </SteadyblocksProvider>
 );
 export const Dark = () => (
-  <SteadyblocksProvider palette="ocean-depth" mode="dark">
+  <SteadyblocksProvider palette="harbour" mode="dark">
     <View style={{ padding: 16, gap: 16 }}>
       <Select label="Country" options={countries} defaultValue="us" />
       <Pagination aria-label="Dark pages">

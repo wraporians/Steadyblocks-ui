@@ -23,7 +23,7 @@ test("overlay.css covers every component class contract and is exported", () => 
   assert.equal(pkg.exports["./overlay.css"], "./src/overlay.css");
   assert.match(css, /\.sb-tooltip__content\{[^}]*pointer-events:none/);
   assert.match(css, /\.sb-sheet__content::backdrop/);
-  assert.match(css, /min-height:2\.75rem/);
+  assert.match(css, /min-height:var\(--sb-control-height\)/);
 });
 
 test("overlay.css: semantic tokens, focus ring, reduced motion, forced colours", () => {

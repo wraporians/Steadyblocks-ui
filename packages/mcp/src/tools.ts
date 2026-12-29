@@ -1638,7 +1638,7 @@ export const toolDefinitions: Array<{
   },
   {
     name: "get_tokens",
-    description: "Get semantic token values, CSS variables and scales for a palette/mode (4 curated palettes, 8 deprecated still accepted; light/dark/system; comfort axes included).",
+    description: "Get semantic token values, CSS variables and scales for a palette/mode (4 curated palettes, 12 deprecated/alias still accepted; light/dark/system; comfort axes included).",
     inputSchema: {
       type: "object",
       properties: {

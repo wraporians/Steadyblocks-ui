@@ -4,13 +4,13 @@ One neutral core spec per component (tokens, states, ARIA, keyboard, agent rules
 
 ## Core tokens + Button
 
-`@steadyblocks/tokens` owns the theme contract: 4 curated palettes × light/dark (8 deprecated palettes still resolve), status colours in `ThemeTokens` for web and native, spacing/radius/font-size scales as CSS variables, and comfort axes (density/motion/text size via `data-sb-density`/`data-sb-motion`/`data-sb-text-size`; see docs/theming.md) and component CSS (`button.css`). `@steadyblocks/core` owns the framework-neutral Button spec (variants, sizes, states, ARIA, keyboard, agent rules) and class-name contract. React and Vue adapters render a native `<button>` with those classes; no adapter hard-codes colours. Contrast is test-enforced at WCAG AA for every palette/mode.
+`@steadyblocks/tokens` owns the theme contract: 4 curated palettes (Level/Harbour/Graphite/Kiln) × light/dark (12 deprecated/alias palettes still resolve), status colours incl. info in `ThemeTokens` for web and native, space/radius/type/elevation scales as CSS variables, and comfort axes (density/motion/text size via `data-sb-density`/`data-sb-motion`/`data-sb-text-size`) consumed by component CSS and gated by scripts/check-comfort-css.mjs (see docs/theming.md, docs/contrast-receipts.md) and component CSS (`button.css`). `@steadyblocks/core` owns the framework-neutral Button spec (variants, sizes, states, ARIA, keyboard, agent rules) and class-name contract. React and Vue adapters render a native `<button>` with those classes; no adapter hard-codes colours. Contrast is test-enforced at WCAG AA for every palette/mode.
 
 ## Input, Dialog, Card + Storybook
 
 Input, Dialog and Card follow the Button pattern: framework-neutral spec in `@steadyblocks/core` (states, ARIA, keyboard, agent rules, class-name contract), component CSS in `@steadyblocks/tokens` (`input.css`, `dialog.css`, `card.css`), thin React/Vue adapters rendering native elements (`<input>`, `<dialog>` via `showModal`, semantic card parts). The dialog focus-trap step is a pure core function (`trapTabTarget`) shared by both adapters and unit-tested without a DOM.
 
-Storybook is wired per adapter because a Storybook instance has one renderer: `apps/storybook-react` (port 6006) hosts `packages/react/stories/`, `apps/storybook-vue` (6007) hosts `packages/vue/stories/`; both load the token + component CSS and default to Comfort Sage light. `pnpm build-storybook` (turbo `build-storybook`) builds both static sites.
+Storybook is wired per adapter because a Storybook instance has one renderer: `apps/storybook-react` (port 6006) hosts `packages/react/stories/`, `apps/storybook-vue` (6007) hosts `packages/vue/stories/`; both load the token + component CSS and default to Level light. `pnpm build-storybook` (turbo `build-storybook`) builds both static sites.
 
 ## React Native adapter
 

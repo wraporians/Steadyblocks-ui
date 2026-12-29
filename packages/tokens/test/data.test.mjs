@@ -23,7 +23,7 @@ test("data.css covers every component class contract and is exported", () => {
     ".sb-scroll-area__viewport",
   ]) assert.ok(css.includes(cls), cls);
   assert.equal(pkg.exports["./data.css"], "./src/data.css");
-  assert.match(css, /min-height:2\.75rem/);
+  assert.match(css, /min-height:var\(--sb-control-height\)/);
   assert.match(css, /aria-current="page"/);
   assert.match(css, /::-webkit-scrollbar/);
 });

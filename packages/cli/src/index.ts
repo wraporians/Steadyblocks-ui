@@ -40,7 +40,7 @@ Commands:
 
 Options:
   --framework <react|vue|react-native>   Override framework detection
-  --palette <name>                       Palette for init (default comfort-sage; 4 curated, 8 deprecated still accepted)
+  --palette <name>                       Palette for init (default level; 4 curated, 12 deprecated/alias still accepted)
   --mode <light|dark|system>             Mode for init (system is React Native only)
   --force                                init: overwrite an existing ${configFileName}
   --cwd <dir>                            Project directory (default: current directory)

@@ -6,7 +6,7 @@
   const palette = document.getElementById("sb-palette");
   const mode = document.getElementById("sb-mode");
   function sync() {
-    if (palette) palette.value = root.getAttribute("data-sb-palette") || "comfort-sage";
+    if (palette) palette.value = root.getAttribute("data-sb-palette") || "level";
     if (mode) mode.value = root.getAttribute("data-sb-mode") || "light";
   }
   function apply() {

@@ -11,7 +11,7 @@ export const Horizontal = () => h(Field, { label: "Workspace", description: "Sho
   h("input", { class: "sb-input sb-input--md", type: "text", value: "Steadyblocks" }),
 ]);
 export const Disabled = () => h(Field, { label: "Plan", description: "Managed by your admin.", disabled: true }, () => [
-  h("input", { class: "sb-input sb-input--md", type: "text", value: "Comfort Sage" }),
+  h("input", { class: "sb-input sb-input--md", type: "text", value: "Level" }),
 ]);
 export const Controlled = () => {
   const value = ref("");

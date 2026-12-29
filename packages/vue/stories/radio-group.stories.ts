@@ -2,9 +2,9 @@ import { h, ref } from "vue";
 import { RadioGroup, RadioGroupItem } from "../src/index.js";
 export default { title: "Components/RadioGroup", component: RadioGroup };
 export const Default = () =>
-  h(RadioGroup, { label: "Theme", description: "Arrow keys move and select.", modelValue: "comfort-sage" }, () => [
-    h(RadioGroupItem, { value: "comfort-sage", label: "Comfort Sage", description: "Soft green, easy on the eyes." }),
-    h(RadioGroupItem, { value: "ocean-depth", label: "Ocean Depth" }),
+  h(RadioGroup, { label: "Theme", description: "Arrow keys move and select.", modelValue: "level" }, () => [
+    h(RadioGroupItem, { value: "level", label: "Level", description: "Spruce green on cool stone." }),
+    h(RadioGroupItem, { value: "harbour", label: "Harbour" }),
     h(RadioGroupItem, { value: "espresso", label: "Espresso", disabled: true, description: "Coming back soon." }),
   ]);
 export const Horizontal = () =>
@@ -19,9 +19,9 @@ export const WithError = () =>
     h(RadioGroupItem, { value: "team", label: "Team" }),
   ]);
 export const Disabled = () =>
-  h(RadioGroup, { label: "Theme", disabled: true, modelValue: "comfort-sage" }, () => [
-    h(RadioGroupItem, { value: "comfort-sage", label: "Comfort Sage" }),
-    h(RadioGroupItem, { value: "ocean-depth", label: "Ocean Depth" }),
+  h(RadioGroup, { label: "Theme", disabled: true, modelValue: "level" }, () => [
+    h(RadioGroupItem, { value: "level", label: "Level" }),
+    h(RadioGroupItem, { value: "harbour", label: "Harbour" }),
   ]);
 export const Controlled = () => {
   const value = ref("vue");
