@@ -1,5 +1,5 @@
 import type { ButtonSize, ButtonVariant, CardVariant, InputSize } from "@steadyblocks/core";
-import type { ComfortTokens, NativeTokens } from "@steadyblocks/tokens";
+import type { ComfortTokens, Motion, NativeTokens } from "@steadyblocks/tokens";
 
 /**
  * Pure style/accessibility logic for the React Native adapter.
@@ -832,7 +832,6 @@ export function sidebarItemColors(
 }
 
 import type { DialogSize } from "@steadyblocks/core";
-import type { ComfortTokens, Motion } from "@steadyblocks/tokens";
 
 /**
  * Dialog panel widths mirror the web max-widths (24/32/44rem); on a phone the
