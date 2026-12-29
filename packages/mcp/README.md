@@ -1,16 +1,72 @@
 # @steadyblocks/mcp
 
-Steadyblocks MCP server (stdio, JSON-RPC) for AI coding agents: `detect_framework`, `list_components`, `get_component`, `get_tokens`, `install_component` (plan only, executes nothing) and `check_accessibility`.
+MCP server (stdio, read-only) exposing the Steadyblocks registry, specs, tokens, and install plans to AI coding agents.
 
-Status: pre-release. This package is not published to npm yet; the install
-and import shapes below are the intended first-release API. See the
-[Steadyblocks repository](https://github.com/wraporians/Wrapcraft) for the
-full component list (66 of 66), theming and release docs.
+Part of [Steadyblocks](https://steadyblocks.dev) — 66 components for React,
+Vue 3, and React Native from one framework-neutral spec per component.
+Full docs: https://steadyblocks.dev · Agent index: https://steadyblocks.dev/llms.txt
 
-```console
-$ steadyblocks-mcp
+> Status: pre-release, `0.0.0`, not published to npm yet. APIs can change
+> before `1.0.0`.
+
+## Install
+
+Add it to your MCP client config (after the first publish):
+
+```json
+{
+  "mcpServers": {
+    "steadyblocks": {
+      "command": "npx",
+      "args": ["-y", "@steadyblocks/mcp"]
+    }
+  }
+}
 ```
 
-`migration_plan` / `upgrade_diff` return structured not-yet results. Requires Node >=18.
+Before publish, point your client at the built server in the repo:
+`"command": "node", "args": ["/path/to/steadyblocks/packages/mcp/dist/index.js"]`
+after `pnpm build`. The bin name is `steadyblocks-mcp`.
 
-Licence: MIT (see `LICENSE` in this package).
+Peer dependencies: none. Runtime dependencies: `@steadyblocks/cli`,
+`@steadyblocks/core`, `@steadyblocks/tokens`. Node standard library only —
+no MCP SDK.
+
+## What is in here
+
+| Tool | What it does |
+| --- | --- |
+| `detect_framework` | Framework + package manager from `package.json`; call before suggesting any import |
+| `list_components` | Components with variants/sizes/states and per-framework availability |
+| `get_component` | Core spec, plus exact import/CSS/install lines for a framework |
+| `get_tokens` | Real token values for a palette/mode, scales, comfort axes |
+| `install_component` | Ordered install plan, `executes: false` — never runs installs or edits files |
+| `check_accessibility` | Static snippet/config check against the spec rules |
+| `migration_plan` | **Not implemented.** Structured `not_yet_implemented` result |
+| `upgrade_diff` | **Not implemented.** Pre-release; no released versions to diff |
+
+The server is read-only: no tool writes files, installs packages, or
+reaches the network.
+
+## Accessibility
+
+`check_accessibility` catches a missing label, a placeholder used as one,
+a removed focus outline, and similar spec violations in a snippet. It is
+a static check, not a DOM audit, and does not replace keyboard testing or
+screen-reader checks on a device.
+
+## For AI coding agents
+
+Import from the package root. Do not copy component source into your project.
+Semantic tokens only, never hard-coded colours. Preserve ARIA roles, labels,
+keyboard behaviour, and the focus ring. Full rules: `AGENTS.md` in the repo
+and https://steadyblocks.dev/llms.txt. MCP: `@steadyblocks/mcp`.
+
+## Versioning
+
+One shared semver across all `@steadyblocks/*` packages and the registry.
+This package's version always matches the others.
+
+## License
+
+MIT.
