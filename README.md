@@ -1,115 +1,429 @@
 # Steadyblocks
 
-Agent-ready, framework-agnostic UI components. Comfort-first tokens, accessible by contract, installed correctly by AI coding agents.
+UI components for React, Vue 3, and React Native, built from one
+framework-neutral spec per component. The spec fixes the states, keyboard
+behaviour, ARIA (or React Native accessibility props), and the rules a coding
+agent must follow. Each adapter is a thin rendering of that spec, not a
+separate design that happens to share a name.
 
-```tsx
-import { Button } from "@steadyblocks/react";
-```
+66 components. No third-party runtime dependencies. Theming is semantic
+tokens, not hard-coded colours. A CLI, an MCP server, a machine-readable
+registry, and `llms.txt` expose the same contracts to AI coding agents, so an
+agent installs a component the way the docs say instead of guessing an import
+path.
+
+Docs: <https://steadyblocks.dev> ·
+Registry: <https://steadyblocks.dev/registry.json> ·
+Agent index: <https://steadyblocks.dev/llms.txt>
+
+> **Status: pre-release.** Every package is at `0.0.0` and nothing is
+> published to npm yet. The install commands below are the commands that will
+> work after the first publish; today they will not resolve. To try the code
+> now, build this repo (see [Development](#development)) and run the built
+> CLI/MCP binaries directly. APIs can still change before `1.0.0` — that is
+> the point of not publishing yet.
+
+## Why it is built this way
+
+Most component libraries are written for one framework and ported later, if
+at all. The port drifts: the Vue dialog traps focus differently from the
+React one, the React Native button forgets the busy state. I did not want to
+maintain three libraries that agree only in screenshots.
+
+So the contract lives in `@steadyblocks/core`: variants, sizes, states, ARIA
+roles, keyboard handling, and agent rules, with no framework imports. Pure
+helpers (tab order in a dialog, pagination ranges, calendar grids) are plain
+functions in core and unit-tested without a DOM. Adapters render native
+elements — a real `<button>`, `<input>`, `<dialog>`, `<select>` on web;
+`Pressable`, `TextInput`, `Modal` on React Native — and apply the class names
+or token values the spec defines. Where the platform already does the right
+thing (Space toggling a native checkbox, arrow keys in a radio group), we use
+the platform instead of reimplementing it in JavaScript.
+
+Two consequences worth knowing before you adopt it:
+
+- **You install packages; you do not copy component source into your repo.**
+  Upgrades are a version bump, and the accessibility contract cannot be
+  edited away by accident in one app. If you want to own and modify the
+  source of every component, this is the wrong library.
+- **Styling is CSS files plus tokens, not a utility framework.** On web you
+  import `tokens.css` once and one small CSS file per component group you
+  use. There is no Tailwind requirement and no CSS-in-JS runtime. React
+  Native gets the same tokens as JavaScript values; there is no CSS there.
 
 ## Packages
 
-| Package | Purpose |
+| Package | What it is |
 | --- | --- |
-| `@steadyblocks/core` | Framework-neutral specs: states, ARIA, keyboard, agent rules |
-| `@steadyblocks/tokens` | Theme token combinations (CSS variables, Tailwind, JSON) |
-| `@steadyblocks/react` | React adapter |
-| `@steadyblocks/vue` | Vue 3 adapter |
-| `@steadyblocks/react-native` | React Native adapter (Pressable/TextInput/View, Appearance themes) |
-| `@steadyblocks/cli` | `steadyblocks init/add/list` — framework detection, `steadyblocks.json`, exact install/import steps |
-| `@steadyblocks/mcp` | MCP server (stdio) for AI coding agents: detect/list/get/install-plan/a11y-check tools |
+| `@steadyblocks/core` | Framework-neutral specs: states, ARIA, keyboard, agent rules, pure helpers |
+| `@steadyblocks/tokens` | Palettes, semantic tokens, comfort axes, component CSS |
+| `@steadyblocks/react` | React adapter (peer: React 18 or 19) |
+| `@steadyblocks/vue` | Vue 3 adapter (peer: Vue `^3.5.0`) |
+| `@steadyblocks/react-native` | React Native adapter (peers: React 18/19, React Native `>=0.73`) |
+| `@steadyblocks/cli` | `steadyblocks init/add/list` — detects your framework, prints exact setup steps |
+| `@steadyblocks/mcp` | MCP server (stdio) so coding agents get the same steps programmatically |
 
-Status: pre-release. Nothing is published to npm yet, so `npx steadyblocks` does not resolve until the first publish; in-repo, use the built bins (`node packages/cli/dist/index.js`, `node packages/mcp/dist/index.js`).
+`core`, `tokens`, and `cli` have no runtime dependencies at all. The adapters
+depend only on `core` and `tokens` plus their framework peer. The MCP server
+is Node standard library only — no MCP SDK.
 
-## CLI + MCP
+## Install
+
+After the first publish:
 
 ```console
-$ steadyblocks init --palette harbour --mode dark   # detects framework, writes steadyblocks.json
-$ steadyblocks add button                               # prints install/import/CSS steps, records the component
-$ steadyblocks list                                     # components × framework availability
+# React
+pnpm add @steadyblocks/react @steadyblocks/tokens
+
+# Vue 3
+pnpm add @steadyblocks/vue @steadyblocks/tokens
+
+# React Native (tokens come through the provider)
+pnpm add @steadyblocks/react-native
 ```
 
-The CLI prints steps instead of running installs or editing source; the MCP
-server returns the same plans to coding agents (`detect_framework`,
-`list_components`, `get_component`, `get_tokens`, `install_component`,
-`check_accessibility`). `migration_plan` / `upgrade_diff` (and
-`steadyblocks migrate`) are not implemented yet and say so. See `docs/cli.md`
-and `docs/mcp.md`.
+Or let the CLI work out which one you need. It reads your `package.json`,
+detects the framework and package manager, writes `steadyblocks.json`, and
+prints the install, import, and CSS steps. It does not run installs or edit
+your source — you, or your agent, run the printed commands. That restraint is
+deliberate: the same plan logic backs the MCP `install_component` tool, so a
+human and an agent following the plan do exactly the same thing.
 
-## Components (implemented): 66 of 66 — Button, Input, Dialog, Card, Badge, Avatar, Separator, Skeleton, Spinner, Progress, Label, Textarea, Checkbox, Switch, Radio Group, Alert, Accordion, Collapsible, Tabs, Toggle, Aspect Ratio, Breadcrumb, Button Group, Kbd, Typography, Popover, Tooltip, Hover Card, Sheet, Drawer, Field, Input Group, Input OTP, Native Select, Slider, Dropdown Menu, Select, Table, Pagination, Scroll Area, Alert Dialog, Context Menu, Menubar, Navigation Menu, Toggle Group, Attachment, Bubble, Message, Message Scroller, Trace, Empty, Item, Marker, Direction, Toast, Calendar, Carousel, Combobox, Command, Resizable, Chart, Code Block, Data Table, Date Picker, Questionnaire, Sidebar — in React, Vue and React Native
+```console
+npx steadyblocks init --palette harbour --mode dark
+npx steadyblocks add button input dialog
+npx steadyblocks list
+```
 
-Button, Input, Dialog, Card, the display primitives (Badge, Avatar, Separator, Skeleton, Spinner, Progress), the form primitives (Label, Textarea, Checkbox, Switch, Radio Group), the disclosure primitives (Alert, Accordion, Collapsible, Tabs, Toggle) the layout primitives (Aspect Ratio, Breadcrumb, Button Group, Kbd, Typography), the overlay primitives (Popover, Tooltip, Hover Card, Sheet, Drawer) the advanced form primitives (Field, Input Group, Input OTP, Native Select, Slider) the data/navigation primitives (Dropdown Menu, Select, Table, Pagination, Scroll Area) and the navigation primitives (Alert Dialog, Context Menu, Menubar, Navigation Menu, Toggle Group) the agent/chat primitives (Attachment, Bubble, Message, Message Scroller, Trace) the feedback primitives (Empty, Item, Marker, Direction, Toast) the advanced inputs (Calendar, Carousel, Combobox, Command, Resizable) and the final components (Chart, Code Block, Data Table, Date Picker, Questionnaire, Sidebar) ship in React, Vue and React Native from the package root, driven by 4 curated comfort palettes (Level/Harbour/Graphite/Kiln) × light/dark semantic tokens (12 deprecated/alias palettes still resolve; docs/theming.md, receipts docs/contrast-receipts.md). Density, motion and text size are wired into component CSS and gated in CI (`pnpm check:comfort-css`):
+Detection order matters and is handled: `react-native`/`expo` wins over
+`react`, `next` maps to React, `nuxt` to Vue. Svelte, Angular, and Solid are
+detected, but their adapters are not implemented, and `init` says so instead
+of inventing imports for them.
 
+## Usage
+
+### React
+
+Import from the package root. Import the token CSS once in your app entry,
+plus the CSS for the component groups you use (`button.css`, `input.css`,
+`form.css`, … — `steadyblocks add` prints the exact list).
 
 ```tsx
-import { Button, Input, Dialog, Card, Badge, Avatar, Separator, Skeleton, Spinner, Progress, Label, Textarea, Checkbox, Switch, RadioGroup, RadioGroupItem, Alert, AlertTitle, AlertDescription, Accordion, AccordionItem, AccordionTrigger, AccordionContent, Collapsible, CollapsibleTrigger, CollapsibleContent, Tabs, TabsList, TabsTrigger, TabsContent, Toggle, AspectRatio, Breadcrumb, BreadcrumbList, BreadcrumbItem, BreadcrumbLink, BreadcrumbPage, BreadcrumbSeparator, BreadcrumbEllipsis, ButtonGroup, ButtonGroupSeparator, Kbd, KbdGroup, Typography, Popover, PopoverTrigger, PopoverContent, PopoverClose, Tooltip, TooltipTrigger, TooltipContent, HoverCard, HoverCardTrigger, HoverCardContent, Sheet, SheetTrigger, SheetContent, SheetClose, Drawer, DrawerTrigger, DrawerContent, DrawerClose, Field, InputGroup, InputOTP, NativeSelect, Slider, DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuShortcut, Select, Table, TableCaption, TableHeader, TableBody, TableFooter, TableRow, TableHead, TableCell, Pagination, PaginationContent, PaginationItem, PaginationLink, PaginationPrevious, PaginationNext, PaginationEllipsis, ScrollArea, AlertDialog, AlertDialogTrigger, AlertDialogContent, ContextMenu, ContextMenuTrigger, ContextMenuContent, ContextMenuItem, ContextMenuLabel, ContextMenuSeparator, ContextMenuShortcut, Menubar, MenubarMenu, MenubarTrigger, MenubarContent, MenubarItem, MenubarLabel, MenubarSeparator, MenubarShortcut, NavigationMenu, NavigationMenuList, NavigationMenuItem, NavigationMenuTrigger, NavigationMenuContent, NavigationMenuLink, ToggleGroup, ToggleGroupItem, Attachment, AttachmentList, Bubble, Message, MessageScroller, Trace, Empty, EmptyAction, Item, ItemGroup, ItemMedia, ItemContent, ItemTitle, ItemDescription, ItemActions, Marker, Direction, DirectionProvider, useDirection, Toast, ToastViewport, ToastProvider, useToast, Calendar, Carousel, Combobox, Command, Resizable, ResizablePanelGroup, Chart, CodeBlock, DataTable, DatePicker, Questionnaire, Sidebar } from "@steadyblocks/react";
+import { Button, Input } from "@steadyblocks/react";
 import "@steadyblocks/tokens/tokens.css";
 import "@steadyblocks/tokens/button.css";
 import "@steadyblocks/tokens/input.css";
-import "@steadyblocks/tokens/dialog.css";
-import "@steadyblocks/tokens/card.css";
-import "@steadyblocks/tokens/display.css";
-import "@steadyblocks/tokens/form.css";
-import "@steadyblocks/tokens/disclosure.css";
-import "@steadyblocks/tokens/layout.css";
-import "@steadyblocks/tokens/overlay.css";
-import "@steadyblocks/tokens/form-advanced.css";
-import "@steadyblocks/tokens/data.css";
-import "@steadyblocks/tokens/navigation.css";
-import "@steadyblocks/tokens/agent-chat.css";
-import "@steadyblocks/tokens/feedback.css";
-import "@steadyblocks/tokens/advanced-inputs.css";
-import "@steadyblocks/tokens/final-components.css";
+
+type Props = {
+  saving: boolean;
+  error?: string;
+  onSubmit: (event: React.FormEvent<HTMLFormElement>) => void;
+};
+
+export function SignInForm({ saving, error, onSubmit }: Props) {
+  return (
+    <form onSubmit={onSubmit}>
+      <Input
+        label="Email"
+        type="email"
+        name="email"
+        autoComplete="email"
+        required
+        description="Work email only."
+        error={error}
+      />
+      <Button type="submit" loading={saving}>
+        Sign in
+      </Button>
+    </form>
+  );
+}
 ```
 
-Set `data-sb-palette` / `data-sb-mode` on `<html>` to theme. See `docs/components/` (button, input, dialog, card, badge, avatar, separator, skeleton, spinner, progress, label, textarea, checkbox, switch, radio-group, alert, accordion, collapsible, tabs, toggle, aspect-ratio, breadcrumb, button-group, kbd, typography, popover, tooltip, hover-card, sheet, drawer, field, input-group, input-otp, native-select, slider, dropdown-menu, select, table, pagination, scroll-area, alert-dialog, context-menu, menubar, navigation-menu, toggle-group, attachment, bubble, message, message-scroller, trace, empty, item, marker, direction, toast, calendar, carousel, combobox, command, resizable, chart, code-block, data-table, date-picker, questionnaire, sidebar). Display primitives share `display.css`, form primitives share `form.css`, disclosure primitives share `disclosure.css`, layout primitives share `layout.css`, overlay primitives share `overlay.css`, advanced form primitives share `form-advanced.css` data/navigation primitives share `data.css`, navigation primitives share `navigation.css` agent/chat primitives share `agent-chat.css` feedback primitives share `feedback.css` advanced inputs share `advanced-inputs.css` and final components share `final-components.css` on web.
+`loading` keeps the label visible, sets `aria-busy`, and disables activation.
+`error` wires `aria-describedby` and `aria-invalid` and renders the message
+with `role="alert"`. A placeholder is never accepted as a label.
 
-Storybook: `pnpm storybook:react` (6006) / `pnpm storybook:vue` (6007); `pnpm build-storybook` builds both static sites.
+### Vue
 
-React Native: `import { SteadyblocksProvider, Button, Input, Dialog, Card, Badge, Avatar, Separator, Skeleton, Spinner, Progress, Label, Textarea, Checkbox, Switch, RadioGroup, RadioGroupItem, Alert, AlertTitle, AlertDescription, Accordion, AccordionItem, AccordionTrigger, AccordionContent, Collapsible, CollapsibleTrigger, CollapsibleContent, Tabs, TabsList, TabsTrigger, TabsContent, Toggle, AspectRatio, Breadcrumb, BreadcrumbList, BreadcrumbItem, BreadcrumbLink, BreadcrumbPage, BreadcrumbSeparator, BreadcrumbEllipsis, ButtonGroup, ButtonGroupSeparator, Kbd, KbdGroup, Typography, Popover, PopoverTrigger, PopoverContent, PopoverClose, Tooltip, TooltipTrigger, TooltipContent, HoverCard, HoverCardTrigger, HoverCardContent, Sheet, SheetTrigger, SheetContent, SheetClose, Drawer, DrawerTrigger, DrawerContent, DrawerClose, Field, InputGroup, InputOTP, NativeSelect, Slider, DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuShortcut, Select, Table, TableCaption, TableHeader, TableBody, TableFooter, TableRow, TableHead, TableCell, Pagination, PaginationContent, PaginationItem, PaginationLink, PaginationPrevious, PaginationNext, PaginationEllipsis, ScrollArea, AlertDialog, AlertDialogTrigger, AlertDialogContent, ContextMenu, ContextMenuTrigger, ContextMenuContent, ContextMenuItem, ContextMenuLabel, ContextMenuSeparator, ContextMenuShortcut, Menubar, MenubarMenu, MenubarTrigger, MenubarContent, MenubarItem, MenubarLabel, MenubarSeparator, MenubarShortcut, NavigationMenu, NavigationMenuList, NavigationMenuItem, NavigationMenuTrigger, NavigationMenuContent, NavigationMenuLink, ToggleGroup, ToggleGroupItem, Attachment, AttachmentList, Bubble, Message, MessageScroller, Trace, Empty, EmptyAction, Item, ItemGroup, ItemMedia, ItemContent, ItemTitle, ItemDescription, ItemActions, Marker, Direction, DirectionProvider, useDirection, Toast, ToastViewport, ToastProvider, useToast, Calendar, Carousel, Combobox, Command, Resizable, ResizablePanelGroup, Chart, CodeBlock, DataTable, DatePicker, Questionnaire, Sidebar } from "@steadyblocks/react-native"` — no CSS imports; `mode="system"` follows OS Appearance. See `docs/react-native.md`.
+Same props, Vue idioms where state is involved (`v-model`, `v-model:open`).
 
-## Docs site
+```vue
+<script setup>
+import { ref } from "vue";
+import { Button, Input } from "@steadyblocks/vue";
 
-`apps/docs` is the client/user-facing documentation website: home, getting
-started (CLI + MCP), theming, component pages with live demos, React Native,
-accessibility, and agents/MCP. It is a zero-dependency static site generator
-(Node standard library only) driven by `registry/registry.json` and the real
-token/component CSS, so availability, palettes and demos cannot drift from the
-packages. `pnpm docs:build` emits static HTML to `apps/docs/dist/` (content
-works without JavaScript; JS only enhances the palette/mode switcher and the
-overlay demos); `pnpm docs:dev` builds and serves it on
-http://localhost:4321.
+const saving = ref(false);
+function onSubmit() { /* your sign-in call */ }
+import "@steadyblocks/tokens/tokens.css";
+import "@steadyblocks/tokens/button.css";
+import "@steadyblocks/tokens/input.css";
+</script>
 
-## Release gate (pre-publish audit + versioning)
+<template>
+  <form @submit.prevent="onSubmit">
+    <Input label="Email" type="email" name="email" autocomplete="email" required />
+    <Button type="submit" :loading="saving">Sign in</Button>
+  </form>
+</template>
+```
 
-Nothing is published yet (registry and packages at `0.0.0`, 66 of 66
-components). Before any publish, run the multi-phase pre-publish audit —
-TypeScript, security, quality, accessibility, bundle, API, docs, tests and
-cross-framework parity over every registry component:
+### React Native
+
+No CSS. Wrap the app root in the provider once; `mode="system"` follows the
+OS appearance setting.
+
+```tsx
+import { useState } from "react";
+import { SteadyblocksProvider, Button, Input } from "@steadyblocks/react-native";
+
+export default function App() {
+  const [saving, setSaving] = useState(false);
+  return (
+    <SteadyblocksProvider palette="harbour" mode="system" comfort={{ density: "comfortable", motion: "full", textSize: "standard" }}>
+      <Input label="Email" keyboardType="email-address" autoComplete="email" required />
+      <Button loading={saving} onPress={() => setSaving(true)}>
+        Sign in
+      </Button>
+    </SteadyblocksProvider>
+  );
+}
+```
+
+All 66 components ship in the React Native adapter, including `Dialog`
+(native `Modal`, `accessibilityViewIsModal`, same controlled
+`open`/`onClose`/`title` API as web). The registry records availability per
+component, and the CLI/MCP refuse an unavailable combination (for example a
+Svelte project, detected but with no adapter yet) with a clear error rather
+than a broken import.
+
+## Components
+
+66 of 66 in the registry, in React, Vue, and React Native.
+Grouped the way the CSS files are grouped, so you can see what a group costs
+you in imports:
+
+| Group | Components |
+| --- | --- |
+| Core | Button, Input, Dialog, Card |
+| Display | Badge, Avatar, Separator, Skeleton, Spinner, Progress |
+| Form | Label, Textarea, Checkbox, Switch, Radio Group |
+| Disclosure | Alert, Accordion, Collapsible, Tabs, Toggle |
+| Layout | Aspect Ratio, Breadcrumb, Button Group, Kbd, Typography |
+| Overlay | Popover, Tooltip, Hover Card, Sheet, Drawer |
+| Advanced form | Field, Input Group, Input OTP, Native Select, Slider |
+| Data | Dropdown Menu, Select, Table, Pagination, Scroll Area |
+| Navigation | Alert Dialog, Context Menu, Menubar, Navigation Menu, Toggle Group |
+| Agent/chat | Attachment, Bubble, Message, Message Scroller, Trace |
+| Feedback | Empty, Item, Marker, Direction, Toast |
+| Advanced inputs | Calendar, Carousel, Combobox, Command, Resizable |
+| Final | Chart, Code Block, Data Table, Date Picker, Questionnaire, Sidebar |
+
+The agent/chat group exists because chat and agent UIs keep rebuilding the
+same pieces badly: a message with author/time/status as words (not colour),
+an attachment whose remove button names the file, a trace of agent steps with
+a polite live-region summary. Per-component contracts — props, states,
+keyboard, agent rules — are in `docs/components/` and on the docs site.
+
+## Theming
+
+One contract for web and React Native, from `@steadyblocks/tokens`. Four
+curated palettes, each light and dark: `level` (default), `harbour`,
+`graphite`, `kiln`. Twelve earlier palettes still resolve so existing
+configs keep working — `comfort-sage`/`ocean-depth`/`slate-mono`/
+`terracotta` are aliases of the curated four, the other eight are
+deprecated hue rotations; do not pick any of them for new work. Contrast
+receipts for the curated palettes are generated in
+`docs/contrast-receipts.md` and checked by the pre-publish audit.
+
+```html
+<html data-sb-palette="harbour" data-sb-mode="dark">
+```
+
+Components read semantic tokens only — `--sb-surface`, `--sb-text`,
+`--sb-accent`, `--sb-focus`, status pairs such as `--sb-danger` /
+`--sb-on-danger`. No adapter hard-codes a colour. If you write your own
+components next to these, use the same variables and they will follow the
+theme. On React Native, `getTokens(palette, mode)` returns the same values
+as JavaScript objects (`getNativeTokens` is a deprecated alias), and
+`SteadyblocksProvider` takes the comfort axes as
+`comfort={{ density, motion, textSize }}` (the individual props are also
+accepted and win).
+
+Comfort is separate from palette. Three axes, set on the same root element,
+because a dark theme that still hurts to read is not finished:
+
+| Attribute | Values | Effect |
+| --- | --- | --- |
+| `data-sb-density` | `compact` / `comfortable` (default) / `spacious` | Control height 36/44/52px, padding, gaps |
+| `data-sb-motion` | `full` (default) / `reduced` / `none` | Transition durations; `prefers-reduced-motion` zeroes them regardless |
+| `data-sb-text-size` | `standard` (default) / `large` / `larger` | Font scale 1 / 1.125 / 1.25 |
+
+Keep touch targets at `comfortable` or `spacious`; `compact` is for dense
+desktop surfaces. Full detail in `docs/theming.md`.
+
+## Accessibility
+
+This is a contract, not a claim on a landing page. Each component spec in
+`@steadyblocks/core` states its roles, labels, keyboard behaviour, and focus
+rules, and the adapters are tested against it. The rules that show up most:
+
+- Native elements first. Buttons are `<button>`, dialogs use `<dialog>` with
+  `showModal`, selects are real `<select>` unless you choose the custom
+  `Select` deliberately.
+- Every control has a visible label. Description and error text are wired
+  with `aria-describedby`; errors set `aria-invalid` and are announced.
+- Focus is visible (2px `--sb-focus` outline, 2px offset, `Highlight` in
+  forced-colours mode) and returns to the opener when an overlay closes.
+  Modal surfaces trap focus; non-modal ones never do.
+- Status is never colour alone. Alerts, badges, markers, and destructive
+  menu items carry the meaning in text.
+- Every palette/mode pair is test-enforced at WCAG AA (≥4.5:1 for text,
+  muted, accent, on-accent, and status pairs; ≥3:1 for focus) in
+  `packages/tokens/test`.
+- React Native targets are at least 44dp (small sizes use `hitSlop`), with
+  `accessibilityRole`/`Label`/`State` mirroring the web contract.
+
+Honest limits: the MCP `check_accessibility` tool is a static check of a
+snippet against the spec rules. It catches a missing label or a placeholder
+used as one; it is not a DOM audit and does not replace keyboard testing,
+axe, or VoiceOver/TalkBack on a device. React Native on-device rendering is
+preview-gated — the logic is unit-tested in Node, device checks are still
+owed before this is called done.
+
+## For AI coding agents
+
+Agents guess. They guess import paths, invent props, drop the CSS import, and
+remove the focus outline to make a screenshot look clean. Steadyblocks gives
+them the contract in forms they can actually read, all generated from the
+same registry so they cannot disagree with each other:
+
+- **`llms.txt`** — the whole library in one file: imports, CSS, per-component
+  rules. Point an agent at <https://steadyblocks.dev/llms.txt>.
+- **`registry.json`** — machine-readable component list with per-framework
+  availability, variants, sizes, states, and required styles.
+- **`AGENTS.md`** in this repo — the rules for agents working in a consumer
+  project: import from the package root, never copy source into
+  `components/ui/`, semantic tokens only, preserve ARIA and the focus ring,
+  detect the framework before suggesting imports.
+- **CLI** — `steadyblocks add <component>` prints the exact install/import/CSS
+  steps for the detected framework.
+- **MCP server** — the same plans as tools, for agents that speak MCP.
+
+### MCP setup
+
+After the first publish:
+
+```json
+{
+  "mcpServers": {
+    "steadyblocks": {
+      "command": "npx",
+      "args": ["-y", "@steadyblocks/mcp"]
+    }
+  }
+}
+```
+
+Before publish, point your client at the built server in this repo:
+`"command": "node", "args": ["/path/to/steadyblocks/packages/mcp/dist/index.js"]`
+after `pnpm build`.
+
+| Tool | What it does |
+| --- | --- |
+| `detect_framework` | Framework + package manager from `package.json`; call before suggesting any import |
+| `list_components` | Components with variants/sizes/states and per-framework availability |
+| `get_component` | Core spec, plus exact import/CSS/install lines for a framework |
+| `get_tokens` | Real token values for a palette/mode, scales, comfort axes |
+| `install_component` | Ordered install plan, `executes: false` — it never runs installs or edits files |
+| `check_accessibility` | Static snippet/config check against the spec rules (see limits above) |
+| `migration_plan` | **Not implemented.** Returns a structured `not_yet_implemented` result |
+| `upgrade_diff` | **Not implemented.** Pre-release; there are no released versions to diff |
+
+The server is read-only. No tool writes files, installs packages, or reaches
+the network. `steadyblocks migrate` is likewise not implemented and says so.
+I would rather ship a tool that admits what it cannot do than one that
+pretends to migrate your codebase.
+
+## Architecture
+
+```text
+registry/registry.json        single source: components, availability, themes, tooling
+        │
+        ├── apps/docs         static docs site, generated from the registry
+        ├── llms.txt          agent index
+        └── packages/cli      registry embedded at build time (generated, test-asserted)
+                └── packages/mcp   same engine, exposed as MCP tools
+
+packages/core     specs + pure helpers, no framework imports, no dependencies
+packages/tokens   palettes, semantic tokens, comfort axes, component CSS
+packages/react    thin adapter: native elements + core class contract
+packages/vue      thin adapter: same contract, Vue state idioms
+packages/react-native  thin adapter: Pressable/TextInput/Modal, tokens as JS values
+```
+
+The registry is edited in one place. The CLI embeds it at build time, the
+docs site is generated from it, and the pre-publish audit fails if the
+registry, adapters, docs, stories, and agent files disagree about what
+exists. That audit is the reason the counts in this README can be trusted:
+they are checked, not remembered.
+
+Versioning is one shared semver across the registry and every package. There
+are no changesets; a release is dry-run by default and publishing is a
+manual, explicit step. See `docs/release.md`.
+
+## Development
+
+pnpm workspace, Turborepo for task fan-out. Node version follows the repo's
+toolchain (pnpm 9.15.0 is pinned in `package.json`).
 
 ```console
-$ pnpm audit:prepublish        # exits non-zero on any unwaived FAIL
-$ pnpm test:coverage           # builds, runs every node:test suite under c8, enforces thresholds
-$ pnpm release -- --bump minor # dry-run by default: prints the plan, changes nothing
+pnpm install
+pnpm build            # all packages
+pnpm lint             # real ESLint, per package
+pnpm typecheck
+pnpm test
+pnpm storybook:react  # :6006
+pnpm storybook:vue    # :6007
+pnpm docs:dev         # docs site on :4321
+pnpm test:coverage    # c8 over built dist + docs/scripts, thresholds enforced
+pnpm audit:prepublish # nine-phase gate; non-zero exit on any unwaived FAIL
 ```
 
-Coverage is c8 over the built `packages/*/dist` JS the tests actually import
-(plus `apps/docs/src/*.mjs` and `scripts/*.mjs`), configured in `.c8rc.json`
-with `all: true` so files no test loads count as uncovered instead of
-vanishing from the report; the generated CLI registry is excluded. Thresholds
-are ratchet floors from the measured baseline (74.38% lines/statements,
-76.20% branches, 63.58% functions at 66 of 66), set just below it — lines 74,
-statements 74, branches 75, functions 63 — and only move up as coverage
-improves. The low function/line numbers are mostly the React Native component
-files, which plain-Node tests do not import (they cover the pure `logic.js`
-layer; on-device rendering is preview-gated), so do not read the total as
-"every adapter is exercised".
+The docs site (`apps/docs`) is a zero-dependency static generator — Node
+standard library only — driven by the registry and the real token CSS, copied
+verbatim at build. Pages work without JavaScript; JS only enhances the
+palette/mode switcher and overlay demos. If the docs and the packages ever
+disagree, that is a build bug, not a documentation lag.
 
-Lint is real ESLint (flat config in `eslint.config.mjs`, typescript-eslint
-plus react-hooks for the React adapters): `pnpm lint` runs it per workspace
-package via Turbo, and the audit fails if any package regresses to a
-placeholder or drops the config/dependencies.
-Versioning is one shared semver across the registry and all packages (no
-changesets); a real release (`--execute`) requires the audit to pass, a
-clean tree on `main`, and creates a local annotated tag — it never
-publishes or pushes. Publishing is a manual, explicit step. Full gate,
-phase table and honest limits: [docs/release.md](docs/release.md).
+## Contributing
+
+Read `CONTRIBUTING.md` first. The short version:
+
+1. Branch from `main`, keep PRs small and single-purpose.
+2. A component is not done until it has a core spec, states, a keyboard/ARIA
+   contract, agent rules, a story, and tests — in every shipped adapter. A
+   batch is not done until the registry, README, `llms.txt`, `AGENTS.md`,
+   CLI/MCP notes, docs pages, and stories land in the same PR.
+3. Docs update in the same PR as code. Never later.
+4. Run `pnpm lint && pnpm typecheck && pnpm test` before requesting review,
+   and `pnpm audit:prepublish` before any publish.
+
+## Status and limits, in one place
+
+- Pre-release, `0.0.0`, nothing on npm. Install commands above work after the
+  first publish, not today.
+- React, Vue, and React Native: all 66 components, `Dialog` included
+  (native `Modal` on React Native).
+- Svelte, Angular, Solid: detected by CLI/MCP, no adapters yet.
+- `steadyblocks migrate`, MCP `migration_plan` and `upgrade_diff`: not
+  implemented, and they say so when called.
+- `check_accessibility` is a static snippet check, not an audit.
+- React Native on-device checks are preview-gated.
+- Twelve palettes are deprecated/aliases but still resolve; removal is a
+  future major-version decision.
+
+## License
+
+MIT. See `LICENSE`.
+
