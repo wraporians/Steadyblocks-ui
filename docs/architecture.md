@@ -125,7 +125,7 @@ Static limits are honest: typecheck/tests/Storybook/docs builds, online
 commands or SKIP/WARN, never claimed as run. Coverage is c8 over built
 `dist` JS + docs/scripts `.mjs` (`pnpm test:coverage`, `.c8rc.json`
 ratchet thresholds, `all: true`); the audit checks that wiring statically
-and CI should run the gate after build (manual workflow step; automation cannot write workflow files). `scripts/release.mjs` bumps the
+and CI runs the gate after build (`.github/workflows/ci.yml`). `scripts/release.mjs` bumps the
 one shared semver version (registry + all packages; no changesets in this
 repo), dry-run by default, and a real run requires the audit to pass on a
 clean `main` before committing and creating a local annotated tag — it

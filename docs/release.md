@@ -33,7 +33,7 @@ and visible in the report — never silent.
 | 5 | Bundle | `sideEffects` declarations, dist JS size budgets per package (scaled with the registry; core 200 KB, react 210 KB, vue 300 KB, react-native 250 KB at 66 of 66; scaled from the 60-component budgets after measuring ~187 KB / ~193 KB / ~278 KB / ~233 KB dist JS for the final-components batch, react raised 200 → 210 KB after measuring 202.1 KB with the a11y focus-return handling, `/*#__PURE__*/` annotations and safeHref wiring) | Run `pnpm build` first so sizes are measured, not guessed; budgets are total unminified dist JS, consumer bundles tree-shake via subpaths + `sideEffects: false` |
 | 6 | API consistency | Export naming (kebab → PascalCase, `input-otp` → `InputOTP`), package-root exports, registry sizes/variants mirrored in core, controlled/uncontrolled documented, one shared version | — |
 | 7 | Docs | Every component: `docs/components/<name>.md`, docs-site DETAILS + live demo, `llms.txt` entry, counts consistency (`66 of 66` in README/llms/AGENTS/docs site), no placeholder or to-do text | — |
-| 8 | Tests | Per-component core/React/Vue test presence, React/Vue stories, React Native story, coverage wiring (c8 devDependency, `test:coverage` script, `.c8rc.json` with `all` + `check-coverage` + positive thresholds) | Coverage is c8 over built `dist` JS + docs/scripts `.mjs` (tests import `dist`, so source coverage would mislead), `all: true` so unloaded files count uncovered, generated CLI registry excluded. Ratchet thresholds from measured baseline 74.38% lines/statements, 76.20% branches, 63.58% functions: 74/74/75/63, only moving up. The audit checks wiring statically; run `pnpm test:coverage` for the actual gate, and keep it as a CI step after `pnpm build` in `.github/workflows/ci.yml` (added manually — the automation integration cannot write workflow files). React Native component files are mostly uncovered in plain Node (logic layer only) — inside the numbers, not excluded |
+| 8 | Tests | Per-component core/React/Vue test presence, React/Vue stories, React Native story, coverage wiring (c8 devDependency, `test:coverage` script, `.c8rc.json` with `all` + `check-coverage` + positive thresholds) | Coverage is c8 over built `dist` JS + docs/scripts `.mjs` (tests import `dist`, so source coverage would mislead), `all: true` so unloaded files count uncovered, generated CLI registry excluded. Ratchet thresholds from measured baseline 74.38% lines/statements, 76.20% branches, 63.58% functions: 74/74/75/63, only moving up. The audit checks wiring statically; run `pnpm test:coverage` for the actual gate, and CI runs it after `pnpm build` in `.github/workflows/ci.yml`. React Native component files are mostly uncovered in plain Node (logic layer only) — inside the numbers, not excluded |
 | 9 | Cross-framework parity | Registry/spec/adapter parity (React/Vue/React Native root exports), styles exist and are exported, CLI registry generated file in sync | Svelte/Angular/Solid have no adapters yet: a documented not-yet WARN, not a silent gap. Registry is complete at 66 of 66 in React, Vue and React Native; the planned adapters remain the honest limit |
 
 Publish packaging was dry-run verified on 2026-12-27 (per-package
@@ -94,42 +94,16 @@ in CI with the token as a CI secret, and only then treat its quality gate
 as part of this release gate. Until a scan actually runs, do not claim
 Sonar results anywhere.
 
-## CI workflow (manual apply — integration cannot write workflows)
+## CI workflow (applied)
 
-Replace `.github/workflows/ci.yml` with exactly this (adds permissions,
-lint:root, test:scripts, test:coverage, audit:prepublish, docs and
-Storybook builds to the existing lint/typecheck/test/build):
-
-```yaml
-name: CI
-on:
-  pull_request:
-  push:
-    branches: [main]
-permissions:
-  contents: read
-jobs:
-  verify:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: pnpm/action-setup@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
-          cache: pnpm
-      - run: pnpm install --frozen-lockfile
-      - run: pnpm lint
-      - run: pnpm lint:root
-      - run: pnpm typecheck
-      - run: pnpm test
-      - run: pnpm test:scripts
-      - run: pnpm build
-      - run: pnpm test:coverage
-      - run: pnpm audit:prepublish
-      - run: pnpm docs:build
-      - run: pnpm build-storybook
-```
+`.github/workflows/ci.yml` runs on pull requests and pushes to `main`
+with `contents: read` permissions, Node 22 and pnpm. It runs the full
+gate in order: `pnpm install --frozen-lockfile`, `pnpm lint`,
+`pnpm lint:root`, `pnpm typecheck`, `pnpm test`, `pnpm test:scripts`,
+`pnpm build`, `pnpm test:coverage`, `pnpm audit:prepublish`,
+`pnpm docs:build` and `pnpm build-storybook`. The workflow file is the
+source of truth for the exact steps; this section deliberately does not
+duplicate its YAML, so the two cannot drift.
 
 ## Provenance publish path (decided 2026-12-29: publish with provenance, from CI)
 
@@ -140,8 +114,8 @@ supported CI (GitHub Actions, GitHub-hosted runner) with
 `id-token: write`, from a **public repository**, for a public package,
 and each package's `repository.url` matches that repo (already
 `git+https://github.com/wraporians/Steadyblocks-ui.git` on all seven).
-So the repo must be made public before the first provenance publish —
-that timing is a maintainer decision, and nothing here flips it.
+The repository was made public on 2026-12-29, so that precondition is
+met.
 
 Two hard constraints shape the sequence:
 
@@ -156,13 +130,12 @@ Two hard constraints shape the sequence:
 
 ### One-time setup (maintainer, in order)
 
-1. Merge this change and the motion PR (either order; they touch
-   disjoint files except `CHANGELOG.md`, which this change deliberately
-   does not edit), apply the `ci.yml` replacement above, and add
-   `.github/workflows/release.yml` with exactly the content below
-   (the automation integration cannot write workflow files — same
-   manual-apply route as `ci.yml`).
-2. Make `wraporians/Steadyblocks-ui` public (required for provenance).
+1. ~~Apply the CI and release workflows.~~ Done 2026-12-29:
+   `.github/workflows/ci.yml` and `.github/workflows/release.yml` are on
+   `main` (see the CI workflow section above and the release workflow
+   notes below).
+2. ~~Make `wraporians/Steadyblocks-ui` public (required for
+   provenance).~~ Done 2026-12-29.
 3. On npmjs.com, confirm the `@steadyblocks` org and 2FA on the
    publishing account. Create a **granular access token**: read/write,
    scoped to the `@steadyblocks` packages, shortest expiry offered,
@@ -197,51 +170,16 @@ versions are immutable. Re-running publishes only the missing ones if
 the already-published versions are skipped by hand — fix the cause
 first, then publish the remainder in the same dependency order.
 
-### Release workflow (manual apply — integration cannot write workflows)
+### Release workflow (applied)
 
-Create `.github/workflows/release.yml` with exactly this:
-
-```yaml
-name: Release
-on:
-  push:
-    tags: ["v*"]
-permissions:
-  contents: read
-jobs:
-  publish:
-    runs-on: ubuntu-latest
-    environment: npm
-    permissions:
-      contents: read
-      id-token: write
-    steps:
-      - uses: actions/checkout@v4
-      - uses: pnpm/action-setup@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
-          cache: pnpm
-          registry-url: https://registry.npmjs.org
-      - run: npm install -g npm@latest
-      - run: pnpm install --frozen-lockfile
-      - run: pnpm lint
-      - run: pnpm lint:root
-      - run: pnpm typecheck
-      - run: pnpm test
-      - run: pnpm test:scripts
-      - run: pnpm build
-      - run: pnpm test:coverage
-      - run: pnpm audit:prepublish
-      - run: pnpm audit
-      - name: Publish with provenance (dependency order)
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
-        run: |
-          for pkg in core tokens react vue react-native cli mcp; do
-            pnpm --filter "@steadyblocks/$pkg" publish --access public --provenance --no-git-checks
-          done
-```
+`.github/workflows/release.yml` is on `main`: it triggers on `v*` tags,
+runs in the `npm` environment with `contents: read` plus OIDC
+token-minting permission, pins Node 22, upgrades npm to latest
+(>= 11.5.1, required for trusted publishing), runs the same full gate
+as CI plus the online `pnpm audit`, then publishes in dependency order
+(core, tokens, react, vue, react-native, cli, mcp) with
+`pnpm publish --access public --provenance --no-git-checks` per package.
+The workflow file is the source of truth for the exact steps.
 
 Notes: `pnpm publish` (not `npm publish`) so `workspace:*` ranges are
 rewritten; `--provenance` plus `publishConfig.provenance` is belt and

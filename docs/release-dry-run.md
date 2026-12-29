@@ -1,5 +1,16 @@
 # Publish dry-run verification (2026-12-27)
 
+> **Status update (2026-12-29):** this is the historical record of the
+> 2026-12-27 dry run, when every package was at `0.0.0`. Since then version
+> `0.1.0` has been prepared (no tag, nothing published), Dialog shipped in
+> React Native (66 of 66 in React, Vue and React Native), provenance-from-CI
+> was decided and `publishConfig.provenance` set on all seven packages, the
+> CI and release workflows were applied (`.github/workflows/ci.yml`,
+> `.github/workflows/release.yml`), and the repository was made public.
+> The "Remaining manual publish steps" at the end of this file are
+> superseded by the one-time setup in `docs/release.md`; the findings,
+> commands and tarball results below stand as recorded on 2026-12-27.
+
 Scope: verify that the seven publishable packages would pack correctly for a
 first npm release. **Nothing was published, tagged or renamed.** Registry is
 66 of 66 components; every package and the registry are at `0.0.0`.

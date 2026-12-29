@@ -2,14 +2,14 @@
 
 ## Unreleased
 
-- Level palette synced to the logo blue used on steadyblocks.dev (light surface `#f2f7fc`, accent `#1668c4`; dark surface `#0e1626`, accent `#2db4f2`), replacing the spruce green. The `comfort-sage` alias resolves to the same values. Contrast receipts regenerated; muted is now at least 6.99:1 on surface across curated palettes (AA, just under AAA in level light).
-
 ## v0.1.0 — 2026-12-29
 
 - Registry: 66 of 66 components implemented (React, Vue and React Native).
 - Pre-release honesty: nothing is published to npm until explicitly published by the maintainer; this entry does not claim a publish.
 
 ### Changes
+
+- Level palette synced to the logo blue used on steadyblocks.dev (light surface `#f2f7fc`, accent `#1668c4`; dark surface `#0e1626`, accent `#2db4f2`), replacing the spruce green. The `comfort-sage` alias resolves to the same values. Contrast receipts regenerated; muted is now at least 6.99:1 on surface across curated palettes (AA, just under AAA in level light).
 
 - Version 0.1.0 prepared (bump only, no tag, nothing published); release script `--no-tag` branch mode added and Unreleased consumption fixed when it is the last section.
 
@@ -20,7 +20,7 @@
 
 - Publish dry-run verification (no publish): every package now declares a `files` whitelist (tokens also packs `src/*.css`), `repository`/`homepage`/`bugs`/`keywords`, `publishConfig.access: "public"`, a per-package README and MIT `LICENSE`, `engines` on cli/mcp and a `prepublishOnly` build guard, so tarballs contain only `dist` (+ tokens CSS) instead of source/tests/stories. Exact commands, per-package tarball results and remaining manual publish steps: docs/release-dry-run.md.
 - Dialog in React Native: native `Modal` (`accessibilityViewIsModal`) with the same controlled API as web (`open`/`onClose`/`title`/`description`/`footer`/sizes sm/md/lg/`closeLabel`), Android back + backdrop + close button + accessibility-escape close, accessibility focus to the title on open, ≥44dp close target, and provider comfort axes (`SteadyblocksProvider comfort={{ density, motion, textSize }}`, exposed as `useSteadyblocksTheme().comfort`) driving padding/gap, text size and the fade. Registry/CLI/MCP/docs-site availability synced — all 66 components are now in React, Vue and React Native; the audit's Dialog-not-in-RN warning is closed.
-- Coverage tooling: `pnpm test:coverage` builds, then runs every `node:test` suite (packages, docs, root scripts) under c8 over the built `dist` JS plus docs/scripts `.mjs`, with `all: true` so unloaded files count as uncovered and the generated CLI registry excluded. Ratchet thresholds in `.c8rc.json` from the measured baseline (74.38% lines/statements, 76.20% branches, 63.58% functions): lines/statements 74, branches 75, functions 63. CI should run it after build (one-line step in `.github/workflows/ci.yml`; the automation integration cannot write workflow files, so that step lands manually); the pre-publish audit now checks the coverage wiring instead of warning that none exists. React Native component files remain largely uncovered by plain-Node tests (only the pure logic layer is imported) — that gap is inside the numbers, not hidden by them.
+- Coverage tooling: `pnpm test:coverage` builds, then runs every `node:test` suite (packages, docs, root scripts) under c8 over the built `dist` JS plus docs/scripts `.mjs`, with `all: true` so unloaded files count as uncovered and the generated CLI registry excluded. Ratchet thresholds in `.c8rc.json` from the measured baseline (74.38% lines/statements, 76.20% branches, 63.58% functions): lines/statements 74, branches 75, functions 63. CI runs it after build (`.github/workflows/ci.yml`); the pre-publish audit now checks the coverage wiring instead of warning that none exists. React Native component files remain largely uncovered by plain-Node tests (only the pure logic layer is imported) — that gap is inside the numbers, not hidden by them.
 
 - Comfort wiring + new palettes (audit 2026-12-27): component CSS now consumes density/motion/text-size/spacing/radius/control tokens (previously defined but unused; hard-coded .625rem/2.75rem/.15s removed, progress bars animate transform scaleX); palettes retuned to Level/Harbour/Graphite/Kiln with surface-sunken/border-strong/accent-hover/info tokens (comfort-sage/ocean-depth/slate-mono/terracotta kept as aliases, 8 earlier palettes deprecated); contrast receipts generated to docs/contrast-receipts.md; CI gate scripts/check-comfort-css.mjs wired into the pre-publish audit; React Native provider takes density/motion/textSize props. See docs/theming.md.
 - Pre-release: nothing is published to npm yet. Registry is 66 of 66 components implemented — the full required set.
