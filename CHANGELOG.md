@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Motion gaps: MessageScroller smooth-scroll now honours the motion axis and OS reduced-motion in React, Vue and React Native (shared core `messageScrollerShouldSmoothScroll`; Vue previously always smoothed, React ignored the axis); React Native Skeleton pulse follows provider motion and is static under reduced/none or OS reduce-motion (`useReduceMotion()` hook exported); interactive classes in advanced-inputs/agent-chat/data/layout/navigation/feedback CSS now transition on `--sb-motion-fast` instead of snapping (reduced-motion rules already covered them).
+
 ## v0.1.0 — 2026-12-29
 
 - Registry: 66 of 66 components implemented (React, Vue and React Native).

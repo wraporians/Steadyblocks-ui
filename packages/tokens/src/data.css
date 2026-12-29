@@ -81,5 +81,6 @@
 .sb-scroll-area__viewport::-webkit-scrollbar-track{background:var(--sb-surface-sunken)}
 .sb-scroll-area__viewport:focus-visible{outline:2px solid var(--sb-focus);outline-offset:2px}
 .sb-pagination__link[aria-current="page"]:hover:not(:disabled){background:var(--sb-accent-hover);border-color:var(--sb-accent-hover)}
+.sb-dropdown-menu__trigger,.sb-select__trigger,.sb-pagination__link{transition:background-color var(--sb-motion-fast) var(--sb-ease-out),color var(--sb-motion-fast) var(--sb-ease-out),border-color var(--sb-motion-fast) var(--sb-ease-out)}
 @media (prefers-reduced-motion:reduce){.sb-dropdown-menu__trigger,.sb-select__trigger,.sb-pagination__link{transition:none}}
 @media (forced-colors:active){.sb-dropdown-menu__trigger,.sb-dropdown-menu__content,.sb-select__trigger,.sb-select__content,.sb-table__wrapper,.sb-pagination__link,.sb-scroll-area{border:1px solid ButtonText}.sb-dropdown-menu__item:focus-visible,.sb-select__trigger:focus-visible,.sb-select__option[data-highlighted="true"],.sb-table__sort:focus-visible,.sb-pagination__link:focus-visible,.sb-scroll-area__viewport:focus-visible{outline-color:Highlight}.sb-pagination__link[aria-current="page"]{background:Highlight;color:HighlightText}.sb-table__row[data-selected="true"]{box-shadow:inset var(--sb-space-1) 0 0 Highlight}}

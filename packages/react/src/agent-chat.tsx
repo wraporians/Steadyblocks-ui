@@ -4,7 +4,8 @@ import {
   attachmentClassName, attachmentListClassName, attachmentMetaText,
   attachmentRemoveLabel, bubbleClassName, formatTraceDuration,
   messageAccessibleLabel, messageClassName, messageScrollerClassName,
-  messageScrollerIsAtBottom, messageScrollerViewportClassName,
+  messageScrollerIsAtBottom, messageScrollerShouldSmoothScroll,
+  messageScrollerViewportClassName,
   messageStatusLabel, traceClassName, traceStepClassName,
   traceStepStatusLabel, traceSummary,
   safeHref,
@@ -177,7 +178,11 @@ export const MessageScroller = forwardRef<HTMLDivElement, MessageScrollerProps>(
       if (!el) return;
       const reduced = typeof window !== "undefined"
         && window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
-      el.scrollTo({ top: el.scrollHeight, behavior: smooth && !reduced ? "smooth" : "auto" });
+      const motion = el.closest?.("[data-sb-motion]")
+        ?.getAttribute("data-sb-motion") as "full" | "reduced" | "none" | null;
+      const behavior = messageScrollerShouldSmoothScroll(
+        { smooth, motion, prefersReducedMotion: reduced }) ? "smooth" : "auto";
+      el.scrollTo({ top: el.scrollHeight, behavior });
       atBottomRef.current = true;
       setAtBottom(true);
     };

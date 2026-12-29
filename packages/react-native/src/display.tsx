@@ -6,7 +6,7 @@ import { avatarInitials, progressPercent } from "@steadyblocks/core";
 import type {
   AvatarSize, BadgeVariant, SeparatorOrientation, SkeletonVariant, SpinnerSize,
 } from "@steadyblocks/core";
-import { useSteadyblocksTheme } from "./theme.js";
+import { useReduceMotion, useSteadyblocksTheme } from "./theme.js";
 import {
   avatarMetrics, badgeColors, progressAccessibilityValue, skeletonRadius, spinnerMetrics,
 } from "./logic.js";
@@ -104,18 +104,24 @@ export interface SkeletonProps extends ViewProps {
 export const Skeleton = forwardRef<View, SkeletonProps>(function Skeleton(
   { variant = "rectangular", width, height, style, ...props }, ref,
 ) {
-  const { tokens } = useSteadyblocksTheme();
+  const { tokens, comfort } = useSteadyblocksTheme();
+  const reduceMotion = useReduceMotion();
   const opacity = useRef(new Animated.Value(1)).current;
+  // Pulse period follows the motion axis; reduced/none or OS reduce-motion
+  // renders a static placeholder (web skeleton removes pulse the same way).
+  const pulseMs = comfort.motion === "full" && !reduceMotion
+    ? Math.max(comfort.motionDurationSlow, 1) * 2.5 : 0;
   useEffect(() => {
+    if (!pulseMs) { opacity.setValue(1); return; }
     const loop = Animated.loop(
       Animated.sequence([
-        Animated.timing(opacity, { toValue: 0.45, duration: 800, useNativeDriver: true }),
-        Animated.timing(opacity, { toValue: 1, duration: 800, useNativeDriver: true }),
+        Animated.timing(opacity, { toValue: 0.45, duration: pulseMs, useNativeDriver: true }),
+        Animated.timing(opacity, { toValue: 1, duration: pulseMs, useNativeDriver: true }),
       ]),
     );
     loop.start();
     return () => loop.stop();
-  }, [opacity]);
+  }, [opacity, pulseMs]);
   const h = height ?? (variant === "circular" ? width ?? 40 : variant === "text" ? 14 : 16);
   return (
     <Animated.View

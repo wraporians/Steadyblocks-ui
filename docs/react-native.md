@@ -35,7 +35,7 @@ export default function App() {
 - **Badge** — `View`+`Text`, variants default/secondary/outline/danger/success/warning; never a press target, status in the text.
 - **Avatar** — `Image` over initials fallback (`name` required for label + initials), sizes sm/md/lg, `accessibilityRole="image"`.
 - **Separator** — 1dp `View` in `--sb-border` equivalent token; decorative by default (hidden from VoiceOver/TalkBack).
-- **Skeleton** — animated-opacity `View`, hidden from accessibility; announce loading on the region.
+- **Skeleton** — animated-opacity `View`, hidden from accessibility; announce loading on the region. Pulse follows provider motion (static under reduced/none or OS reduce-motion via `useReduceMotion()`).
 - **Spinner** — `ActivityIndicator` with `accessibilityRole="progressbar"`, busy state and task label.
 - **Progress** — track/bar `View`s, `accessibilityRole="progressbar"` + `accessibilityValue`; omit `value` for indeterminate.
 - **Label** — visible `Text`; RN has no label element, so the control still needs `accessibilityLabel`.
@@ -77,7 +77,7 @@ export default function App() {
 - **Attachment / AttachmentList** — file chip `View` with name + type/size/status metadata `Text`; remove is a ≥44dp Pressable labelled "Remove attachment <file name>", error announces assertively, uploading sets busy state. Opening the file is the app `onPress` (link role); `href` is web parity.
 - **Bubble** — `View` surface, variant user/assistant/system/tool (user aligns end), position single/first/middle/last grouped corner radii; string children render as `Text` in the bubble colour. Semantics live on Message.
 - **Message** — `View` with accessible label from author/time/status and busy state while sending/streaming; header author/time/status `Text` (failed assertive, streaming polite live region). `dateTime` is web parity.
-- **MessageScroller** — labelled `ScrollView` with polite live region and `maxHeight` bound; auto-scrolls to the end only while at the bottom (same 48dp rule from `onScroll` metrics), ≥44dp scroll-to-latest Pressable appears when scrolled up.
+- **MessageScroller** — labelled `ScrollView` with polite live region and `maxHeight` bound; auto-scrolls to the end only while at the bottom (same 48dp rule from `onScroll` metrics), ≥44dp scroll-to-latest Pressable appears when scrolled up; animated scroll only under full motion with no OS reduce-motion.
 - **Trace** — ordered step `View`s with status/duration `Text`, polite summary live region, busy state while running; detail toggles are ≥44dp Pressables with `accessibilityState` expanded, detail text selectable. `expandedIds`/`onExpandedChange` or `defaultExpandedIds`.
 - **Empty / EmptyAction** — polite live-region `View`, title `accessibilityRole="header"`, description `Text`, action ≥44dp Pressable (button, or link role with `href`; opening is the app `onAction`). Variant default/outline, icon hidden from assistive tech.
 - **Item / ItemGroup** — labelled group `View`; static rows are plain Views, `href`/`onPress` rows are ≥44dp Pressables (link/button role, selected/disabled state, "✓ Selected" text cue), secondary actions outside the main pressable. Variants default/outline/muted, sizes sm/md/lg (sm via hitSlop).

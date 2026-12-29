@@ -88,4 +88,9 @@ the same values as numbers (React Native), and `comfortAttributes()` /
 `comfortToCssVariables()` map them back to attributes/variables. On React
 Native, `SteadyblocksProvider` takes `density`/`motion`/`textSize` props
 mirroring the data attributes; Button/Input metrics scale with them and
-hitSlop keeps touch targets at ≥44dp in compact density.
+hitSlop keeps touch targets at ≥44dp in compact density. MessageScroller
+smooth-scrolls only under full motion with no OS reduced-motion preference
+(React/Vue read the nearest `data-sb-motion` ancestor + `matchMedia`; React
+Native reads provider `comfort.motion` + `AccessibilityInfo`, exposed as
+`useReduceMotion()`), and the React Native Skeleton pulse is static under
+reduced/none motion or OS reduce-motion.

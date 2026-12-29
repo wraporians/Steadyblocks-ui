@@ -89,5 +89,6 @@
 .sb-resizable__handle:focus-visible{outline:2px solid var(--sb-focus);outline-offset:-2px}
 .sb-resizable__handle[data-dragging="true"]{background:var(--sb-accent)}
 .sb-calendar__day[data-selected="true"]:hover:not(:disabled),.sb-carousel__dot[aria-current="true"]:hover:not(:disabled){background:var(--sb-accent-hover);border-color:var(--sb-accent-hover)}
+.sb-calendar__day,.sb-carousel__button,.sb-carousel__dot,.sb-combobox__option,.sb-command__item,.sb-resizable__handle{transition:background-color var(--sb-motion-fast) var(--sb-ease-out),color var(--sb-motion-fast) var(--sb-ease-out),border-color var(--sb-motion-fast) var(--sb-ease-out)}
 @media (prefers-reduced-motion:reduce){.sb-calendar__day,.sb-carousel__button,.sb-carousel__dot,.sb-combobox__option,.sb-command__item,.sb-resizable__handle{transition:none;animation:none}}
 @media (forced-colors:active){.sb-calendar__day[aria-pressed="true"],.sb-calendar__day[data-selected="true"],.sb-carousel__dot[aria-current="true"]{forced-color-adjust:none;background:Highlight;color:HighlightText}.sb-combobox__option[data-highlighted="true"],.sb-command__item[data-highlighted="true"]{outline:2px solid Highlight}.sb-resizable__handle:focus-visible{outline-color:Highlight}}

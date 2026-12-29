@@ -1,8 +1,6 @@
-export { SteadyblocksProvider, useSteadyblocksTheme } from "./theme.js";
+export { SteadyblocksProvider, useReduceMotion, useSteadyblocksTheme } from "./theme.js";
 export type { SteadyblocksProviderProps, SteadyblocksTheme } from "./theme.js";
 export { Button } from "./button.js";
-export { Dialog } from "./dialog.js";
-export type { DialogProps } from "./dialog.js";
 export type { ButtonProps } from "./button.js";
 export { Input } from "./input.js";
 export type { InputProps } from "./input.js";
