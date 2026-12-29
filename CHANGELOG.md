@@ -9,6 +9,8 @@
 
 ### Changes
 
+- Security (dev-only): pnpm overrides pin `test-exclude@8.0.0`'s transitive `glob` to `^14.0.6` and `minimatch` to `^11.0.8`, clearing the three moderate `pnpm audit` advisories (GHSA-g3hv-75wg-m249, GHSA-qxr8-q827-836c, GHSA-c859-jr93-m5j4) that blocked the v0.1.0 release workflow. The vulnerable chain was `c8 > test-exclude` coverage tooling only; no published package dependency changed. Overrides stay until `test-exclude` ships patched ranges itself.
+
 - Level palette synced to the logo blue used on steadyblocks.dev (light surface `#f2f7fc`, accent `#1668c4`; dark surface `#0e1626`, accent `#2db4f2`), replacing the spruce green. The `comfort-sage` alias resolves to the same values. Contrast receipts regenerated; muted is now at least 6.99:1 on surface across curated palettes (AA, just under AAA in level light).
 
 - Version 0.1.0 prepared (bump only, no tag, nothing published); release script `--no-tag` branch mode added and Unreleased consumption fixed when it is the last section.
