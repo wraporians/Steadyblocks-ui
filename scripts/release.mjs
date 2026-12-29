@@ -27,6 +27,8 @@ import { fileURLToPath } from "node:url";
 import { auditRepo, formatReport } from "./audit-prepublish.mjs";
 
 export const PACKAGE_DIRS = ["core", "tokens", "react", "vue", "react-native", "cli", "mcp"];
+export const APP_DIRS = ["docs", "storybook-react", "storybook-vue"];
+export const GENERATED_REGISTRY = "packages/cli/src/registry.generated.ts";
 export const BUMPS = ["major", "minor", "patch"];
 
 export function bumpVersion(version, bump) {
@@ -72,13 +74,19 @@ export function gitState(root) {
   };
 }
 
-export function changelogEntry({ version, date, components, target, commits }) {
+export function extractUnreleased(changelog) {
+  const match = /^## Unreleased\n([\s\S]*?)(?=^## |$(?![\s\S]))/m.exec(changelog ?? "");
+  return match ? match[1].trim() : "";
+}
+
+export function changelogEntry({ version, date, components, target, commits, unreleased }) {
   const lines = [
     `## v${version} — ${date}`,
     "",
     `- Registry: ${components} of ${target} components implemented (React, Vue and React Native).`,
     "- Pre-release honesty: nothing is published to npm until Suraj publishes explicitly; this entry does not claim a publish.",
   ];
+  if (unreleased) lines.push("", "### Changes", "", unreleased);
   if (commits?.length) {
     lines.push("", "### Commits since last tag", "");
     for (const commit of commits) lines.push(`- ${commit}`);
@@ -97,7 +105,16 @@ export function buildReleasePlan(root, { bump = "minor", date } = {}) {
     path: `packages/${name}/package.json`,
     version: readJson(root, `packages/${name}/package.json`).version,
   }));
-  const mismatched = versions.filter((entry) => entry.version !== currentVersion);
+  const appVersions = APP_DIRS.map((name) => ({
+    name, path: `apps/${name}/package.json`,
+    version: readJson(root, `apps/${name}/package.json`).version,
+  }));
+  const generated = readFileSync(join(root, GENERATED_REGISTRY), "utf8");
+  const generatedVersion = /"version":\s*"([^"]+)"/.exec(generated)?.[1];
+  const mismatched = [...versions, ...appVersions].filter((entry) => entry.version !== currentVersion);
+  if (generatedVersion !== currentVersion) {
+    throw new Error(`Version mismatch: registry is ${currentVersion} but generated CLI registry is ${generatedVersion ?? "missing"}. Regenerate it before releasing.`);
+  }
   if (mismatched.length) {
     throw new Error(
       `Version mismatch: registry is ${currentVersion} but ${mismatched.map((m) => `${m.name}@${m.version}`).join(", ")}. ` +
@@ -107,8 +124,12 @@ export function buildReleasePlan(root, { bump = "minor", date } = {}) {
   const nextVersion = bumpVersion(currentVersion, bump);
   const releaseDate = date ?? new Date().toISOString().slice(0, 10);
   const state = gitState(root);
+  const changelog = existsSync(join(root, "CHANGELOG.md")) ? readFileSync(join(root, "CHANGELOG.md"), "utf8") : "";
+  const unreleased = extractUnreleased(changelog);
   const files = [
     ...versions.map((entry) => entry.path),
+    ...appVersions.map((entry) => entry.path),
+    GENERATED_REGISTRY,
     "registry/registry.json",
     "CHANGELOG.md",
     `docs/releases/${nextVersion}.md`,
@@ -118,7 +139,7 @@ export function buildReleasePlan(root, { bump = "minor", date } = {}) {
     date: releaseDate,
     components: registry.components.length,
     target: 66,
-    commits: state.commits,
+    commits: state.commits, unreleased,
   });
   return {
     bump,
@@ -128,7 +149,7 @@ export function buildReleasePlan(root, { bump = "minor", date } = {}) {
     date: releaseDate,
     components: registry.components.length,
     target: 66,
-    versions,
+    versions, appVersions, unreleased,
     files,
     changelogEntry: entry,
     releaseDoc: [
@@ -200,14 +221,18 @@ export function executeRelease(root, plan, { waivers = [] } = {}) {
   const existingTag = git(root, ["tag", "--list", plan.tag], { allowFail: true });
   if (existingTag) throw new Error(`Tag ${plan.tag} already exists; refusing.`);
 
-  for (const entry of plan.versions) writeVersion(root, entry.path, plan.nextVersion);
+  if (!plan.unreleased) throw new Error("CHANGELOG.md Unreleased section is empty; refusing to release with no recorded changes.");
+  for (const entry of [...plan.versions, ...plan.appVersions]) writeVersion(root, entry.path, plan.nextVersion);
   writeVersion(root, "registry/registry.json", plan.nextVersion);
+  const generatedPath = join(root, GENERATED_REGISTRY);
+  writeFileSync(generatedPath, readFileSync(generatedPath, "utf8").replace(`"version": "${plan.currentVersion}"`, `"version": "${plan.nextVersion}"`));
 
   const changelogPath = join(root, "CHANGELOG.md");
   const existing = existsSync(changelogPath) ? readFileSync(changelogPath, "utf8") : "# Changelog\n\n";
   const header = "# Changelog\n\n";
   const body = existing.startsWith(header) ? existing.slice(header.length) : existing;
-  writeFileSync(changelogPath, `${header}${plan.changelogEntry}\n${body}`);
+  const rest = body.replace(/^## Unreleased\n[\s\S]*?(?=^## )/m, "");
+  writeFileSync(changelogPath, `${header}## Unreleased\n\n${plan.changelogEntry}\n${rest}`);
 
   mkdirSync(join(root, "docs/releases"), { recursive: true });
   writeFileSync(join(root, `docs/releases/${plan.nextVersion}.md`), plan.releaseDoc);

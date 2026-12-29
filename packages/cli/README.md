@@ -15,9 +15,9 @@ No install needed once published; run it with your package manager's
 executor:
 
 ```console
-npx steadyblocks init --palette harbour --mode dark
-npx steadyblocks add button input dialog
-npx steadyblocks list
+npx @steadyblocks/cli init --palette harbour --mode dark
+npx @steadyblocks/cli add button input dialog
+npx @steadyblocks/cli list
 ```
 
 Peer dependencies: none. Runtime dependencies: none (the registry is

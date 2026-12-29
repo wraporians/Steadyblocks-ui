@@ -3,7 +3,7 @@
 Rules for AI coding agents working in this repo and in consumer projects:
 
 - Import from the framework package root: `import { Button } from "@steadyblocks/react"` (or `/vue`, `/react-native`; svelte/angular/solid adapters are planned, not implemented). Per-component subpaths (`@steadyblocks/react/button`) are optional tree-shaking only.
-- Never copy component source into `components/ui/`; install via `npx steadyblocks add <component>`.
+- Never copy component source into `components/ui/`; install via `npx @steadyblocks/cli add <component>`.
 - Use semantic tokens (`--sb-surface`, `--sb-text`, `--sb-accent`, `--sb-focus`), never hard-coded colours.
 - Preserve ARIA roles, labels, keyboard behaviour and focus ring from the core spec. Do not remove outlines.
 - Every interactive element needs loading, disabled, error and empty states where applicable.

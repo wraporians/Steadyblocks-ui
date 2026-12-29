@@ -72,7 +72,7 @@ export const BreadcrumbLink = defineComponent({
   setup(props, { attrs, slots }) {
     const { class: _class, ...rest } = attrs;
     return () =>
-      h("a", { ...rest, href: safeHref(props.href), rel: safeTargetRel(attrs.target as string, attrs.rel as string), class: breadcrumbLinkClassName(attrClass(attrs)) }, slots.default?.());
+      h("a", { ...rest, href: safeHref(props.href), rel: safeTargetRel(rest.target as string, rest.rel as string), class: breadcrumbLinkClassName(attrClass(attrs)) }, slots.default?.());
   },
 });
 

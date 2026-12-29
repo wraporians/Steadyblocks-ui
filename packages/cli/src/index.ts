@@ -49,10 +49,10 @@ Options:
   -v, --version                          Show version
 
 Examples:
-  npx steadyblocks init
-  npx steadyblocks add button
-  npx steadyblocks add input card
-  npx steadyblocks list`;
+  npx @steadyblocks/cli init
+  npx @steadyblocks/cli add button
+  npx @steadyblocks/cli add input card
+  npx @steadyblocks/cli list`;
 
 interface Flags {
   framework?: Framework;

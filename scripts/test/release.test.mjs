@@ -6,7 +6,7 @@ import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import {
-  PACKAGE_DIRS, buildReleasePlan, bumpVersion, changelogEntry, formatPlan, parseArgs,
+  APP_DIRS, PACKAGE_DIRS, buildReleasePlan, extractUnreleased, bumpVersion, changelogEntry, formatPlan, parseArgs,
 } from "../release.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
@@ -51,6 +51,9 @@ test("release plan covers every package, registry, changelog and tag", () => {
     assert.ok(plan.files.includes(`packages/${name}/package.json`), name);
   }
   assert.ok(plan.files.includes("registry/registry.json"));
+  assert.ok(plan.files.includes("packages/cli/src/registry.generated.ts"));
+  for (const name of APP_DIRS) assert.ok(plan.files.includes(`apps/${name}/package.json`), name);
+  assert.match(plan.unreleased, /Release-1 blockers/);
   assert.ok(plan.files.includes("CHANGELOG.md"));
   assert.ok(plan.files.includes("docs/releases/0.1.0.md"));
   const text = formatPlan(plan, { dryRun: true });
@@ -67,6 +70,13 @@ test("dry-run CLI leaves the tree unchanged", () => {
     mkdirSync(join(dir, "packages", name), { recursive: true });
     writeFileSync(join(dir, "packages", name, "package.json"), JSON.stringify({ name: `@steadyblocks/${name}`, version: "0.0.0" }));
   }
+  for (const name of APP_DIRS) {
+    mkdirSync(join(dir, "apps", name), { recursive: true });
+    writeFileSync(join(dir, "apps", name, "package.json"), JSON.stringify({ name, version: "0.0.0" }));
+  }
+  mkdirSync(join(dir, "packages/cli/src"), { recursive: true });
+  writeFileSync(join(dir, "packages/cli/src/registry.generated.ts"), 'export const registry = { "version": "0.0.0" };');
+  writeFileSync(join(dir, "CHANGELOG.md"), "# Changelog\n\n## Unreleased\n\n- A change.\n\n## v0.0.0\n");
   const before = PACKAGE_DIRS.map((name) => readFileSync(join(dir, "packages", name, "package.json"), "utf8"));
   const out = execFileSync(
     process.execPath,
@@ -77,6 +87,11 @@ test("dry-run CLI leaves the tree unchanged", () => {
   assert.match(out, /v0\.1\.0/);
   const after = PACKAGE_DIRS.map((name) => readFileSync(join(dir, "packages", name, "package.json"), "utf8"));
   assert.deepEqual(after, before);
-  assert.equal(existsSync(join(dir, "CHANGELOG.md")), false);
+  assert.match(readFileSync(join(dir, "CHANGELOG.md"), "utf8"), /A change/);
   assert.equal(existsSync(join(dir, "docs/releases/0.1.0.md")), false);
+});
+
+test("extractUnreleased stops at next heading", () => {
+  assert.equal(extractUnreleased("# Changelog\n\n## Unreleased\n\n- x\n\n## v1\n- y\n"), "- x");
+  assert.equal(extractUnreleased("# Changelog\n"), "");
 });
