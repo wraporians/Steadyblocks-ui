@@ -23,4 +23,5 @@ import "@steadyblocks/tokens/data.css"; // web only
 - Controlled (`open`/`onOpenChange`, Vue `v-model:open`) or uncontrolled (`defaultOpen`). Activation fires `onSelect` (Vue `@select`), closes the menu and returns focus to the trigger.
 - Destructive items use `variant="destructive"` plus explicit wording ("Delete project") — never colour alone. `DropdownMenuShortcut` is decorative (`aria-hidden`).
 - React Native: trigger is a ≥44dp Pressable with expanded state; content opens in a native Modal panel (backdrop/Android back close), items are `menuitem` Pressables.
+- Enter motion is origin-aware CSS only: fade + scale .98→1 from the trigger edge (`align` start/center/end set the origin corner/edge, `--sb-motion-fast`). Focus lands on an item immediately; `data-sb-motion="none"`/`"reduced"` and `prefers-reduced-motion` make it instant. React Native keeps the native Modal presentation.
 - Semantic tokens only (`--sb-surface-raised`, `--sb-text`, `--sb-border`, `--sb-focus`); forced colours and reduced motion respected.
