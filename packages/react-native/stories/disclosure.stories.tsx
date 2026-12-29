@@ -79,7 +79,7 @@ export const States = () => (
   </SteadyblocksProvider>
 );
 export const Dark = () => (
-  <SteadyblocksProvider palette="ocean-depth" mode="dark">
+  <SteadyblocksProvider palette="harbour" mode="dark">
     <View style={{ padding: 16, gap: 16 }}>
       <Alert variant="warning" title="Storage almost full" description="You have used 92% of your storage." />
       <Accordion defaultValue="shipping">

@@ -77,12 +77,12 @@ test("get_tokens returns real values, css vars, system pair", () => {
   assert.match(t.tokens.surface, /^#[0-9a-f]{6}$/i);
   assert.equal(t.cssVariables["--sb-surface"], t.tokens.surface);
   assert.equal(t.selector, '[data-sb-palette="ocean-depth"][data-sb-mode="dark"]');
-  assert.equal(t.palettes.length, 12);
+  assert.equal(t.palettes.length, 16);
   assert.equal(t.curatedPalettes.length, 4);
-  assert.equal(t.deprecatedPalettes.length, 8);
+  assert.equal(t.deprecatedPalettes.length, 12);
   assert.equal(t.comfort.controlHeight, 44);
   assert.equal(t.tokens.danger, t.nativeTokens.danger);
-  assert.equal(t.scaleCssVariables["--sb-spacing-md"], "12px");
+  assert.equal(t.scaleCssVariables["--sb-spacing-md"], "var(--sb-space-3)");
   assert.match(t.nativeTokens.danger, /^#/);
 
   const system = callTool("get_tokens", { mode: "system" });

@@ -46,7 +46,7 @@ export const Conversation = () => {
   );
 };
 export const DarkOcean = () => (
-  <SteadyblocksProvider palette="ocean-depth" mode="dark">
+  <SteadyblocksProvider palette="harbour" mode="dark">
     <View style={{ padding: 16, gap: 12 }}>
       <Message author="You" kind="user" status="delivered">
         <Bubble variant="user">Dark bubble</Bubble>

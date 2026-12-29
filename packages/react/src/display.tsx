@@ -139,7 +139,7 @@ export const Progress = forwardRef<HTMLDivElement, ProgressProps>(function Progr
       aria-valuetext={indeterminate ? undefined : `${Math.round(percent)}%`}
       className={[progressClassName(className), indeterminate ? "sb-progress--indeterminate" : undefined].filter(Boolean).join(" ")}
     >
-      <span className="sb-progress__bar" style={indeterminate ? undefined : { width: `${percent}%` }} />
+      <span className="sb-progress__bar" style={indeterminate ? undefined : { transform: `scaleX(${percent / 100})` }} />
     </div>
   );
 });

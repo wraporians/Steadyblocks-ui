@@ -1,16 +1,20 @@
 /* Steadyblocks Button styles — driven only by semantic tokens. */
-.sb-button{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;font:inherit;font-weight:600;border:1px solid transparent;border-radius:.625rem;cursor:pointer;background:var(--sb-accent);color:var(--sb-on-accent);transition:box-shadow .15s ease,background .15s ease}
-.sb-button:hover:not(:disabled){box-shadow:inset 0 0 0 1px currentColor}
+.sb-button{display:inline-flex;align-items:center;justify-content:center;gap:var(--sb-space-2);font:inherit;font-size:var(--sb-text-body);font-weight:600;border:1px solid transparent;border-radius:var(--sb-radius-control);cursor:pointer;background:var(--sb-accent);color:var(--sb-on-accent);transition:box-shadow var(--sb-motion-fast) var(--sb-ease-out),background var(--sb-motion-fast) var(--sb-ease-out)}
+.sb-button--primary:hover:not(:disabled){background:var(--sb-accent-hover)}
+.sb-button--secondary:hover:not(:disabled){background:var(--sb-surface-sunken);border-color:var(--sb-border-strong)}
+.sb-button--ghost:hover:not(:disabled){background:var(--sb-surface-sunken);color:var(--sb-accent-hover)}
+.sb-button--danger:hover:not(:disabled){box-shadow:inset 0 0 0 1px currentColor}
+.sb-button:active:not(:disabled){transform:translateY(1px)}
 .sb-button:active:not(:disabled){box-shadow:inset 0 0 0 2px currentColor}
 .sb-button:focus-visible{outline:2px solid var(--sb-focus);outline-offset:2px}
 .sb-button:disabled{cursor:not-allowed;opacity:.55}
-.sb-button--secondary{background:var(--sb-surface-raised);color:var(--sb-text);border-color:var(--sb-border)}
+.sb-button--secondary{background:var(--sb-surface-raised);color:var(--sb-text);border-color:var(--sb-border-strong)}
 .sb-button--ghost{background:transparent;color:var(--sb-accent)}
 .sb-button--danger{background:var(--sb-danger,#b3261e);color:var(--sb-on-danger,#fff)}
-.sb-button--sm{min-height:2.25rem;padding:.375rem .75rem;font-size:.875rem}
-.sb-button--md{min-height:2.75rem;padding:.625rem 1rem}
-.sb-button--lg{min-height:3.25rem;padding:.75rem 1.375rem;font-size:1.0625rem}
-.sb-button__spinner{width:1em;height:1em;border:2px solid currentColor;border-top-color:transparent;border-radius:50%;animation:sb-spin .7s linear infinite}
+.sb-button--sm{min-height:var(--sb-control-height-sm);padding:var(--sb-space-1-5) calc(var(--sb-control-padding-inline) - var(--sb-space-1));font-size:var(--sb-text-small)}
+.sb-button--md{min-height:var(--sb-control-height);padding:var(--sb-space-2-5) var(--sb-control-padding-inline)}
+.sb-button--lg{min-height:var(--sb-control-height-lg);padding:var(--sb-space-3) calc(var(--sb-control-padding-inline) + var(--sb-space-1-5));font-size:calc(var(--sb-text-body)*1.0625)}
+.sb-button__spinner{width:1em;height:1em;border:2px solid currentColor;border-top-color:transparent;border-radius:50%;animation:sb-spin calc(var(--sb-motion-spin)*.875) linear infinite}
 @keyframes sb-spin{to{transform:rotate(360deg)}}
-@media (prefers-reduced-motion:reduce){.sb-button{transition:none}.sb-button__spinner{animation-duration:1.6s}}
+@media (prefers-reduced-motion:reduce){.sb-button{transition:none}.sb-button__spinner{animation-duration:var(--sb-motion-spin)}}
 @media (forced-colors:active){.sb-button{border-color:ButtonText}.sb-button:focus-visible{outline-color:Highlight}}

@@ -15,7 +15,7 @@ export interface SteadyblocksTheme {
 }
 const ThemeContext = createContext<SteadyblocksTheme | null>(null);
 
-export interface SteadyblocksProviderProps {
+export interface SteadyblocksProviderProps extends ComfortAxes {
   palette?: PaletteName;
   /** "system" (default) follows the OS Appearance setting; or pin "light"/"dark". */
   mode?: ThemeMode | "system";
@@ -29,13 +29,13 @@ export interface SteadyblocksProviderProps {
 }
 
 export function SteadyblocksProvider({
-  palette = defaultPalette, mode = "system", comfort, children,
+  palette = defaultPalette, mode = "system", comfort, density: densityProp, motion: motionProp, textSize: textSizeProp, children,
 }: SteadyblocksProviderProps) {
   const scheme = useColorScheme();
   const resolved: ThemeMode = mode === "system" ? (scheme === "dark" ? "dark" : "light") : mode;
-  const density = comfort?.density;
-  const motion = comfort?.motion;
-  const textSize = comfort?.textSize;
+  const density = densityProp ?? comfort?.density;
+  const motion = motionProp ?? comfort?.motion;
+  const textSize = textSizeProp ?? comfort?.textSize;
   const value = useMemo<SteadyblocksTheme>(
     () => ({
       palette,
@@ -48,7 +48,7 @@ export function SteadyblocksProvider({
   return <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>;
 }
 
-/** Works without a provider too: Comfort Sage following the OS colour scheme. */
+/** Works without a provider too: Level palette following the OS colour scheme, comfortable/full/standard comfort. */
 export function useSteadyblocksTheme(): SteadyblocksTheme {
   const scheme = useColorScheme();
   const ctx = useContext(ThemeContext);

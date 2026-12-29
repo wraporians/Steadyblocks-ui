@@ -29,7 +29,7 @@ test("agent-chat.css covers every component class contract and is exported", () 
     ".sb-trace__detail",
   ]) assert.ok(css.includes(cls), cls);
   assert.equal(pkg.exports["./agent-chat.css"], "./src/agent-chat.css");
-  assert.match(css, /min-height:2\.75rem/);
+  assert.match(css, /min-height:var\(--sb-control-height\)/);
   assert.match(css, /overflow-y:auto/);
 });
 

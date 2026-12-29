@@ -1,39 +1,68 @@
 # Theming
 
 One contract for web and React Native: palette colours, status colours,
-scales and comfort axes, all from `@steadyblocks/tokens`.
+scales and comfort axes, all from `@steadyblocks/tokens`. Component CSS
+consumes the comfort tokens — density, motion and text size change real
+components, not just variables. `pnpm check:comfort-css` (also in the
+pre-publish audit) fails on hard-coded radius/height/duration values in
+component CSS.
 
 ## Palettes
 
-Four curated palettes, each light and dark: `comfort-sage` (default),
-`ocean-depth`, `slate-mono`, `terracotta`. Eight earlier palettes
-(`indigo-studio`, `violet-dusk`, `rosewood`, `amber-sand`, `teal-lagoon`,
-`crimson-signal`, `citrus-pop`, `espresso`) are deprecated hue rotations of
-the same formula. They still resolve everywhere — CSS selectors, `getTokens`,
-CLI and MCP validation — so existing configs keep working; do not pick them
-for new work. Removal is a future major-version decision.
+Four curated palettes, each light and dark, each with its own neutrals:
+`level` (default, spruce on cool stone), `harbour` (petrol, data-heavy
+products), `graphite` (ink accent, blue focus ring), `kiln` (fired clay,
+warm without yellow). The pre-rename names `comfort-sage`, `ocean-depth`,
+`slate-mono` and `terracotta` are aliases of those four for one release.
+Eight earlier palettes (`indigo-studio`, `violet-dusk`, `rosewood`,
+`amber-sand`, `teal-lagoon`, `crimson-signal`, `citrus-pop`, `espresso`)
+are deprecated. All 16 names still resolve everywhere — CSS selectors,
+`getTokens`, CLI and MCP validation — so existing configs keep working;
+do not pick deprecated names for new work. Removal is a future
+major-version decision.
+
+Token set per palette/mode: `surface`, `surface-raised`, `surface-sunken`,
+`text`, `muted`, `border`, `border-strong`, `accent`, `accent-hover`,
+`on-accent`, `focus`. `--sb-border` is decorative (hairlines, ~1.4:1) and
+is never the only boundary of a control; `--sb-border-strong` is the
+control boundary (≥3:1). Focus is its own token — in graphite it is blue
+while the accent is ink.
 
 ```html
-<html data-sb-palette="ocean-depth" data-sb-mode="dark">
+<html data-sb-palette="harbour" data-sb-mode="dark">
 ```
 
-Every palette/mode passes WCAG AA (≥4.5:1) for text, muted, accent,
-on-accent and status pairs, focus ≥3:1 — enforced by `packages/tokens/test`.
+Contrast receipts are generated from the token source:
+[contrast-receipts.md](contrast-receipts.md) (`pnpm tokens:receipts`,
+`--check` in the audit). Every curated palette/mode clears WCAG AA for
+text/muted/accent/on-accent pairs and 3:1 for focus/border-strong; muted
+clears AAA (7:1) on surface.
 
 ## Status colours
 
-`danger`/`onDanger`, `success`/`onSuccess`, `warning`/`onWarning` are part of
-`ThemeTokens` on web and native alike (mode-scoped, not palette-scoped):
-`--sb-danger`, `--sb-on-danger`, `--sb-success`, `--sb-on-success`,
-`--sb-warning`, `--sb-on-warning`. `getNativeTokens` and `dangerTokens` remain
+`danger`/`onDanger`, `success`/`onSuccess`, `warning`/`onWarning` and
+`info`/`onInfo` are part of `ThemeTokens` on web and native alike
+(mode-scoped, not palette-scoped): `--sb-danger`, `--sb-on-danger`,
+`--sb-success`, `--sb-on-success`, `--sb-warning`, `--sb-on-warning`,
+`--sb-info`, `--sb-on-info`. Alert/Toast/Marker info variants use `info`,
+not the palette accent. `getNativeTokens` and `dangerTokens` remain
 as deprecated aliases of `getTokens`/`statusTokens`.
 
 ## Scales as CSS variables
 
-`tokens.css` defines `--sb-spacing-{xs,sm,md,lg,xl,xxl}`,
-`--sb-radius-{sm,md,lg,full}` and `--sb-font-size-{sm,md,lg,title}` on
-`:root`, mirroring the JS `spacing`/`radius`/`fontSize` exports.
-`scalesToCssVariables()` returns the same map for inline styles.
+`tokens.css` defines on `:root`: `--sb-space-*` (4px scale ×
+`--sb-density-scale`; legacy `--sb-spacing-*` alias it),
+`--sb-radius-{small,control,surface,full}` (4/8/12/999px — checkbox/kbd,
+buttons/inputs, cards/menus/dialogs, switch/avatar; legacy
+`--sb-radius-{sm,md,lg}` alias small/control/surface),
+`--sb-text-{display,h1,h2,h3,title,body,small,caption,code}` (type scale ×
+`--sb-font-scale`; legacy `--sb-font-size-*` too),
+`--sb-motion-{fast,base,slow,spin}` + `--sb-ease-{out,in-out}`
+(120/200/320ms; spin is the looping-indicator period, slower under reduced
+motion), and `--sb-elevation-{overlay,modal}` (flat by default; shadow
+means "floats above"). `scalesToCssVariables()` returns the same map for
+inline styles; JS exports are `space`, `radius`, `typeScale`, `elevation`
+(plus legacy `spacing`/`fontSize`).
 
 ## Comfort axes
 
@@ -41,13 +70,22 @@ Independent of palette and mode, set on the same root element:
 
 | Attribute | Values | Variables |
 | --- | --- | --- |
-| `data-sb-density` | `compact` / `comfortable` (default) / `spacious` | `--sb-control-height` 36/44/52px, `--sb-control-padding-inline`, `--sb-gap` |
-| `data-sb-motion` | `full` (default) / `reduced` / `none` | `--sb-motion-duration`, `--sb-motion-duration-fast` |
+| `data-sb-density` | `compact` / `comfortable` (default) / `spacious` | `--sb-control-height` 36/44/52px (+`-sm`/`-lg`), `--sb-control-padding-inline` 12/16/20px, `--sb-gap` 8/12/16px, `--sb-density-scale` .875/1/1.25 |
+| `data-sb-motion` | `full` (default) / `reduced` / `none` | `--sb-motion-fast/base/slow` 120/200/320, 0/80/120, 0/0/0ms; `--sb-motion-spin` 800/1600/1600ms |
 | `data-sb-text-size` | `standard` (default) / `large` / `larger` | `--sb-font-scale` 1/1.125/1.25, `--sb-base-font-size` |
 
+Component CSS consumes these: control min-heights and inline padding,
+menu/table/calendar targets, gaps and padding (space scale × density),
+every component font size (type scale × font scale), and every
+transition/animation duration. Progress bars animate `transform: scaleX`,
+never `width`.
+
 Compact density is for dense desktop surfaces; keep touch targets at
-comfortable (44px) or spacious. `prefers-reduced-motion: reduce` zeroes the
-motion variables at `:root` regardless of the attribute. In JS,
-`getComfortTokens({ density, motion, textSize })` returns the same values as
-numbers (React Native), and `comfortAttributes()` / `comfortToCssVariables()`
-map them back to attributes/variables.
+comfortable (44px) or spacious. `prefers-reduced-motion: reduce` zeroes
+the motion variables regardless of the attribute (spinner period slows
+instead). In JS, `getComfortTokens({ density, motion, textSize })` returns
+the same values as numbers (React Native), and `comfortAttributes()` /
+`comfortToCssVariables()` map them back to attributes/variables. On React
+Native, `SteadyblocksProvider` takes `density`/`motion`/`textSize` props
+mirroring the data attributes; Button/Input metrics scale with them and
+hitSlop keeps touch targets at ≥44dp in compact density.

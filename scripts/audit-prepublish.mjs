@@ -20,6 +20,8 @@
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { dirname, join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
+import { checkComfortCss } from "./check-comfort-css.mjs";
+import { buildReceipts } from "./generate-contrast-receipts.mjs";
 
 export const TARGET_COMPONENTS = 66;
 
@@ -447,6 +449,19 @@ export function auditRepo(root, options = {}) {
     pass("accessibility", "contrast-tokens", "Token contrast (WCAG AA) is covered by tokens package tests.");
   } else {
     fail("accessibility", "contrast-tokens", "No contrast/WCAG coverage found in tokens tests.");
+  }
+  const comfort = checkComfortCss(root);
+  if (comfort.ok) {
+    pass("accessibility", "comfort-css-wiring", `Component CSS consumes comfort tokens (control-height ${comfort.counts["--sb-control-height"]} uses, space ${comfort.counts["--sb-space-* (total)"]} uses); no hard-coded radius/height/duration (scripts/check-comfort-css.mjs).`);
+  } else {
+    fail("accessibility", "comfort-css-wiring", `Comfort CSS gate: ${comfort.violations.slice(0, 3).join("; ")}${comfort.violations.length > 3 ? ` (+${comfort.violations.length - 3} more)` : ""}`);
+  }
+  const receipts = buildReceipts(root);
+  const receiptsFile = read(root, "docs/contrast-receipts.md");
+  if (!receipts.failures.length && receiptsFile === receipts.markdown) {
+    pass("accessibility", "contrast-receipts", "docs/contrast-receipts.md matches tokens.css and curated palettes clear AA (scripts/generate-contrast-receipts.mjs --check).");
+  } else {
+    fail("accessibility", "contrast-receipts", receipts.failures.length ? receipts.failures.join("; ") : "docs/contrast-receipts.md is stale — run node scripts/generate-contrast-receipts.mjs");
   }
   skip(
     "accessibility",

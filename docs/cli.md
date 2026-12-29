@@ -28,27 +28,27 @@ Writes `steadyblocks.json` and prints setup steps. Refuses to overwrite an
 existing config unless `--force` is passed (recorded components are kept).
 
 ```console
-$ steadyblocks init --palette ocean-depth --mode dark
+$ steadyblocks init --palette harbour --mode dark
 Steadyblocks init — framework: react (detected from react, next)
 Note: next is React-based.
-Wrote steadyblocks.json: {"framework":"react","palette":"ocean-depth","mode":"dark","components":[]}
+Wrote steadyblocks.json: {"framework":"react","palette":"harbour","mode":"dark","components":[]}
 
 Next steps:
   1. Install: pnpm add @steadyblocks/react @steadyblocks/tokens
   2. Import the token CSS once in your app entry: import "@steadyblocks/tokens/tokens.css"; (each component adds its own CSS via `steadyblocks add`).
-  3. Set data-sb-palette="ocean-depth" and data-sb-mode="dark" on <html>.
+  3. Set data-sb-palette="harbour" and data-sb-mode="dark" on <html>.
   4. Add components: steadyblocks add button   (available: button, input, dialog, card, badge, avatar, separator, skeleton, spinner, progress, label, textarea, checkbox, switch, radio-group, alert, accordion, collapsible, tabs, toggle, aspect-ratio, breadcrumb, button-group, kbd, typography, popover, tooltip, hover-card, sheet, drawer, field, input-group, input-otp, native-select, slider, dropdown-menu, select, table, pagination, scroll-area, alert-dialog, context-menu, menubar, navigation-menu, toggle-group, attachment, bubble, message, message-scroller, trace, empty, item, marker, direction, toast, calendar, carousel, combobox, command, resizable, chart, code-block, data-table, date-picker, questionnaire, sidebar)
   5. Config written to steadyblocks.json (framework, palette, mode, components).
 
 <!-- Set palette/mode on <html> (or any subtree root): -->
-<html data-sb-palette="ocean-depth" data-sb-mode="dark">
+<html data-sb-palette="harbour" data-sb-mode="dark">
 ```
 
-Defaults: palette `comfort-sage`; mode `light` on web, `system` on React
+Defaults: palette `level`; mode `light` on web, `system` on React
 Native (follows OS Appearance via `SteadyblocksProvider`). `mode: "system"` on
 web is rejected — set `data-sb-mode` from your own `prefers-color-scheme`
 listener instead. Curated and deprecated palettes are listed in `registry/registry.json`
-under `themes.curatedPalettes` / `themes.deprecatedPalettes` (all 12 still
+under `themes.curatedPalettes` / `themes.deprecatedPalettes` (all 16 still
 accepted; see docs/theming.md).
 
 For React Native, init prints the provider snippet instead of CSS/HTML
@@ -59,7 +59,7 @@ tokens through the provider):
 import { SteadyblocksProvider } from "@steadyblocks/react-native";
 
 // Wrap your app root once. mode="system" follows OS Appearance.
-<SteadyblocksProvider palette="comfort-sage" mode="system">
+<SteadyblocksProvider palette="level" mode="system">
   {/* your app */}
 </SteadyblocksProvider>
 ```
@@ -125,7 +125,7 @@ exists today and the planned phases. See docs/mcp.md.
 ```json
 {
   "framework": "react",
-  "palette": "ocean-depth",
+  "palette": "harbour",
   "mode": "dark",
   "components": ["button"]
 }

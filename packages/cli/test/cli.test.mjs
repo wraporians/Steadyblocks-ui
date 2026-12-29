@@ -109,7 +109,7 @@ test("planInstall react-native: no CSS, provider setup, adapter-only install", (
   assert.equal(plan.installCommand, "npm install @steadyblocks/react-native");
   assert.equal(plan.importLine, 'import { Input } from "@steadyblocks/react-native";');
   assert.deepEqual(plan.cssImports, []);
-  assert.match(plan.setupSnippet, /SteadyblocksProvider palette="comfort-sage" mode="system"/);
+  assert.match(plan.setupSnippet, /SteadyblocksProvider palette="level" mode="system"/);
 });
 
 test("planInstall: dialog to react-native plans a native Modal install", () => {
@@ -190,7 +190,7 @@ test("CLI in a React Native project: dialog add records, no CSS", () => {
   const init = run(["init"], dir);
   assert.equal(init.status, 0, init.stderr);
   assert.match(init.stdout, /framework: react-native/);
-  assert.match(init.stdout, /SteadyblocksProvider palette="comfort-sage" mode="system"/);
+  assert.match(init.stdout, /SteadyblocksProvider palette="level" mode="system"/);
 
   const add = run(["add", "dialog"], dir);
   assert.equal(add.status, 0, add.stderr);

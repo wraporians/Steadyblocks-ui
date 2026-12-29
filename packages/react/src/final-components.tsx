@@ -492,7 +492,7 @@ export const Questionnaire = forwardRef<HTMLFormElement, QuestionnaireProps>(
               aria-valuenow={progress.percent}
               aria-valuetext={`${progress.answered} of ${progress.total} answered`}>
               <span className="sb-questionnaire__progress-bar"
-                style={{ width: `${progress.percent}%` }} />
+                style={{ transform: `scaleX(${progress.percent / 100})` }} />
             </div>
             <fieldset ref={fieldsetRef} tabIndex={-1} className="sb-questionnaire__fieldset"
               aria-describedby={describedBy}>

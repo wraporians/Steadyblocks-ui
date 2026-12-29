@@ -16,7 +16,7 @@ export const All = () => (
   </SteadyblocksProvider>
 );
 export const Dark = () => (
-  <SteadyblocksProvider palette="ocean-depth" mode="dark">
+  <SteadyblocksProvider palette="harbour" mode="dark">
     <View style={{ padding: 16, gap: 16 }}>
       <Badge variant="warning">Pending</Badge>
       <Avatar name="Ada Lovelace" />

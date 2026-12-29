@@ -63,7 +63,7 @@ import "@steadyblocks/tokens/button.css";
 <template><Button variant="secondary">Cancel</Button></template>`,
     rn: `import { SteadyblocksProvider, Button } from "@steadyblocks/react-native";
 
-<SteadyblocksProvider palette="ocean-depth" mode="system">
+<SteadyblocksProvider palette="harbour" mode="system">
   <Button onPress={save}>Save changes</Button>
   <Button variant="danger" loading={deleting}>Delete</Button>
 </SteadyblocksProvider>`,
@@ -185,7 +185,7 @@ import "@steadyblocks/tokens/button.css";
 
 <Card as="article">
   <CardHeader>
-    <CardTitle as="h2">Comfort Sage</CardTitle>
+    <CardTitle as="h2">Level</CardTitle>
     <CardDescription>Softened dark theme.</CardDescription>
   </CardHeader>
   <CardContent>4 curated palettes × light/dark.</CardContent>
@@ -198,14 +198,14 @@ import "@steadyblocks/tokens/card.css";
 </script>
 <template>
   <Card as="article">
-    <CardHeader><CardTitle as="h2">Comfort Sage</CardTitle></CardHeader>
+    <CardHeader><CardTitle as="h2">Level</CardTitle></CardHeader>
     <CardContent>4 curated palettes × light/dark.</CardContent>
   </Card>
 </template>`,
     rn: `import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter, Button } from "@steadyblocks/react-native";
 
 <Card>
-  <CardHeader><CardTitle>Comfort Sage</CardTitle><CardDescription>Softened dark theme.</CardDescription></CardHeader>
+  <CardHeader><CardTitle>Level</CardTitle><CardDescription>Softened dark theme.</CardDescription></CardHeader>
   <CardContent><CardDescription>4 curated palettes × light/dark.</CardDescription></CardContent>
   <CardFooter><Button>Use theme</Button></CardFooter>
 </Card>`,
@@ -522,27 +522,27 @@ import "@steadyblocks/tokens/tokens.css";
 import "@steadyblocks/tokens/form.css";
 
 <RadioGroup label="Theme" value={theme} onValueChange={setTheme} required>
-  <RadioGroupItem value="comfort-sage" label="Comfort Sage" />
-  <RadioGroupItem value="ocean-depth" label="Ocean Depth" />
+  <RadioGroupItem value="level" label="Level" />
+  <RadioGroupItem value="harbour" label="Harbour" />
 </RadioGroup>`,
     vue: `<script setup>
 import { ref } from "vue";
 import { RadioGroup, RadioGroupItem, Alert, Accordion, Collapsible, Tabs, Toggle } from "@steadyblocks/vue";
 import "@steadyblocks/tokens/tokens.css";
 import "@steadyblocks/tokens/form.css";
-const theme = ref("comfort-sage");
+const theme = ref("level");
 </script>
 <template>
   <RadioGroup v-model="theme" label="Theme" required>
-    <RadioGroupItem value="comfort-sage" label="Comfort Sage" />
-    <RadioGroupItem value="ocean-depth" label="Ocean Depth" />
+    <RadioGroupItem value="level" label="Level" />
+    <RadioGroupItem value="harbour" label="Harbour" />
   </RadioGroup>
 </template>`,
     rn: `import { RadioGroup, RadioGroupItem, Alert, Accordion, Collapsible, Tabs, Toggle } from "@steadyblocks/react-native";
 
 <RadioGroup label="Theme" value={theme} onValueChange={setTheme}>
-  <RadioGroupItem value="comfort-sage" label="Comfort Sage" />
-  <RadioGroupItem value="ocean-depth" label="Ocean Depth" />
+  <RadioGroupItem value="level" label="Level" />
+  <RadioGroupItem value="harbour" label="Harbour" />
 </RadioGroup>`,
     rnNote: "radiogroup/radio roles on Pressable rows, accessibilityState checked/selected/disabled, at least 44dp rows.",
   },
@@ -1101,7 +1101,7 @@ function inputDemo() {
 </div>
 <div class="sb-field">
 <label class="sb-field__label" for="demo-plan">Plan (read-only)</label>
-<input class="sb-input sb-input--md" id="demo-plan" type="text" value="Comfort Sage" readonly>
+<input class="sb-input sb-input--md" id="demo-plan" type="text" value="Level" readonly>
 </div>
 <div class="sb-field">
 <label class="sb-field__label" for="demo-coupon">Coupon (disabled)</label>
@@ -1135,8 +1135,8 @@ function cardDemo(prefix) {
 <div class="sb-card__footer"><button type="button" class="sb-button sb-button--secondary sb-button--md">Use theme</button></div></article>`;
   return `<div class="demo"><p class="demo__label">Live demo — variants</p>
 <div class="demo__grid">
-${card("elevated", "Comfort Sage", "4 curated palettes × light/dark, comfort-tuned.")}
-${card("outlined", "Ocean Depth", "Softened surfaces, no pure black.")}
+${card("elevated", "Level", "4 curated palettes × light/dark, comfort-tuned.")}
+${card("outlined", "Harbour", "Softened surfaces, no pure black.")}
 ${card("flat", "Indigo Studio", "Semantic tokens only, never hard-coded colours.")}
 </div>
 <p class="demo__label" style="margin-top:1.25rem">Whole-card link (stretched link)</p>
@@ -1248,8 +1248,8 @@ function radioGroupDemo() {
 <legend class="sb-radio-group__legend">Theme <span class="sb-field__required" aria-hidden="true">*</span></legend>
 <p class="sb-field__description" id="demo-theme-description">Comfort palettes, light and dark.</p>
 <div class="sb-radio-group__options">
-<label class="sb-radio-option" for="demo-theme-sage"><input class="sb-radio" type="radio" id="demo-theme-sage" name="demo-theme" value="comfort-sage" checked required><span class="sb-check__text"><span class="sb-check__label">Comfort Sage</span></span></label>
-<label class="sb-radio-option" for="demo-theme-ocean"><input class="sb-radio" type="radio" id="demo-theme-ocean" name="demo-theme" value="ocean-depth" required><span class="sb-check__text"><span class="sb-check__label">Ocean Depth</span></span></label>
+<label class="sb-radio-option" for="demo-theme-level"><input class="sb-radio" type="radio" id="demo-theme-level" name="demo-theme" value="level" checked required><span class="sb-check__text"><span class="sb-check__label">Level</span></span></label>
+<label class="sb-radio-option" for="demo-theme-harbour"><input class="sb-radio" type="radio" id="demo-theme-harbour" name="demo-theme" value="harbour" required><span class="sb-check__text"><span class="sb-check__label">Harbour</span></span></label>
 <label class="sb-radio-option" for="demo-theme-espresso" data-disabled="true"><input class="sb-radio" type="radio" id="demo-theme-espresso" name="demo-theme" value="espresso" disabled required><span class="sb-check__text"><span class="sb-check__label">Espresso (disabled)</span></span></label>
 </div>
 </fieldset></div>`;
@@ -1785,7 +1785,7 @@ ${code(`import { Button } from "@steadyblocks/react";
 import "@steadyblocks/tokens/tokens.css";
 import "@steadyblocks/tokens/button.css";
 
-<html data-sb-palette="ocean-depth" data-sb-mode="dark">`)}
+<html data-sb-palette="harbour" data-sb-mode="dark">`)}
 <h2>Availability</h2>
 ${availabilityTable(registry, prefix)}
 <p>All sixty-six components are in React, Vue and React Native. Svelte, Angular and Solid are detected by the CLI/MCP but have no adapter yet, and the tooling says so instead of inventing an import.</p>`;
@@ -1798,10 +1798,10 @@ function gettingStartedPage(registry, prefix) {
 <p class="lede">Detect your framework, record your theme, add components. The CLI prints the exact steps; you (or your agent) run them.</p>
 <div class="notice"><p><strong>Pre-release:</strong> nothing is on npm yet, so <code>npx steadyblocks</code> does not resolve until the first publish. Inside the repo, use the built bin: <code>node packages/cli/dist/index.js</code> after <code>pnpm build</code>. The commands below are the published form.</p></div>
 <h2>1. Initialise</h2>
-${code(`$ steadyblocks init --palette ocean-depth --mode dark
+${code(`$ steadyblocks init --palette harbour --mode dark
 Steadyblocks init — framework: react (detected from react, next)
-Wrote steadyblocks.json: {"framework":"react","palette":"ocean-depth","mode":"dark","components":[]}`)}
-<p><code>init</code> reads your <code>package.json</code> and detects the framework (<code>react-native</code>/<code>expo</code> wins over <code>react</code>; <code>next</code> maps to React, <code>nuxt</code> to Vue), writes <code>steadyblocks.json</code>, and prints install, import and theme steps. Defaults: palette <code>comfort-sage</code>; mode <code>light</code> on web, <code>system</code> on React Native. It refuses to overwrite an existing config unless you pass <code>--force</code>.</p>
+Wrote steadyblocks.json: {"framework":"react","palette":"harbour","mode":"dark","components":[]}`)}
+<p><code>init</code> reads your <code>package.json</code> and detects the framework (<code>react-native</code>/<code>expo</code> wins over <code>react</code>; <code>next</code> maps to React, <code>nuxt</code> to Vue), writes <code>steadyblocks.json</code>, and prints install, import and theme steps. Defaults: palette <code>level</code>; mode <code>light</code> on web, <code>system</code> on React Native. It refuses to overwrite an existing config unless you pass <code>--force</code>.</p>
 <h2>2. Add components</h2>
 ${code(`$ steadyblocks add button input
 Button (react)
@@ -1839,7 +1839,7 @@ import { Button, Input, Dialog, Card, Badge, Avatar, Separator, Skeleton, Spinne
 import "@steadyblocks/tokens/tokens.css";
 import "@steadyblocks/tokens/button.css"; // one CSS file per component you use
 
-<html data-sb-palette="comfort-sage" data-sb-mode="light">`)}
+<html data-sb-palette="level" data-sb-mode="light">`)}
 <h3>Vue</h3>
 ${code(`pnpm add @steadyblocks/vue @steadyblocks/tokens
 
@@ -1850,7 +1850,7 @@ ${code(`pnpm add @steadyblocks/react-native
 
 import { SteadyblocksProvider, Button, Input, Dialog, Card, Badge, Avatar, Separator, Skeleton, Spinner, Progress, Label, Textarea, Checkbox, Switch, RadioGroup, RadioGroupItem, Alert, Accordion, Collapsible, Tabs, Toggle, AspectRatio, Breadcrumb, ButtonGroup, Kbd, Typography, Popover, Tooltip, HoverCard, Sheet, Drawer, Field, InputGroup, InputOTP, NativeSelect, Slider, DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuItem, Select, Table, TableHeader, TableBody, TableRow, TableHead, TableCell, Pagination, PaginationContent, PaginationItem, PaginationLink, PaginationPrevious, PaginationNext, PaginationEllipsis, ScrollArea, AlertDialog, AlertDialogTrigger, AlertDialogContent, ContextMenu, ContextMenuTrigger, ContextMenuContent, ContextMenuItem, Menubar, MenubarMenu, MenubarTrigger, MenubarContent, MenubarItem, NavigationMenu, NavigationMenuList, NavigationMenuItem, NavigationMenuTrigger, NavigationMenuContent, NavigationMenuLink, ToggleGroup, ToggleGroupItem, Attachment, AttachmentList, Bubble, Message, MessageScroller, Trace, Empty, Item, ItemGroup, Marker, DirectionProvider, ToastProvider, useToast } from "@steadyblocks/react-native";
 
-<SteadyblocksProvider palette="comfort-sage" mode="system">
+<SteadyblocksProvider palette="level" mode="system">
   {/* your app — no CSS imports; mode="system" follows OS Appearance */}
 </SteadyblocksProvider>`)}
 <p>Always import from the package root. Per-component subpaths are optional tree-shaking only, and component source is never copied into your project.</p>
@@ -1891,7 +1891,7 @@ function themingPage(registry) {
 <h2>Set palette and mode</h2>
 ${code(`import "@steadyblocks/tokens/tokens.css";
 
-<html data-sb-palette="ocean-depth" data-sb-mode="dark">`)}
+<html data-sb-palette="harbour" data-sb-mode="dark">`)}
 <p>Set <code>data-sb-palette</code> and <code>data-sb-mode</code> on <code>&lt;html&gt;</code> or any subtree root — a subtree can carry its own theme, as the tiles below do. The default is <code>${esc(registry.themes.default)}</code>. Use the switcher at the top of this page to re-theme the whole site, demos included.</p>
 <h2>Semantic tokens</h2>
 <p>Style only through semantic tokens, never hard-coded colours:</p>
@@ -1900,23 +1900,25 @@ ${code(`import "@steadyblocks/tokens/tokens.css";
 <li><code>--sb-surface-raised</code> — cards, dialogs, inputs</li>
 <li><code>--sb-text</code> — primary text</li>
 <li><code>--sb-muted</code> — secondary text</li>
-<li><code>--sb-border</code> — borders and dividers</li>
-<li><code>--sb-accent</code> — primary actions and links</li>
+<li><code>--sb-surface-sunken</code> — wells, tracks, code blocks</li>
+<li><code>--sb-border</code> — decorative hairlines (never a control boundary)</li>
+<li><code>--sb-border-strong</code> — control boundaries, ≥3:1</li>
+<li><code>--sb-accent</code> / <code>--sb-accent-hover</code> — primary actions and links</li>
 <li><code>--sb-on-accent</code> — text on accent</li>
 <li><code>--sb-focus</code> — focus ring</li>
-<li><code>--sb-danger</code> / <code>--sb-on-danger</code>, <code>--sb-success</code> / <code>--sb-on-success</code>, <code>--sb-warning</code> / <code>--sb-on-warning</code> — status colours, part of the same contract on web and native</li>
-<li><code>--sb-spacing-*</code>, <code>--sb-radius-*</code>, <code>--sb-font-size-*</code> — scales, mirroring the JS exports</li>
+<li><code>--sb-danger</code> / <code>--sb-on-danger</code>, <code>--sb-success</code> / <code>--sb-on-success</code>, <code>--sb-warning</code> / <code>--sb-on-warning</code>, <code>--sb-info</code> / <code>--sb-on-info</code> — status colours, part of the same contract on web and native</li>
+<li><code>--sb-space-*</code>, <code>--sb-radius-{small,control,surface,full}</code>, <code>--sb-text-*</code>, <code>--sb-motion-{fast,base,slow}</code>, <code>--sb-elevation-{overlay,modal}</code> — scales, mirroring the JS exports; component CSS consumes them (CI gate, no hard-coded radius/height/duration)</li>
 </ul>
 <h2>Comfort axes</h2>
 <p>Density, motion and text size are independent of palette. Set them on the same root element; defaults are comfortable / full / standard. Compact density is for dense desktop surfaces — keep touch targets at comfortable (44px) or spacious. <code>prefers-reduced-motion</code> zeroes the motion variables.</p>
-${code(`<html data-sb-palette="comfort-sage" data-sb-mode="light"
+${code(`<html data-sb-palette="level" data-sb-mode="light"
       data-sb-density="spacious" data-sb-motion="reduced" data-sb-text-size="large">`)}
 <ul class="token-list">
 <li><code>data-sb-density</code> — compact / comfortable / spacious → <code>--sb-control-height</code> 36/44/52px, <code>--sb-control-padding-inline</code>, <code>--sb-gap</code></li>
-<li><code>data-sb-motion</code> — full / reduced / none → <code>--sb-motion-duration</code>, <code>--sb-motion-duration-fast</code></li>
+<li><code>data-sb-motion</code> — full / reduced / none → <code>--sb-motion-fast/base/slow</code> 120/200/320, 0/80/120, 0/0/0ms</li>
 <li><code>data-sb-text-size</code> — standard / large / larger → <code>--sb-font-scale</code> 1/1.125/1.25, <code>--sb-base-font-size</code></li>
 </ul>
-<p>Every palette/mode pair passes WCAG AA (≥4.5:1) for text, muted, accent and on-accent combinations — enforced by the token package tests, not by eye. On React Native the same tokens are plain JS values via <code>getTokens(palette, mode)</code> and <code>getComfortTokens()</code>; see the <a href="../react-native/">React Native page</a>.</p>
+<p>Every curated palette/mode pair passes WCAG AA (≥4.5:1) for text, muted, accent and on-accent combinations, with focus/border-strong ≥3:1 — generated receipts in docs/contrast-receipts.md, enforced by the token package tests and the pre-publish audit, not by eye. On React Native the same tokens are plain JS values via <code>getTokens(palette, mode)</code> and <code>getComfortTokens()</code>; see the <a href="../react-native/">React Native page</a>.</p>
 <h2>Curated palettes</h2>
 <p>${pills(registry.themes.curatedPalettes)}</p>
 <p>Deprecated, still resolving everywhere but not for new work: ${registry.themes.deprecatedPalettes.map((x) => `<code>${esc(x)}</code>`).join(", ")}.</p>
@@ -1981,7 +1983,7 @@ ${code(`import { SteadyblocksProvider, Button, Input, Dialog, Card, CardHeader, 
 
 export default function App() {
   return (
-    <SteadyblocksProvider palette="ocean-depth" mode="system">
+    <SteadyblocksProvider palette="harbour" mode="system">
       <Card>
         <CardHeader><CardTitle>Sign in</CardTitle></CardHeader>
         <CardContent>
@@ -1995,8 +1997,8 @@ export default function App() {
 }`)}
 <h2>Theming</h2>
 <ul>
-<li><code>SteadyblocksProvider</code> takes <code>palette</code> (${registry.themes.curatedPalettes.length} curated palettes, default <code>comfort-sage</code>; deprecated palettes still accepted) and <code>mode</code>: <code>"system"</code> (default, follows OS Appearance), <code>"light"</code> or <code>"dark"</code>.</li>
-<li>Components also work without a provider: Comfort Sage following the OS colour scheme.</li>
+<li><code>SteadyblocksProvider</code> takes <code>palette</code> (${registry.themes.curatedPalettes.length} curated palettes, default <code>level</code>; deprecated palettes still accepted) and <code>mode</code>: <code>"system"</code> (default, follows OS Appearance), <code>"light"</code> or <code>"dark"</code>.</li>
+<li>Components also work without a provider: Level following the OS colour scheme.</li>
 <li><code>SteadyblocksProvider</code> also takes <code>comfort={{ density, motion, textSize }}</code>, the native equivalent of the web comfort-axis attributes.</li>
 <li><code>useSteadyblocksTheme()</code> returns <code>{ palette, mode, tokens, comfort }</code>. Tokens are JS values from <code>@steadyblocks/tokens</code> (<code>getNativeTokens(palette, mode)</code>, plus <code>spacing</code>, <code>radius</code>, <code>fontSize</code>) — never hard-code colours, and never import CSS.</li>
 </ul>
@@ -2101,7 +2103,7 @@ function layout({ registry, title, description, path, body }) {
     .map((p) => `<option value="${esc(p)}">${esc(titleCase(p))}</option>`)
     .join("");
   return `<!doctype html>
-<html lang="en" data-sb-palette="comfort-sage" data-sb-mode="light">
+<html lang="en" data-sb-palette="level" data-sb-mode="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -2139,7 +2141,7 @@ function layout({ registry, title, description, path, body }) {
 <div class="layout">
 <nav class="site-nav" aria-label="Documentation">
 <ul>${nav}<li class="nav-heading" aria-hidden="true">Components</li>${componentNav}</ul>
-<noscript><p>Theme switching needs JavaScript; all content and demos work without it in Comfort Sage light.</p></noscript>
+<noscript><p>Theme switching needs JavaScript; all content and demos work without it in Level light.</p></noscript>
 </nav>
 <main id="main">
 ${body}

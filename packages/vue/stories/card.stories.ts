@@ -4,7 +4,7 @@ export default { title: "Components/Card", component: Card };
 export const Elevated = () =>
   h(Card, { style: "max-width:380px" }, () => [
     h(CardHeader, null, () => [
-      h(CardTitle, null, () => "Comfort Sage"),
+      h(CardTitle, null, () => "Level"),
       h(CardDescription, null, () => "Softened dark theme, AA contrast in every state."),
     ]),
     h(CardContent, null, () => "4 curated palettes × light/dark, driven by semantic tokens."),

@@ -74,7 +74,7 @@ export const configFileName = registryData.tooling.configFile;
 export const palettes: string[] = registryData.themes.palettes;
 export const curatedPalettes: string[] = registryData.themes.curatedPalettes;
 export const deprecatedPalettes: string[] = registryData.themes.deprecatedPalettes;
-export const defaultPalette = registryData.themes.default.split("/")[0] ?? "comfort-sage";
+export const defaultPalette = registryData.themes.default.split("/")[0] ?? "level";
 
 export class SteadyblocksError extends Error {
   readonly code: string;

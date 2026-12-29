@@ -39,7 +39,7 @@ test("skeleton aria-hidden, spinner status label, decorative spinner hidden", ()
 test("progress determinate values and indeterminate omits valuenow", () => {
   const out = renderToStaticMarkup(h(Progress, { label: "Upload progress", value: 40 }));
   assert.match(out, /role="progressbar" aria-label="Upload progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="40" aria-valuetext="40%"/);
-  assert.match(out, /sb-progress__bar" style="width:40%"/);
+  assert.match(out, /sb-progress__bar" style="transform:scaleX\(0\.4\)"/);
   const ind = renderToStaticMarkup(h(Progress, { label: "Loading" }));
   assert.match(ind, /sb-progress--indeterminate/);
   assert.doesNotMatch(ind, /aria-valuenow/);
