@@ -105,7 +105,7 @@ steadyblocks: error: Detected svelte, but @steadyblocks/svelte is not implemente
 
 ```console
 $ steadyblocks list
-Steadyblocks components (registry v0.0.0, status: implemented unless noted):
+Steadyblocks components (registry v0.1.0, status: implemented unless noted):
   button   react yes  vue yes  react-native yes  (variants: primary/secondary/ghost/danger; sizes: sm/md/lg)
   input    react yes  vue yes  react-native yes  (sizes: sm/md/lg)
   dialog   react yes  vue yes  react-native yes  (sizes: sm/md/lg)

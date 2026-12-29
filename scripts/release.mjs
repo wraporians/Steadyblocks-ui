@@ -74,6 +74,10 @@ export function gitState(root) {
   };
 }
 
+export function consumeUnreleased(changelog) {
+  return (changelog ?? "").replace(/^## Unreleased\n[\s\S]*?(?=^## |$(?![\s\S]))/m, "");
+}
+
 export function extractUnreleased(changelog) {
   const match = /^## Unreleased\n([\s\S]*?)(?=^## |$(?![\s\S]))/m.exec(changelog ?? "");
   return match ? match[1].trim() : "";
@@ -97,7 +101,7 @@ export function changelogEntry({ version, date, components, target, commits, unr
   return lines.join("\n");
 }
 
-export function buildReleasePlan(root, { bump = "minor", date } = {}) {
+export function buildReleasePlan(root, { bump = "minor", date, noTag = false } = {}) {
   const registry = readJson(root, "registry/registry.json");
   const currentVersion = registry.version;
   const versions = PACKAGE_DIRS.map((name) => ({
@@ -139,7 +143,7 @@ export function buildReleasePlan(root, { bump = "minor", date } = {}) {
     date: releaseDate,
     components: registry.components.length,
     target: 66,
-    commits: state.commits, unreleased,
+    commits: state.lastTag ? state.commits : [], unreleased,
   });
   return {
     bump,
@@ -155,7 +159,9 @@ export function buildReleasePlan(root, { bump = "minor", date } = {}) {
     releaseDoc: [
       `# Steadyblocks v${nextVersion}`,
       "",
-      `Released: ${releaseDate} (tag \`v${nextVersion}\`, created locally by scripts/release.mjs; not pushed or published automatically).`,
+      noTag
+        ? `Prepared: ${releaseDate} (version bump only; no tag created, nothing published. Tagging and publishing are manual steps after merge).`
+        : `Released: ${releaseDate} (tag \`v${nextVersion}\`, created locally by scripts/release.mjs; not pushed or published automatically).`,
       "",
       entry,
       "## Gates",
@@ -169,7 +175,7 @@ export function buildReleasePlan(root, { bump = "minor", date } = {}) {
   };
 }
 
-export function formatPlan(plan, { dryRun }) {
+export function formatPlan(plan, { dryRun, noTag = false }) {
   const lines = [
     `Steadyblocks release plan (${dryRun ? "DRY-RUN — nothing will change" : "EXECUTE"})`,
     `Bump: ${plan.bump}  ${plan.currentVersion} -> ${plan.nextVersion}  tag: ${plan.tag}`,
@@ -190,7 +196,9 @@ export function formatPlan(plan, { dryRun }) {
     plan.changelogEntry,
     dryRun
       ? "Dry-run only: no files written, no commit, no tag, no publish. Re-run with --execute to release (Suraj's explicit step)."
-      : "Executing: writing files, committing, and creating the annotated tag locally. No publish, no push.",
+      : noTag
+        ? "Executing: writing files and committing the bump only. No tag, no publish, no push."
+        : "Executing: writing files, committing, and creating the annotated tag locally. No publish, no push.",
   ];
   return lines.join("\n");
 }
@@ -202,7 +210,7 @@ function writeVersion(root, path, nextVersion) {
   writeFileSync(full, `${JSON.stringify(data, null, 2)}\n`);
 }
 
-export function executeRelease(root, plan, { waivers = [] } = {}) {
+export function executeRelease(root, plan, { waivers = [], noTag = false } = {}) {
   const report = auditRepo(root, { waivers });
   if (!report.ok) {
     throw new Error(
@@ -212,14 +220,16 @@ export function executeRelease(root, plan, { waivers = [] } = {}) {
   }
   const state = gitState(root);
   if (!state.isRepo) throw new Error("Not a git repository; refusing to release.");
-  if (state.branch !== "main") {
+  if (!noTag && state.branch !== "main") {
     throw new Error(`Release must run on main (current branch: ${state.branch}); refusing.`);
   }
   if (!state.clean) {
     throw new Error(`Working tree is dirty; refusing to release.\n${state.status}`);
   }
-  const existingTag = git(root, ["tag", "--list", plan.tag], { allowFail: true });
-  if (existingTag) throw new Error(`Tag ${plan.tag} already exists; refusing.`);
+  if (!noTag) {
+    const existingTag = git(root, ["tag", "--list", plan.tag], { allowFail: true });
+    if (existingTag) throw new Error(`Tag ${plan.tag} already exists; refusing.`);
+  }
 
   if (!plan.unreleased) throw new Error("CHANGELOG.md Unreleased section is empty; refusing to release with no recorded changes.");
   for (const entry of [...plan.versions, ...plan.appVersions]) writeVersion(root, entry.path, plan.nextVersion);
@@ -231,7 +241,7 @@ export function executeRelease(root, plan, { waivers = [] } = {}) {
   const existing = existsSync(changelogPath) ? readFileSync(changelogPath, "utf8") : "# Changelog\n\n";
   const header = "# Changelog\n\n";
   const body = existing.startsWith(header) ? existing.slice(header.length) : existing;
-  const rest = body.replace(/^## Unreleased\n[\s\S]*?(?=^## )/m, "");
+  const rest = consumeUnreleased(body);
   writeFileSync(changelogPath, `${header}## Unreleased\n\n${plan.changelogEntry}\n${rest}`);
 
   mkdirSync(join(root, "docs/releases"), { recursive: true });
@@ -240,12 +250,12 @@ export function executeRelease(root, plan, { waivers = [] } = {}) {
   git(root, ["add", ...plan.files]);
   const waiverNote = waivers.length ? ` Audit waivers: ${waivers.join(", ")}.` : "";
   git(root, ["commit", "-m", `release: v${plan.nextVersion}.${waiverNote}`]);
-  git(root, ["tag", "-a", plan.tag, "-m", `Steadyblocks v${plan.nextVersion}`]);
-  return { tag: plan.tag, version: plan.nextVersion };
+  if (!noTag) git(root, ["tag", "-a", plan.tag, "-m", `Steadyblocks v${plan.nextVersion}`]);
+  return { tag: noTag ? null : plan.tag, version: plan.nextVersion };
 }
 
 export function parseArgs(argv) {
-  const args = { bump: undefined, dryRun: true, execute: false, waivers: [], root: undefined, help: false };
+  const args = { bump: undefined, dryRun: true, execute: false, waivers: [], root: undefined, help: false, noTag: false };
   for (let i = 0; i < argv.length; i += 1) {
     const arg = argv[i];
     if (arg === "--bump") args.bump = argv[++i];
@@ -255,6 +265,7 @@ export function parseArgs(argv) {
     else if (arg === "--waive") args.waivers.push(argv[++i]);
     else if (arg.startsWith("--waive=")) args.waivers.push(arg.slice("--waive=".length));
     else if (arg === "--root") args.root = argv[++i];
+    else if (arg === "--no-tag") args.noTag = true;
     else if (arg === "--help" || arg === "-h") args.help = true;
     else throw new Error(`Unknown argument: ${arg}`);
   }
@@ -272,15 +283,17 @@ if (isMain) {
   try {
     const args = parseArgs(process.argv.slice(2));
     if (args.help) {
-      console.log("Usage: node scripts/release.mjs [--bump major|minor|patch] [--dry-run|--execute] [--waive <check-id>]");
+      console.log("Usage: node scripts/release.mjs [--bump major|minor|patch] [--dry-run|--execute] [--no-tag] [--waive <check-id>]");
       console.log("Default is dry-run: prints the plan and changes nothing. --execute commits + tags locally; never publishes or pushes.");
     } else {
       const root = args.root ?? join(dirname(fileURLToPath(import.meta.url)), "..");
-      const plan = buildReleasePlan(root, { bump: args.bump ?? "minor" });
-      console.log(formatPlan(plan, { dryRun: !args.execute }));
+      const plan = buildReleasePlan(root, { bump: args.bump ?? "minor", noTag: args.noTag });
+      console.log(formatPlan(plan, { dryRun: !args.execute, noTag: args.noTag }));
       if (args.execute) {
-        const result = executeRelease(root, plan, { waivers: args.waivers });
-        console.log(`\nReleased locally: ${result.tag}. Not published, not pushed — those are Suraj's explicit steps.`);
+        const result = executeRelease(root, plan, { waivers: args.waivers, noTag: args.noTag });
+        console.log(result.tag
+          ? `\nReleased locally: ${result.tag}. Not published, not pushed — those are Suraj's explicit steps.`
+          : `\nVersion bump prepared: v${result.version}. No tag created, not published, not pushed.`);
       }
     }
   } catch (error) {

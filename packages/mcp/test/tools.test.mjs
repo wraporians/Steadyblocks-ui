@@ -179,7 +179,7 @@ test("migration_plan and upgrade_diff are honest not-yet results", () => {
 
   const upgrade = callTool("upgrade_diff", { fromVersion: "0.0.0", toVersion: "0.1.0" });
   assert.equal(upgrade.status, "not_yet_implemented");
-  assert.equal(upgrade.currentVersion, "0.0.0");
+  assert.equal(upgrade.currentVersion, "0.1.0");
   assert.match(upgrade.message, /nothing published/);
 });
 

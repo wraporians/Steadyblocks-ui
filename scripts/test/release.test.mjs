@@ -6,7 +6,7 @@ import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import {
-  APP_DIRS, PACKAGE_DIRS, buildReleasePlan, extractUnreleased, bumpVersion, changelogEntry, formatPlan, parseArgs,
+  APP_DIRS, PACKAGE_DIRS, buildReleasePlan, consumeUnreleased, extractUnreleased, bumpVersion, changelogEntry, formatPlan, parseArgs,
 } from "../release.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
@@ -34,7 +34,7 @@ test("changelogEntry carries version, registry count and commits", () => {
 });
 
 test("parseArgs defaults to dry-run and requires explicit bump to execute", () => {
-  assert.deepEqual(parseArgs([]), { bump: undefined, dryRun: true, execute: false, waivers: [], root: undefined, help: false });
+  assert.deepEqual(parseArgs([]), { bump: undefined, dryRun: true, execute: false, waivers: [], root: undefined, help: false, noTag: false });
   assert.equal(parseArgs(["--bump", "minor"]).dryRun, true);
   assert.equal(parseArgs(["--bump=patch", "--dry-run"]).bump, "patch");
   assert.throws(() => parseArgs(["--execute"]), /explicit --bump/);
@@ -43,9 +43,10 @@ test("parseArgs defaults to dry-run and requires explicit bump to execute", () =
 
 test("release plan covers every package, registry, changelog and tag", () => {
   const plan = buildReleasePlan(root, { bump: "minor", date: "2026-12-21" });
-  assert.equal(plan.currentVersion, "0.0.0");
-  assert.equal(plan.nextVersion, "0.1.0");
-  assert.equal(plan.tag, "v0.1.0");
+  const registry = JSON.parse(readFileSync(join(root, "registry/registry.json"), "utf8"));
+  assert.equal(plan.currentVersion, registry.version);
+  assert.equal(plan.nextVersion, bumpVersion(registry.version, "minor"));
+  assert.equal(plan.tag, `v${plan.nextVersion}`);
   assert.equal(plan.components, 66);
   for (const name of PACKAGE_DIRS) {
     assert.ok(plan.files.includes(`packages/${name}/package.json`), name);
@@ -53,12 +54,12 @@ test("release plan covers every package, registry, changelog and tag", () => {
   assert.ok(plan.files.includes("registry/registry.json"));
   assert.ok(plan.files.includes("packages/cli/src/registry.generated.ts"));
   for (const name of APP_DIRS) assert.ok(plan.files.includes(`apps/${name}/package.json`), name);
-  assert.match(plan.unreleased, /Release-1 blockers/);
+  assert.equal(typeof plan.unreleased, "string");
   assert.ok(plan.files.includes("CHANGELOG.md"));
-  assert.ok(plan.files.includes("docs/releases/0.1.0.md"));
+  assert.ok(plan.files.includes(`docs/releases/${plan.nextVersion}.md`));
   const text = formatPlan(plan, { dryRun: true });
   assert.match(text, /DRY-RUN — nothing will change/);
-  assert.match(text, /0\.0\.0 -> 0\.1\.0/);
+  assert.ok(text.includes(`${plan.currentVersion} -> ${plan.nextVersion}`));
   assert.match(text, /never publishes|no publish/i);
 });
 
@@ -94,4 +95,10 @@ test("dry-run CLI leaves the tree unchanged", () => {
 test("extractUnreleased stops at next heading", () => {
   assert.equal(extractUnreleased("# Changelog\n\n## Unreleased\n\n- x\n\n## v1\n- y\n"), "- x");
   assert.equal(extractUnreleased("# Changelog\n"), "");
+});
+
+test("consumeUnreleased removes the section even at end of file", () => {
+  assert.equal(consumeUnreleased("## Unreleased\n\n- x\n"), "");
+  assert.equal(consumeUnreleased("## Unreleased\n\n- x\n\n## v1\n- y\n"), "## v1\n- y\n");
+  assert.equal(parseArgs(["--bump", "minor", "--execute", "--no-tag"]).noTag, true);
 });
