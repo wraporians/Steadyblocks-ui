@@ -350,7 +350,9 @@ pretends to migrate your codebase.
 ```text
 registry/registry.json        single source: components, availability, themes, tooling
         │
-        ├── apps/docs         static docs site, generated from the registry
+        ├── apps/site         steadyblocks.dev SPA; examples generated from stories,
+        │                     running the published @steadyblocks/react package (pinned)
+        ├── apps/docs         static docs generator, generated from the registry
         ├── llms.txt          agent index
         └── packages/cli      registry embedded at build time (generated, test-asserted)
                 └── packages/mcp   same engine, exposed as MCP tools
@@ -385,16 +387,21 @@ pnpm typecheck
 pnpm test
 pnpm storybook:react  # :6006
 pnpm storybook:vue    # :6007
-pnpm docs:dev         # docs site on :4321
+pnpm docs:dev         # static docs generator on :4321
+pnpm --filter @steadyblocks/site dev   # steadyblocks.dev SPA (published packages, pinned)
 pnpm test:coverage    # c8 over built dist + docs/scripts, thresholds enforced
 pnpm audit:prepublish # nine-phase gate; non-zero exit on any unwaived FAIL
 ```
 
-The docs site (`apps/docs`) is a zero-dependency static generator — Node
-standard library only — driven by the registry and the real token CSS, copied
-verbatim at build. Pages work without JavaScript; JS only enhances the
-palette/mode switcher and overlay demos. If the docs and the packages ever
-disagree, that is a build bug, not a documentation lag.
+The public site (`apps/site`, steadyblocks.dev) is a Vite SPA in this
+monorepo that depends on the published `@steadyblocks/react` and
+`@steadyblocks/tokens` packages at an exact pinned version (root `.npmrc`
+disables workspace linking), with live examples for all 66 components
+generated from the React stories. What visitors see is what installing
+gets them; upgrading the site is a deliberate pin bump after each publish.
+`apps/docs` remains the zero-dependency static generator driven by the
+registry. If the docs and the packages ever disagree, that is a build
+bug, not a documentation lag.
 
 ## Contributing
 

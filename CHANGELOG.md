@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Site monorepo migration: steadyblocks.dev moves into this repo as `apps/site`, consuming the published `@steadyblocks/react@0.1.0`, `@steadyblocks/tokens@0.1.0` and `@steadyblocks/core@0.1.0` from npm (exact pins, root `.npmrc` `link-workspace-packages=false`) instead of copied token/CSS demos. Live examples for all 66 components are generated from the React stories (`apps/site/scripts/generate-examples.mjs`, lazy-loaded per page, Code tab shows story source); homepage bench and Button/Input/Dialog/Tabs examples use the real package components. `/registry.json` is hosted from the repo registry at build time, `/llms.txt` updated for the published release, and `/docs/versions` + `/docs/migration` document shared-semver versioning and the upgrade checklist. Cloudflare deploy config and rollback in `apps/site/README.md`; the old site repo archives only after the monorepo deploy is verified live.
+
 ## v0.1.0 — 2026-12-29
 
 - Registry: 66 of 66 components implemented (React, Vue and React Native).
