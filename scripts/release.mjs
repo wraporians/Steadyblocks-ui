@@ -88,7 +88,7 @@ export function changelogEntry({ version, date, components, target, commits, unr
     `## v${version} — ${date}`,
     "",
     `- Registry: ${components} of ${target} components implemented (React, Vue and React Native).`,
-    "- Pre-release honesty: nothing is published to npm until explicitly published by the maintainer; this entry does not claim a publish.",
+    "- Publishing is an explicit maintainer step; this entry does not claim a publish.",
   ];
   if (unreleased) lines.push("", "### Changes", "", unreleased);
   if (commits?.length) {

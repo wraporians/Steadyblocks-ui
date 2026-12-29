@@ -1,9 +1,8 @@
 # Release gate and versioning
 
-Steadyblocks is pre-release: registry and every package are at `0.1.0`,
-nothing is published to npm, and no git tag exists. Publishing, pushing a
-tag, and announcing a release are explicit maintainer steps — no script here
-does them.
+Steadyblocks `0.1.0` is published on npm (all seven packages, provenance
+attestations, tag `v0.1.0`). Publishing, pushing a tag, and announcing a
+release remain explicit maintainer steps — no script here does them.
 
 There is no changesets setup in this repo. All packages share one version
 (`registry/registry.json` plus `packages/*/package.json`), so a release

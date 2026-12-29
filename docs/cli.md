@@ -7,8 +7,8 @@ your coding agent) run the printed commands. That is deliberate: the same
 plan logic powers the MCP `install_component` tool, so humans and agents get
 identical instructions.
 
-> Pre-release: nothing is published to npm yet, so `npx @steadyblocks/cli …` will not
-> resolve until the first publish. Inside this repo, run the built bin:
+> Run it without installing: `npx @steadyblocks/cli@0.1.0 <command>`.
+> Inside this repo, run the built bin instead:
 > `node packages/cli/dist/index.js <command>` after `pnpm build`.
 
 ## Commands

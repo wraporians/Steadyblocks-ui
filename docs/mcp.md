@@ -8,9 +8,9 @@ Tool logic is pure exported functions in `packages/mcp/src/tools.ts`
 (`@steadyblocks/mcp/tools`); `src/index.ts` is the thin protocol shell
 (`initialize`, `ping`, `tools/list`, `tools/call`).
 
-> Pre-release: nothing is published to npm yet. Inside this repo, point your
-> MCP client at the built server: `node packages/mcp/dist/index.js` after
-> `pnpm build`. After the first publish the config below works as-is.
+> Published on npm as `@steadyblocks/mcp@0.1.0`; the config below works
+> as-is. Inside this repo, point your MCP client at the built server
+> instead: `node packages/mcp/dist/index.js` after `pnpm build`.
 
 ## Client config
 
@@ -19,13 +19,13 @@ Tool logic is pure exported functions in `packages/mcp/src/tools.ts`
   "mcpServers": {
     "steadyblocks": {
       "command": "npx",
-      "args": ["-y", "@steadyblocks/mcp"]
+      "args": ["-y", "@steadyblocks/mcp@0.1.0"]
     }
   }
 }
 ```
 
-(Locally, before publish: `"command": "node", "args": ["/path/to/steadyblocks/packages/mcp/dist/index.js"]`.)
+(Locally, from a repo build: `"command": "node", "args": ["/path/to/steadyblocks/packages/mcp/dist/index.js"]`.)
 
 ## Tools
 
@@ -38,7 +38,7 @@ Tool logic is pure exported functions in `packages/mcp/src/tools.ts`
 | `install_component` | Install **plan** for a component: exact install command for the detected/given package manager, import line, CSS or provider setup, ordered steps, `executes: false`. It never runs installs or edits files. Accepts `framework`, or `packageJson`/`dependencies` to detect from. |
 | `check_accessibility` | Static check of a usage `snippet` or prop `config` against the core spec rules: accessible name/label, placeholder-as-label, dialog title + controlled state, card click target, alert title, accordion/collapsible trigger labels, tabs list label + trigger/content pairs, toggle accessible name, aspect-ratio child name/ratio, breadcrumb label/current-page/items, button-group label/children, kbd interactivity/symbol name, typography variant/heading order, popover trigger/content+label, tooltip plain-text/non-interactive/trigger label, hover-card trigger/content+destination, sheet/drawer title+side, drawer handle honesty, field/input-group/input-otp/native-select/slider label and value rules, dropdown-menu trigger/items/destructive, select label/options/placeholder, table caption/headers/empty, pagination label/current/range, scroll-area label/bounds/nesting, alert-dialog title/description/confirm-label, context-menu label/items/destructive, menubar label/menus/items, navigation-menu label/links/current, toggle-group label/items/type, attachment name/metadata/remove-label/status, bubble variant/message/interactive, message author/time/status, message-scroller label/bounds/messages/latest, trace steps/step-status/label, empty title/description/action/heading-level, item title/group/interactive/selected, marker label/variant/interactive, direction dir/lang/native-force, toast title/variant/duration/dismiss-label/queue, calendar label/value/range/week-start, carousel label/items/autoplay/essential, combobox label/options/placeholder/empty, command title/items/trigger/destructive, resizable label/panels/direction/min, chart title/data/unit/type, code-block code/language/secrets, data-table label/columns/rows/page-size, date-picker label/value/range, questionnaire title/questions/options/submit, sidebar label/groups/current, separator/skeleton/spinner rules, focus-outline removal, hard-coded colours. Returns findings with severity, rule, message and fix. |
 | `migration_plan` | **Not implemented yet** — structured `not_yet_implemented` result: what exists today, planned phases (tokens → primitives → blocks), and the manual adoption path. |
-| `upgrade_diff` | **Not implemented yet** — pre-release (v0.1.0, nothing published), so there are no released versions to diff. Returns a structured `not_yet_implemented` result. |
+| `upgrade_diff` | **Not implemented yet** — only v0.1.0 is released so far, so there is no earlier version to diff against. Returns a structured `not_yet_implemented` result. |
 
 Tool errors are returned in-band (`isError: true` with
 `{ error: <code>, message }`), per MCP convention — e.g.

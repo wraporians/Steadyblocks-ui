@@ -6,18 +6,18 @@ Part of [Steadyblocks](https://steadyblocks.dev) — 66 components for React,
 Vue 3, and React Native from one framework-neutral spec per component.
 Full docs: https://steadyblocks.dev · Agent index: https://steadyblocks.dev/llms.txt
 
-> Status: pre-release, `0.1.0`, not published to npm yet. APIs can change
-> before `1.0.0`.
+> Status: `0.1.0` published on npm with provenance attestations. APIs can
+> change before `1.0.0`.
 
 ## Install
 
-No install needed once published; run it with your package manager's
+No install needed; run it with your package manager's
 executor:
 
 ```console
-npx @steadyblocks/cli init --palette harbour --mode dark
-npx @steadyblocks/cli add button input dialog
-npx @steadyblocks/cli list
+npx @steadyblocks/cli@0.1.0 init --palette harbour --mode dark
+npx @steadyblocks/cli@0.1.0 add button input dialog
+npx @steadyblocks/cli@0.1.0 list
 ```
 
 Peer dependencies: none. Runtime dependencies: none (the registry is
