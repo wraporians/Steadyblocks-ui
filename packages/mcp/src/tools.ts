@@ -746,10 +746,10 @@ export function checkAccessibilityTool(args: Args = {}) {
   }
   if (component.name === "skeleton") {
     checked.push("skeleton-hidden-announced");
-    if (!has(snippet, /aria-busy|role\s*=\s*["']status["']|accessibilityLabel/) && !anyProp("label", "accessibilityLabel")) {
+    if (!has(snippet, /SkeletonRegion|aria-busy|role\s*=\s*["']status["']|accessibilityLabel/) && !anyProp("label", "accessibilityLabel")) {
       findings.push({ severity: "warning", rule: "skeleton-hidden-announced",
         message: "Skeleton region has no loading announcement; skeletons are aria-hidden placeholders.",
-        fix: 'Put aria-busy="true" and a status label (e.g. role="status" "Loading projects") on the region.' });
+        fix: 'Wrap the content in SkeletonRegion (loading + label + fallback), or put aria-busy="true" and a status label (e.g. role="status" "Loading projects") on the region.' });
     }
   }
   if (component.name === "spinner") {

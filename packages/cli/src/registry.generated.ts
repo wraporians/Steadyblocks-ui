@@ -202,7 +202,9 @@ export const registry = {
         "rectangular"
       ],
       "states": [
-        "loading"
+        "loading",
+        "handoff",
+        "ready"
       ]
     },
     {

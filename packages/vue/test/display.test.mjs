@@ -2,7 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { createSSRApp, h } from "vue";
 import { renderToString } from "vue/server-renderer";
-import { Badge, Avatar, Separator, Skeleton, Spinner, Progress } from "../dist/index.js";
+import { Badge, Avatar, Separator, Skeleton, SkeletonRegion, Spinner, Progress } from "../dist/index.js";
 
 const render = (vnode) => renderToString(createSSRApp({ render: () => vnode }));
 
@@ -30,4 +30,17 @@ test("progress determinate and indeterminate", async () => {
   const ind = await render(h(Progress, { label: "Loading" }));
   assert.match(ind, /sb-progress--indeterminate/);
   assert.doesNotMatch(ind, /aria-valuenow/);
+});
+
+test("skeleton region loading and ready states", async () => {
+  const slots = { fallback: () => h(Skeleton, { height: 96 }), default: () => h("p", "Orders") };
+  const loading = await render(h(SkeletonRegion, { loading: true, label: "Loading orders", minHeight: 96 }, slots));
+  assert.match(loading, /aria-busy="true" class="sb-skeleton-region sb-skeleton-region--loading"/);
+  assert.match(loading, /role="status" aria-live="polite" class="sb-skeleton-region__status">Loading orders</);
+  assert.match(loading, /aria-hidden="true" class="sb-skeleton-region__fallback"/);
+  assert.doesNotMatch(loading, /Orders<\/p>|sb-skeleton-region__content/);
+  const ready = await render(h(SkeletonRegion, { loading: false, label: "Loading orders" }, slots));
+  assert.match(ready, /class="sb-skeleton-region sb-skeleton-region--ready"/);
+  assert.doesNotMatch(ready, /aria-busy|sb-skeleton-region__fallback|Loading orders/);
+  assert.match(ready, /sb-skeleton-region__content"><p>Orders<\/p>/);
 });

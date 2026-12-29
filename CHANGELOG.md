@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Skeleton handoff: new `SkeletonRegion` in React, Vue and React Native wraps async content with `aria-busy`, one `role="status"` loading announcement, a 300ms minimum-display floor (`minDisplayMs`), reserved geometry (`minHeight` + fallback/content sharing one grid cell on web) and an opacity-only crossfade on `--sb-motion-base`; instant swap under `prefers-reduced-motion` / `data-sb-motion="none"` (RN: comfort motion axis + OS reduce-motion). Core spec/agent rules, registry states, docs, llms.txt and stories updated. Registry stays 66 of 66 — this completes the existing Skeleton component, it is not a new one.
+
 ## v0.1.0 — 2026-12-29
 
 - Registry: 66 of 66 components implemented (React, Vue and React Native).

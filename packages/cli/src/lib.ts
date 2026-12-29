@@ -436,7 +436,7 @@ export function planInstall(input: {
     badge: "Badge is plain text, never clickable; status meaning must be in the text, not colour alone.",
     avatar: "Always pass name: image alt, initials fallback and accessible label come from it.",
     separator: "Decorative by default (hidden from assistive tech); decorative={false} for a semantic divider.",
-    skeleton: "Skeletons are aria-hidden; announce loading on the region (aria-busy + status text).",
+    skeleton: "Skeletons are aria-hidden; wrap async content in SkeletonRegion (aria-busy + one status announcement + min-display + crossfade, instant under reduced motion).",
     spinner: 'Spinner is role="status"; label the actual task, e.g. label="Saving".',
     progress: 'Progress requires label="…" naming what is progressing; omit value for indeterminate.',
   };
