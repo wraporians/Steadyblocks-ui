@@ -1,6 +1,6 @@
 # Release gate and versioning
 
-Steadyblocks is pre-release: registry and every package are at `0.0.0`,
+Steadyblocks is pre-release: registry and every package are at `0.1.0`,
 nothing is published to npm, and no git tag exists. Publishing, pushing a
 tag, and announcing a release are Suraj's explicit steps — no script here
 does them.
@@ -56,6 +56,7 @@ while WARN/SKIP items remain.
 $ pnpm release -- --bump minor            # dry-run (default): plan only, changes nothing
 $ pnpm release -- --bump patch --dry-run  # explicit dry-run
 $ pnpm release -- --bump major --execute  # real run: Suraj only
+$ pnpm release -- --bump minor --execute --no-tag  # branch version-bump PR: no tag, no publish
 ```
 
 `scripts/release.mjs` (Node standard library only):
@@ -72,6 +73,10 @@ $ pnpm release -- --bump major --execute  # real run: Suraj only
   `docs/releases/<version>.md` (from the registry count and commits since
   the last tag), commits those files, and creates an annotated local tag
   `v<version>`.
+- `--no-tag` executes the version bump on a branch for a stacked PR: it
+  still requires the audit, a clean tree and a non-empty Unreleased, but
+  creates no tag and does not require `main`. Tagging after merge and
+  publishing stay manual.
 - It **never publishes to npm and never pushes**. After a real run, Suraj
   reviews the commit/tag, pushes, and publishes manually (including the
   npm provenance/access decision from phase 2).

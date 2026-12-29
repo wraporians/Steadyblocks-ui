@@ -9,5 +9,5 @@
     "typecheck": "node --check src/site.mjs && node --check src/build.mjs && node --check src/dev.mjs"
   },
   "type": "module",
-  "version": "0.0.0"
+  "version": "0.1.0"
 }

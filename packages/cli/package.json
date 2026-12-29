@@ -1,6 +1,6 @@
 {
   "name": "@steadyblocks/cli",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "Steadyblocks CLI: init/add/list for agent-ready UI components",
   "license": "MIT",
   "type": "module",

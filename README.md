@@ -16,7 +16,7 @@ Docs: <https://steadyblocks.dev> ·
 Registry: <https://steadyblocks.dev/registry.json> ·
 Agent index: <https://steadyblocks.dev/llms.txt>
 
-> **Status: pre-release.** Every package is at `0.0.0` and nothing is
+> **Status: pre-release.** Every package is at `0.1.0` and nothing is
 > published to npm yet. The install commands below are the commands that will
 > work after the first publish; today they will not resolve. To try the code
 > now, build this repo (see [Development](#development)) and run the built
@@ -411,7 +411,7 @@ Read `CONTRIBUTING.md` first. The short version:
 
 ## Status and limits, in one place
 
-- Pre-release, `0.0.0`, nothing on npm. Install commands above work after the
+- Pre-release, `0.1.0`, nothing on npm. Install commands above work after the
   first publish, not today.
 - React, Vue, and React Native: all 66 components, `Dialog` included
   (native `Modal` on React Native).

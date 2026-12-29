@@ -2,6 +2,15 @@
 
 ## Unreleased
 
+## v0.1.0 — 2026-12-29
+
+- Registry: 66 of 66 components implemented (React, Vue and React Native).
+- Pre-release honesty: nothing is published to npm until Suraj publishes explicitly; this entry does not claim a publish.
+
+### Changes
+
+- Version 0.1.0 prepared (bump only, no tag, nothing published); release script `--no-tag` branch mode added and Unreleased consumption fixed when it is the last section.
+
 - Release-1 blockers: CLI command is `npx @steadyblocks/cli` everywhere (was wrong `npx steadyblocks`); every React/Vue anchor now routes href through core `safeHref` and target=_blank through `safeTargetRel`; MCP/llms/docs framework claims corrected (React/Vue/React Native shipped, Svelte/Angular/Solid detected only); release script consumes the Unreleased section, bumps apps + generated CLI registry, and refuses an empty Unreleased.
 
 - README: root README rewritten (why one spec per component, install/usage per adapter, theming/comfort axes, accessibility contract and its limits, agent surfaces, architecture, status in one place) and per-package READMEs for all seven publishable packages refreshed from one template (install, peers, smallest runnable example, theming/configuration, accessibility, agent rules), so npm package pages carry the same contracts as the repo. Pre-release status line stays until first publish.
@@ -22,3 +31,8 @@
 - Real ESLint wired (flat config, typescript-eslint, react-hooks) replacing the placeholder `echo ok` lint in every workspace package; the pre-publish audit now expects it.
 - Advanced form primitives: Field, InputGroup, InputOTP, NativeSelect, Slider across React, Vue and React Native, with `form-advanced.css`, CLI/MCP notes and accessibility rules, docs and stories.
 - Pre-publish audit gate (`pnpm audit:prepublish`, nine phases) and release script (`pnpm release -- --bump minor`, dry-run by default) added. See docs/release.md. No version has been tagged or published by these scripts.
+
+### Commits since last tag
+
+- (none recorded — first tag or no git history available at generation time)
+

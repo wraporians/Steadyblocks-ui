@@ -3,7 +3,7 @@
 export const registry = {
   "name": "steadyblocks",
   "homepage": "https://steadyblocks.dev",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "components": [
     {
       "name": "button",
