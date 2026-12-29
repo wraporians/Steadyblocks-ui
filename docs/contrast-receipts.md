@@ -13,8 +13,8 @@ boundary of a control; `--sb-border-strong` is the control boundary.
 
 | Palette/mode | text/surface | muted/surface | accent/surface | on-accent/accent | on-accent/accent-hover | focus/surface | border-strong/surface |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| level light | 15.56 | 7.28 | 6.05 | 6.52 | 8.72 | 6.05 | 3.68 |
-| level dark | 15.44 | 9.52 | 9.28 | 8.33 | 9.74 | 9.28 | 3.95 |
+| level light | 14.59 | 6.99 | 5.11 | 5.51 | 7.24 | 5.11 | 3.47 |
+| level dark | 15.84 | 9.47 | 7.68 | 7.43 | 9.04 | 7.68 | 3.87 |
 | harbour light | 15.29 | 7.19 | 6.63 | 7.20 | 9.38 | 6.63 | 3.85 |
 | harbour dark | 15.21 | 9.22 | 8.04 | 7.13 | 8.58 | 8.04 | 3.76 |
 | graphite light | 16.30 | 7.82 | 13.40 | 14.50 | 18.19 | 5.38 | 3.99 |

@@ -3,7 +3,7 @@ import { RadioGroup, RadioGroupItem } from "../src/index.js";
 export default { title: "Components/RadioGroup", component: RadioGroup };
 export const Default = () =>
   h(RadioGroup, { label: "Theme", description: "Arrow keys move and select.", modelValue: "level" }, () => [
-    h(RadioGroupItem, { value: "level", label: "Level", description: "Spruce green on cool stone." }),
+    h(RadioGroupItem, { value: "level", label: "Level", description: "Logo blue." }),
     h(RadioGroupItem, { value: "harbour", label: "Harbour" }),
     h(RadioGroupItem, { value: "espresso", label: "Espresso", disabled: true, description: "Coming back soon." }),
   ]);

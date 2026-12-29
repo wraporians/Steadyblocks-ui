@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Level palette synced to the logo blue used on steadyblocks.dev (light surface `#f2f7fc`, accent `#1668c4`; dark surface `#0e1626`, accent `#2db4f2`), replacing the spruce green. The `comfort-sage` alias resolves to the same values. Contrast receipts regenerated; muted is now at least 6.99:1 on surface across curated palettes (AA, just under AAA in level light).
+
 ## v0.1.0 — 2026-12-29
 
 - Registry: 66 of 66 components implemented (React, Vue and React Native).
