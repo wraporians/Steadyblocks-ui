@@ -3,7 +3,7 @@ import { StyleSheet, Text, TextInput, View } from "react-native";
 import type { StyleProp, TextInputProps, TextStyle, ViewStyle } from "react-native";
 import type { InputSize } from "@steadyblocks/core";
 import { useSteadyblocksTheme } from "./theme.js";
-import { inputAccessibilityHint, inputBorderColor, inputMetrics } from "./logic.js";
+import { comfortControlMetrics, inputAccessibilityHint, inputBorderColor } from "./logic.js";
 
 export interface InputProps extends Omit<TextInputProps, "style"> {
   /** Visible label. Required for accessibility unless accessibilityLabel is passed instead. */
@@ -22,9 +22,9 @@ export const Input = forwardRef<TextInput, InputProps>(function Input(
   { label, description, error, size = "md", required, disabled, readOnly, accessibilityLabel, accessibilityHint, style, inputStyle, onFocus, onBlur, ...props },
   ref,
 ) {
-  const { tokens } = useSteadyblocksTheme();
+  const { tokens, comfort } = useSteadyblocksTheme();
   const [focused, setFocused] = useState(false);
-  const metrics = inputMetrics[size];
+  const metrics = comfortControlMetrics(size, comfort);
   return (
     <View style={[styles.field, style]}>
       {label ? (
@@ -53,7 +53,7 @@ export const Input = forwardRef<TextInput, InputProps>(function Input(
             paddingHorizontal: metrics.paddingHorizontal,
             fontSize: metrics.fontSize,
             color: tokens.text,
-            backgroundColor: readOnly ? tokens.surface : tokens.surfaceRaised,
+            backgroundColor: readOnly ? tokens.surfaceSunken : tokens.surfaceRaised,
             borderColor: inputBorderColor(tokens, { focused, error, disabled }),
             borderWidth: focused || error ? 2 : 1,
             opacity: disabled ? 0.55 : 1,
@@ -74,6 +74,6 @@ const styles = StyleSheet.create({
   field: { gap: 6 },
   label: { fontWeight: "600", fontSize: 15 },
   description: { fontSize: 14 },
-  input: { borderRadius: 10, width: "100%" },
+  input: { borderRadius: 8, width: "100%" },
   error: { fontSize: 14, fontWeight: "600" },
 });

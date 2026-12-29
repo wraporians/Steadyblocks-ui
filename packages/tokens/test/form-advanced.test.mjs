@@ -20,7 +20,7 @@ test("form-advanced.css covers every component class contract and is exported", 
     ".sb-slider", ".sb-slider__header", ".sb-slider__value", ".sb-slider__input",
   ]) assert.ok(css.includes(cls), cls);
   assert.equal(pkg.exports["./form-advanced.css"], "./src/form-advanced.css");
-  assert.match(css, /min-height:2\.75rem/);
+  assert.match(css, /min-height:var\(--sb-control-height\)/);
   assert.match(css, /::-webkit-slider-thumb/);
   assert.match(css, /::-moz-range-thumb/);
 });

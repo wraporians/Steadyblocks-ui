@@ -3,7 +3,7 @@ export default { title: "Components/Card", component: Card };
 export const Elevated = () => (
   <Card style={{ maxWidth: 380 }}>
     <CardHeader>
-      <CardTitle>Comfort Sage</CardTitle>
+      <CardTitle>Level</CardTitle>
       <CardDescription>Softened dark theme, AA contrast in every state.</CardDescription>
     </CardHeader>
     <CardContent>4 curated palettes × light/dark, driven by semantic tokens.</CardContent>

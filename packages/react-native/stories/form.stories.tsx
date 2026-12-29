@@ -12,9 +12,9 @@ export const All = () => (
       <Checkbox label="Email me product updates" description="One email a month." defaultChecked />
       <Checkbox label="Select all components" indeterminate />
       <Switch label="Email notifications" defaultChecked />
-      <RadioGroup label="Theme" defaultValue="comfort-sage">
-        <RadioGroupItem value="comfort-sage" label="Comfort Sage" />
-        <RadioGroupItem value="ocean-depth" label="Ocean Depth" />
+      <RadioGroup label="Theme" defaultValue="level">
+        <RadioGroupItem value="level" label="Level" />
+        <RadioGroupItem value="harbour" label="Harbour" />
         <RadioGroupItem value="espresso" label="Espresso" disabled />
       </RadioGroup>
     </View>
@@ -35,7 +35,7 @@ export const States = () => (
   </SteadyblocksProvider>
 );
 export const Dark = () => (
-  <SteadyblocksProvider palette="ocean-depth" mode="dark">
+  <SteadyblocksProvider palette="harbour" mode="dark">
     <View style={{ padding: 16, gap: 16 }}>
       <Textarea label="Notes" rows={2} />
       <Checkbox label="Remember this device" defaultChecked />

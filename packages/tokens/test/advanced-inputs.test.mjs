@@ -28,7 +28,7 @@ test("advanced-inputs.css covers every component class contract and is exported"
     ".sb-resizable__panel", ".sb-resizable__handle",
   ]) assert.ok(css.includes(cls), cls);
   assert.equal(pkg.exports["./advanced-inputs.css"], "./src/advanced-inputs.css");
-  assert.match(css, /min-height:2\.75rem/);
+  assert.match(css, /min-height:var\(--sb-control-height\)/);
   assert.match(css, /inset-inline/);
 });
 

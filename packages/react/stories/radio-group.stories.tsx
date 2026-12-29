@@ -2,9 +2,9 @@ import { useState } from "react";
 import { RadioGroup, RadioGroupItem } from "../src/index.js";
 export default { title: "Components/RadioGroup", component: RadioGroup };
 export const Default = () => (
-  <RadioGroup label="Theme" description="Arrow keys move and select." defaultValue="comfort-sage">
-    <RadioGroupItem value="comfort-sage" label="Comfort Sage" description="Soft green, easy on the eyes." />
-    <RadioGroupItem value="ocean-depth" label="Ocean Depth" />
+  <RadioGroup label="Theme" description="Arrow keys move and select." defaultValue="level">
+    <RadioGroupItem value="level" label="Level" description="Spruce green on cool stone." />
+    <RadioGroupItem value="harbour" label="Harbour" />
     <RadioGroupItem value="espresso" label="Espresso" disabled description="Coming back soon." />
   </RadioGroup>
 );
@@ -22,9 +22,9 @@ export const WithError = () => (
   </RadioGroup>
 );
 export const Disabled = () => (
-  <RadioGroup label="Theme" disabled defaultValue="comfort-sage">
-    <RadioGroupItem value="comfort-sage" label="Comfort Sage" />
-    <RadioGroupItem value="ocean-depth" label="Ocean Depth" />
+  <RadioGroup label="Theme" disabled defaultValue="level">
+    <RadioGroupItem value="level" label="Level" />
+    <RadioGroupItem value="harbour" label="Harbour" />
   </RadioGroup>
 );
 export const Controlled = () => {

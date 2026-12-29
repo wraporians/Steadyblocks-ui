@@ -1,5 +1,5 @@
 import type { ButtonSize, ButtonVariant, CardVariant, InputSize } from "@steadyblocks/core";
-import type { NativeTokens } from "@steadyblocks/tokens";
+import type { ComfortTokens, Motion, NativeTokens } from "@steadyblocks/tokens";
 
 /**
  * Pure style/accessibility logic for the React Native adapter.
@@ -10,7 +10,7 @@ import type { NativeTokens } from "@steadyblocks/tokens";
 export interface ButtonColors { backgroundColor: string; borderColor: string; color: string; }
 export function buttonColors(variant: ButtonVariant, t: NativeTokens): ButtonColors {
   switch (variant) {
-    case "secondary": return { backgroundColor: t.surfaceRaised, borderColor: t.border, color: t.text };
+    case "secondary": return { backgroundColor: t.surfaceRaised, borderColor: t.borderStrong, color: t.text };
     case "ghost": return { backgroundColor: "transparent", borderColor: "transparent", color: t.accent };
     case "danger": return { backgroundColor: t.danger, borderColor: "transparent", color: t.onDanger };
     default: return { backgroundColor: t.accent, borderColor: "transparent", color: t.onAccent };
@@ -23,6 +23,26 @@ export const buttonMetrics: Record<ButtonSize, { minHeight: number; paddingVerti
   md: { minHeight: 44, paddingVertical: 10, paddingHorizontal: 16, fontSize: 16, hitSlop: 0 },
   lg: { minHeight: 52, paddingVertical: 12, paddingHorizontal: 22, fontSize: 17, hitSlop: 0 },
 };
+
+/**
+ * Comfort-scaled control metrics (density/text-size axes). Visual height
+ * follows the density token; hitSlop keeps the touch target at >=44dp even
+ * in compact density, per the React Native contract.
+ */
+export function comfortControlMetrics(
+  size: ButtonSize | InputSize,
+  comfort: ComfortTokens,
+): { minHeight: number; paddingVertical: number; paddingHorizontal: number; fontSize: number; hitSlop: number } {
+  const offset = size === "sm" ? -8 : size === "lg" ? 8 : 0;
+  const minHeight = comfort.controlHeight + offset;
+  return {
+    minHeight,
+    paddingVertical: Math.round((size === "sm" ? 6 : size === "lg" ? 12 : 10) * comfort.densityScale),
+    paddingHorizontal: comfort.controlPaddingInline + (size === "sm" ? -4 : size === "lg" ? 6 : 0),
+    fontSize: Math.round((size === "sm" ? 14 : size === "lg" ? 17 : 16) * comfort.fontScale),
+    hitSlop: Math.max(0, Math.ceil((44 - minHeight) / 2)),
+  };
+}
 
 export function buttonAccessibilityState(disabled?: boolean, loading?: boolean): { disabled: boolean; busy: boolean } {
   return { disabled: Boolean(disabled || loading), busy: Boolean(loading) };
@@ -37,7 +57,7 @@ export const inputMetrics: Record<InputSize, { minHeight: number; paddingVertica
 export function inputBorderColor(t: NativeTokens, state: { focused?: boolean; error?: unknown; disabled?: boolean }): string {
   if (state.error) return t.danger;
   if (state.focused) return t.focus;
-  return t.border;
+  return t.borderStrong;
 }
 
 /** Screen-reader hint combining description and error; error is never colour-only. */
@@ -812,7 +832,6 @@ export function sidebarItemColors(
 }
 
 import type { DialogSize } from "@steadyblocks/core";
-import type { ComfortTokens, Motion } from "@steadyblocks/tokens";
 
 /**
  * Dialog panel widths mirror the web max-widths (24/32/44rem); on a phone the

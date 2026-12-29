@@ -17,7 +17,10 @@
     "audit:prepublish": "node scripts/audit-prepublish.mjs",
     "release": "node scripts/release.mjs",
     "test:scripts": "node --test \"scripts/test/*.test.mjs\"",
-    "lint:root": "eslint eslint.config.mjs scripts"
+    "lint:root": "eslint eslint.config.mjs scripts",
+    "check:comfort-css": "node scripts/check-comfort-css.mjs",
+    "tokens:receipts": "node scripts/generate-contrast-receipts.mjs",
+    "tokens:receipts:check": "node scripts/generate-contrast-receipts.mjs --check"
   },
   "devDependencies": {
     "@eslint/js": "^9.39.0",

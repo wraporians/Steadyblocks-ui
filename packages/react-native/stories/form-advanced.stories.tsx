@@ -51,7 +51,7 @@ export const States = () => (
   </SteadyblocksProvider>
 );
 export const Dark = () => (
-  <SteadyblocksProvider palette="ocean-depth" mode="dark">
+  <SteadyblocksProvider palette="harbour" mode="dark">
     <View style={{ padding: 16, gap: 16 }}>
       <Field label="Workspace" orientation="horizontal">
         <TextInput defaultValue="Steadyblocks" style={{ minHeight: 44, borderWidth: 1, borderRadius: 10, paddingHorizontal: 12 }} />

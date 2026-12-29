@@ -32,7 +32,7 @@ test("final-components.css covers every component class contract and is exported
     ".sb-sidebar__footer",
   ]) assert.ok(css.includes(cls), cls);
   assert.equal(pkg.exports["./final-components.css"], "./src/final-components.css");
-  assert.match(css, /min-height:2\.75rem/);
+  assert.match(css, /min-height:var\(--sb-control-height\)/);
   assert.match(css, /margin-inline-start/);
 });
 

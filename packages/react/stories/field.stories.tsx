@@ -18,7 +18,7 @@ export const Horizontal = () => (
 );
 export const Disabled = () => (
   <Field label="Plan" description="Managed by your admin." disabled>
-    <input className="sb-input sb-input--md" type="text" defaultValue="Comfort Sage" />
+    <input className="sb-input sb-input--md" type="text" defaultValue="Level" />
   </Field>
 );
 export const RenderProp = () => {

@@ -31,7 +31,7 @@ import "@steadyblocks/tokens/button.css";
 ```tsx
 import { SteadyblocksProvider, Button } from "@steadyblocks/react-native";
 
-<SteadyblocksProvider palette="ocean-depth" mode="system">
+<SteadyblocksProvider palette="harbour" mode="system">
   <Button onPress={save}>Save changes</Button>
   <Button variant="danger" loading={deleting}>Delete</Button>
 </SteadyblocksProvider>
@@ -54,7 +54,7 @@ import { SteadyblocksProvider, Button } from "@steadyblocks/react-native";
 Set palette and mode on `<html>` or any subtree:
 
 ```html
-<html data-sb-palette="ocean-depth" data-sb-mode="dark">
+<html data-sb-palette="harbour" data-sb-mode="dark">
 ```
 
-4 curated palettes (comfort-sage, ocean-depth, slate-mono, terracotta), each light and dark, comfort-tuned (no pure-black surfaces, softened text); 8 earlier palettes are deprecated but still resolve. Comfort axes: data-sb-density/data-sb-motion/data-sb-text-size (docs/theming.md). Every palette/mode passes WCAG AA (≥4.5:1) for text, muted, accent and on-accent pairs — enforced by tests in `packages/tokens/test`.
+4 curated palettes (level, harbour, graphite, kiln), each light and dark, comfort-tuned (no pure-black surfaces, softened text); 8 earlier palettes are deprecated but still resolve. Comfort axes: data-sb-density/data-sb-motion/data-sb-text-size (docs/theming.md). Every palette/mode passes WCAG AA (≥4.5:1) for text, muted, accent and on-accent pairs — enforced by tests in `packages/tokens/test`.

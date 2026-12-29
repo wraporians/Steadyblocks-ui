@@ -1,8 +1,8 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { getNativeTokens, paletteNames } from "@steadyblocks/tokens";
+import { getComfortTokens, getNativeTokens, paletteNames } from "@steadyblocks/tokens";
 import {
-  buttonAccessibilityState, buttonColors, buttonMetrics,
+  buttonAccessibilityState, buttonColors, buttonMetrics, comfortControlMetrics,
   cardColors, inputAccessibilityHint, inputBorderColor, inputMetrics,
 } from "../dist/logic.js";
 
@@ -35,7 +35,7 @@ test("button accessibility state: loading disables and sets busy", () => {
 
 test("input border: error beats focus beats default; hint carries error text", () => {
   const t = getNativeTokens("ocean-depth", "dark");
-  assert.equal(inputBorderColor(t, {}), t.border);
+  assert.equal(inputBorderColor(t, {}), t.borderStrong);
   assert.equal(inputBorderColor(t, { focused: true }), t.focus);
   assert.equal(inputBorderColor(t, { focused: true, error: "Bad" }), t.danger);
   assert.equal(inputAccessibilityHint("Work email only.", "Enter a valid email."), "Work email only. Error: Enter a valid email.");
@@ -51,8 +51,8 @@ test("card colours: flat uses surface, elevated/outlined use raised", () => {
   assert.equal(cardColors("outlined", t).borderColor, t.border);
 });
 
-test("native tokens exist for all 12 palettes, plain JS hex values", () => {
-  assert.equal(paletteNames.length, 12);
+test("native tokens exist for all 16 palettes (4 curated + 12 deprecated/alias), plain JS hex values", () => {
+  assert.equal(paletteNames.length, 16);
   for (const name of paletteNames) {
     for (const mode of ["light", "dark"]) {
       const t = getNativeTokens(name, mode);
@@ -61,4 +61,14 @@ test("native tokens exist for all 12 palettes, plain JS hex values", () => {
       }
     }
   }
+});
+
+test("comfort metrics: density/text-size scale controls, touch target stays >=44dp", () => {
+  const compact = comfortControlMetrics("md", getComfortTokens({ density: "compact" }));
+  assert.equal(compact.minHeight, 36);
+  assert.ok(compact.minHeight + compact.hitSlop * 2 >= 44);
+  const spacious = comfortControlMetrics("md", getComfortTokens({ density: "spacious", textSize: "larger" }));
+  assert.equal(spacious.minHeight, 52);
+  assert.equal(spacious.paddingHorizontal, 20);
+  assert.equal(spacious.fontSize, 20);
 });

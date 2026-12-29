@@ -7,7 +7,7 @@ import { SteadyblocksProvider, Button, Input, Dialog, Card, CardHeader, CardTitl
 
 export default function App() {
   return (
-    <SteadyblocksProvider palette="ocean-depth" mode="system">
+    <SteadyblocksProvider palette="harbour" mode="system">
       <Card>
         <CardHeader><CardTitle>Sign in</CardTitle></CardHeader>
         <CardContent>
@@ -23,9 +23,8 @@ export default function App() {
 
 ## Theming
 
-- `SteadyblocksProvider` takes `palette` (4 curated, 8 deprecated still accepted, default `comfort-sage`) and `mode`: `"system"` (default, follows OS Appearance via `useColorScheme`), `"light"` or `"dark"`.
-- Components also work without a provider: Comfort Sage following the OS colour scheme.
-- `SteadyblocksProvider` also takes `comfort={{ density, motion, textSize }}` — the native equivalent of the web `data-sb-density` / `data-sb-motion` / `data-sb-text-size` axes (defaults comfortable/full/standard).
+- `SteadyblocksProvider` takes `palette` (curated level/harbour/graphite/kiln, 12 deprecated/alias still accepted, default `level`), `mode` (`"system"` default, follows OS Appearance via `useColorScheme`, `"light"` or `"dark"`) and comfort axes via `comfort={{ density, motion, textSize }}` or the individual `density`/`motion`/`textSize` props (individual props win), mirroring the web data attributes; Button/Input metrics scale with density/text size and hitSlop keeps touch targets ≥44dp in compact density.
+- Components also work without a provider: Level following the OS colour scheme.
 - `useSteadyblocksTheme()` returns `{ palette, mode, tokens, comfort }`. Tokens are JS values from `@steadyblocks/tokens` (`getNativeTokens(palette, mode)`, plus `spacing`, `radius`, `fontSize`) — never hard-code colours.
 
 ## Components (this adapter)

@@ -29,7 +29,7 @@ test("navigation.css covers every component class contract and is exported", () 
     ".sb-toggle-group__item",
   ]) assert.ok(css.includes(cls), cls);
   assert.equal(pkg.exports["./navigation.css"], "./src/navigation.css");
-  assert.match(css, /min-height:2\.75rem/);
+  assert.match(css, /min-height:var\(--sb-control-height\)/);
   assert.match(css, /aria-pressed="true"/);
   assert.match(css, /aria-current="page"/);
   assert.match(css, /::backdrop/);

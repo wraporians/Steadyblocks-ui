@@ -152,7 +152,7 @@ export const Progress = defineComponent({
           "aria-valuetext": indeterminate ? undefined : `${Math.round(percent)}%`,
           class: [cls(progressClassName(), attrs), indeterminate ? "sb-progress--indeterminate" : undefined].filter(Boolean).join(" "),
         },
-        [h("span", { class: "sb-progress__bar", style: indeterminate ? undefined : { width: `${percent}%` } })],
+        [h("span", { class: "sb-progress__bar", style: indeterminate ? undefined : { transform: `scaleX(${percent / 100})` } })],
       );
     };
   },

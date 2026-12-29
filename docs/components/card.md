@@ -12,7 +12,7 @@ import "@steadyblocks/tokens/button.css";
 
 <Card as="article">
   <CardHeader>
-    <CardTitle as="h2">Comfort Sage</CardTitle>
+    <CardTitle as="h2">Level</CardTitle>
     <CardDescription>Softened dark theme.</CardDescription>
   </CardHeader>
   <CardContent>4 curated palettes × light/dark.</CardContent>
@@ -30,7 +30,7 @@ import "@steadyblocks/tokens/card.css";
 </script>
 <template>
   <Card as="article">
-    <CardHeader><CardTitle as="h2">Comfort Sage</CardTitle></CardHeader>
+    <CardHeader><CardTitle as="h2">Level</CardTitle></CardHeader>
     <CardContent>4 curated palettes × light/dark.</CardContent>
   </Card>
 </template>
@@ -42,7 +42,7 @@ import "@steadyblocks/tokens/card.css";
 import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter, Button } from "@steadyblocks/react-native";
 
 <Card>
-  <CardHeader><CardTitle>Comfort Sage</CardTitle><CardDescription>Softened dark theme.</CardDescription></CardHeader>
+  <CardHeader><CardTitle>Level</CardTitle><CardDescription>Softened dark theme.</CardDescription></CardHeader>
   <CardContent><CardDescription>4 curated palettes × light/dark.</CardDescription></CardContent>
   <CardFooter><Button>Use theme</Button></CardFooter>
 </Card>

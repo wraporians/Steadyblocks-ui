@@ -16,10 +16,11 @@ import "@steadyblocks/tokens/feedback.css";
 import "@steadyblocks/tokens/advanced-inputs.css";
 import "@steadyblocks/tokens/final-components.css";
 
-// Comfort Sage, light by default. Flip data-sb-palette / data-sb-mode on
+// Level, light by default. Flip data-sb-palette / data-sb-mode on
 // <html> in devtools to preview the other 11 palettes and dark mode.
-document.documentElement.dataset.wcPalette = "comfort-sage";
-document.documentElement.dataset.wcMode = "light";
+document.documentElement.dataset.sbPalette = "level";
+document.documentElement.dataset.sbMode = "light";
+
 document.body.style.background = "var(--sb-surface)";
 document.body.style.color = "var(--sb-text)";
 document.body.style.fontFamily = "system-ui, sans-serif";
