@@ -1,18 +1,62 @@
 # @steadyblocks/cli
 
-Steadyblocks CLI: `steadyblocks init/add/list` — detects your framework, writes `steadyblocks.json`, and prints the exact install/import/CSS steps. It never installs packages or edits your source.
+The `steadyblocks` CLI: detects your framework and prints exact install/import/CSS steps. It never installs or edits source.
 
-Status: pre-release. This package is not published to npm yet; the install
-and import shapes below are the intended first-release API. See the
-[Steadyblocks repository](https://github.com/wraporians/Wrapcraft) for the
-full component list (66 of 66), theming and release docs.
+Part of [Steadyblocks](https://steadyblocks.dev) — 66 components for React,
+Vue 3, and React Native from one framework-neutral spec per component.
+Full docs: https://steadyblocks.dev · Agent index: https://steadyblocks.dev/llms.txt
+
+> Status: pre-release, `0.0.0`, not published to npm yet. APIs can change
+> before `1.0.0`.
+
+## Install
+
+No install needed once published; run it with your package manager's
+executor:
 
 ```console
-$ steadyblocks init
-$ steadyblocks add button
-$ steadyblocks list
+npx steadyblocks init --palette harbour --mode dark
+npx steadyblocks add button input dialog
+npx steadyblocks list
 ```
 
-`steadyblocks migrate` is not implemented yet. Requires Node >=18.
+Peer dependencies: none. Runtime dependencies: none (the registry is
+embedded at build time).
 
-Licence: MIT (see `LICENSE` in this package).
+## Usage
+
+`init` reads your `package.json`, detects framework and package manager,
+writes `steadyblocks.json`, and prints the install, import, and CSS steps.
+`add <component...>` prints the same steps for components you name and
+records them in `steadyblocks.json`. `list [--json]` prints the registry.
+You, or your agent, run the printed commands — the CLI itself runs no
+installs and edits no source. Detection: `react-native`/`expo` wins over
+`react`, `next` maps to React, `nuxt` to Vue. Svelte, Angular, and Solid
+are detected but have no adapter yet, and `init` says so instead of
+inventing imports.
+
+## What is in here
+
+Commands `init`, `add`, `list`. `steadyblocks migrate` is **not
+implemented** and says so when called.
+
+## Configuration
+
+`steadyblocks.json` in your project root records palette, mode, comfort
+axes, framework, and added components. See `docs/cli.md` in the repo.
+
+## For AI coding agents
+
+Import from the package root. Do not copy component source into your project.
+Semantic tokens only, never hard-coded colours. Preserve ARIA roles, labels,
+keyboard behaviour, and the focus ring. Full rules: `AGENTS.md` in the repo
+and https://steadyblocks.dev/llms.txt. MCP: `@steadyblocks/mcp`.
+
+## Versioning
+
+One shared semver across all `@steadyblocks/*` packages and the registry.
+This package's version always matches the others.
+
+## License
+
+MIT.
