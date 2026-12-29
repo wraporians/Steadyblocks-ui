@@ -1021,7 +1021,7 @@ const MCP_TOOLS = {
   install_component: "Install plan only — exact command, import and setup steps, executes: false. It never runs installs or edits files.",
   check_accessibility: "Static check of a usage snippet or prop config against the core spec rules. Not a full DOM audit.",
   migration_plan: "Not implemented yet — returns a structured not_yet_implemented result describing what exists today and the manual adoption path.",
-  upgrade_diff: "Not implemented yet — pre-release, so there are no released versions to diff. Returns a structured not_yet_implemented result.",
+  upgrade_diff: "Not implemented yet — only 0.1.0 is released so far, so there is no earlier version to diff against. Returns a structured not_yet_implemented result.",
 };
 
 const FRAMEWORKS = [
@@ -1765,7 +1765,7 @@ function homePage(registry, prefix) {
 <p class="eyebrow">[ registry · 66 of 66 ]</p>
 <h1>Agent-ready UI components you actually own</h1>
 <p class="lede">Framework-agnostic components with comfort-first tokens and accessibility built into the contract — installed correctly by you or by your AI coding agent, the same way every time.</p>
-<div class="notice"><p><strong>Pre-release.</strong> Nothing is published to npm yet, so install commands on this site describe the first release. In the repo today, run the built CLI/MCP bins directly. Sixty-six components are implemented for React, Vue and React Native.</p></div>
+<div class="notice"><p><strong>0.1.0 is published on npm.</strong> Install commands on this site install the real packages. Sixty-six components are implemented for React, Vue and React Native.</p></div>
 <div class="hero-actions">
 <a class="sb-button sb-button--primary sb-button--md" href="${prefix}getting-started/">Get started</a>
 <a class="sb-button sb-button--secondary sb-button--md" href="${prefix}components/">Browse components</a>
@@ -1796,7 +1796,7 @@ function gettingStartedPage(registry, prefix) {
 <p class="eyebrow">Getting started</p>
 <h1>Install Steadyblocks</h1>
 <p class="lede">Detect your framework, record your theme, add components. The CLI prints the exact steps; you (or your agent) run them.</p>
-<div class="notice"><p><strong>Pre-release:</strong> nothing is on npm yet, so <code>npx @steadyblocks/cli</code> does not resolve until the first publish. Inside the repo, use the built bin: <code>node packages/cli/dist/index.js</code> after <code>pnpm build</code>. The commands below are the published form.</p></div>
+<div class="notice"><p>Run the CLI without installing: <code>npx @steadyblocks/cli@0.1.0</code>. Inside the repo, use the built bin instead: <code>node packages/cli/dist/index.js</code> after <code>pnpm build</code>.</p></div>
 <h2>1. Initialise</h2>
 ${code(`$ steadyblocks init --palette harbour --mode dark
 Steadyblocks init — framework: react (detected from react, next)
@@ -1863,7 +1863,7 @@ ${code(`{
     }
   }
 }`)}
-<p>Before the first publish, point your MCP client at the built server instead: <code>"command": "node", "args": ["/path/to/steadyblocks/packages/mcp/dist/index.js"]</code>. See <a href="${prefix}agents/">Agents &amp; MCP</a> for the tool list.</p>
+<p>Working in the repo? Point your MCP client at the built server instead: <code>"command": "node", "args": ["/path/to/steadyblocks/packages/mcp/dist/index.js"]</code>. See <a href="${prefix}agents/">Agents &amp; MCP</a> for the tool list.</p>
 <h2>Not implemented yet</h2>
 <p><code>steadyblocks migrate</code> is <strong>not implemented</strong> — there is no migration engine in this release, and the command exits with a clear message pointing at the MCP <code>migration_plan</code> tool, which likewise returns an honest not-yet result. Adoption today is manual: tokens first, then primitives.</p>`;
 }
@@ -2063,7 +2063,7 @@ ${code(`{
     }
   }
 }`)}
-<div class="notice"><p>Pre-release: nothing is on npm yet. Point your MCP client at the built server instead — <code>"command": "node", "args": ["/path/to/steadyblocks/packages/mcp/dist/index.js"]</code> — until the first publish.</p></div>
+<div class="notice"><p><code>@steadyblocks/mcp@0.1.0</code> is published on npm. Working in the repo? Point your MCP client at the built server instead — <code>"command": "node", "args": ["/path/to/steadyblocks/packages/mcp/dist/index.js"]</code>.</p></div>
 <table><thead><tr><th scope="col">Tool</th><th scope="col">What it does</th></tr></thead><tbody>${tools}</tbody></table>
 <h2>Honest limits</h2>
 <ul>
@@ -2148,7 +2148,7 @@ ${body}
 </main>
 </div>
 <footer class="site-footer"><div class="site-footer__inner">
-<p>Steadyblocks — agent-ready UI components for React, Vue and React Native. Pre-release: nothing on npm yet.</p>
+<p>Steadyblocks — agent-ready UI components for React, Vue and React Native. 0.1.0 is published on npm.</p>
 <p><a href="${prefix}llms.txt">llms.txt</a> · <a href="${prefix}registry.json">registry.json</a> · <a href="${prefix}agents/">Agents &amp; MCP</a></p>
 </div></footer>
 <script src="${prefix}assets/site.js" defer></script>

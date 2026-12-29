@@ -49,13 +49,14 @@ test("registry components are present with honest availability", () => {
   assert.doesNotMatch(read("react-native/index.html"), /Dialog is not in the React Native adapter yet/);
 });
 
-test("no placeholder text, honest pre-release status", () => {
+test("no placeholder text, honest release status", () => {
   for (const file of htmlFiles) {
     const html = readFileSync(file, "utf8");
     assert.doesNotMatch(html, /docs placeholder|placeholder for the|coming soon/i, file);
     assert.doesNotMatch(html, /lorem/i, file);
   }
-  assert.match(read("index.html"), /Nothing is published to npm yet/);
+  assert.match(read("index.html"), /0\.1\.0 is published on npm/);
+  assert.doesNotMatch(read("index.html"), /not on npm yet|pre-release/i);
   assert.match(read("getting-started/index.html"), /migrate.*not implemented/is);
   assert.match(read("agents/index.html"), /migration_plan.*not implemented/is);
 });
