@@ -43,13 +43,13 @@
     "model-context-protocol",
     "ai-agents"
   ],
-  "homepage": "https://github.com/wraporians/Wrapcraft#readme",
+  "homepage": "https://github.com/wraporians/Steadyblocks-ui#readme",
   "bugs": {
-    "url": "https://github.com/wraporians/Wrapcraft/issues"
+    "url": "https://github.com/wraporians/Steadyblocks-ui/issues"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/wraporians/Wrapcraft.git",
+    "url": "git+https://github.com/wraporians/Steadyblocks-ui.git",
     "directory": "packages/mcp"
   },
   "publishConfig": {
