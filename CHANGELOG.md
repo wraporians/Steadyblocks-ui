@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Release-1 blockers: CLI command is `npx @steadyblocks/cli` everywhere (was wrong `npx steadyblocks`); every React/Vue anchor now routes href through core `safeHref` and target=_blank through `safeTargetRel`; MCP/llms/docs framework claims corrected (React/Vue/React Native shipped, Svelte/Angular/Solid detected only); release script consumes the Unreleased section, bumps apps + generated CLI registry, and refuses an empty Unreleased.
+
 - README: root README rewritten (why one spec per component, install/usage per adapter, theming/comfort axes, accessibility contract and its limits, agent surfaces, architecture, status in one place) and per-package READMEs for all seven publishable packages refreshed from one template (install, peers, smallest runnable example, theming/configuration, accessibility, agent rules), so npm package pages carry the same contracts as the repo. Pre-release status line stays until first publish.
 - Renamed Wrapcraft to Steadyblocks (steadyblocks.dev owned): packages `@steadyblocks/*`, CSS vars `--sb-*`, `data-sb-*` attributes. Repo renamed to wraporians/Steadyblocks-ui (2026-12-29). npm `@steadyblocks` org claimed.
 

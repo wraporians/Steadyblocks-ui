@@ -90,9 +90,9 @@ deliberate: the same plan logic backs the MCP `install_component` tool, so a
 human and an agent following the plan do exactly the same thing.
 
 ```console
-npx steadyblocks init --palette harbour --mode dark
-npx steadyblocks add button input dialog
-npx steadyblocks list
+npx @steadyblocks/cli init --palette harbour --mode dark
+npx @steadyblocks/cli add button input dialog
+npx @steadyblocks/cli list
 ```
 
 Detection order matters and is handled: `react-native`/`expo` wins over

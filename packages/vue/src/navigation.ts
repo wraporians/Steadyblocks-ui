@@ -966,8 +966,7 @@ export const NavigationMenuLink = defineComponent({
     return () => {
       const { class: _class, ...rest } = attrs;
       return h("a", {
-        ...rest, href: safeHref(props.href),
-        rel: safeTargetRel(attrs.target as string, attrs.rel as string),
+        ...rest, href: safeHref(props.href), rel: safeTargetRel(rest.target as string, rest.rel as string),
         "aria-current": props.active ? "page" : undefined,
         "data-active": props.active || undefined,
         class: navigationMenuLinkClassName(props.active, attrClass(attrs)),

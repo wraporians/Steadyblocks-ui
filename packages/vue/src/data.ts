@@ -628,8 +628,7 @@ export const PaginationLink = defineComponent({
       if (props.href && !props.disabled) {
         return h("a", {
           ...rest,
-          href: safeHref(props.href),
-          rel: safeTargetRel(attrs.target as string, attrs.rel as string),
+          href: safeHref(props.href), rel: safeTargetRel(attrs.target as string, attrs.rel as string),
           class: paginationLinkClassName(attrClass(attrs)),
           "aria-label": label,
           "aria-current": props.current ? "page" : undefined,
@@ -676,7 +675,7 @@ function paginationStep(name: string, direction: -1 | 1) {
           ...rest,
           page: target,
           disabled,
-          href: props.href,
+          href: safeHref(props.href), rel: safeTargetRel(attrs.target as string, attrs.rel as string),
           "aria-label": label,
           onPageChange: (page: number) => emit("page-change", page),
         }, () => direction < 0

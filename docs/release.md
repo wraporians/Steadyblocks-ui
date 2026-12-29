@@ -89,3 +89,40 @@ the audit reports it as SKIP. To adopt it later: create the project, add
 in CI with the token as a CI secret, and only then treat its quality gate
 as part of this release gate. Until a scan actually runs, do not claim
 Sonar results anywhere.
+
+## CI workflow (manual apply — integration cannot write workflows)
+
+Replace `.github/workflows/ci.yml` with exactly this (adds permissions,
+lint:root, test:scripts, test:coverage, audit:prepublish, docs and
+Storybook builds to the existing lint/typecheck/test/build):
+
+```yaml
+name: CI
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm lint
+      - run: pnpm lint:root
+      - run: pnpm typecheck
+      - run: pnpm test
+      - run: pnpm test:scripts
+      - run: pnpm build
+      - run: pnpm test:coverage
+      - run: pnpm audit:prepublish
+      - run: pnpm docs:build
+      - run: pnpm build-storybook
+```

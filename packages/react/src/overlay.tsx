@@ -336,7 +336,7 @@ export interface HoverCardTriggerProps extends Omit<AnchorHTMLAttributes<HTMLAnc
   children?: ReactNode;
 }
 export const HoverCardTrigger = forwardRef<HTMLElement, HoverCardTriggerProps>(function HoverCardTrigger(
-  { href, target, rel, className, onClick, children, ...props }, ref,
+  { href, className, onClick, children, ...props }, ref,
 ) {
   const ctx = useContext(HoverCardContext);
   const common = {
@@ -352,7 +352,7 @@ export const HoverCardTrigger = forwardRef<HTMLElement, HoverCardTriggerProps>(f
   };
   if (href) {
     return (
-      <a {...props} {...common} ref={register as never} href={safeHref(href)} target={target} rel={safeTargetRel(target, rel)} onClick={onClick as never}>
+      <a {...props} {...common} ref={register as never} href={safeHref(href)} rel={safeTargetRel(props.target, props.rel)} onClick={onClick as never}>
         {children}
       </a>
     );

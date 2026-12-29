@@ -1796,7 +1796,7 @@ function gettingStartedPage(registry, prefix) {
 <p class="eyebrow">Getting started</p>
 <h1>Install Steadyblocks</h1>
 <p class="lede">Detect your framework, record your theme, add components. The CLI prints the exact steps; you (or your agent) run them.</p>
-<div class="notice"><p><strong>Pre-release:</strong> nothing is on npm yet, so <code>npx steadyblocks</code> does not resolve until the first publish. Inside the repo, use the built bin: <code>node packages/cli/dist/index.js</code> after <code>pnpm build</code>. The commands below are the published form.</p></div>
+<div class="notice"><p><strong>Pre-release:</strong> nothing is on npm yet, so <code>npx @steadyblocks/cli</code> does not resolve until the first publish. Inside the repo, use the built bin: <code>node packages/cli/dist/index.js</code> after <code>pnpm build</code>. The commands below are the published form.</p></div>
 <h2>1. Initialise</h2>
 ${code(`$ steadyblocks init --palette harbour --mode dark
 Steadyblocks init — framework: react (detected from react, next)
@@ -2148,7 +2148,7 @@ ${body}
 </main>
 </div>
 <footer class="site-footer"><div class="site-footer__inner">
-<p>Steadyblocks — agent-ready, framework-agnostic UI components. Pre-release: nothing on npm yet.</p>
+<p>Steadyblocks — agent-ready UI components for React, Vue and React Native. Pre-release: nothing on npm yet.</p>
 <p><a href="${prefix}llms.txt">llms.txt</a> · <a href="${prefix}registry.json">registry.json</a> · <a href="${prefix}agents/">Agents &amp; MCP</a></p>
 </div></footer>
 <script src="${prefix}assets/site.js" defer></script>

@@ -527,13 +527,13 @@ export interface PaginationLinkProps
 }
 /** Page control: a link when href is given, otherwise a button firing onPageChange. */
 export function PaginationLink({
-  page, current, disabled, onPageChange, href, target, rel, className, children,
+  page, current, disabled, onPageChange, href, className, children,
   "aria-label": ariaLabel, ...props
 }: PaginationLinkProps) {
   const label = ariaLabel ?? (page !== undefined ? paginationPageLabel(page, current) : undefined);
   if (href && !disabled) {
     return (
-      <a {...props} href={safeHref(href)} target={target} rel={safeTargetRel(target, rel)} className={paginationLinkClassName(className)}
+      <a {...props} href={safeHref(href)} rel={safeTargetRel(props.target, props.rel)} className={paginationLinkClassName(className)}
         aria-label={label} aria-current={current ? "page" : undefined}>
         {children ?? page}
       </a>

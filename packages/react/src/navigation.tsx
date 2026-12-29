@@ -482,7 +482,7 @@ export function Menubar({ label = "Menu bar", size = "md", id, className, childr
     "[data-sb-menubar-trigger]") ?? [])];
   const focusTrigger = (value: string) => {
     setFocusedValue(value);
-    triggers().find((el) => el.dataset.wcMenubarTrigger === value)?.focus();
+    triggers().find((el) => el.dataset.sbMenubarTrigger === value)?.focus();
   };
   const focusItem = (value: string, position: "first" | "last") => {
     requestAnimationFrame(() => {
