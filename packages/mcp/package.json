@@ -53,7 +53,8 @@
     "directory": "packages/mcp"
   },
   "publishConfig": {
-    "access": "public"
+    "access": "public",
+    "provenance": true
   },
   "engines": {
     "node": ">=18"

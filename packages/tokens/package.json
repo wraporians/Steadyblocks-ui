@@ -59,6 +59,7 @@
     "directory": "packages/tokens"
   },
   "publishConfig": {
-    "access": "public"
+    "access": "public",
+    "provenance": true
   }
 }
