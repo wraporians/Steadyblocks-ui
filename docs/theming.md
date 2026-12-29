@@ -10,7 +10,7 @@ component CSS.
 ## Palettes
 
 Four curated palettes, each light and dark, each with its own neutrals:
-`level` (default, spruce on cool stone), `harbour` (petrol, data-heavy
+`level` (default, logo blue), `harbour` (petrol, data-heavy
 products), `graphite` (ink accent, blue focus ring), `kiln` (fired clay,
 warm without yellow). The pre-rename names `comfort-sage`, `ocean-depth`,
 `slate-mono` and `terracotta` are aliases of those four for one release.
@@ -36,7 +36,7 @@ Contrast receipts are generated from the token source:
 [contrast-receipts.md](contrast-receipts.md) (`pnpm tokens:receipts`,
 `--check` in the audit). Every curated palette/mode clears WCAG AA for
 text/muted/accent/on-accent pairs and 3:1 for focus/border-strong; muted
-clears AAA (7:1) on surface.
+is at least 6.99:1 on surface (AA; level light is just under AAA).
 
 ## Status colours
 

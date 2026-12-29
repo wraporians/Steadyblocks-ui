@@ -36,7 +36,7 @@ test("contrast receipts match tokens.css, clear AA, and match the audit table", 
   const { markdown, failures } = buildReceipts(root);
   assert.deepEqual(failures, []);
   assert.equal(readFileSync(join(root, "docs/contrast-receipts.md"), "utf8"), markdown);
-  assert.match(markdown, /\| level light \| 15\.56 \| 7\.28 \| 6\.05 \| 6\.52 \|/);
+  assert.match(markdown, /\| level light \| 14\.59 \| 6\.99 \| 5\.11 \| 5\.51 \|/);
   assert.match(markdown, /\| graphite dark \| 15\.39 \| 9\.13 \| 15\.39 \| 14\.75 \|/);
   assert.ok(Math.abs(contrast("#000000", "#ffffff") - 21) < 0.01);
 });
