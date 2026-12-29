@@ -4,9 +4,9 @@ import {
 } from "../src/index.js";
 import type { TableSortDirection } from "@steadyblocks/core";
 const rows = [
-  { name: "Steadyblocks", status: "Active", owner: "Suraj" },
-  { name: "Orbit Forge", status: "Paused", owner: "Suraj" },
-  { name: "Asphalt Rivals", status: "Prototype", owner: "Suraj" },
+  { name: "Steadyblocks", status: "Active", owner: "Alex" },
+  { name: "Orbit Forge", status: "Paused", owner: "Alex" },
+  { name: "Asphalt Rivals", status: "Prototype", owner: "Alex" },
 ];
 export default { title: "Components/Table", component: Table };
 export const Default = () => (

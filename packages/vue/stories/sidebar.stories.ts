@@ -19,7 +19,7 @@ export const Expanded = () => defineComponent({
       h(Sidebar, {
         label: "Primary", title: "Steadyblocks", groups,
         onSelect: (item: { label: string }) => { last.value = item.label; },
-      }, { footer: () => "Signed in as Suraj" }),
+      }, { footer: () => "Signed in as Alex" }),
       h("p", null, `Last selected: ${last.value} — collapse keeps full accessible names.`),
     ]);
   },

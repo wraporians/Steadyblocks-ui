@@ -33,10 +33,10 @@ test("tooltip role=tooltip and describedby", async () => {
 
 test("hover card link trigger and content", async () => {
   const out = await render(h(HoverCard, { open: true }, () => [
-    h(HoverCardTrigger, { href: "/people/suraj" }, () => "@suraj"),
-    h(HoverCardContent, null, () => "Senior Experience Engineer"),
+    h(HoverCardTrigger, { href: "/people/alex" }, () => "@alex"),
+    h(HoverCardContent, null, () => "Software Engineer"),
   ]));
-  assert.match(out, /href="\/people\/suraj"/);
+  assert.match(out, /href="\/people\/alex"/);
   assert.match(out, /aria-expanded="true"/);
   assert.match(out, /role="dialog"/);
 });

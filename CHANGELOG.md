@@ -7,7 +7,7 @@
 ## v0.1.0 — 2026-12-29
 
 - Registry: 66 of 66 components implemented (React, Vue and React Native).
-- Pre-release honesty: nothing is published to npm until Suraj publishes explicitly; this entry does not claim a publish.
+- Pre-release honesty: nothing is published to npm until explicitly published by the maintainer; this entry does not claim a publish.
 
 ### Changes
 

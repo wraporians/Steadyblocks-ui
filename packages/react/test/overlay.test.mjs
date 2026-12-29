@@ -41,9 +41,9 @@ test("tooltip role=tooltip, describedby wiring, hidden while closed", () => {
 
 test("hover card trigger link/button, expanded/controls, content dialog", () => {
   const link = renderToStaticMarkup(h(HoverCard, { open: true },
-    h(HoverCardTrigger, { href: "/people/suraj" }, "@suraj"),
-    h(HoverCardContent, null, h("p", null, "Senior Experience Engineer"))));
-  assert.match(link, /<a[^>]*aria-expanded="true"[^>]*href="\/people\/suraj"/);
+    h(HoverCardTrigger, { href: "/people/alex" }, "@alex"),
+    h(HoverCardContent, null, h("p", null, "Software Engineer"))));
+  assert.match(link, /<a[^>]*aria-expanded="true"[^>]*href="\/people\/alex"/);
   assert.match(link, /role="dialog" aria-labelledby=/);
   const button = renderToStaticMarkup(h(HoverCard, null,
     h(HoverCardTrigger, null, "Preview"), h(HoverCardContent, null, "Card")));

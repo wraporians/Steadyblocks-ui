@@ -255,16 +255,16 @@ import \"@steadyblocks/tokens/display.css\";
 import \"@steadyblocks/tokens/tokens.css\";
 import \"@steadyblocks/tokens/display.css\";
 
-<Avatar name=\"Suraj Sanwal\" src=\"/avatar.png\" />`,
+<Avatar name=\"Alex Rivera\" src=\"/avatar.png\" />`,
     vue: `<script setup>
 import { Avatar } from \"@steadyblocks/vue\";
 import \"@steadyblocks/tokens/tokens.css\";
 import \"@steadyblocks/tokens/display.css\";
 </script>
-<template><Avatar name=\"Suraj Sanwal\" src=\"/avatar.png\" /></template>`,
+<template><Avatar name=\"Alex Rivera\" src=\"/avatar.png\" /></template>`,
     rn: `import { Avatar } from \"@steadyblocks/react-native\";
 
-<Avatar name=\"Suraj Sanwal\" src=\"https://example.com/avatar.png\" />`,
+<Avatar name=\"Alex Rivera\" src=\"https://example.com/avatar.png\" />`,
     rnNote: "Image over initials; accessibilityRole=\"image\" with the name as label.",
   },
   separator: {
@@ -658,9 +658,9 @@ const theme = ref("level");
     summary: "A rich preview of a linked thing — person, repo, product — on hover and focus. The trigger link works without the card.",
     a11y: ["Trigger is a real link (href) or button with aria-expanded and aria-controls.", "Opens after 700ms hover/focus; moving into the card keeps it open; leaving closes after 300ms.", "Tab reaches links inside; Escape closes and returns focus to the trigger."],
     agentRules: ['Import HoverCard, HoverCardTrigger, HoverCardContent from the package root.', "Never hide essential actions only in a hover card.", "The trigger destination must work without hovering."],
-    react: `import { HoverCard, HoverCardTrigger, HoverCardContent } from "@steadyblocks/react";\nimport "@steadyblocks/tokens/overlay.css";\n\n<HoverCard>\n  <HoverCardTrigger href="/people/suraj">@suraj</HoverCardTrigger>\n  <HoverCardContent>Senior Experience Engineer…</HoverCardContent>\n</HoverCard>`,
-    vue: `<script setup>\nimport { HoverCard, HoverCardTrigger, HoverCardContent } from "@steadyblocks/vue";\n</script>\n<template><HoverCard><HoverCardTrigger href="/people/suraj">@suraj</HoverCardTrigger><HoverCardContent>…</HoverCardContent></HoverCard></template>`,
-    rn: `import { HoverCard, HoverCardTrigger, HoverCardContent } from "@steadyblocks/react-native";\n\n<HoverCard><HoverCardTrigger>@suraj</HoverCardTrigger><HoverCardContent title="Suraj Sanwal">…</HoverCardContent></HoverCard>`,
+    react: `import { HoverCard, HoverCardTrigger, HoverCardContent } from "@steadyblocks/react";\nimport "@steadyblocks/tokens/overlay.css";\n\n<HoverCard>\n  <HoverCardTrigger href="/people/alex">@alex</HoverCardTrigger>\n  <HoverCardContent>Software Engineer…</HoverCardContent>\n</HoverCard>`,
+    vue: `<script setup>\nimport { HoverCard, HoverCardTrigger, HoverCardContent } from "@steadyblocks/vue";\n</script>\n<template><HoverCard><HoverCardTrigger href="/people/alex">@alex</HoverCardTrigger><HoverCardContent>…</HoverCardContent></HoverCard></template>`,
+    rn: `import { HoverCard, HoverCardTrigger, HoverCardContent } from "@steadyblocks/react-native";\n\n<HoverCard><HoverCardTrigger>@alex</HoverCardTrigger><HoverCardContent title="Alex Rivera">…</HoverCardContent></HoverCard>`,
     rnNote: "Press toggles the preview Modal (no hover on native); navigation stays the app's job.",
   },
   sheet: {
@@ -1163,7 +1163,7 @@ function badgeDemo() {
 function avatarDemo() {
   return `<div class="demo"><p class="demo__label">Live demo — initials fallback, sizes</p>
 <div class="demo__row">
-<span class="sb-avatar sb-avatar--sm" role="img" aria-label="Suraj Sanwal"><span aria-hidden="true">SS</span></span>
+<span class="sb-avatar sb-avatar--sm" role="img" aria-label="Alex Rivera"><span aria-hidden="true">AR</span></span>
 <span class="sb-avatar sb-avatar--md" role="img" aria-label="Ada Lovelace"><span aria-hidden="true">AL</span></span>
 <span class="sb-avatar sb-avatar--lg" role="img" aria-label="Grace Hopper"><span aria-hidden="true">GH</span></span>
 </div></div>`;
@@ -1325,9 +1325,9 @@ function tooltipDemo(){return `<div class="demo"><p class="demo__label">Live dem
 <noscript><p class="notice">The tooltip demo needs JavaScript; the hint text is "Save changes".</p></noscript></div>`;}
 function hoverCardDemo(prefix){return `<div class="demo"><p class="demo__label">Live demo — hover or Tab to the link</p>
 <p style="padding:1rem 0 7rem">Built by <span class="sb-hover-card" data-sb-overlay="hover">
-<a class="sb-hover-card__trigger" id="demo-hover-trigger" href="${prefix}components/hover-card/" aria-expanded="false" aria-controls="demo-hover-content">@suraj</a>
+<a class="sb-hover-card__trigger" id="demo-hover-trigger" href="${prefix}components/hover-card/" aria-expanded="false" aria-controls="demo-hover-content">@alex</a>
 <span class="sb-hover-card__content sb-overlay--bottom sb-overlay--align-start" id="demo-hover-content" role="dialog" aria-labelledby="demo-hover-trigger" data-state="closed" data-sb-overlay-content hidden>
-<strong>Suraj Sanwal</strong><br>Senior Experience Engineer — React, Next.js, React Native, GenAI.<br><a href="${prefix}components/hover-card/">View profile</a>
+<strong>Alex Rivera</strong><br>Software Engineer — React, Next.js, React Native.<br><a href="${prefix}components/hover-card/">View profile</a>
 </span></span> — the link works without the card.</p>
 <noscript><p class="notice">The hover card demo needs JavaScript; the link still works.</p></noscript></div>`;}
 function sheetDemo(){return `<div class="demo"><p class="demo__label">Live demo — modal edge panel</p>
@@ -1751,7 +1751,7 @@ function sidebarDemo(){return `<div class="demo"><p class="demo__label">Live dem
 <ul class="sb-sidebar__list">
 <li><button type="button" class="sb-sidebar__item" data-sb-sidebar-item data-label="Settings"><span class="sb-sidebar__item-label">Settings</span></button></li>
 </ul></div>
-<div class="sb-sidebar__footer">Signed in as Suraj</div>
+<div class="sb-sidebar__footer">Signed in as Alex</div>
 </nav></div>`;}
 
 

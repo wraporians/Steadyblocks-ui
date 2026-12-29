@@ -8,10 +8,10 @@ const render = (vnode) => renderToString(createSSRApp({ render: () => vnode }));
 
 test("badge and avatar fallback", async () => {
   assert.match(await render(h(Badge, { variant: "danger" }, () => "Failed")), /sb-badge--danger[^>]*>Failed</);
-  const avatar = await render(h(Avatar, { name: "Suraj Sanwal" }));
-  assert.match(avatar, /role="img" aria-label="Suraj Sanwal"/);
-  assert.match(avatar, />SS</);
-  assert.match(await render(h(Avatar, { name: "Suraj Sanwal", src: "/a.png" })), /<img[^>]*alt="Suraj Sanwal"/);
+  const avatar = await render(h(Avatar, { name: "Alex Rivera" }));
+  assert.match(avatar, /role="img" aria-label="Alex Rivera"/);
+  assert.match(avatar, />AR</);
+  assert.match(await render(h(Avatar, { name: "Alex Rivera", src: "/a.png" })), /<img[^>]*alt="Alex Rivera"/);
 });
 
 test("separator, skeleton, spinner semantics", async () => {

@@ -95,7 +95,7 @@ a fresh clone has no `dist` until `pnpm build` runs, and with the `files`
 whitelist an unbuilt pack would contain only README/LICENSE/package.json —
 always build first.
 
-## Remaining manual publish steps (Suraj only)
+## Remaining manual publish steps (maintainer only)
 
 1. **Name/scope decision first.** Publishing under `@steadyblocks/*` while a
    rename is still open would make the rename a breaking migration for

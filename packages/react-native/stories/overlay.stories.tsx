@@ -22,9 +22,9 @@ export const All = () => (
         <TooltipContent>Save changes</TooltipContent>
       </Tooltip>
       <HoverCard>
-        <HoverCardTrigger>@suraj</HoverCardTrigger>
-        <HoverCardContent title="Suraj Sanwal">
-          Senior Experience Engineer — press toggles the preview (no hover on native).
+        <HoverCardTrigger>@alex</HoverCardTrigger>
+        <HoverCardContent title="Alex Rivera">
+          Software Engineer — press toggles the preview (no hover on native).
         </HoverCardContent>
       </HoverCard>
       <Sheet side="right">

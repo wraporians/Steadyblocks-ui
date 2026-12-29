@@ -2,7 +2,7 @@
 
 Steadyblocks is pre-release: registry and every package are at `0.1.0`,
 nothing is published to npm, and no git tag exists. Publishing, pushing a
-tag, and announcing a release are Suraj's explicit steps — no script here
+tag, and announcing a release are explicit maintainer steps — no script here
 does them.
 
 There is no changesets setup in this repo. All packages share one version
@@ -55,7 +55,7 @@ while WARN/SKIP items remain.
 ```console
 $ pnpm release -- --bump minor            # dry-run (default): plan only, changes nothing
 $ pnpm release -- --bump patch --dry-run  # explicit dry-run
-$ pnpm release -- --bump major --execute  # real run: Suraj only
+$ pnpm release -- --bump major --execute  # real run: maintainer only
 $ pnpm release -- --bump minor --execute --no-tag  # branch version-bump PR: no tag, no publish
 ```
 
@@ -77,7 +77,7 @@ $ pnpm release -- --bump minor --execute --no-tag  # branch version-bump PR: no 
   still requires the audit, a clean tree and a non-empty Unreleased, but
   creates no tag and does not require `main`. Tagging after merge and
   publishing stay manual.
-- It **never publishes to npm and never pushes**. After a real run, Suraj
+- It **never publishes to npm and never pushes**. After a real run, the maintainer
   reviews the commit/tag, pushes, and publishes via the provenance CI path below.
 
 Version math is plain semver on the shared version: major resets
@@ -141,7 +141,7 @@ supported CI (GitHub Actions, GitHub-hosted runner) with
 and each package's `repository.url` matches that repo (already
 `git+https://github.com/wraporians/Steadyblocks-ui.git` on all seven).
 So the repo must be made public before the first provenance publish —
-that timing is Suraj's call, and nothing here flips it.
+that timing is a maintainer decision, and nothing here flips it.
 
 Two hard constraints shape the sequence:
 
@@ -154,7 +154,7 @@ Two hard constraints shape the sequence:
    That is the chosen bootstrap: token for 0.1.0 only, revoked right
    after, trusted publishing (no token) from the next version on.
 
-### One-time setup (Suraj, in order)
+### One-time setup (maintainer, in order)
 
 1. Merge this change and the motion PR (either order; they touch
    disjoint files except `CHANGELOG.md`, which this change deliberately
@@ -170,7 +170,7 @@ Two hard constraints shape the sequence:
    Actions secret `NPM_TOKEN` (repo Settings → Secrets and variables →
    Actions). Never paste it into chat, code, or docs.
 4. Create the GitHub environment `npm` (Settings → Environments) with
-   required reviewer = Suraj, so the publish job pauses for approval.
+   required reviewer = a maintainer, so the publish job pauses for approval.
 5. Tag and push `v0.1.0` on the merged main commit. The workflow runs
    the full gate, then publishes in dependency order. Approve the
    `npm` environment when prompted.

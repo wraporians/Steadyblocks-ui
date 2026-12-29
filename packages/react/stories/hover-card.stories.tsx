@@ -4,11 +4,11 @@ export const Default = () => (
   <p style={{ padding: 64 }}>
     Built by{" "}
     <HoverCard>
-      <HoverCardTrigger href="https://example.com/people/suraj">@suraj</HoverCardTrigger>
+      <HoverCardTrigger href="https://example.com/people/alex">@alex</HoverCardTrigger>
       <HoverCardContent>
-        <strong>Suraj Sanwal</strong>
-        <p>Senior Experience Engineer — React, Next.js, React Native, GenAI. Hover or focus, then Tab into the card; Escape returns focus.</p>
-        <a href="https://example.com/people/suraj">View profile</a>
+        <strong>Alex Rivera</strong>
+        <p>Software Engineer — Hover or focus, then Tab into the card; Escape returns focus.</p>
+        <a href="https://example.com/people/alex">View profile</a>
       </HoverCardContent>
     </HoverCard>{" "}
     — the link works without the card.

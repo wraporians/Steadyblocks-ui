@@ -14,7 +14,7 @@ test("anchors drop javascript: hrefs (safeHref) but keep safe ones", () => {
     h(Attachment, { name: "report.pdf", href: EVIL }),
     h(BreadcrumbLink, { href: EVIL }, "Home"),
     h(Empty, { title: "Nothing here", actionLabel: "Retry", href: EVIL }),
-    h(HoverCard, null, h(HoverCardTrigger, { href: EVIL }, "@suraj")),
+    h(HoverCard, null, h(HoverCardTrigger, { href: EVIL }, "@alex")),
     h(Item, { title: "Project", href: EVIL }),
     h(NavigationMenuLink, { href: EVIL }, "Docs"),
     h(PaginationLink, { page: 2, href: EVIL }),
@@ -43,7 +43,7 @@ test("target=_blank anchors always carry rel=noopener noreferrer", () => {
     h(BreadcrumbLink, { href: "https://example.com", target: "_blank" }, "Home"),
     h(NavigationMenuLink, { href: "https://example.com", target: "_blank", rel: "nofollow" }, "Docs"),
     h(PaginationLink, { page: 2, href: "/page/2", target: "_blank" }),
-    h(HoverCard, null, h(HoverCardTrigger, { href: "https://example.com", target: "_blank" }, "@suraj")),
+    h(HoverCard, null, h(HoverCardTrigger, { href: "https://example.com", target: "_blank" }, "@alex")),
   ]) {
     const out = renderToStaticMarkup(node);
     assert.match(out, /target="_blank"/, out);
@@ -58,7 +58,7 @@ test("target=_blank anchors always carry rel=noopener noreferrer", () => {
 
 test("Avatar image sends no Referer", () => {
   const out = renderToStaticMarkup(
-    h(Avatar, { name: "Suraj Sanwal", src: "https://example.com/avatar.png" }),
+    h(Avatar, { name: "Alex Rivera", src: "https://example.com/avatar.png" }),
   );
   assert.match(out, /referrerPolicy="no-referrer"/);
 });

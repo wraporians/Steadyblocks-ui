@@ -12,12 +12,12 @@ test("badge renders variant text, not interactive", () => {
 });
 
 test("avatar fallback initials with accessible name; image alt from name", () => {
-  const fallback = renderToStaticMarkup(h(Avatar, { name: "Suraj Sanwal", size: "lg" }));
+  const fallback = renderToStaticMarkup(h(Avatar, { name: "Alex Rivera", size: "lg" }));
   assert.match(fallback, /sb-avatar sb-avatar--lg/);
-  assert.match(fallback, /role="img" aria-label="Suraj Sanwal"/);
-  assert.match(fallback, /aria-hidden="true">SS</);
-  const img = renderToStaticMarkup(h(Avatar, { name: "Suraj Sanwal", src: "/a.png" }));
-  assert.match(img, /<img[^>]*alt="Suraj Sanwal"/);
+  assert.match(fallback, /role="img" aria-label="Alex Rivera"/);
+  assert.match(fallback, /aria-hidden="true">AR</);
+  const img = renderToStaticMarkup(h(Avatar, { name: "Alex Rivera", src: "/a.png" }));
+  assert.match(img, /<img[^>]*alt="Alex Rivera"/);
 });
 
 test("separator decorative hidden, semantic horizontal is hr, vertical role", () => {

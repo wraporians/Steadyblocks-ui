@@ -13,7 +13,7 @@
  *   node scripts/release.mjs --bump patch --dry-run  # explicit dry-run
  *   node scripts/release.mjs --bump major --execute  # real release commit+tag
  *
- * A real run is Suraj's explicit step. It requires: pre-publish audit
+ * A real run is an explicit maintainer step. It requires: pre-publish audit
  * passing (scripts/audit-prepublish.mjs, waivers must be passed through
  * explicitly), a clean git tree, the main branch, and a free tag. It
  * writes versions + CHANGELOG.md + docs/releases/<version>.md, commits
@@ -88,7 +88,7 @@ export function changelogEntry({ version, date, components, target, commits, unr
     `## v${version} — ${date}`,
     "",
     `- Registry: ${components} of ${target} components implemented (React, Vue and React Native).`,
-    "- Pre-release honesty: nothing is published to npm until Suraj publishes explicitly; this entry does not claim a publish.",
+    "- Pre-release honesty: nothing is published to npm until explicitly published by the maintainer; this entry does not claim a publish.",
   ];
   if (unreleased) lines.push("", "### Changes", "", unreleased);
   if (commits?.length) {
@@ -168,7 +168,7 @@ export function buildReleasePlan(root, { bump = "minor", date, noTag = false } =
       "",
       "- Pre-publish audit (`pnpm audit:prepublish`) passed, or waivers are recorded in the release commit message.",
       "- `pnpm typecheck`, `pnpm test`, Storybook builds and docs build passed (see docs/release.md).",
-      "- Publishing to npm and pushing the tag are Suraj's explicit manual steps.",
+      "- Publishing to npm and pushing the tag are explicit manual maintainer steps.",
       "",
     ].join("\n"),
     git: state,
@@ -195,7 +195,7 @@ export function formatPlan(plan, { dryRun, noTag = false }) {
     "",
     plan.changelogEntry,
     dryRun
-      ? "Dry-run only: no files written, no commit, no tag, no publish. Re-run with --execute to release (Suraj's explicit step)."
+      ? "Dry-run only: no files written, no commit, no tag, no publish. Re-run with --execute to release (explicit maintainer step)."
       : noTag
         ? "Executing: writing files and committing the bump only. No tag, no publish, no push."
         : "Executing: writing files, committing, and creating the annotated tag locally. No publish, no push.",
@@ -292,7 +292,7 @@ if (isMain) {
       if (args.execute) {
         const result = executeRelease(root, plan, { waivers: args.waivers, noTag: args.noTag });
         console.log(result.tag
-          ? `\nReleased locally: ${result.tag}. Not published, not pushed — those are Suraj's explicit steps.`
+          ? `\nReleased locally: ${result.tag}. Not published, not pushed — those are explicit maintainer steps.`
           : `\nVersion bump prepared: v${result.version}. No tag created, not published, not pushed.`);
       }
     }

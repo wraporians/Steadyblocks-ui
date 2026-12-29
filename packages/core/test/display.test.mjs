@@ -29,7 +29,7 @@ test("class names cover variants and sizes", () => {
 });
 
 test("avatar initials", () => {
-  assert.equal(avatarInitials("Suraj Sanwal"), "SS");
+  assert.equal(avatarInitials("Alex Rivera"), "AR");
   assert.equal(avatarInitials("Ada"), "A");
   assert.equal(avatarInitials("  grace   brewster hopper "), "GB");
   assert.equal(avatarInitials(""), "?");

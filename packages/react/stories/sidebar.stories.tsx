@@ -17,7 +17,7 @@ export const Expanded = () => {
   return (
     <div>
       <Sidebar label="Primary" title="Steadyblocks" groups={groups}
-        footer="Signed in as Suraj" onSelect={(item) => setLast(item.label)} />
+        footer="Signed in as Alex" onSelect={(item) => setLast(item.label)} />
       <p>Last selected: {last} — collapse keeps full accessible names.</p>
     </div>
   );

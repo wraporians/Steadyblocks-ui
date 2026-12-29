@@ -5,11 +5,11 @@ export const Default = () =>
   h("p", { style: "padding:64px" }, [
     "Built by ",
     h(HoverCard, null, () => [
-      h(HoverCardTrigger, { href: "https://example.com/people/suraj" }, () => "@suraj"),
+      h(HoverCardTrigger, { href: "https://example.com/people/alex" }, () => "@alex"),
       h(HoverCardContent, null, () => [
-        h("strong", null, "Suraj Sanwal"),
-        h("p", null, "Senior Experience Engineer. Hover or focus, then Tab into the card; Escape returns focus."),
-        h("a", { href: "https://example.com/people/suraj" }, "View profile"),
+        h("strong", null, "Alex Rivera"),
+        h("p", null, "Software Engineer. Hover or focus, then Tab into the card; Escape returns focus."),
+        h("a", { href: "https://example.com/people/alex" }, "View profile"),
       ]),
     ]),
     " — the link works without the card.",

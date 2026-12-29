@@ -19,7 +19,7 @@ export const avatarSpec: ComponentSpec = {
   ],
 };
 
-/** Up to two initials from a display name: "Suraj Sanwal" -> "SS", "Ada" -> "A". */
+/** Up to two initials from a display name: "Alex Rivera" -> "AR", "Ada" -> "A". */
 export function avatarInitials(name?: string): string {
   const parts = (name ?? "").trim().split(/\s+/).filter(Boolean);
   if (!parts.length) return "?";

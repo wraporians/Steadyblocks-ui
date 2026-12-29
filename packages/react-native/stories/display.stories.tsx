@@ -6,7 +6,7 @@ export const All = () => (
   <SteadyblocksProvider>
     <View style={{ padding: 16, gap: 16 }}>
       <Badge variant="success">Passed</Badge>
-      <Avatar name="Suraj Sanwal" size="lg" />
+      <Avatar name="Alex Rivera" size="lg" />
       <Separator />
       <Skeleton variant="text" width={180} />
       <Spinner label="Loading projects" />

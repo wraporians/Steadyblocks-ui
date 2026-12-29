@@ -8,11 +8,11 @@ import "@steadyblocks/tokens/tokens.css";
 import "@steadyblocks/tokens/overlay.css"; // web only
 
 <HoverCard>
-  <HoverCardTrigger href="/people/suraj">@suraj</HoverCardTrigger>
+  <HoverCardTrigger href="/people/alex">@alex</HoverCardTrigger>
   <HoverCardContent>
-    <strong>Suraj Sanwal</strong>
-    <p>Senior Experience Engineer…</p>
-    <a href="/people/suraj">View profile</a>
+    <strong>Alex Rivera</strong>
+    <p>Software Engineer…</p>
+    <a href="/people/alex">View profile</a>
   </HoverCardContent>
 </HoverCard>
 ```

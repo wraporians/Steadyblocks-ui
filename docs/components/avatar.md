@@ -7,7 +7,7 @@ import { Avatar } from "@steadyblocks/react"; // or @steadyblocks/vue, @steadybl
 import "@steadyblocks/tokens/tokens.css";
 import "@steadyblocks/tokens/display.css"; // web only
 
-<Avatar name="Suraj Sanwal" src="/avatar.png" />
+<Avatar name="Alex Rivera" src="/avatar.png" />
 <Avatar name="Ada Lovelace" size="lg" />
 ```
 
