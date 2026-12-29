@@ -1,4 +1,0 @@
-
-> @steadyblocks/core@0.0.0 build /home/hatch/workspace/steadyblocks-rn-dialog/packages/core
-> tsc -p tsconfig.json
-

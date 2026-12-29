@@ -1,4 +1,0 @@
-
-> @steadyblocks/mcp@0.0.0 lint /home/hatch/workspace/steadyblocks-rn-dialog/packages/mcp
-> eslint src test --config ../../eslint.config.mjs
-

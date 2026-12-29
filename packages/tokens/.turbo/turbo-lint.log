@@ -1,4 +1,0 @@
-
-> @steadyblocks/tokens@0.0.0 lint /home/hatch/workspace/steadyblocks-rn-dialog/packages/tokens
-> eslint src test --config ../../eslint.config.mjs
-

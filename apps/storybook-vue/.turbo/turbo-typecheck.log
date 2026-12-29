@@ -1,4 +1,0 @@
-
-> @steadyblocks/storybook-vue@0.0.0 typecheck /home/hatch/workspace/steadyblocks-rn-dialog/apps/storybook-vue
-> tsc -p tsconfig.json --noEmit
-

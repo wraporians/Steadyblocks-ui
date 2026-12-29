@@ -1,4 +1,0 @@
-
-> @steadyblocks/react@0.0.0 typecheck /home/hatch/workspace/steadyblocks-rn-dialog/packages/react
-> tsc -p tsconfig.json --noEmit
-
