@@ -40,6 +40,7 @@
 .sb-typography--small{font-size:var(--sb-text-small);line-height:1.55}
 .sb-typography--muted{font-size:calc(var(--sb-text-body)*.9375);line-height:1.6;color:var(--sb-muted);max-width:65ch}
 .sb-typography--code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:var(--sb-text-code);background:var(--sb-surface-sunken);border:1px solid var(--sb-border);border-radius:var(--sb-radius-control);padding:var(--sb-space-0-5) var(--sb-space-1-5)}
+.sb-breadcrumb__link{transition:background-color var(--sb-motion-fast) var(--sb-ease-out),color var(--sb-motion-fast) var(--sb-ease-out),border-color var(--sb-motion-fast) var(--sb-ease-out)}
 @media (prefers-reduced-motion:reduce){.sb-breadcrumb__link{transition:none}}
 @media (forced-colors:active){.sb-aspect-ratio,.sb-kbd,.sb-typography--code{border:1px solid ButtonText}.sb-breadcrumb__link:focus-visible{outline-color:Highlight}.sb-breadcrumb__separator,.sb-sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 .sb-breadcrumb__ellipsis{color:ButtonText}.sb-button-group__separator{background:ButtonText}}
