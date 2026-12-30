@@ -13,9 +13,10 @@
 .sb-dropdown-menu__trigger:hover:not(:disabled){border-color:var(--sb-muted)}
 .sb-dropdown-menu__trigger:focus-visible{outline:2px solid var(--sb-focus);outline-offset:2px}
 .sb-dropdown-menu__trigger:disabled{cursor:not-allowed;opacity:.55}
-.sb-dropdown-menu__content{position:absolute;top:calc(100% + var(--sb-space-1-5));left:0;z-index:50;min-width:14rem;max-width:min(20rem,90vw);padding:var(--sb-space-1-5);background:var(--sb-surface-raised);color:var(--sb-text);border:1px solid var(--sb-border);border-radius:var(--sb-radius-surface);box-shadow:var(--sb-elevation-overlay)}
-.sb-dropdown-menu__content--center{left:50%;transform:translateX(-50%)}
-.sb-dropdown-menu__content--end{left:auto;right:0}
+.sb-dropdown-menu__content{position:absolute;top:calc(100% + var(--sb-space-1-5));left:0;transform-origin:top left;z-index:50;min-width:14rem;max-width:min(20rem,90vw);padding:var(--sb-space-1-5);background:var(--sb-surface-raised);color:var(--sb-text);border:1px solid var(--sb-border);border-radius:var(--sb-radius-surface);box-shadow:var(--sb-elevation-overlay)}
+.sb-dropdown-menu__content--start{transform-origin:top left}
+.sb-dropdown-menu__content--center{left:50%;translate:-50% 0;transform-origin:top center}
+.sb-dropdown-menu__content--end{left:auto;right:0;transform-origin:top right}
 .sb-dropdown-menu__content[hidden]{display:none}
 .sb-dropdown-menu__item{font:inherit;font-size:var(--sb-text-body);display:flex;align-items:center;gap:var(--sb-space-2);width:100%;box-sizing:border-box;text-align:left;color:var(--sb-text);background:transparent;border:0;border-radius:var(--sb-radius-control);min-height:var(--sb-control-height);padding:var(--sb-space-2-5) var(--sb-space-3);cursor:pointer}
 .sb-dropdown-menu__item:hover:not(:disabled),.sb-dropdown-menu__item:focus-visible{background:var(--sb-surface);outline:2px solid var(--sb-focus);outline-offset:-2px}
@@ -37,7 +38,7 @@
 .sb-select--lg .sb-select__trigger{min-height:var(--sb-control-height-lg);padding:var(--sb-space-3) var(--sb-space-4);font-size:calc(var(--sb-text-body)*1.0625)}
 .sb-select__value[data-placeholder="true"]{color:var(--sb-muted)}
 .sb-select__chevron{flex:none;color:var(--sb-muted)}
-.sb-select__content{position:absolute;top:calc(100% + var(--sb-space-1-5));left:0;right:0;z-index:50;max-height:18rem;overflow:auto;padding:var(--sb-space-1-5);background:var(--sb-surface-raised);color:var(--sb-text);border:1px solid var(--sb-border-strong);border-radius:var(--sb-radius-surface);box-shadow:var(--sb-elevation-overlay)}
+.sb-select__content{position:absolute;top:calc(100% + var(--sb-space-1-5));left:0;right:0;transform-origin:top center;z-index:50;max-height:18rem;overflow:auto;padding:var(--sb-space-1-5);background:var(--sb-surface-raised);color:var(--sb-text);border:1px solid var(--sb-border-strong);border-radius:var(--sb-radius-surface);box-shadow:var(--sb-elevation-overlay)}
 .sb-select__content[hidden]{display:none}
 .sb-select__group-label{font-size:var(--sb-text-caption);font-weight:700;color:var(--sb-muted);padding:var(--sb-space-2) var(--sb-space-3) var(--sb-space-1)}
 .sb-select__option{display:flex;align-items:center;gap:var(--sb-space-2);min-height:var(--sb-control-height);padding:var(--sb-space-2-5) var(--sb-space-3);border-radius:var(--sb-radius-control);cursor:pointer;color:var(--sb-text)}
@@ -81,5 +82,12 @@
 .sb-scroll-area__viewport::-webkit-scrollbar-track{background:var(--sb-surface-sunken)}
 .sb-scroll-area__viewport:focus-visible{outline:2px solid var(--sb-focus);outline-offset:2px}
 .sb-pagination__link[aria-current="page"]:hover:not(:disabled){background:var(--sb-accent-hover);border-color:var(--sb-accent-hover)}
+.sb-dropdown-menu__trigger,.sb-select__trigger,.sb-pagination__link{transition:background-color var(--sb-motion-fast) var(--sb-ease-out),color var(--sb-motion-fast) var(--sb-ease-out),border-color var(--sb-motion-fast) var(--sb-ease-out)}
 @media (prefers-reduced-motion:reduce){.sb-dropdown-menu__trigger,.sb-select__trigger,.sb-pagination__link{transition:none}}
+/* Origin-aware enter (origins above): fade + scale from the trigger edge.
+   sb-overlay-in mirrors overlay.css so this file works standalone; the
+   independent scale/translate properties keep align-center centred.
+   Focus lands immediately — animation never delays or moves it. */
+@media (prefers-reduced-motion:no-preference){.sb-dropdown-menu__content:not([hidden]),.sb-select__content:not([hidden]){animation:sb-overlay-in var(--sb-motion-fast) var(--sb-ease-out)}@keyframes sb-overlay-in{from{opacity:0;scale:.98}to{opacity:1;scale:1}}}
+@media (prefers-reduced-motion:reduce){.sb-dropdown-menu__trigger,.sb-dropdown-menu__content,.sb-select__trigger,.sb-select__content,.sb-pagination__link{transition:none;animation:none}}
 @media (forced-colors:active){.sb-dropdown-menu__trigger,.sb-dropdown-menu__content,.sb-select__trigger,.sb-select__content,.sb-table__wrapper,.sb-pagination__link,.sb-scroll-area{border:1px solid ButtonText}.sb-dropdown-menu__item:focus-visible,.sb-select__trigger:focus-visible,.sb-select__option[data-highlighted="true"],.sb-table__sort:focus-visible,.sb-pagination__link:focus-visible,.sb-scroll-area__viewport:focus-visible{outline-color:Highlight}.sb-pagination__link[aria-current="page"]{background:Highlight;color:HighlightText}.sb-table__row[data-selected="true"]{box-shadow:inset var(--sb-space-1) 0 0 Highlight}}

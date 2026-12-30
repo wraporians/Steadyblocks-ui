@@ -1586,8 +1586,8 @@ export function upgradeDiffTool(args: Args = {}) {
     toVersion: str(args, "toVersion") ?? str(args, "to") ?? null,
     currentVersion: version,
     message:
-      `Steadyblocks registry v${version} is the only released version so far, so there is no earlier version to diff against. ` +
-      "upgrade_diff will compare registry/component contracts between two published versions once a second version is published.",
+      `No automated version diff yet (registry v${version}). Read the target version in CHANGELOG.md and the migration guide on steadyblocks.dev; ` +
+      "upgrade_diff will compare registry/component contracts between two published versions in a later release.",
     existsToday: {
       registry: "registry/registry.json (components, implementations, themes, tooling)",
       components: componentNames(),

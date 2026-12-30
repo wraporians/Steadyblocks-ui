@@ -74,6 +74,18 @@ Independent of palette and mode, set on the same root element:
 | `data-sb-motion` | `full` (default) / `reduced` / `none` | `--sb-motion-fast/base/slow` 120/200/320, 0/80/120, 0/0/0ms; `--sb-motion-spin` 800/1600/1600ms |
 | `data-sb-text-size` | `standard` (default) / `large` / `larger` | `--sb-font-scale` 1/1.125/1.25, `--sb-base-font-size` |
 
+Anchored panels (Popover/Tooltip/HoverCard, DropdownMenu, Select,
+ContextMenu, Menubar, NavigationMenu; Sheet/Drawer from their anchored
+side) enter origin-aware: one shared `sb-overlay-in` keyframe (fade +
+scale .98→1, independent `scale`/`translate` properties so align-center
+centring is never overwritten) with `transform-origin` on the
+trigger-facing edge/corner for the placement, at `--sb-motion-fast`
+(menus/select) or `--sb-motion-base`/`slow` (popover/sheet). It is
+CSS-only — React and Vue get it from the same stylesheet, focus lands
+immediately and is never moved or delayed by it, and
+`data-sb-motion="none"`/`"reduced"` plus `prefers-reduced-motion` make
+it instant. React Native keeps native Modal presentation.
+
 Component CSS consumes these: control min-heights and inline padding,
 menu/table/calendar targets, gaps and padding (space scale × density),
 every component font size (type scale × font scale), and every
@@ -88,4 +100,9 @@ the same values as numbers (React Native), and `comfortAttributes()` /
 `comfortToCssVariables()` map them back to attributes/variables. On React
 Native, `SteadyblocksProvider` takes `density`/`motion`/`textSize` props
 mirroring the data attributes; Button/Input metrics scale with them and
-hitSlop keeps touch targets at ≥44dp in compact density.
+hitSlop keeps touch targets at ≥44dp in compact density. MessageScroller
+smooth-scrolls only under full motion with no OS reduced-motion preference
+(React/Vue read the nearest `data-sb-motion` ancestor + `matchMedia`; React
+Native reads provider `comfort.motion` + `AccessibilityInfo`, exposed as
+`useReduceMotion()`), and the React Native Skeleton pulse is static under
+reduced/none motion or OS reduce-motion.

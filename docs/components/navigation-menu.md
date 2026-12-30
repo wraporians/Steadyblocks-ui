@@ -30,4 +30,5 @@ import "@steadyblocks/tokens/navigation.css"; // web only
 - Tab moves through triggers and links in order. Enter/Space toggles a panel, ArrowDown opens it and focuses the first link, ArrowLeft/ArrowRight (ArrowUp/ArrowDown when vertical) move between triggers with Home/End, and Escape closes the panel and returns focus to its trigger.
 - Controlled open panel (`value`/`onValueChange`, Vue `v-model`; `null` closes all) or uncontrolled (`defaultValue`). Panels hold links, not forms or actions.
 - React Native: labelled list of link-role Pressables (≥44dp, `active` maps to selected state and `aria-current`); disclosure panels render inline below the trigger; navigation itself is the app's `onPress` (`href` is web parity).
+- Enter motion is origin-aware CSS only: fade + scale .98→1 from the trigger corner (`--sb-motion-fast`). Focus is never delayed or moved by it; `data-sb-motion="none"`/`"reduced"` and `prefers-reduced-motion` make it instant. React Native panels stay inline.
 - Semantic tokens only (`--sb-surface-raised`, `--sb-text`, `--sb-accent`, `--sb-focus`); forced colours and reduced motion respected.

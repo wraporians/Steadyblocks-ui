@@ -68,5 +68,6 @@
 .sb-toast__dismiss:hover{border-color:var(--sb-border-strong);color:var(--sb-text)}
 .sb-toast__dismiss:focus-visible{outline:2px solid var(--sb-focus);outline-offset:2px}
 .sb-empty__action-button:hover{background:var(--sb-accent-hover);border-color:var(--sb-accent-hover)}
+.sb-empty__action-button,.sb-item__main,.sb-toast__action,.sb-toast__dismiss{transition:background-color var(--sb-motion-fast) var(--sb-ease-out),color var(--sb-motion-fast) var(--sb-ease-out),border-color var(--sb-motion-fast) var(--sb-ease-out)}
 @media (prefers-reduced-motion:reduce){.sb-toast{animation:none;transition:none}.sb-empty__action-button,.sb-item__main,.sb-toast__action,.sb-toast__dismiss{transition:none}}
 @media (forced-colors:active){.sb-empty--outline,.sb-item--outline,.sb-item__media,.sb-toast{border:1px solid ButtonText}.sb-item[data-selected="true"]{outline:2px solid Highlight}.sb-empty__action-button{background:Highlight;color:HighlightText;border-color:Highlight}.sb-empty__action-button:focus-visible,.sb-item__main:focus-visible,.sb-toast__action:focus-visible,.sb-toast__dismiss:focus-visible{outline-color:Highlight}.sb-toast__icon{border:1px solid ButtonText}}

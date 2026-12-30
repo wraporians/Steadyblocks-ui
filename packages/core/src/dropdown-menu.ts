@@ -58,6 +58,7 @@ export const dropdownMenuSpec: ComponentSpec = {
     "Every item needs a text label naming the action; destructive items use variant=\"destructive\" plus explicit wording.",
     "Control with open/onOpenChange (React, React Native) or v-model:open (Vue), or defaultOpen uncontrolled; item activation fires onSelect.",
     "Keep the visible focus ring; never remove outlines or trap focus in the menu.",
+    "Enter motion is CSS-only and origin-aware (fade + scale .98 to 1 from the trigger edge for align start/center/end, --sb-motion-fast); focus lands on an item immediately — never delay or move focus for animation, and keep data-sb-motion=none/reduced and prefers-reduced-motion instant.",
     "Style only through semantic tokens (--sb-surface-raised, --sb-text, --sb-border, --sb-focus); never hard-code colours.",
   ],
 };

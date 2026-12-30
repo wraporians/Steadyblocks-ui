@@ -27,7 +27,7 @@ import { fileURLToPath } from "node:url";
 import { auditRepo, formatReport } from "./audit-prepublish.mjs";
 
 export const PACKAGE_DIRS = ["core", "tokens", "react", "vue", "react-native", "cli", "mcp"];
-export const APP_DIRS = ["docs", "storybook-react", "storybook-vue"];
+export const APP_DIRS = ["docs", "site", "storybook-react", "storybook-vue"];
 export const GENERATED_REGISTRY = "packages/cli/src/registry.generated.ts";
 export const BUMPS = ["major", "minor", "patch"];
 
@@ -249,7 +249,7 @@ export function executeRelease(root, plan, { waivers = [], noTag = false } = {})
 
   git(root, ["add", ...plan.files]);
   const waiverNote = waivers.length ? ` Audit waivers: ${waivers.join(", ")}.` : "";
-  git(root, ["commit", "-m", `release: v${plan.nextVersion}.${waiverNote}`]);
+  git(root, ["commit", "-m", `chore(release): v${plan.nextVersion}${waiverNote}`]);
   if (!noTag) git(root, ["tag", "-a", plan.tag, "-m", `Steadyblocks v${plan.nextVersion}`]);
   return { tag: noTag ? null : plan.tag, version: plan.nextVersion };
 }

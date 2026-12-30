@@ -68,6 +68,7 @@
 .sb-trace__toggle:focus-visible{outline:2px solid var(--sb-focus);outline-offset:2px}
 .sb-trace__detail{white-space:pre-wrap;overflow-wrap:anywhere;overflow:auto;max-height:16rem;background:var(--sb-surface-sunken);border:1px solid var(--sb-border);border-radius:var(--sb-radius-surface);padding:var(--sb-space-3);font-size:var(--sb-text-small)}
 .sb-message-scroller__latest:hover{background:var(--sb-accent-hover);border-color:var(--sb-accent-hover)}
+.sb-attachment__remove,.sb-message-scroller__latest,.sb-trace__toggle{transition:background-color var(--sb-motion-fast) var(--sb-ease-out),color var(--sb-motion-fast) var(--sb-ease-out),border-color var(--sb-motion-fast) var(--sb-ease-out)}
 @media (prefers-reduced-motion:reduce){.sb-attachment__remove,.sb-message-scroller__latest,.sb-trace__toggle{transition:none}.sb-message-scroller__viewport{scroll-behavior:auto}}
 @media (forced-colors:active){.sb-attachment,.sb-bubble,.sb-message-scroller,.sb-trace,.sb-trace__detail{border:1px solid ButtonText}.sb-bubble--assistant{background:var(--sb-surface-raised);color:var(--sb-text)}
 .sb-bubble--user{background:Highlight;color:HighlightText;border-color:Highlight}.sb-attachment__remove:focus-visible,.sb-attachment__link:focus-visible,.sb-message-scroller__viewport:focus-visible,.sb-message-scroller__latest:focus-visible,.sb-trace__toggle:focus-visible{outline-color:Highlight}.sb-message-scroller__latest{background:Highlight;color:HighlightText;border-color:Highlight}}
