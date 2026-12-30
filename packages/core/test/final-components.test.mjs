@@ -12,7 +12,7 @@ import {
   questionnaireSpec, clampQuestionnaireStep, isQuestionAnswered,
   questionnaireClassName, questionnaireProgress, questionnaireQuestionError,
   questionnaireQuestionTypes, questionnaireStepText, toggleQuestionnaireOption,
-  sidebarSpec, sidebarClassName, sidebarCurrentItem, sidebarItemLabel,
+  sidebarSpec, sidebarClassName, sidebarCurrentItem, sidebarItemInitial, sidebarItemLabel,
   sidebarItems, sidebarToggleLabel,
 } from "../dist/index.js";
 
@@ -141,6 +141,9 @@ test("sidebar items, current, labels and class names", () => {
   assert.equal(sidebarItems(groups).length, 2);
   assert.equal(sidebarCurrentItem(groups).id, "home");
   assert.equal(sidebarItemLabel(groups[0].items[1], true), "Inbox, 3");
+  assert.equal(sidebarItemInitial(groups[0].items[0]), "H");
+  assert.equal(sidebarItemInitial({ id: "x", label: "  billing" }), "B");
+  assert.equal(sidebarItemInitial({ id: "x", label: " " }), "?");
   assert.equal(sidebarToggleLabel(false, "Primary"), "Collapse Primary");
   assert.equal(sidebarToggleLabel(true, "Primary"), "Expand Primary");
   assert.equal(sidebarClassName(), "sb-sidebar");

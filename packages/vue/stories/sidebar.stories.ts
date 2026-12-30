@@ -17,10 +17,10 @@ export const Expanded = () => defineComponent({
     const last = ref("(none)");
     return () => h("div", null, [
       h(Sidebar, {
-        label: "Primary", title: "Steadyblocks", groups,
+        label: "Primary", title: "Steadyblocks", groups, defaultCollapsed: false,
         onSelect: (item: { label: string }) => { last.value = item.label; },
       }, { footer: () => "Signed in as Alex" }),
-      h("p", null, `Last selected: ${last.value} — collapse keeps full accessible names.`),
+      h("p", null, `Last selected: ${last.value} — use the « toggle to collapse to initials; full accessible names stay.`),
     ]);
   },
 });

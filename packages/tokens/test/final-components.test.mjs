@@ -28,12 +28,14 @@ test("final-components.css covers every component class contract and is exported
     ".sb-questionnaire__text", ".sb-questionnaire__nav",
     ".sb-sidebar", ".sb-sidebar--collapsed", ".sb-sidebar__header",
     ".sb-sidebar__toggle", ".sb-sidebar__group-label", ".sb-sidebar__list",
-    ".sb-sidebar__item", ".sb-sidebar__badge", ".sb-sidebar__current-cue",
+    ".sb-sidebar__item", ".sb-sidebar__item-initial", ".sb-sidebar__badge", ".sb-sidebar__current-cue",
     ".sb-sidebar__footer",
   ]) assert.ok(css.includes(cls), cls);
   assert.equal(pkg.exports["./final-components.css"], "./src/final-components.css");
   assert.match(css, /min-height:var\(--sb-control-height\)/);
   assert.match(css, /margin-inline-start/);
+  assert.match(css, /\.sb-sidebar--collapsed \.sb-sidebar__item-initial\{display:inline\}/);
+  assert.match(css, /\.sb-sidebar--collapsed \.sb-sidebar__footer\{position:absolute/);
 });
 
 test("final-components.css: semantic tokens, focus ring, reduced motion, forced colours", () => {

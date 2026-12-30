@@ -153,5 +153,15 @@ ok(codes.every(([_slug, c]) => {
   return names.some((n) => new RegExp(`<${n}[\\s/>]`).test(c));
 }), 'every example renders a component it imports');
 ok(!data.includes('**'), 'no raw markdown emphasis in catalogue descriptions');
+// Sidebar first-impression regression (2026-12-30): example opens expanded
+// with groups/labels/current, never defaultCollapsed; no chosen example
+// opens collapsed or with empty data (audit of all 66 chosen stories).
+const sidebarCode = codes.find(([s]) => s === 'sidebar')?.[1] ?? '';
+ok(sidebarCode.includes('defaultCollapsed={false}') && sidebarCode.includes('label: "Main"') &&
+  sidebarCode.includes('label: "Home"') && sidebarCode.includes('current: true'),
+  'sidebar example opens expanded with groups, labels and current item');
+ok(codes.every(([, c]) => !/defaultCollapsed(?!=\{false\})/.test(c) &&
+  !/\b(data|rows|questions|steps)=\{\[\]\}/.test(c)),
+  'no chosen example defaults collapsed or renders empty data');
 console.log(fail.length ? `\n${fail.length} check(s) failed` : '\nAll checks passed');
 process.exit(fail.length ? 1 : 0);

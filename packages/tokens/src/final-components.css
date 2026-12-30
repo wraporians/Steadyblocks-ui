@@ -112,12 +112,16 @@
 .sb-sidebar__item:focus-visible{outline:2px solid var(--sb-focus);outline-offset:2px}
 .sb-sidebar__item[aria-current="page"]{background:var(--sb-surface-raised);border-color:var(--sb-accent);box-shadow:inset 2px 0 0 var(--sb-accent)}
 .sb-sidebar__item:disabled,.sb-sidebar__item[aria-disabled="true"]{cursor:not-allowed;opacity:.55}
+.sb-sidebar__item-initial{display:none;font-weight:700}
+.sb-sidebar--collapsed .sb-sidebar__item{justify-content:center;padding-inline:var(--sb-space-2)}
+.sb-sidebar--collapsed .sb-sidebar__item-initial{display:inline}
 .sb-sidebar__item-label{flex:1;overflow-wrap:anywhere}
 .sb-sidebar--collapsed .sb-sidebar__item-label,.sb-sidebar--collapsed .sb-sidebar__badge{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .sb-sidebar__badge{font-size:var(--sb-text-caption);font-weight:700;padding:var(--sb-space-0-5) var(--sb-space-2);border-radius:var(--sb-radius-full);border:1px solid var(--sb-border);background:var(--sb-surface-raised);color:var(--sb-muted)}
 .sb-sidebar__current-cue{font-size:var(--sb-text-caption);font-weight:700;color:var(--sb-accent)}
 .sb-sidebar--collapsed .sb-sidebar__current-cue{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .sb-sidebar__footer{margin-top:auto;color:var(--sb-muted);font-size:var(--sb-text-small)}
+.sb-sidebar--collapsed .sb-sidebar__footer{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .sb-questionnaire__button--primary:hover:not(:disabled){background:var(--sb-accent-hover);border-color:var(--sb-accent-hover)}
 @media (prefers-reduced-motion:reduce){.sb-chart__bar,.sb-code-block__copy,.sb-data-table__sort,.sb-date-picker__toggle,.sb-questionnaire__button,.sb-sidebar__item{transition:none;animation:none}}
 @media (forced-colors:active){.sb-chart__bar,.sb-questionnaire__progress-bar{forced-color-adjust:none;background:Highlight}.sb-sidebar__item[aria-current="page"],.sb-questionnaire__option:has(input:checked){outline:2px solid Highlight}.sb-code-block__copy:focus-visible,.sb-data-table__sort:focus-visible,.sb-date-picker__toggle:focus-visible,.sb-questionnaire__button:focus-visible,.sb-sidebar__item:focus-visible{outline-color:Highlight}}
