@@ -23,19 +23,22 @@
     "tokens:receipts:check": "node scripts/generate-contrast-receipts.mjs --check",
     "audit:deps": "pnpm audit",
     "release:gate": "pnpm audit && pnpm audit:prepublish",
+    "generate:icons": "node scripts/generate-icons.mjs",
+    "check:icon-bundle": "node scripts/check-icon-bundle.mjs",
     "a11y:receipts": "node scripts/a11y-receipts.mjs",
     "a11y:receipts:check": "node scripts/a11y-receipts.mjs --check"
   },
   "devDependencies": {
     "@eslint/js": "^9.39.0",
     "c8": "^11.0.0",
+    "esbuild": "^0.25.12",
     "eslint": "^9.39.0",
     "eslint-plugin-react-hooks": "^5.0.0",
     "globals": "^16.0.0",
     "turbo": "^2.3.0",
     "typescript": "^5.7.0",
-    "wrangler": "^4.177.0",
-    "typescript-eslint": "^8.0.0"
+    "typescript-eslint": "^8.0.0",
+    "wrangler": "^4.177.0"
   },
   "pnpm": {
     "overrides": {

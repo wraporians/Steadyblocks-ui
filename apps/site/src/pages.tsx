@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState, type ReactNode } from 'react';
+import { Suspense, lazy, useEffect, useMemo, useState, type ReactNode } from 'react';
 import type React from 'react';
 import { Button, Checkbox, Input } from '@steadyblocks/react';
 import { EXAMPLE_LOADERS } from './examples';
@@ -117,7 +117,7 @@ export function Home({ nav }: { nav: Nav }) {
         <div className="table-scroll">
           <table>
             <tbody>
-              <tr><th scope="row">Catalogue</th><td>66 components for React, Vue and React Native, each with a live example on this site running the published React package. <A to="/components" nav={nav}>Search the catalogue</A>.</td></tr>
+              <tr><th scope="row">Catalogue</th><td>67 components for React, Vue and React Native; 66 with a live example on this site running the published React package, Icon (200 stroke icons) shipping in the next release. <A to="/components" nav={nav}>Search the catalogue</A>.</td></tr>
               <tr><th scope="row">Comfort axes</th><td>Density (36 / 44 / 52px controls), text size (100 / 112.5 / 125%), motion (full / reduced / none), four palettes, light and dark.</td></tr>
               <tr><th scope="row">Accessibility</th><td>Every component page shows a live example; keyboard behaviour follows the WAI-ARIA pattern for its role. Focus ring has its own token; forced-colors support in the token CSS.</td></tr>
               <tr><th scope="row">Agents</th><td><a href="/llms.txt">llms.txt</a> and <a href="/registry.json">registry.json</a> are live on this site; <code>@steadyblocks/cli</code> and <code>@steadyblocks/mcp</code> are published on npm at v0.2.0. <A to="/docs/agents" nav={nav}>Agent docs</A>.</td></tr>
@@ -169,8 +169,9 @@ export function ComponentsIndex({ nav }: { nav: Nav }) {
   return (
     <section className="wrap page">
       <h1>Components</h1>
-      <p className="lede">66 components for React, Vue and React Native. Pick one in the table; its live
-        example from the published @steadyblocks/react@0.2.0 package opens beside it.</p>
+      <p className="lede">67 components for React, Vue and React Native. Pick one in the table; its detail
+        opens beside it — 66 pages run a live example from the published @steadyblocks/react@0.2.0
+        package, Icon ships in the next release and previews its searchable catalogue.</p>
       <div className="comp-layout">
         <div className="comp-left">
           <div className="field search" style={{ margin: 0 }}>
@@ -200,6 +201,7 @@ const KEYBOARD: Record<string, [string, string][]> = {
   button: [['Enter / Space', 'Activates the button'], ['Tab', 'Moves focus to the next control']],
   input: [['Tab', 'Moves focus in and out; label click focuses the field'], ['Esc', 'Clears the field in search-type inputs only']],
   dialog: [['Esc', 'Closes and returns focus to the trigger'], ['Tab / Shift+Tab', 'Cycles inside the dialog (focus trapped)']],
+  icon: [['Tab', 'Not focusable; the control around it owns focus']],
   tabs: [['← / →', 'Moves between tabs'], ['Home / End', 'First / last tab'], ['Tab', 'Moves into the active panel']],
 };
 
@@ -207,6 +209,7 @@ const PROPS: Record<string, [string, string, string][]> = {
   button: [['variant', '"primary" | "secondary" | "ghost" | "danger"', '"primary"'], ['size', '"sm" | "md" | "lg"', '"md"'], ['loading', 'boolean', 'false'], ['disabled', 'boolean', 'false']],
   input: [['label', 'string', '—'], ['description', 'string', '—'], ['error', 'string', '—'], ['required', 'boolean', 'false'], ['size', '"sm" | "md" | "lg"', '"md"'], ['readOnly', 'boolean', 'false'], ['disabled', 'boolean', 'false']],
   dialog: [['open', 'boolean', '—'], ['onClose', '() => void', '—'], ['title', 'string', '—'], ['description', 'string', '—'], ['footer', 'ReactNode', '—'], ['size', '"sm" | "md" | "lg"', '"md"'], ['closeLabel', 'string', '"Close"']],
+  icon: [['name', 'IconName (200 icons)', '—'], ['paths', 'string[] (custom SVG paths)', '—'], ['size', '"sm" | "md" | "lg" | number', '"md"'], ['strokeWidth', 'number', '2'], ['color', 'string', '"currentColor"'], ['label', 'string', '— (decorative)'], ['rotate', 'number (degrees)', '0'], ['flipHorizontal / flipVertical', 'boolean', 'false']],
   tabs: [['value', 'string', '—'], ['defaultValue', 'string', 'first tab'], ['onValueChange', '(value: string) => void', '—'], ['orientation', '"horizontal" | "vertical"', '"horizontal"'], ['activationMode', '"automatic" | "manual"', '"automatic"']],
 };
 
@@ -236,6 +239,9 @@ function LiveExample({ slug }: { slug: string }) {
   return <PreviewCode key={slug} preview={<Example />} code={code} codeTitle={`${slug}.tsx`} />;
 }
 
+
+const IconCatalogue = lazy(() => import('./icon-catalogue-page'));
+
 export function ComponentDetail({ entry, nav }: { entry: ComponentEntry; nav: Nav }) {
   return (
     <div className="wrap page">
@@ -264,12 +270,18 @@ function ComponentArticle({ entry, nav, headingLevel }: { entry: ComponentEntry;
           {entry.sizes.length > 0 && <> Sizes: {entry.sizes.join(', ')}.</>}
         </p>
 
-        {rich
-          ? <PreviewCode key={entry.slug} preview={rich.preview()} code={rich.code} codeTitle={`${entry.slug}.tsx`} />
-          : <LiveExample key={entry.slug} slug={entry.slug} />}
+        {entry.slug === 'icon'
+          ? <PreviewCode key={entry.slug} preview={<Suspense fallback={<div className="pending" role="status">Loading icon catalogue…</div>}><IconCatalogue /></Suspense>}
+              code={'import { HomeIcon, Icon } from "@steadyblocks/react";\nimport "@steadyblocks/tokens/icon.css";\n\n<HomeIcon />\n<Icon name="settings" size="lg" />\n<Icon paths={["M4 18 L12 6 L20 18"]} label="Peak" />'}
+              codeTitle="icon.tsx" />
+          : rich
+            ? <PreviewCode key={entry.slug} preview={rich.preview()} code={rich.code} codeTitle={`${entry.slug}.tsx`} />
+            : <LiveExample key={entry.slug} slug={entry.slug} />}
 
         <h2 style={{ marginTop: 40 }}>Installation</h2>
-        <p className="muted">Published on npm at v0.2.0 with provenance — the same version this page is running.</p>
+        {entry.slug === 'icon'
+          ? <p className="muted">Icon ships in the next release; published v0.2.0 does not contain it yet. The catalogue above previews the exact geometry.</p>
+          : <p className="muted">Published on npm at v0.2.0 with provenance — the same version this page is running.</p>}
         <CodePanel title="Terminal" code={`npm install @steadyblocks/react@0.2.0 @steadyblocks/tokens@0.2.0`} />
         <div style={{ height: 12 }} />
         <CodePanel title="Import" code={`import { ${importName} } from "@steadyblocks/react";\nimport "@steadyblocks/tokens/tokens.css";${entry.css ? `\nimport "@steadyblocks/tokens/${entry.css}";` : ''}`} />
@@ -452,7 +464,7 @@ const DOC_PAGES: Record<string, { title: string; body: (nav: Nav) => ReactNode }
     body: () => (<>
       <p className="lede">Machine-readable docs for agents. <a href="/llms.txt">llms.txt</a> is live here; <code>registry.json</code> is live here, and <code>@steadyblocks/cli</code> / <code>@steadyblocks/mcp</code> are published on npm at v0.2.0.</p>
       <ul className="plain">
-        <li><a href="/registry.json">registry.json</a> lists all 66 components, their framework implementations, and their per-component token CSS files — generated from the same registry the packages ship.</li>
+        <li><a href="/registry.json">registry.json</a> lists all 67 components, their framework implementations, and their per-component token CSS files — generated from the same registry the packages ship.</li>
         <li><a href="/llms.txt">llms.txt</a> on this site gives agents the install shape, token contract and comfort axes.</li>
         <li><code>@steadyblocks/cli</code> provides <code>npx @steadyblocks/cli init|add|list</code> and <code>@steadyblocks/mcp</code> exposes component lookup, tokens and accessibility checks over stdio JSON-RPC.</li>
         <li>Agent rule: set comfort attributes on the root, import token CSS once, and use tokens for heights, radii and durations.</li>

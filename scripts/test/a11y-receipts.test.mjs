@@ -22,12 +22,12 @@ function fixture() {
 test("a11y receipts generates one not-run row per component and checks clean", () => {
   const dir = fixture();
   const out = execFileSync("node", [join(dir, "scripts/a11y-receipts.mjs")], { encoding: "utf8" });
-  assert.match(out, /wrote 66 rows/);
+  assert.match(out, /wrote 67 rows/);
   const body = readFileSync(join(dir, "docs/a11y-receipts.md"), "utf8");
   assert.match(body, /Status: \*\*not run yet\.\*\*/);
-  assert.equal((body.match(/\| not run \| not run \|/g) ?? []).length, 66);
+  assert.equal((body.match(/\| not run \| not run \|/g) ?? []).length, 67);
   const check = execFileSync("node", [join(dir, "scripts/a11y-receipts.mjs"), "--check"], { encoding: "utf8" });
-  assert.match(check, /66 rows, 0 with a recorded result, 66 not run/);
+  assert.match(check, /67 rows, 0 with a recorded result, 67 not run/);
 });
 
 test("a11y receipts preserves filled cells and fails check on missing rows", () => {

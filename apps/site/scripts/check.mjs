@@ -10,7 +10,7 @@ const ok = (cond, msg) => { console.log(`${cond ? 'PASS' : 'FAIL'}  ${msg}`); if
 
 const data = readFileSync(join(root, 'src/data.ts'), 'utf8');
 const slugs = [...data.matchAll(/slug: "([a-z0-9-]+)"/g)].map((m) => m[1]);
-ok(slugs.length === 66, `catalogue has 66 components (found ${slugs.length})`);
+ok(slugs.length === 67, `catalogue has 67 components (found ${slugs.length})`);
 for (const s of ['button', 'input', 'dialog', 'tabs']) ok(slugs.includes(s), `rich component present: ${s}`);
 ok(/slug: "dialog"[^}]*frameworks: \[[^\]]*"react-native"/.test(data), 'dialog lists react-native framework');
 
@@ -68,7 +68,7 @@ if (existsSync(dist)) {
   const rootWranglerVer = rootWranglerRange.match(/(\d+)\.(\d+)\.(\d+)/);
   ok(rootWranglerVer && (+rootWranglerVer[1] > 4 || (+rootWranglerVer[1] === 4 && +rootWranglerVer[2] >= 135)), `root wrangler devDependency >= 4.135.0 for Worker Previews (${rootWranglerRange || 'missing'})`);
   const sitemap = readFileSync(join(dist, 'sitemap.xml'), 'utf8');
-  ok((sitemap.match(/<url>/g) || []).length === 78 && !sitemap.includes('steadyblocks.dev/docs</loc>'), 'sitemap lists 78 subroutes, /docs redirect target only');
+  ok((sitemap.match(/<url>/g) || []).length === 79 && !sitemap.includes('steadyblocks.dev/docs</loc>'), 'sitemap lists 79 subroutes, /docs redirect target only');
   const assets = readdirSync(join(dist, 'assets'));
   const js = assets.filter((a) => a.endsWith('.js'));
   const bundle = js.map((a) => readFileSync(join(dist, 'assets', a), 'utf8')).join('');
@@ -98,7 +98,7 @@ if (existsSync(dist)) {
   const entryJs = readdirSync(join(dist, 'assets')).filter((a) => a.startsWith('index-'));
   const entryGz = entryJs.reduce((n, a) => n + gzipSync(readFileSync(join(dist, 'assets', a))).length, 0);
   ok(entryGz <= 140 * 1024, `initial JS gzip budget ${(entryGz/1024).toFixed(1)}kB <= 140kB (lazy examples excluded, total ${(gz('.js')/1024).toFixed(1)}kB)`);
-  ok(gz('.css') <= 30 * 1024, `CSS gzip budget ${(gz('.css')/1024).toFixed(1)}kB <= 30kB (published token CSS for all 66)`);
+  ok(gz('.css') <= 30 * 1024, `CSS gzip budget ${(gz('.css')/1024).toFixed(1)}kB <= 30kB (published token CSS for all 66 live examples)`);
 }
 // A11y basics in shell + app.
 ok(shell.includes('lang="en"'), 'html lang set');
@@ -143,7 +143,8 @@ ok(existsSync(join(root,'LICENSE')) && readFileSync(join(root,'LICENSE'),'utf8')
 const readme = readFileSync(join(root,'README.md'),'utf8');
 ok(!readme.includes('to be confirmed at publish'), 'README licence wording matches MIT LICENSE');
 
-// Monorepo dogfooding: published packages pinned, examples for all 66.
+// Monorepo dogfooding: published packages pinned, examples for the 66 in 0.2.0;
+// Icon (67th) is catalogue-preview only until the next release + pin bump.
 const pkg = JSON.parse(readFileSync(join(root, 'package.json'), 'utf8'));
 ok(pkg.dependencies['@steadyblocks/react'] === '0.2.0' && pkg.dependencies['@steadyblocks/tokens'] === '0.2.0',
   'site pins published @steadyblocks/react+tokens 0.2.0 (not workspace:*)');
@@ -163,25 +164,26 @@ const rootLlms = readFileSync(join(root, '..', '..', 'llms.txt'), 'utf8');
 ok(rootReadme.includes('`0.2.0` is published on npm') && !rootReadme.includes('@0.1.0'),
   'root README names 0.2.0 as current (install pins swept)');
 ok(rootLlms.includes('currently 0.2.0 published on npm'), 'root llms.txt names 0.2.0 as current');
+ok(readFileSync(join(root, 'scripts/generate-examples.mjs'), 'utf8').includes("UNRELEASED = new Set(['icon'])"), 'Icon excluded from live examples until it ships (not in pinned 0.2.0)');
 ok(readFileSync(join(root, '..', '..', '.npmrc'), 'utf8').includes('link-workspace-packages=false'),
   'root .npmrc forces registry resolution for pinned packages');
 const exampleFiles = readdirSync(join(root, 'src/examples')).filter((f) => f.endsWith('.tsx'));
-ok(exampleFiles.length === 66, `live examples generated for all 66 components (found ${exampleFiles.length})`);
+ok(exampleFiles.length === 66, `live examples generated for the 66 published components (found ${exampleFiles.length})`);
 ok(exampleFiles.every((f) => readFileSync(join(root, 'src/examples', f), 'utf8').includes('"@steadyblocks/react"')),
   'every example imports the published package');
 if (existsSync(dist)) {
   const reg = JSON.parse(readFileSync(join(dist, 'registry.json'), 'utf8'));
-  ok(reg.components.length === 66 && reg.version === pkg.version, 'dist/registry.json hosted, 66 components, version matches site package (pins stay on published release until pin-bump)');
+  ok(reg.components.length === 67 && reg.version === pkg.version, 'dist/registry.json hosted, 67 components, version matches site package (pins stay on published release until pin-bump)');
 }
 ok(pages.includes("title: 'Versions'") && pages.includes("title: 'Migration'"), 'versions + migration guides present');
 // Example-mapping regressions (2026-12-30): Slider/Input OTP showed the
 // InputGroup "Price" example because LiveExample state survived SPA
-// navigation. Guard the fix and the all-66 mapping itself.
+// navigation. Guard the fix and the published-66 mapping itself.
 ok(pagesSrc.includes('key={entry.slug}') && pagesSrc.includes('mod.slug !== slug') && pagesSrc.includes('}, [slug]);'),
   'LiveExample resets per slug (key + slug-tagged state + effect dep)');
 const loaderSlugs = [...readFileSync(join(root, 'src/examples/index.ts'), 'utf8').matchAll(/'([a-z0-9-]+)': \(\) => import/g)].map((m) => m[1]);
-ok(loaderSlugs.length === 66 && slugs.every((s) => loaderSlugs.includes(s)),
-  'example loaders cover exactly the 66 catalogue slugs');
+ok(loaderSlugs.length === 66 && slugs.filter((s) => s !== 'icon').every((s) => loaderSlugs.includes(s)) && !loaderSlugs.includes('icon'),
+  'example loaders cover the 66 published slugs; icon has no live example yet');
 const codes = exampleFiles.map((f) => {
   const m = readFileSync(join(root, 'src/examples', f), 'utf8').match(/export const CODE = ("(?:[^"\\]|\\.)*");/);
   return [f.replace('.tsx', ''), m ? JSON.parse(m[1]) : ''];
@@ -199,6 +201,7 @@ ok(!data.includes('**'), 'no raw markdown emphasis in catalogue descriptions');
 // with groups/labels/current, never defaultCollapsed; no chosen example
 // opens collapsed or with empty data (audit of all 66 chosen stories).
 const sidebarCode = codes.find(([s]) => s === 'sidebar')?.[1] ?? '';
+ok(!sidebarCode.includes('icon:'), 'sidebar example strips unreleased item icons (0.2.0 renders initials)');
 ok(sidebarCode.includes('defaultCollapsed={false}') && sidebarCode.includes('label: "Main"') &&
   sidebarCode.includes('label: "Home"') && sidebarCode.includes('current: true'),
   'sidebar example opens expanded with groups, labels and current item');

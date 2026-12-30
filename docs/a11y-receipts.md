@@ -41,6 +41,7 @@ screen-reader pass, not a separate claim.
 | button-group | not run | not run |
 | kbd | not run | not run |
 | typography | not run | not run |
+| icon | not run | not run |
 | popover | not run | not run |
 | tooltip | not run | not run |
 | hover-card | not run | not run |
