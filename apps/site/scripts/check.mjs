@@ -37,7 +37,14 @@ if (existsSync(dist)) {
   // True SPA: one shell, no prerendered route folders, fallback config present.
   ok(!existsSync(join(dist, 'components', 'index.html')), 'SPA: no prerendered route folders');
   ok(!existsSync(join(dist, '_redirects')), 'no _redirects in dist (Workers SPA handling via wrangler.toml; _redirects /* rule loops)');
-  ok(readFileSync(join(root, 'wrangler.toml'), 'utf8').includes('not_found_handling = "single-page-application"'), 'wrangler SPA not_found_handling');
+  const wranglerToml = readFileSync(join(root, 'wrangler.toml'), 'utf8');
+  ok(wranglerToml.includes('not_found_handling = "single-page-application"'), 'wrangler SPA not_found_handling');
+  // Branch preview builds run `npx wrangler preview`, which exits without a
+  // top-level previews block; it must sit before [assets] to stay top-level.
+  ok(/^\s*previews\s*=\s*\{\s*\}/m.test(wranglerToml.split('[assets]')[0]), 'wrangler top-level previews block (Worker Previews)');
+  const wranglerRange = JSON.parse(readFileSync(join(root, 'package.json'), 'utf8')).devDependencies?.wrangler ?? '';
+  const wranglerVer = wranglerRange.match(/(\d+)\.(\d+)\.(\d+)/);
+  ok(wranglerVer && (+wranglerVer[1] > 4 || (+wranglerVer[1] === 4 && +wranglerVer[2] >= 135)), `wrangler devDependency >= 4.135.0 for Worker Previews (${wranglerRange || 'missing'})`);
   const sitemap = readFileSync(join(dist, 'sitemap.xml'), 'utf8');
   ok((sitemap.match(/<url>/g) || []).length === 79, 'sitemap lists 79 subroutes');
   const assets = readdirSync(join(dist, 'assets'));
@@ -125,5 +132,26 @@ if (existsSync(dist)) {
   ok(reg.components.length === 66 && reg.version === '0.1.0', 'dist/registry.json hosted, 66 components, v0.1.0');
 }
 ok(pages.includes("title: 'Versions'") && pages.includes("title: 'Migration'"), 'versions + migration guides present');
+// Example-mapping regressions (2026-12-30): Slider/Input OTP showed the
+// InputGroup "Price" example because LiveExample state survived SPA
+// navigation. Guard the fix and the all-66 mapping itself.
+ok(pagesSrc.includes('key={entry.slug}') && pagesSrc.includes('mod.slug !== slug') && pagesSrc.includes('}, [slug]);'),
+  'LiveExample resets per slug (key + slug-tagged state + effect dep)');
+const loaderSlugs = [...readFileSync(join(root, 'src/examples/index.ts'), 'utf8').matchAll(/'([a-z0-9-]+)': \(\) => import/g)].map((m) => m[1]);
+ok(loaderSlugs.length === 66 && slugs.every((s) => loaderSlugs.includes(s)),
+  'example loaders cover exactly the 66 catalogue slugs');
+const codes = exampleFiles.map((f) => {
+  const m = readFileSync(join(root, 'src/examples', f), 'utf8').match(/export const CODE = ("(?:[^"\\]|\\.)*");/);
+  return [f.replace('.tsx', ''), m ? JSON.parse(m[1]) : ''];
+});
+ok(codes.every(([, c]) => c.includes('from "@steadyblocks/react"') && c.includes('export const Example')),
+  'every example CODE imports the package and exports Example');
+ok(new Set(codes.map(([, c]) => c)).size === 66, 'all 66 example CODE bodies are unique (no duplicate/wrong mapping)');
+ok(codes.every(([_slug, c]) => {
+  const names = [...c.matchAll(/import \{([^}]+)\} from "@steadyblocks\/react"/g)]
+    .flatMap((m) => m[1].split(',').map((n) => n.trim()).filter(Boolean));
+  return names.some((n) => new RegExp(`<${n}[\\s/>]`).test(c));
+}), 'every example renders a component it imports');
+ok(!data.includes('**'), 'no raw markdown emphasis in catalogue descriptions');
 console.log(fail.length ? `\n${fail.length} check(s) failed` : '\nAll checks passed');
 process.exit(fail.length ? 1 : 0);

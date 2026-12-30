@@ -1,4 +1,4 @@
-import { useMemo, useState, type ReactNode } from 'react';
+import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import type React from 'react';
 import { Button, Checkbox, Input } from '@steadyblocks/react';
 import { EXAMPLE_LOADERS } from './examples';
@@ -195,14 +195,26 @@ const PROPS: Record<string, [string, string, string][]> = {
    the published @steadyblocks/react@0.1.0 package. Code tab shows the
    exact story source with the package import. */
 function LiveExample({ slug }: { slug: string }) {
-  const [mod, setMod] = useState<{ Example: React.ComponentType; code: string } | null>(null);
-  const loader = EXAMPLE_LOADERS[slug];
-  if (!mod && loader) {
-    void loader().then((m) => setMod({ Example: m.default, code: m.CODE }));
-  }
-  if (!mod) return <div className="pending" role="status">Loading live example…</div>;
+  // State is tagged with its slug and reset on every slug change: without
+  // this, SPA navigation between component pages kept the first loaded
+  // example (e.g. InputGroup "Price") on Slider/Input OTP pages, preview
+  // and Code tab alike, because this component stays mounted in place.
+  const [mod, setMod] = useState<{ slug: string; Example: React.ComponentType; code: string } | null>(null);
+  const [failed, setFailed] = useState<string | null>(null);
+  useEffect(() => {
+    let cancelled = false;
+    const loader = EXAMPLE_LOADERS[slug];
+    if (!loader) { setFailed(slug); return; }
+    loader().then(
+      (m) => { if (!cancelled) setMod({ slug, Example: m.default, code: m.CODE }); },
+      () => { if (!cancelled) setFailed(slug); },
+    );
+    return () => { cancelled = true; };
+  }, [slug]);
+  if (failed === slug) return <div className="pending" role="alert">Live example failed to load. Reload the page to retry.</div>;
+  if (!mod || mod.slug !== slug) return <div className="pending" role="status">Loading live example…</div>;
   const { Example, code } = mod;
-  return <PreviewCode preview={<Example />} code={code} codeTitle={`${slug}.tsx`} />;
+  return <PreviewCode key={slug} preview={<Example />} code={code} codeTitle={`${slug}.tsx`} />;
 }
 
 export function ComponentDetail({ entry, nav }: { entry: ComponentEntry; nav: Nav }) {
@@ -222,8 +234,8 @@ export function ComponentDetail({ entry, nav }: { entry: ComponentEntry; nav: Na
         </p>
 
         {rich
-          ? <PreviewCode preview={rich.preview()} code={rich.code} codeTitle={`${entry.slug}.tsx`} />
-          : <LiveExample slug={entry.slug} />}
+          ? <PreviewCode key={entry.slug} preview={rich.preview()} code={rich.code} codeTitle={`${entry.slug}.tsx`} />
+          : <LiveExample key={entry.slug} slug={entry.slug} />}
 
         <h2 style={{ marginTop: 40 }}>Installation</h2>
         <p className="muted">Published on npm at v0.1.0 with provenance — the same version this page is running.</p>
