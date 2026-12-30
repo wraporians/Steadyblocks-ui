@@ -175,7 +175,7 @@ test("migration_plan and upgrade_diff are honest not-yet results", () => {
   const migration = callTool("migration_plan", { from: "shadcn" });
   assert.equal(migration.status, "not_yet_implemented");
   assert.match(migration.message, /no migration engine yet/);
-  assert.deepEqual(migration.existsToday.components, ["button", "input", "dialog", "card", "badge", "avatar", "separator", "skeleton", "spinner", "progress", "label", "textarea", "checkbox", "switch", "radio-group", "alert", "accordion", "collapsible", "tabs", "toggle", "aspect-ratio", "breadcrumb", "button-group", "kbd", "typography", "popover", "tooltip", "hover-card", "sheet", "drawer", "field", "input-group", "input-otp", "native-select", "slider", "dropdown-menu", "select", "table", "pagination", "scroll-area", "alert-dialog", "context-menu", "menubar", "navigation-menu", "toggle-group", "attachment", "bubble", "message", "message-scroller", "trace", "empty", "item", "marker", "direction", "toast", "calendar", "carousel", "combobox", "command", "resizable", "chart", "code-block", "data-table", "date-picker", "questionnaire", "sidebar"]);
+  assert.deepEqual(migration.existsToday.components, ["button", "input", "dialog", "card", "badge", "avatar", "separator", "skeleton", "spinner", "progress", "label", "textarea", "checkbox", "switch", "radio-group", "alert", "accordion", "collapsible", "tabs", "toggle", "aspect-ratio", "breadcrumb", "button-group", "kbd", "typography", "icon", "popover", "tooltip", "hover-card", "sheet", "drawer", "field", "input-group", "input-otp", "native-select", "slider", "dropdown-menu", "select", "table", "pagination", "scroll-area", "alert-dialog", "context-menu", "menubar", "navigation-menu", "toggle-group", "attachment", "bubble", "message", "message-scroller", "trace", "empty", "item", "marker", "direction", "toast", "calendar", "carousel", "combobox", "command", "resizable", "chart", "code-block", "data-table", "date-picker", "questionnaire", "sidebar"]);
   assert.ok(migration.plannedPhases.length >= 3);
 
   const registryVersion = JSON.parse(readFileSync(join(here, "..", "..", "..", "registry", "registry.json"), "utf8")).version;
@@ -209,8 +209,8 @@ test("JSON-RPC: initialize, tools/list, tools/call, errors, notifications", () =
     params: { name: "list_components", arguments: {} },
   });
   assert.equal(call.result.isError, false);
-  assert.equal(call.result.structuredContent.components.length, 66);
-  assert.equal(JSON.parse(call.result.content[0].text).components.length, 66);
+  assert.equal(call.result.structuredContent.components.length, 67);
+  assert.equal(JSON.parse(call.result.content[0].text).components.length, 67);
 
   const badCall = handleJsonRpc({
     jsonrpc: "2.0",

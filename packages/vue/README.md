@@ -2,7 +2,7 @@
 
 Vue 3 adapter: all 66 Steadyblocks components as native elements driven by the core specs.
 
-Part of [Steadyblocks](https://steadyblocks.dev) — 66 components for React,
+Part of [Steadyblocks](https://steadyblocks.dev) — 67 components for React,
 Vue 3, and React Native from one framework-neutral spec per component.
 Full docs: https://steadyblocks.dev · Agent index: https://steadyblocks.dev/llms.txt
 
@@ -42,7 +42,7 @@ import "@steadyblocks/tokens/input.css";
 
 ## What is in here
 
-66 of 66 components, grouped as in the registry: core (Button, Input,
+67 of 67 components, grouped as in the registry: core (Button, Input,
 Dialog, Card), display, form, disclosure, layout, overlay, advanced form,
 data, navigation, agent/chat, feedback, advanced inputs, and final
 (Chart, CodeBlock, DataTable, DatePicker, Questionnaire, Sidebar).

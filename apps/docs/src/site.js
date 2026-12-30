@@ -734,6 +734,26 @@
     });
   });
 
+  document.querySelectorAll("[data-icon-search]").forEach(function (input) {
+    const demo = input.closest(".demo");
+    const cells = demo ? demo.querySelectorAll("[data-icon-name]") : [];
+    const count = demo ? demo.querySelector("[data-icon-count]") : null;
+    const onInput = function () {
+      const query = input.value.trim().toLowerCase();
+      let visible = 0;
+      cells.forEach(function (cell) {
+        const match = cell.getAttribute("data-icon-name").includes(query);
+        cell.hidden = !match;
+        if (match) visible += 1;
+      });
+      if (count) count.textContent = visible + " of 200 icons. Import one as its own component (HomeIcon) so the rest tree-shake away.";
+    };
+    input.addEventListener("input", onInput);
+    window.addEventListener("pagehide", function () {
+      input.removeEventListener("input", onInput);
+    }, { once: true });
+  });
+
   document.querySelectorAll("dialog.sb-dialog, dialog[data-sb-modal]").forEach(function (dialog) {
     dialog.querySelectorAll("[data-close-dialog]").forEach(function (button) {
       button.addEventListener("click", function () { dialog.close(); });

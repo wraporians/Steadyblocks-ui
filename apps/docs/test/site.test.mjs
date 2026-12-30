@@ -118,7 +118,7 @@ test("palette switcher lists curated palettes only; skip link and landmarks pres
   assert.match(read("components/tabs/index.html"), /role="tablist"/);
   assert.match(read("components/tabs/index.html"), /aria-selected="true"/);
   assert.match(read("components/toggle/index.html"), /aria-pressed="true"/);
-  assert.match(read("index.html"), /66 of 66/);
+  assert.match(read("index.html"), /67 of 67/);
   assert.match(read("components/aspect-ratio/index.html"), /sb-aspect-ratio" style="aspect-ratio:16 \/ 9"/);
   assert.match(read("components/breadcrumb/index.html"), /aria-label="Breadcrumb"/);
   assert.match(read("components/breadcrumb/index.html"), /aria-current="page"/);

@@ -80,7 +80,7 @@ export function matchRoute(path: string): { pattern: string; params: Record<stri
 
 const META: Record<string, { title: string; description: string }> = {
   '/': { title: 'Steadyblocks — UI components that stay comfortable to use', description: 'Steadyblocks is a UI component library (v0.2.0 on npm) for React, Vue and React Native, built around density, text-size and motion settings with computed contrast receipts.' },
-  '/components': { title: 'Components — Steadyblocks', description: '66 Steadyblocks registry components for React, Vue and React Native; 4 live examples so far.' },
+  '/components': { title: 'Components — Steadyblocks', description: '67 Steadyblocks registry components for React, Vue and React Native; 66 live examples from published 0.2.0, Icon catalogue preview.' },
   '/themes': { title: 'Themes — Steadyblocks', description: 'Four palettes, light and dark, with computed contrast receipts and live comfort axes: density, text size, motion.' },
   '/docs': { title: 'Docs — Steadyblocks', description: 'Getting started, theming, accessibility and agent docs for Steadyblocks.' },
   '/playground': { title: 'Playground — Steadyblocks', description: 'Button, Input, Dialog and Tabs together under live comfort controls.' },

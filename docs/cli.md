@@ -88,7 +88,7 @@ Button (react)
 Recorded in steadyblocks.json: button
 ```
 
-All 66 components are available in React, Vue and React Native (Dialog
+All 67 components are available in React, Vue and React Native (Dialog
 included — `steadyblocks add dialog` in a React Native project prints the
 `@steadyblocks/react-native` import and provider setup, no CSS). Unavailable
 combinations still fail clearly and write nothing — for example adding in a

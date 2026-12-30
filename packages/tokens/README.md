@@ -2,7 +2,7 @@
 
 Palettes, semantic tokens, comfort axes, and the component CSS for Steadyblocks.
 
-Part of [Steadyblocks](https://steadyblocks.dev) — 66 components for React,
+Part of [Steadyblocks](https://steadyblocks.dev) — 67 components for React,
 Vue 3, and React Native from one framework-neutral spec per component.
 Full docs: https://steadyblocks.dev · Agent index: https://steadyblocks.dev/llms.txt
 

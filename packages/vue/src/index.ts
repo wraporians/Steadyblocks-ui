@@ -14,3 +14,5 @@ export { Attachment, AttachmentList, Bubble, Message, MessageScroller, Trace } f
 export { Empty, EmptyAction, Item, ItemGroup, ItemMedia, ItemContent, ItemTitle, ItemDescription, ItemActions, Marker, Direction, DirectionProvider, useDirection, Toast, ToastViewport, ToastProvider, useToast } from "./feedback.js";
 export { Calendar, Carousel, Combobox, Command, Resizable, ResizablePanelGroup } from "./advanced-inputs.js";
 export { Chart, CodeBlock, DataTable, DatePicker, Questionnaire, Sidebar } from "./final-components.js";
+export { Icon, createIcon } from "./icon.js";
+export * from "./icons.js";

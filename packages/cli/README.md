@@ -2,7 +2,7 @@
 
 The `steadyblocks` CLI: detects your framework and prints exact install/import/CSS steps. It never installs or edits source.
 
-Part of [Steadyblocks](https://steadyblocks.dev) — 66 components for React,
+Part of [Steadyblocks](https://steadyblocks.dev) — 67 components for React,
 Vue 3, and React Native from one framework-neutral spec per component.
 Full docs: https://steadyblocks.dev · Agent index: https://steadyblocks.dev/llms.txt
 

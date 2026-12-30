@@ -65,4 +65,5 @@ export * from "./code-block.js";
 export * from "./data-table.js";
 export * from "./date-picker.js";
 export * from "./questionnaire.js";
+export * from "./icon.js";
 export * from "./sidebar.js";

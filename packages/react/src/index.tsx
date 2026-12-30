@@ -30,3 +30,6 @@ export { Calendar, Carousel, Combobox, Command, Resizable, ResizablePanelGroup }
 export type { CalendarProps, CarouselProps, ComboboxProps, CommandProps, ResizableProps } from "./advanced-inputs.js";
 export { Chart, CodeBlock, DataTable, DatePicker, Questionnaire, Sidebar } from "./final-components.js";
 export type { ChartProps, CodeBlockProps, DataTableProps, DatePickerProps, QuestionnaireProps, SidebarProps } from "./final-components.js";
+export { Icon, createIcon } from "./icon.js";
+export type { IconProps, IndividualIconProps } from "./icon.js";
+export * from "./icons.js";

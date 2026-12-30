@@ -74,6 +74,14 @@
     "./final-components": {
       "types": "./dist/final-components.d.ts",
       "import": "./dist/final-components.js"
+    },
+    "./icon": {
+      "types": "./dist/icon.d.ts",
+      "import": "./dist/icon.js"
+    },
+    "./icons": {
+      "types": "./dist/icons.d.ts",
+      "import": "./dist/icons.js"
     }
   },
   "scripts": {

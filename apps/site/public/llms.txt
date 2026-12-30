@@ -1,8 +1,10 @@
 # Steadyblocks
 UI components for React, Vue and React Native. Density, text size and motion
 are theme settings components are built to obey. v0.2.0 is published on npm
-with provenance; all 66 components have live examples on this site running
-the published @steadyblocks/react@0.2.0 package.
+with provenance; 66 of 67 registry components have live examples on this site running
+the published @steadyblocks/react@0.2.0 package; Icon (200 stroke icons,
+individual tree-shakeable exports) ships in the next release with a
+searchable catalogue at /components/icon.
 Install: npm install @steadyblocks/react@0.2.0 @steadyblocks/tokens@0.2.0
 Packages: @steadyblocks/react, @steadyblocks/vue, @steadyblocks/react-native,
 @steadyblocks/tokens, @steadyblocks/core, @steadyblocks/cli (npx @steadyblocks/cli),
@@ -12,5 +14,5 @@ Set data-sb-palette (level|harbour|graphite|kiln), data-sb-mode,
 data-sb-density, data-sb-text-size, data-sb-motion on the root element.
 Import tokens CSS once plus each component CSS file, e.g.
 import "@steadyblocks/tokens/tokens.css"; import "@steadyblocks/tokens/button.css";
-Catalogue: /components (66). Themes: /themes. Docs: /docs.
+Catalogue: /components (67). Themes: /themes. Docs: /docs.
 Versions: /docs/versions. Migration: /docs/migration.

@@ -26,6 +26,6 @@ are copied verbatim into `dist/` as machine-readable entry points.
 
 Honest release status throughout: 0.2.0 is published on npm, the
 CLI prints steps instead of installing, `steadyblocks migrate` /
-`migration_plan` / `upgrade_diff` are not implemented. All 66 components
+`migration_plan` / `upgrade_diff` are not implemented. All 67 components
 are in React, Vue and React Native. Client/user-facing only — no internal
 development plan on this site.

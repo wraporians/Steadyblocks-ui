@@ -19,6 +19,7 @@ import type {
 } from "@steadyblocks/core";
 import { useSteadyblocksTheme } from "./theme.js";
 import { Calendar } from "./advanced-inputs.js";
+import { Icon } from "./icon.js";
 import {
   chartBarColors, finalComponentAccessibilityState, finalComponentCheckedState,
   finalComponentMetrics, sidebarItemColors,
@@ -617,6 +618,11 @@ export const Sidebar = forwardRef<View, SidebarProps>(function Sidebar(
                 }]}>
                 {!isCollapsed ? (
                   <>
+                    {item.icon ? (
+                      <Icon {...(typeof item.icon === "string"
+                        ? { name: item.icon } : { definition: item.icon })}
+                        size="md" color={colors.color} />
+                    ) : null}
                     <Text style={[styles.bold, styles.flex, { color: colors.color }]}>
                       {item.label}
                     </Text>
@@ -625,6 +631,10 @@ export const Sidebar = forwardRef<View, SidebarProps>(function Sidebar(
                     {item.badge
                       ? <Text style={{ color: tokens.muted }}>{item.badge}</Text> : null}
                   </>
+                ) : item.icon ? (
+                  <Icon {...(typeof item.icon === "string"
+                    ? { name: item.icon } : { definition: item.icon })}
+                    size="md" color={colors.color} />
                 ) : (
                   <Text style={[styles.bold, { color: colors.color }]}>
                     {sidebarItemInitial(item)}

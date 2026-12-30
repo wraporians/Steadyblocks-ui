@@ -6,7 +6,7 @@ behaviour, ARIA (or React Native accessibility props), and the rules a coding
 agent must follow. Each adapter is a thin rendering of that spec, not a
 separate design that happens to share a name.
 
-66 components. No third-party runtime dependencies. Theming is semantic
+67 components. No third-party runtime dependencies. Theming is semantic
 tokens, not hard-coded colours. A CLI, an MCP server, a machine-readable
 registry, and `llms.txt` expose the same contracts to AI coding agents, so an
 agent installs a component the way the docs say instead of guessing an import
@@ -185,7 +185,7 @@ export default function App() {
 }
 ```
 
-All 66 components ship in the React Native adapter, including `Dialog`
+All 67 components ship in the React Native adapter, including `Dialog`
 (native `Modal`, `accessibilityViewIsModal`, same controlled
 `open`/`onClose`/`title` API as web). The registry records availability per
 component, and the CLI/MCP refuse an unavailable combination (for example a
@@ -194,7 +194,7 @@ than a broken import.
 
 ## Components
 
-66 of 66 in the registry, in React, Vue, and React Native.
+67 of 67 in the registry, in React, Vue, and React Native.
 Grouped the way the CSS files are grouped, so you can see what a group costs
 you in imports:
 
@@ -389,7 +389,7 @@ pnpm audit:prepublish # nine-phase gate; non-zero exit on any unwaived FAIL
 The public site (`apps/site`, steadyblocks.dev) is a Vite SPA in this
 monorepo that depends on the published `@steadyblocks/react` and
 `@steadyblocks/tokens` packages at an exact pinned version (root `.npmrc`
-disables workspace linking), with live examples for all 66 components
+disables workspace linking), with live examples for 66 of 67 components (Icon catalogue preview until it ships)
 generated from the React stories. What visitors see is what installing
 gets them; upgrading the site is a deliberate pin bump after each publish.
 `apps/docs` remains the zero-dependency static generator driven by the
@@ -413,7 +413,7 @@ Read `CONTRIBUTING.md` first. The short version:
 
 - `0.2.0` is published on npm with provenance attestations. APIs can change
   before `1.0.0`.
-- React, Vue, and React Native: all 66 components, `Dialog` included
+- React, Vue, and React Native: all 67 components, `Dialog` included
   (native `Modal` on React Native).
 - Svelte, Angular, Solid: detected by CLI/MCP, no adapters yet.
 - `steadyblocks migrate`, MCP `migration_plan` and `upgrade_diff`: not

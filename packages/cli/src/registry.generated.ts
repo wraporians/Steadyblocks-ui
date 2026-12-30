@@ -617,6 +617,29 @@ export const registry = {
       ]
     },
     {
+      "name": "icon",
+      "spec": "@steadyblocks/core/icon",
+      "implementations": {
+        "react": "@steadyblocks/react",
+        "vue": "@steadyblocks/vue",
+        "react-native": "@steadyblocks/react-native"
+      },
+      "styles": [
+        "@steadyblocks/tokens/tokens.css",
+        "@steadyblocks/tokens/icon.css"
+      ],
+      "status": "implemented",
+      "sizes": [
+        "sm",
+        "md",
+        "lg"
+      ],
+      "states": [
+        "decorative",
+        "labelled"
+      ]
+    },
+    {
       "name": "popover",
       "spec": "@steadyblocks/core/popover",
       "implementations": {

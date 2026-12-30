@@ -23,7 +23,7 @@ import { fileURLToPath } from "node:url";
 import { checkComfortCss } from "./check-comfort-css.mjs";
 import { buildReceipts } from "./generate-contrast-receipts.mjs";
 
-export const TARGET_COMPONENTS = 66;
+export const TARGET_COMPONENTS = 67;
 
 export const PHASES = [
   "typescript",
@@ -109,12 +109,17 @@ function mentions(text, component) {
 // at each batch, never silently. React raised 200 -> 210 KB on
 // 2026-12-27: a11y focus-return + safeHref/safeTargetRel anchor wiring
 // measured 200.2 KB; security/a11y code is not trimmed to fit a budget.
+// Icon (67th, 2026-12-30): 200 stroke definitions measure core 248 KB,
+// react 225 KB, vue 307 KB, react-native 271 KB unminified dist JS.
+// Budgets raised to core 260 / react 235 / vue 320 / react-native 285 —
+// consumer bundles stay tree-shaken (one icon ~6.6 KB, guarded by
+// scripts/check-icon-bundle.mjs); dist size is the catalogue, not the cost.
 const BUNDLE_BUDGETS_KB = {
-  core: 200,
+  core: 260,
   tokens: 40,
-  react: 210,
-  vue: 300,
-  "react-native": 250,
+  react: 235,
+  vue: 320,
+  "react-native": 285,
   cli: 160,
   mcp: 120,
 };

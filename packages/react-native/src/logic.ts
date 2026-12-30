@@ -910,3 +910,28 @@ export function subscribeReduceMotion(
   const sub = source.addEventListener("reduceMotionChanged", onChange);
   return () => { live = false; sub.remove(); };
 }
+
+/** Layout for one icon stroke segment as a rotated View (no SVG dependency). */
+export function iconSegmentLayout(
+  segment: readonly [number, number, number, number],
+  sizePx: number,
+  viewBox: readonly [number, number, number, number] = [0, 0, 24, 24],
+  strokeWidth = 2,
+): { left: number; top: number; width: number; height: number; rotateDeg: number } {
+  const [x1, y1, x2, y2] = segment;
+  const scaleX = sizePx / viewBox[2];
+  const scaleY = sizePx / viewBox[3];
+  const dx = (x2 - x1) * scaleX;
+  const dy = (y2 - y1) * scaleY;
+  const length = Math.max(Math.hypot(dx, dy), strokeWidth * scaleX);
+  const height = Math.max(1, strokeWidth * scaleX);
+  const midX = ((x1 + x2) / 2 - viewBox[0]) * scaleX;
+  const midY = ((y1 + y2) / 2 - viewBox[1]) * scaleY;
+  return {
+    left: Math.round((midX - length / 2) * 100) / 100,
+    top: Math.round((midY - height / 2) * 100) / 100,
+    width: Math.round(length * 100) / 100,
+    height: Math.round(height * 100) / 100,
+    rotateDeg: Math.round(((Math.atan2(dy, dx) * 180) / Math.PI) * 100) / 100,
+  };
+}

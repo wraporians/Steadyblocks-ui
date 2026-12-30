@@ -17,6 +17,7 @@ import type {
   QuestionnaireAnswers, QuestionnaireQuestion, SidebarGroup, SidebarItem,
 } from "@steadyblocks/core";
 import { Calendar } from "./advanced-inputs.js";
+import { Icon } from "./icon.js";
 
 const attrClass = (attrs: Record<string, unknown>) =>
   typeof attrs.class === "string" ? attrs.class : undefined;
@@ -587,8 +588,16 @@ export const Sidebar = defineComponent({
     return () => {
       const { class: _class, ...rest } = attrs;
       const itemContent = (item: SidebarItem) => [
-        h("span", { class: "sb-sidebar__item-initial", "aria-hidden": "true" },
-          sidebarItemInitial(item)),
+        item.icon
+          ? h("span", { class: "sb-sidebar__item-icon" }, [
+            h(Icon, {
+              ...(typeof item.icon === "string"
+                ? { name: item.icon } : { definition: item.icon }),
+              size: "md",
+            }),
+          ])
+          : h("span", { class: "sb-sidebar__item-initial", "aria-hidden": "true" },
+            sidebarItemInitial(item)),
         h("span", { class: "sb-sidebar__item-label" }, item.label),
         item.current
           ? h("span", { class: "sb-sidebar__current-cue" }, "Current") : null,
@@ -620,6 +629,8 @@ export const Sidebar = defineComponent({
                     "aria-current": item.current ? "page" : undefined,
                     "aria-label": isCollapsed.value
                       ? sidebarItemLabel(item, true) : undefined,
+                    title: isCollapsed.value
+                      ? sidebarItemLabel(item, true) : undefined,
                     onClick: () => emit("select", item),
                   }, itemContent(item))
                   : h("button", {
@@ -627,6 +638,8 @@ export const Sidebar = defineComponent({
                     disabled: item.disabled || undefined,
                     "aria-current": item.current ? "page" : undefined,
                     "aria-label": isCollapsed.value
+                      ? sidebarItemLabel(item, true) : undefined,
+                    title: isCollapsed.value
                       ? sidebarItemLabel(item, true) : undefined,
                     onClick: () => emit("select", item),
                   }, itemContent(item)),
