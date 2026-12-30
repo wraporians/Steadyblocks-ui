@@ -36,7 +36,12 @@ function review(diff,config={}){
  const ignore=config.ignore||[];
  for(const f of parseDiff(diff)){
   if(ignore.some(p=>f.file===p||f.file.startsWith(p.endsWith('/')?p:p+'/')))continue;
-  const isTest=/(\.test\.|\.spec\.|__tests__)/.test(f.file);
+  const isTest=/(\.test\.|\.spec\.|__tests__|(^|\/)tests?\/)/.test(f.file);
+  const isScript=/(^|\/)scripts?\//.test(f.file);
+  // Cleanup added in the same diff (removeEventListener/clearInterval, or a
+  // returned unsubscribe calling .remove()) means the subscription helper
+  // pattern, not a leaked listener.
+  const hasCleanup=f.added.some(a=>/removeEventListener|clearInterval|return[^\n]*\.remove\s*\(|\.remove\s*\(\s*\)\s*;?\s*\}/.test(a.text));
   for(const r of f.removed){
    if(isTest&&/\b(it|test|describe)\s*\(/.test(r.text))push(byId['regression/removed-test'],f.file,r.line);
    if(/if\s*\(\s*!?\s*\w+(\?\.)?|&&|\?\./.test(r.text)&&/return|throw/.test(r.text))push(byId['regression/removed-guard'],f.file,r.line);
@@ -48,6 +53,17 @@ function review(diff,config={}){
    for(const r of RULES){if(!r.re)continue;
     if(r.id==='perf/await-in-loop'&&loopDepth<=0)continue;
     if(r.id==='a11y/clickable-div'&&/\brole\s*=/.test(a.text))continue;
+    // Sync IO in tests/scripts blocks no request path; the rule targets
+    // production code. Same for listener/timer mocks in tests.
+    if(r.id==='perf/sync-io'&&(isTest||isScript))continue;
+    if(r.id==='react/effect-no-cleanup'){
+     if(isTest||hasCleanup)continue;
+     // Declarations/definitions are not subscriptions: interface method
+     // signatures (`addEventListener(` alone or with typed params) and
+     // object-property implementations (`addEventListener: (e, fn) =>`).
+     if(/^\s*(addEventListener|setInterval)\s*(\(\s*$|[:=])/.test(a.text))continue;
+     if(/\b(addEventListener|setInterval)\s*:\s*(\(|async\b|function\b)/.test(a.text))continue;
+    }
     if(r.re.test(a.text))push(r,f.file,a.line);}
    if(loopDepth>0)loopDepth--;
   }
