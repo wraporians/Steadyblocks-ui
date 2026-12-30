@@ -131,7 +131,33 @@ export function Home({ nav }: { nav: Nav }) {
   );
 }
 
-/* ---------------- Components index ---------------- */
+/* ---------------- Components: left table, detail on click ----------------
+   One master-detail layout for /components and /components/:slug:
+   every component lives in the left table only; clicking a row shows
+   its detail on the right. No separate side menu (it broke the
+   themes/getting-started views and duplicated the catalogue). */
+
+function ComponentTable({ rows, current, nav }: { rows: ComponentEntry[]; current?: string; nav: Nav }) {
+  return (
+    <div className="comp-table-scroll">
+      <table className="comp-table">
+        <caption className="sr-only">All components. Activate a row to see its detail.</caption>
+        <thead><tr><th scope="col">Component</th><th scope="col">Category</th></tr></thead>
+        <tbody>
+          {rows.map((c) => (
+            <tr key={c.slug} className={c.slug === current ? 'current' : undefined}>
+              <th scope="row">
+                <a href={`/components/${c.slug}`} aria-current={c.slug === current ? 'page' : undefined}
+                  onClick={spaClick(nav, `/components/${c.slug}`)}>{c.name}</a>
+              </th>
+              <td>{c.category}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
 
 export function ComponentsIndex({ nav }: { nav: Nav }) {
   const [query, setQuery] = useState('');
@@ -139,38 +165,32 @@ export function ComponentsIndex({ nav }: { nav: Nav }) {
   const filtered = useMemo(() => COMPONENTS.filter((c) =>
     (cat === 'All' || c.category === cat) &&
     (c.name + ' ' + c.slug + ' ' + c.category).toLowerCase().includes(query.trim().toLowerCase())), [query, cat]);
+  const selected = filtered[0] ?? COMPONENTS[0];
   return (
     <section className="wrap page">
       <h1>Components</h1>
-      <p className="lede">67 components for React, Vue and React Native. 66 pages run a live example from the published @steadyblocks/react@0.2.0 package; Icon ships in the next release and previews its searchable catalogue.</p>
-      <div className="catalogue-tools">
-        <div className="field search" style={{ margin: 0 }}>
-          <label htmlFor="comp-search">Search components</label>
-          <input id="comp-search" className="input" type="search" value={query} placeholder="Try dialog, tabs, chart…"
-            onChange={(e) => setQuery(e.target.value)} />
-        </div>
-        <p className="muted" aria-live="polite" style={{ margin: 0 }}>{filtered.length} of {COMPONENTS.length} shown</p>
-      </div>
-      <div className="cat-row" role="group" aria-label="Filter by category">
-        {['All', ...CATEGORIES].map((c) => (
-          <button key={c} type="button" aria-pressed={cat === c} onClick={() => setCat(c)}>{c}</button>
-        ))}
-      </div>
-      {filtered.length === 0
-        ? <div className="pending"><p style={{ margin: 0 }}>No component matches “{query}”. <button type="button" className="btn btn-ghost btn-sm" onClick={() => { setQuery(''); setCat('All'); }}>Clear search</button></p></div>
-        : (
-          <ul className="comp-list">
-            {filtered.map((c) => (
-              <li key={c.slug}>
-                <A to={`/components/${c.slug}`} nav={nav}>
-                  <span className="cname">{c.name}</span>
-                  <span className="cdesc">{c.description}</span>
-                  <span className="cmeta">{c.category}{c.rich ? ' · live example' : ''}</span>
-                </A>
-              </li>
+      <p className="lede">67 components for React, Vue and React Native. Pick one in the table; its detail
+        opens beside it — 66 pages run a live example from the published @steadyblocks/react@0.2.0
+        package, Icon ships in the next release and previews its searchable catalogue.</p>
+      <div className="comp-layout">
+        <div className="comp-left">
+          <div className="field search" style={{ margin: 0 }}>
+            <label htmlFor="comp-search">Search components</label>
+            <input id="comp-search" className="input" type="search" value={query} placeholder="Try dialog, tabs, chart…"
+              onChange={(e) => setQuery(e.target.value)} />
+          </div>
+          <p className="muted small" aria-live="polite" style={{ margin: '8px 0' }}>{filtered.length} of {COMPONENTS.length} shown</p>
+          <div className="cat-row" role="group" aria-label="Filter by category">
+            {['All', ...CATEGORIES].map((c) => (
+              <button key={c} type="button" aria-pressed={cat === c} onClick={() => setCat(c)}>{c}</button>
             ))}
-          </ul>
-        )}
+          </div>
+          {filtered.length === 0
+            ? <div className="pending"><p style={{ margin: 0 }}>No component matches “{query}”. <button type="button" className="btn btn-ghost btn-sm" onClick={() => { setQuery(''); setCat('All'); }}>Clear search</button></p></div>
+            : <ComponentTable rows={filtered} current={selected.slug} nav={nav} />}
+        </div>
+        <ComponentArticle key={selected.slug} entry={selected} nav={nav} headingLevel={2} />
+      </div>
     </section>
   );
 }
@@ -223,14 +243,26 @@ function LiveExample({ slug }: { slug: string }) {
 const IconCatalogue = lazy(() => import('./icon-catalogue-page'));
 
 export function ComponentDetail({ entry, nav }: { entry: ComponentEntry; nav: Nav }) {
-  const [navOpen, setNavOpen] = useState(false);
+  return (
+    <div className="wrap page">
+      <div className="comp-layout">
+        <div className="comp-left">
+          <ComponentTable rows={COMPONENTS} current={entry.slug} nav={nav} />
+        </div>
+        <ComponentArticle key={entry.slug} entry={entry} nav={nav} headingLevel={1} />
+      </div>
+    </div>
+  );
+}
+
+function ComponentArticle({ entry, nav, headingLevel }: { entry: ComponentEntry; nav: Nav; headingLevel: 1 | 2 }) {
   const rich = RICH_EXAMPLES[entry.slug];
   const importName = entry.name.replace(/ /g, '');
+  const Heading = headingLevel === 1 ? 'h1' : 'h2';
   return (
-    <div className="docs wrap">
-      <article>
+      <article className="comp-detail">
         <p className="breadcrumb"><A to="/components" nav={nav}>Components</A> / {entry.category} / {entry.name}</p>
-        <h1>{entry.name}</h1>
+        <Heading>{entry.name}</Heading>
         <p className="lede">{entry.description}</p>
         <p className="small muted">
           Frameworks: {entry.frameworks.join(', ')}.
@@ -301,27 +333,6 @@ export function ComponentDetail({ entry, nav }: { entry: ComponentEntry; nav: Na
           </table>
         </div>
       </article>
-      <nav aria-label="Components" className={navOpen ? 'comp-nav open' : 'comp-nav'}>
-        <button type="button" className="comp-nav-toggle tool-btn" aria-expanded={navOpen} onClick={() => setNavOpen(!navOpen)}>All components</button>
-        <h2>Components</h2>
-        {CATEGORIES.map((cat) => (
-          <div key={cat}>
-            <h3 className="nav-cat">{cat}</h3>
-            <ul>
-              {COMPONENTS.filter((c) => c.category === cat).map((c) => (
-                <li key={c.slug}><a href={`/components/${c.slug}`} aria-current={c.slug === entry.slug ? 'page' : undefined}
-                  onClick={spaClick(nav, `/components/${c.slug}`)}>{c.name}{c.rich ? ' · live' : ''}</a></li>
-              ))}
-            </ul>
-          </div>
-        ))}
-        <h2>Guides</h2>
-        <ul>
-          <li><A to="/docs/theming" nav={nav}>Theming</A></li>
-          <li><A to="/docs/accessibility" nav={nav}>Accessibility</A></li>
-        </ul>
-      </nav>
-    </div>
   );
 }
 
@@ -513,25 +524,6 @@ export const DOC_TITLES: Record<string, string> = Object.fromEntries(
   Object.entries(DOC_PAGES).map(([slug, p]) => [slug, p.title]),
 );
 
-export function DocsIndex({ nav }: { nav: Nav }) {
-  return (
-    <div className="docs wrap">
-      <article>
-        <h1>Documentation</h1>
-        <p className="lede">Guides first, then the catalogue. Everything else is a component page.</p>
-        <ul className="comp-list">
-          {Object.entries(DOC_PAGES).map(([slug, p]) => (
-            <li key={slug}><A to={`/docs/${slug}`} nav={nav}>
-              <span className="cname">{p.title}</span><span className="cdesc">/docs/{slug}</span><span className="cmeta">guide</span>
-            </A></li>
-          ))}
-        </ul>
-      </article>
-      <DocsNav nav={nav} current="" />
-    </div>
-  );
-}
-
 function DocsNav({ nav, current }: { nav: Nav; current: string }) {
   return (
     <nav aria-label="Documentation">
@@ -558,7 +550,7 @@ export function DocsPage({ slug, nav }: { slug: string; nav: Nav }) {
   return (
     <div className="docs wrap">
       <article>
-        <p className="breadcrumb"><A to="/docs" nav={nav}>Docs</A> / {page.title}</p>
+        <p className="breadcrumb"><A to="/docs/getting-started" nav={nav}>Docs</A> / {page.title}</p>
         <h1>{page.title}</h1>
         {page.body(nav)}
       </article>

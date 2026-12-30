@@ -24,7 +24,9 @@
     "audit:deps": "pnpm audit",
     "release:gate": "pnpm audit && pnpm audit:prepublish",
     "generate:icons": "node scripts/generate-icons.mjs",
-    "check:icon-bundle": "node scripts/check-icon-bundle.mjs"
+    "check:icon-bundle": "node scripts/check-icon-bundle.mjs",
+    "a11y:receipts": "node scripts/a11y-receipts.mjs",
+    "a11y:receipts:check": "node scripts/a11y-receipts.mjs --check"
   },
   "devDependencies": {
     "@eslint/js": "^9.39.0",
