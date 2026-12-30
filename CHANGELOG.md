@@ -2,12 +2,13 @@
 
 ## Unreleased
 
-- Release audit gate: the v0.2.0 tag publish failed on `pnpm audit` (moderate `minimatch` GHSA-p9q2-3w37-w9wr, dev-only transitive via c8/typescript-eslint; nothing published, all packages remain 0.1.0 on npm). Fixed by overriding `minimatch@11` to `^11.0.25` and regenerating the lockfile, and made `pnpm audit` impossible to skip in release preparation: CI runs it on every PR/push, `scripts/release.mjs --execute` runs it before writing any version (no waiver), `pnpm release:gate` chains it with the pre-publish audit, and docs/AGENTS.md record it as mandatory. After this merges, re-tag v0.2.0 on the new main commit.
+- Site pin bump: steadyblocks.dev now consumes the published `@steadyblocks/react@0.2.0`, `@steadyblocks/tokens@0.2.0` and `@steadyblocks/core@0.2.0` exact pins; the `UNRELEASED_STORIES` Skeleton `Handoff` strip and the collapsed-Sidebar CSS bridge are removed (both behaviours ship in 0.2.0), site copy/llms.txt/versions/migration now name 0.2.0 as current on npm, and site checks guard the bridges staying removed.
+- Release audit gate (landed in v0.2.0): the first v0.2.0 tag publish failed on `pnpm audit` (moderate `minimatch`, dev-only transitive; nothing published). Fixed by overriding `minimatch@11` to `^11.0.25`, regenerating the lockfile, and making `pnpm audit` impossible to skip in release preparation (CI, `scripts/release.mjs --execute` before any version write, `pnpm release:gate`). Re-tagged on the fixed main; v0.2.0 then published to npm with provenance (all seven packages, verified by scratch install).
 
 ## v0.2.0 — 2026-12-30
 
 - Registry: 66 of 66 components implemented (React, Vue and React Native).
-- Publishing is an explicit maintainer step; this entry does not claim a publish.
+- Published to npm on 2026-12-30 (all seven packages, provenance attestations; verified by scratch install).
 
 ### Changes
 - Code review agent tuning: triaged the first dogfood warnings (5 on the v0.2.0 release PR, all false positives) — `perf/sync-io` no longer flags test or `scripts/` files, and `react/effect-no-cleanup` no longer flags tests, interface declarations, object-property implementations, or subscriptions whose cleanup is added in the same diff. Real leaks and production sync IO still flag, covered both ways in the engine self-tests; the release PR diff now reviews clean.

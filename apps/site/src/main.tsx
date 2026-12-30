@@ -5,7 +5,7 @@ import '@fontsource/ibm-plex-sans/latin-500.css';
 import '@fontsource/ibm-plex-sans/latin-600.css';
 import '@fontsource/ibm-plex-mono/latin-400.css';
 import '@fontsource/ibm-plex-mono/latin-500.css';
-// Published package CSS (@steadyblocks/tokens@0.1.0 from npm): the site
+// Published package CSS (@steadyblocks/tokens@0.2.0 from npm): the site
 // dogfoods the exact artifact users install, not workspace source.
 import '@steadyblocks/tokens/tokens.css';
 import '@steadyblocks/tokens/button.css';

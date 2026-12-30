@@ -169,7 +169,7 @@ export default function App() {
         <div className="wrap cols">
           <div style={{ maxWidth: 320 }}>
             <div className="brand" style={{ marginBottom: 8 }}><Logo size={28} /><span><b>steady</b>blocks</span></div>
-            <p style={{ margin: 0 }}>Components that stay comfortable to use. v0.1.0 on npm.</p>
+            <p style={{ margin: 0 }}>Components that stay comfortable to use. v0.2.0 on npm.</p>
           </div>
           <nav aria-label="Footer">
             <ul>
