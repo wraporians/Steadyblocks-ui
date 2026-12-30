@@ -24,7 +24,7 @@ function Bench({ nav }: { nav: Nav }) {
     <div className="bench">
       <div className="bench-scene">
         <h2 className="bench-title">Book a fitting</h2>
-        <p className="muted small">A working form built from the published @steadyblocks/react@0.1.0 package. Change density, text size or motion and watch it settle.</p>
+        <p className="muted small">A working form built from the published @steadyblocks/react@0.2.0 package. Change density, text size or motion and watch it settle.</p>
         <form onSubmit={(e) => { e.preventDefault(); setDone(name ? `Booked ${slot} for ${name} (demo).` : `Booked ${slot} (demo).`); }}>
           <Input label="Name" value={name} onChange={(e) => setName(e.target.value)} placeholder="Your name" autoComplete="name" />
           <div className="field">
@@ -94,7 +94,7 @@ export function Home({ nav }: { nav: Nav }) {
               throughout, AAA for body text. The table is the full set.
             </p>
             <p className="muted">
-              v0.1.0 is published on npm with provenance. This site runs the published
+              v0.2.0 is published on npm with provenance. This site runs the published
               packages, so what you see here is what installing gets you.
             </p>
           </div>
@@ -120,9 +120,9 @@ export function Home({ nav }: { nav: Nav }) {
               <tr><th scope="row">Catalogue</th><td>66 components for React, Vue and React Native, each with a live example on this site running the published React package. <A to="/components" nav={nav}>Search the catalogue</A>.</td></tr>
               <tr><th scope="row">Comfort axes</th><td>Density (36 / 44 / 52px controls), text size (100 / 112.5 / 125%), motion (full / reduced / none), four palettes, light and dark.</td></tr>
               <tr><th scope="row">Accessibility</th><td>Every component page shows a live example; keyboard behaviour follows the WAI-ARIA pattern for its role. Focus ring has its own token; forced-colors support in the token CSS.</td></tr>
-              <tr><th scope="row">Agents</th><td><a href="/llms.txt">llms.txt</a> and <a href="/registry.json">registry.json</a> are live on this site; <code>@steadyblocks/cli</code> and <code>@steadyblocks/mcp</code> are published on npm at v0.1.0. <A to="/docs/agents" nav={nav}>Agent docs</A>.</td></tr>
+              <tr><th scope="row">Agents</th><td><a href="/llms.txt">llms.txt</a> and <a href="/registry.json">registry.json</a> are live on this site; <code>@steadyblocks/cli</code> and <code>@steadyblocks/mcp</code> are published on npm at v0.2.0. <A to="/docs/agents" nav={nav}>Agent docs</A>.</td></tr>
               <tr><th scope="row">Blocks</th><td>Composed sections are planned as a paid layer. The core catalogue stays free. <A to="/blocks" nav={nav}>Blocks</A> and <A to="/pricing" nav={nav}>pricing</A>.</td></tr>
-              <tr><th scope="row">Install</th><td><code>npm install @steadyblocks/react@0.1.0 @steadyblocks/tokens@0.1.0</code></td></tr>
+              <tr><th scope="row">Install</th><td><code>npm install @steadyblocks/react@0.2.0 @steadyblocks/tokens@0.2.0</code></td></tr>
             </tbody>
           </table>
         </div>
@@ -142,7 +142,7 @@ export function ComponentsIndex({ nav }: { nav: Nav }) {
   return (
     <section className="wrap page">
       <h1>Components</h1>
-      <p className="lede">66 components for React, Vue and React Native. Every page runs a live example from the published @steadyblocks/react@0.1.0 package.</p>
+      <p className="lede">66 components for React, Vue and React Native. Every page runs a live example from the published @steadyblocks/react@0.2.0 package.</p>
       <div className="catalogue-tools">
         <div className="field search" style={{ margin: 0 }}>
           <label htmlFor="comp-search">Search components</label>
@@ -192,7 +192,7 @@ const PROPS: Record<string, [string, string, string][]> = {
 };
 
 /* Live example: lazy module generated from the component story, running
-   the published @steadyblocks/react@0.1.0 package. Code tab shows the
+   the published @steadyblocks/react@0.2.0 package. Code tab shows the
    exact story source with the package import. */
 function LiveExample({ slug }: { slug: string }) {
   // State is tagged with its slug and reset on every slug change: without
@@ -238,8 +238,8 @@ export function ComponentDetail({ entry, nav }: { entry: ComponentEntry; nav: Na
           : <LiveExample key={entry.slug} slug={entry.slug} />}
 
         <h2 style={{ marginTop: 40 }}>Installation</h2>
-        <p className="muted">Published on npm at v0.1.0 with provenance — the same version this page is running.</p>
-        <CodePanel title="Terminal" code={`npm install @steadyblocks/react@0.1.0 @steadyblocks/tokens@0.1.0`} />
+        <p className="muted">Published on npm at v0.2.0 with provenance — the same version this page is running.</p>
+        <CodePanel title="Terminal" code={`npm install @steadyblocks/react@0.2.0 @steadyblocks/tokens@0.2.0`} />
         <div style={{ height: 12 }} />
         <CodePanel title="Import" code={`import { ${importName} } from "@steadyblocks/react";\nimport "@steadyblocks/tokens/tokens.css";${entry.css ? `\nimport "@steadyblocks/tokens/${entry.css}";` : ''}`} />
 
@@ -381,10 +381,10 @@ const DOC_PAGES: Record<string, { title: string; body: (nav: Nav) => ReactNode }
     title: 'Getting started',
     body: (nav) => (<>
       <p className="lede">Install, import one component, set comfort once. That is the whole first screen.</p>
-      <div className="notice"><strong>v0.1.0 is live on npm</strong> with provenance attestations.
+      <div className="notice"><strong>v0.2.0 is live on npm</strong> with provenance attestations.
         This site runs the published packages, pinned, so the examples match what you install.</div>
       <h2>1. Install</h2>
-      <CodePanel title="Terminal" code={'npm install @steadyblocks/react@0.1.0 @steadyblocks/tokens@0.1.0\n# Vue:          @steadyblocks/vue@0.1.0\n# React Native: @steadyblocks/react-native@0.1.0\n# CLI:          npx @steadyblocks/cli init'} />
+      <CodePanel title="Terminal" code={'npm install @steadyblocks/react@0.2.0 @steadyblocks/tokens@0.2.0\n# Vue:          @steadyblocks/vue@0.2.0\n# React Native: @steadyblocks/react-native@0.2.0\n# CLI:          npx @steadyblocks/cli init'} />
       <h2 style={{ marginTop: 32 }}>2. Import tokens and a component</h2>
       <CodePanel title="app.tsx" code={'import "@steadyblocks/tokens/tokens.css";\nimport "@steadyblocks/tokens/button.css";\nimport { Button } from "@steadyblocks/react";\n\nexport function Save() {\n  return <Button variant="primary">Save changes</Button>;\n}'} />
       <h2 style={{ marginTop: 32 }}>3. Set comfort on the root</h2>
@@ -440,7 +440,7 @@ const DOC_PAGES: Record<string, { title: string; body: (nav: Nav) => ReactNode }
   agents: {
     title: 'For AI coding agents',
     body: () => (<>
-      <p className="lede">Machine-readable docs for agents. <a href="/llms.txt">llms.txt</a> is live here; <code>registry.json</code> is live here, and <code>@steadyblocks/cli</code> / <code>@steadyblocks/mcp</code> are published on npm at v0.1.0.</p>
+      <p className="lede">Machine-readable docs for agents. <a href="/llms.txt">llms.txt</a> is live here; <code>registry.json</code> is live here, and <code>@steadyblocks/cli</code> / <code>@steadyblocks/mcp</code> are published on npm at v0.2.0.</p>
       <ul className="plain">
         <li><a href="/registry.json">registry.json</a> lists all 66 components, their framework implementations, and their per-component token CSS files — generated from the same registry the packages ship.</li>
         <li><a href="/llms.txt">llms.txt</a> on this site gives agents the install shape, token contract and comfort axes.</li>
@@ -458,8 +458,8 @@ const DOC_PAGES: Record<string, { title: string; body: (nav: Nav) => ReactNode }
       <div className="table-scroll"><table>
         <thead><tr><th scope="col">Version</th><th scope="col">Status</th><th scope="col">Notes</th></tr></thead>
         <tbody>
-          <tr><th scope="row">0.2.0</th><td>Prepared, not published yet</td><td>SkeletonRegion handoff, origin-aware menu motion, motion-axis fixes, collapsed Sidebar initials. This site still runs the published 0.1.0 packages until 0.2.0 ships and the site pin bumps.</td></tr>
-          <tr><th scope="row">0.1.0</th><td>Current on npm, with provenance</td><td>66 components for React, Vue and React Native; comfort axes; CLI and MCP. This site runs these exact packages.</td></tr>
+          <tr><th scope="row">0.2.0</th><td>Current on npm, with provenance</td><td>SkeletonRegion handoff, origin-aware menu motion, motion-axis fixes, collapsed Sidebar initials. This site runs these exact packages.</td></tr>
+          <tr><th scope="row">0.1.0</th><td>Previous release, on npm with provenance</td><td>66 components for React, Vue and React Native; comfort axes; CLI and MCP.</td></tr>
         </tbody></table></div>
       <h2 style={{ marginTop: 32 }}>How versioning works</h2>
       <ul className="plain">
@@ -485,7 +485,7 @@ const DOC_PAGES: Record<string, { title: string; body: (nav: Nav) => ReactNode }
         <li>Compare against this site: examples here run the current published version, so a component page is the reference behaviour.</li>
       </ol>
       <h2 style={{ marginTop: 32 }}>0.1.0 to 0.2.0</h2>
-      <p>0.2.0 is prepared but not published yet; stay on 0.1.0 until it lands on npm.
+      <p>0.2.0 is published on npm with provenance.
         No API was removed or renamed, so the upgrade is a version bump of every
         <code>@steadyblocks/*</code> package together, then your typecheck.</p>
       <ul className="plain">
@@ -623,7 +623,7 @@ export function Pricing({ nav }: { nav: Nav }) {
           <tr><td>Price</td><td>Free</td><td>Planned, not set</td></tr>
           <tr><td>Includes</td><td>Registry components, 4 palettes, comfort axes, docs, llms.txt</td><td>Composed sections (booking, settings, dashboard, agent chat)</td></tr>
           <tr><td>Licence</td><td>MIT (repository licence)</td><td>Commercial licence, unit (per developer or per team) to be decided with first users</td></tr>
-          <tr><td>Status</td><td>v0.1.0 published on npm</td><td>Planned</td></tr>
+          <tr><td>Status</td><td>v0.2.0 published on npm</td><td>Planned</td></tr>
         </tbody></table></div>
       <div className="notice">
         <p style={{ margin: 0 }}>Why this shape: the core catalogue, comfort axes and accessibility receipts stay free under MIT.

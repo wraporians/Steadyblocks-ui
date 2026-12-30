@@ -244,10 +244,3 @@ dialog.search-dialog::backdrop{background:rgb(0 0 0/.45);animation:backdrop-in v
   nav.main a[aria-current="page"]{border-bottom-color:Highlight}
 }
 
-/* Sidebar collapsed-rail bridge for published 0.1.0 (2026-12-30): that
-   version hides labels with no initial glyph, so collapsed items render as
-   empty boxes. Show the first letter until the site pin bumps to a release
-   with .sb-sidebar__item-initial; the :has() guard self-retires then. */
-.sb-sidebar--collapsed:not(:has(.sb-sidebar__item-initial)) .sb-sidebar__item{justify-content:center}
-.sb-sidebar--collapsed:not(:has(.sb-sidebar__item-initial)) .sb-sidebar__item-label{position:static;width:1ch;height:auto;overflow:hidden;clip:auto;white-space:nowrap;flex:none;font-weight:700}
-.sb-sidebar--collapsed:not(:has(.sb-sidebar__item-initial)) .sb-sidebar__footer{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}

@@ -52,14 +52,14 @@ importers:
         specifier: ^5.2.5
         version: 5.3.1
       '@steadyblocks/core':
-        specifier: 0.1.0
-        version: 0.1.0
+        specifier: 0.2.0
+        version: 0.2.0
       '@steadyblocks/react':
-        specifier: 0.1.0
-        version: 0.1.0(react@19.3.1)
+        specifier: 0.2.0
+        version: 0.2.0(react@19.3.1)
       '@steadyblocks/tokens':
-        specifier: 0.1.0
-        version: 0.1.0
+        specifier: 0.2.0
+        version: 0.2.0
       react:
         specifier: ^19.1.0
         version: 19.3.1
@@ -1584,16 +1584,16 @@ packages:
   '@speed-highlight/core@1.2.24':
     resolution: {integrity: sha512-qeW2e1l78afw8VhRPfPQ1Gjj+KU5XFQ/OFV5ti6eTa9bruO7mJyZtA4vw0ofqmA3tKCkROE9xLk3VZoeRc98nw==}
 
-  '@steadyblocks/core@0.1.0':
-    resolution: {integrity: sha512-MKxXnVOzoHyM8YeD1qXoHTlOVGf9NPrvN8eM9MEKMEWa1K7vCtOVT5AgL1qkdCBxPECvIfu29kTHDtpQnvaj6g==}
+  '@steadyblocks/core@0.2.0':
+    resolution: {integrity: sha512-2JzQmf9RvMzfz0jFvvnR2sgubU+z0U9i2H/c+KS1Y67+S4ZZeibec2vsHg1KO3AjrV9nRYADPGwasIUa/8wVtw==}
 
-  '@steadyblocks/react@0.1.0':
-    resolution: {integrity: sha512-+c6b80cN14pgD6q12IS7M8XtqRWrc7Cx7EKnJWBFE0GfOeo1+2iD3BWGgFfyVtN5Xes1TaOo407RRvV52sO/xw==}
+  '@steadyblocks/react@0.2.0':
+    resolution: {integrity: sha512-/s9LnsAJo8cG5zycy0m3Ihyd4KMsGkzFSe/D0k2WlBF0MkKFUyLmOESydtiszuUrs03Ml+cP05FEKu8wT+OMtQ==}
     peerDependencies:
       react: ^18.0.0 || ^19.0.0
 
-  '@steadyblocks/tokens@0.1.0':
-    resolution: {integrity: sha512-3n1kAsDBzCXThko0qGMf3Xpf3g2DiD5o+tu6hAPFiYzMb1B/P8QaBnlUHMA327YoKrSqIo9DIWZ6lhS2sk+FDw==}
+  '@steadyblocks/tokens@0.2.0':
+    resolution: {integrity: sha512-4n11+FxZnJM7c5ypVcUutp8l+RrdqacbapnpBQuzzA1qH0XNFFnDfl+OxordkNAWieCZqtwGNcg/fi6ke4kCAw==}
 
   '@storybook/builder-vite@11.0.7':
     resolution: {integrity: sha512-rmVtr4oQTgL3M8JQBMPmyMR8ya9QdnHG52nhSHuXFT8lK+FpYwflkdgshoUPXm5JfGomsgX+UeOVaACQ0TzvHg==}
@@ -4694,15 +4694,15 @@ snapshots:
 
   '@speed-highlight/core@1.2.24': {}
 
-  '@steadyblocks/core@0.1.0': {}
+  '@steadyblocks/core@0.2.0': {}
 
-  '@steadyblocks/react@0.1.0(react@19.3.1)':
+  '@steadyblocks/react@0.2.0(react@19.3.1)':
     dependencies:
-      '@steadyblocks/core': 0.1.0
-      '@steadyblocks/tokens': 0.1.0
+      '@steadyblocks/core': 0.2.0
+      '@steadyblocks/tokens': 0.2.0
       react: 19.3.1
 
-  '@steadyblocks/tokens@0.1.0': {}
+  '@steadyblocks/tokens@0.2.0': {}
 
   '@storybook/builder-vite@11.0.7(storybook@11.0.7(@types/react@19.3.4)(react@19.3.1))(vite@8.4.4(@types/node@22.20.8)(esbuild@0.28.2)(terser@5.51.4)(yaml@2.9.1))':
     dependencies:

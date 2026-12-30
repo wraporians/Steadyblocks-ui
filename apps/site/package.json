@@ -2,7 +2,7 @@
   "name": "@steadyblocks/site",
   "private": true,
   "version": "0.2.0",
-  "description": "steadyblocks.dev — consumes the published @steadyblocks/react and @steadyblocks/tokens 0.1.0 packages from npm",
+  "description": "steadyblocks.dev — consumes the published @steadyblocks/react and @steadyblocks/tokens 0.2.0 packages from npm",
   "type": "module",
   "scripts": {
     "generate:examples": "node scripts/generate-examples.mjs",
@@ -17,9 +17,9 @@
   "dependencies": {
     "@fontsource/ibm-plex-mono": "^5.2.5",
     "@fontsource/ibm-plex-sans": "^5.2.5",
-    "@steadyblocks/core": "0.1.0",
-    "@steadyblocks/react": "0.1.0",
-    "@steadyblocks/tokens": "0.1.0",
+    "@steadyblocks/core": "0.2.0",
+    "@steadyblocks/react": "0.2.0",
+    "@steadyblocks/tokens": "0.2.0",
     "react": "^19.1.0",
     "react-dom": "^19.1.0"
   },

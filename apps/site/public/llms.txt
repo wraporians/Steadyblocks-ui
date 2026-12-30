@@ -1,9 +1,9 @@
 # Steadyblocks
 UI components for React, Vue and React Native. Density, text size and motion
-are theme settings components are built to obey. v0.1.0 is published on npm
+are theme settings components are built to obey. v0.2.0 is published on npm
 with provenance; all 66 components have live examples on this site running
-the published @steadyblocks/react@0.1.0 package.
-Install: npm install @steadyblocks/react@0.1.0 @steadyblocks/tokens@0.1.0
+the published @steadyblocks/react@0.2.0 package.
+Install: npm install @steadyblocks/react@0.2.0 @steadyblocks/tokens@0.2.0
 Packages: @steadyblocks/react, @steadyblocks/vue, @steadyblocks/react-native,
 @steadyblocks/tokens, @steadyblocks/core, @steadyblocks/cli (npx @steadyblocks/cli),
 @steadyblocks/mcp (steadyblocks-mcp, stdio JSON-RPC).

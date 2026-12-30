@@ -25,7 +25,7 @@ ok(css.includes(':focus-visible'), 'focus-visible style present');
 ok(css.includes('prefers-reduced-motion'), 'reduced-motion fallback present');
 
 const pages = readFileSync(join(root, 'src/pages.tsx'), 'utf8');
-ok(pages.includes('v0.1.0 is published on npm') && !pages.includes('not on npm yet'), 'published copy truth (v0.1.0 on npm)');
+ok(pages.includes('v0.2.0 is published on npm') && !pages.includes('not on npm yet'), 'published copy truth (v0.2.0 on npm)');
 ok(!/\$\d/.test(pages), 'no invented prices in pages');
 for (const banned of ['clears AAA','above 15:1','every component obeys','What ships','afternoon instead','to be confirmed at publish','real form built from'])
   ok(!pages.includes(banned), `P0 copy-truth ban absent: ${banned}`);
@@ -141,8 +141,10 @@ ok(!readme.includes('to be confirmed at publish'), 'README licence wording match
 
 // Monorepo dogfooding: published packages pinned, examples for all 66.
 const pkg = JSON.parse(readFileSync(join(root, 'package.json'), 'utf8'));
-ok(pkg.dependencies['@steadyblocks/react'] === '0.1.0' && pkg.dependencies['@steadyblocks/tokens'] === '0.1.0',
-  'site pins published @steadyblocks/react+tokens 0.1.0 (not workspace:*)');
+ok(pkg.dependencies['@steadyblocks/react'] === '0.2.0' && pkg.dependencies['@steadyblocks/tokens'] === '0.2.0',
+  'site pins published @steadyblocks/react+tokens 0.2.0 (not workspace:*)');
+ok(!css.includes('sb-sidebar--collapsed:not(:has('), 'Sidebar CSS bridge removed (0.2.0 ships initials)');
+ok(!readFileSync(join(root, 'scripts/generate-examples.mjs'), 'utf8').includes('UNRELEASED_STORIES'), 'UNRELEASED_STORIES strip removed (SkeletonRegion in 0.2.0)');
 ok(readFileSync(join(root, '..', '..', '.npmrc'), 'utf8').includes('link-workspace-packages=false'),
   'root .npmrc forces registry resolution for pinned packages');
 const exampleFiles = readdirSync(join(root, 'src/examples')).filter((f) => f.endsWith('.tsx'));

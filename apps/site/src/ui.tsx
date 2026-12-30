@@ -74,7 +74,7 @@ export function PreviewCode({ preview, code, codeTitle }: { preview: ReactNode; 
   );
 }
 
-/* ---- Live examples: real @steadyblocks/react@0.1.0 components from npm ---- */
+/* ---- Live examples: real @steadyblocks/react@0.2.0 components from npm ---- */
 
 export function ButtonExamples() {
   const [loading, setLoading] = useState(false);
