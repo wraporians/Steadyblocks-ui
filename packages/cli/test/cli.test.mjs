@@ -223,7 +223,7 @@ test("CLI errors: unknown component, no package.json, migrate stub, help/version
   assert.match(migrate.stderr, /not implemented yet/);
 
   assert.match(run(["--help"], dir).stdout, /add <component\.\.\.>/);
-  assert.match(run(["--version"], dir).stdout, /steadyblocks 0\.1\.0/);
+  assert.equal(run(["--version"], dir).stdout.trim(), `steadyblocks ${registry.version}`);
   assert.equal(run(["frobnicate"], dir).status, 1);
 });
 

@@ -10,6 +10,7 @@ import {
   messageClassName, messageKinds, messageStatusLabel, messageStatuses,
   messageScrollerSpec, messageScrollerClassName,
   messageScrollerDistanceFromBottom, messageScrollerIsAtBottom,
+  messageScrollerShouldSmoothScroll,
   messageScrollerViewportClassName,
   traceSpec, formatTraceDuration, traceClassName, traceStepClassName,
   traceStepStatusLabel, traceStepStatuses, traceSummary, traceTotalDurationMs,
@@ -89,6 +90,13 @@ test("message scroller at-bottom metrics", () => {
   assert.equal(messageScrollerIsAtBottom({ ...metrics, scrollTop: 800 }), false);
   assert.equal(messageScrollerIsAtBottom({ ...metrics, scrollTop: 960 }), true);
   assert.equal(messageScrollerDistanceFromBottom({ ...metrics, scrollTop: 800 }), 100);
+  // Smooth scroll: full motion + no OS preference only.
+  assert.equal(messageScrollerShouldSmoothScroll({}), true);
+  assert.equal(messageScrollerShouldSmoothScroll({ smooth: false }), false);
+  assert.equal(messageScrollerShouldSmoothScroll({ motion: "reduced" }), false);
+  assert.equal(messageScrollerShouldSmoothScroll({ motion: "none" }), false);
+  assert.equal(messageScrollerShouldSmoothScroll({ prefersReducedMotion: true }), false);
+  assert.equal(messageScrollerShouldSmoothScroll({ motion: null }), true);
   assert.equal(messageScrollerDistanceFromBottom({ ...metrics, scrollTop: 1200 }), 0);
   assert.equal(messageScrollerClassName(), "sb-message-scroller");
   assert.equal(messageScrollerViewportClassName(), "sb-message-scroller__viewport");

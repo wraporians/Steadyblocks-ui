@@ -1,6 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
+import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { callTool, toolDefinitions, tools } from "../dist/tools.js";
@@ -177,10 +178,11 @@ test("migration_plan and upgrade_diff are honest not-yet results", () => {
   assert.deepEqual(migration.existsToday.components, ["button", "input", "dialog", "card", "badge", "avatar", "separator", "skeleton", "spinner", "progress", "label", "textarea", "checkbox", "switch", "radio-group", "alert", "accordion", "collapsible", "tabs", "toggle", "aspect-ratio", "breadcrumb", "button-group", "kbd", "typography", "popover", "tooltip", "hover-card", "sheet", "drawer", "field", "input-group", "input-otp", "native-select", "slider", "dropdown-menu", "select", "table", "pagination", "scroll-area", "alert-dialog", "context-menu", "menubar", "navigation-menu", "toggle-group", "attachment", "bubble", "message", "message-scroller", "trace", "empty", "item", "marker", "direction", "toast", "calendar", "carousel", "combobox", "command", "resizable", "chart", "code-block", "data-table", "date-picker", "questionnaire", "sidebar"]);
   assert.ok(migration.plannedPhases.length >= 3);
 
-  const upgrade = callTool("upgrade_diff", { fromVersion: "0.0.0", toVersion: "0.1.0" });
+  const registryVersion = JSON.parse(readFileSync(join(here, "..", "..", "..", "registry", "registry.json"), "utf8")).version;
+  const upgrade = callTool("upgrade_diff", { fromVersion: "0.0.0", toVersion: registryVersion });
   assert.equal(upgrade.status, "not_yet_implemented");
-  assert.equal(upgrade.currentVersion, "0.1.0");
-  assert.match(upgrade.message, /only released version so far/);
+  assert.equal(upgrade.currentVersion, registryVersion);
+  assert.match(upgrade.message, /No automated version diff yet/);
 });
 
 test("JSON-RPC: initialize, tools/list, tools/call, errors, notifications", () => {

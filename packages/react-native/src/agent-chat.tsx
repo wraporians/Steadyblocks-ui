@@ -8,13 +8,13 @@ import type {
 import {
   attachmentMetaText, attachmentRemoveLabel, bubbleAlignForVariant,
   formatTraceDuration, messageAccessibleLabel, messageStatusLabel,
-  traceStepStatusLabel, traceSummary,
+  messageScrollerShouldSmoothScroll, traceStepStatusLabel, traceSummary,
 } from "@steadyblocks/core";
 import type {
   AttachmentStatus, BubbleAlignment, BubblePosition, BubbleVariant,
   MessageKind, MessageStatus, TraceStepData,
 } from "@steadyblocks/core";
-import { useSteadyblocksTheme } from "./theme.js";
+import { useReduceMotion, useSteadyblocksTheme } from "./theme.js";
 import {
   agentChatMetrics, attachmentColors, bubbleColors, bubbleRadii,
   messageScrollerAtBottom, messageStatusColor, traceMarkerColors,
@@ -202,12 +202,14 @@ export function MessageScroller({
   scrollButtonLabel = "Scroll to latest message",
   accessibilityLabel, style, children, ...props
 }: MessageScrollerProps) {
-  const { tokens } = useSteadyblocksTheme();
+  const { tokens, comfort } = useSteadyblocksTheme();
+  const reduceMotion = useReduceMotion();
   const scrollRef = useRef<ScrollView | null>(null);
   const atBottomRef = useRef(true);
   const [atBottom, setAtBottom] = useState(true);
   const scrollToLatest = (animated = true) => {
-    scrollRef.current?.scrollToEnd({ animated });
+    scrollRef.current?.scrollToEnd({ animated: messageScrollerShouldSmoothScroll(
+      { smooth: animated, motion: comfort.motion, prefersReducedMotion: reduceMotion }) });
     atBottomRef.current = true;
     setAtBottom(true);
   };

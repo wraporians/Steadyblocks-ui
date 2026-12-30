@@ -1,7 +1,7 @@
 {
   "name": "@steadyblocks/site",
   "private": true,
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "steadyblocks.dev — consumes the published @steadyblocks/react and @steadyblocks/tokens 0.1.0 packages from npm",
   "type": "module",
   "scripts": {

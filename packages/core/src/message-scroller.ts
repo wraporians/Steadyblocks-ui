@@ -11,6 +11,23 @@ export function messageScrollerIsAtBottom(
   return metrics.scrollHeight - metrics.scrollTop - metrics.clientHeight <= threshold;
 }
 
+export type MessageScrollerMotion = "full" | "reduced" | "none";
+/**
+ * Smooth scrolling only when requested, the motion axis allows it
+ * (full only — reduced/none jump), and the OS does not prefer reduced
+ * motion. Shared by React/Vue (data-sb-motion + matchMedia) and React
+ * Native (provider comfort.motion + AccessibilityInfo).
+ */
+export function messageScrollerShouldSmoothScroll(options: {
+  smooth?: boolean;
+  motion?: MessageScrollerMotion | null;
+  prefersReducedMotion?: boolean;
+}): boolean {
+  return options.smooth !== false
+    && (options.motion ?? "full") === "full"
+    && !options.prefersReducedMotion;
+}
+
 /** Distance from the bottom in px, clamped at 0 (for new-message badges). */
 export function messageScrollerDistanceFromBottom(metrics: MessageScrollerMetrics): number {
   return Math.max(0, metrics.scrollHeight - metrics.scrollTop - metrics.clientHeight);

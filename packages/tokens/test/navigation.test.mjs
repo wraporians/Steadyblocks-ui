@@ -43,3 +43,15 @@ test("navigation.css: semantic tokens, focus ring, reduced motion, forced colour
   const withoutFallbacks = css.replace(/var\(--sb-[a-z-]+,#[0-9a-f]{3,8}\)/gi, "");
   assert.doesNotMatch(withoutFallbacks, /#[0-9a-f]{3,8}\b/i);
 });
+
+test("navigation.css: context/menubar/navigation origin-aware enter", () => {
+  // Same keyframes as overlay.css, duplicated so navigation.css works standalone.
+  assert.match(css, /@keyframes sb-overlay-in\{from\{opacity:0;scale:\.98\}to\{opacity:1;scale:1\}\}/);
+  assert.doesNotMatch(css, /transform:translate/);
+  // Menus drop below their trigger (context menu: below the pointer).
+  assert.match(css, /\.sb-context-menu__content,\.sb-menubar__content\{[^}]*transform-origin:top left/);
+  assert.match(css, /\.sb-navigation-menu__content\{[^}]*transform-origin:top left/);
+  assert.match(css, /prefers-reduced-motion:no-preference\)\{\.sb-context-menu__content:not\(\[hidden\]\),\.sb-menubar__content:not\(\[hidden\]\),\.sb-navigation-menu__content:not\(\[hidden\]\)\{animation:sb-overlay-in var\(--sb-motion-fast\) var\(--sb-ease-out\)\}/);
+  assert.match(css, /prefers-reduced-motion:reduce\)\{[^}]*\.sb-context-menu__content,[^}]*\.sb-menubar__content,[^}]*\.sb-navigation-menu__content,[^}]*\{transition:none;animation:none\}/);
+  assert.doesNotMatch(css, /transition:all|animation:[^;}]*\d+m?s\b/);
+});

@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+## v0.2.0 — 2026-12-30
+
+- Registry: 66 of 66 components implemented (React, Vue and React Native).
+- Publishing is an explicit maintainer step; this entry does not claim a publish.
+
+### Changes
+
 - Code review agent dogfood (advisory): vendored diff-only review prototype at `.github/actions/code-review` with `.github/workflows/code-review.yml` running it on pull requests at `fail-on: none` — it posts one updated summary comment and never blocks merge or counts as a required check. Fourteen deterministic rules over changed lines (removed tests/guards/accessibility attributes, HTML sinks, possible hardcoded secrets with values withheld, missing alt, clickable divs, await-in-loop, sync IO, heavy imports, index keys, missing effect cleanup); optional BYOK AI explanations stay off unless `REVIEW_AI_API_KEY` is set, fork PRs always run deterministic-only, and the vendored path is ignore-listed so the agent does not flag its own rule definitions. Promotion to a blocking gate waits on measured false-positive rate; see `.github/actions/code-review/README.md`.
 
 - Sidebar fix: collapsed web rail no longer renders empty boxes — React/Vue items show the label initial (`sidebarItemInitial` in core, parity with React Native), footer hides visually when collapsed, full accessible names unchanged. Site/docs examples open expanded with groups, labels and the current item; example generation now fails if a chosen story opens collapsed/empty/closed or renders empty data (all 66 chosen stories audited; Skeleton `CardLoading` is intentional populated loading content, overlay triggers stay visible). Until the site pin bumps past 0.1.0, `apps/site` carries a scoped CSS bridge so the published package's collapsed rail shows the first letter instead of blank items.
@@ -12,7 +19,29 @@
 - Site fix: component pages no longer keep the previous component's live example after SPA navigation (Slider/Input OTP showed the InputGroup "Price" preview and code). `LiveExample` state is slug-tagged, loaded in an effect keyed by slug with cancellation, and keyed per slug so preview/Code tab reset; example generation now fails on duplicate CODE bodies or a story that renders none of its `@steadyblocks/react` imports, and site checks guard the all-66 slug/loader/CODE mapping. Raw `**` markdown removed from the Input OTP description.
 - Site monorepo migration: steadyblocks.dev moves into this repo as `apps/site`, consuming the published `@steadyblocks/react@0.1.0`, `@steadyblocks/tokens@0.1.0` and `@steadyblocks/core@0.1.0` from npm (exact pins, root `.npmrc` `link-workspace-packages=false`) instead of copied token/CSS demos. Live examples for all 66 components are generated from the React stories (`apps/site/scripts/generate-examples.mjs`, lazy-loaded per page, Code tab shows story source); homepage bench and Button/Input/Dialog/Tabs examples use the real package components. `/registry.json` is hosted from the repo registry at build time, `/llms.txt` updated for the published release, and `/docs/versions` + `/docs/migration` document shared-semver versioning and the upgrade checklist. Cloudflare deploy config and rollback in `apps/site/README.md`; the old site repo archives only after the monorepo deploy is verified live.
 - Docs: dropped pre-release/not-on-npm copy across README, package READMEs, docs, llms.txt, AGENTS.md and the apps/docs site now that 0.1.0 is published; install commands pin `@0.1.0`; MCP `upgrade_diff` wording updated (only one released version so far).
+- Origin-aware menu/popover enter motion (web, CSS-only): Popover/Tooltip/HoverCard, DropdownMenu, Select, ContextMenu, Menubar and NavigationMenu panels now fade + scale .98→1 from the trigger-facing edge/corner for their placement (shared `sb-overlay-in` keyframe, independent `scale`/`translate` so align-center stays centred; Sheet/Drawer scale from their anchored side). Durations reuse `--sb-motion-fast/base/slow`; `data-sb-motion="none"`/`"reduced"` and `prefers-reduced-motion` are instant, focus lands immediately and is never moved or delayed, forced colours unchanged. React/Vue share the stylesheet; React Native keeps native Modal presentation. Core agent rules, component docs and theming docs updated.
 - Skeleton handoff: new `SkeletonRegion` in React, Vue and React Native wraps async content with `aria-busy`, one `role="status"` loading announcement, a 300ms minimum-display floor (`minDisplayMs`), reserved geometry (`minHeight` + fallback/content sharing one grid cell on web) and an opacity-only crossfade on `--sb-motion-base`; instant swap under `prefers-reduced-motion` / `data-sb-motion="none"` (RN: comfort motion axis + OS reduce-motion). Core spec/agent rules, registry states, docs, llms.txt and stories updated. Registry stays 66 of 66 — this completes the existing Skeleton component, it is not a new one.
+- Motion gaps: MessageScroller smooth-scroll now honours the motion axis and OS reduced-motion in React, Vue and React Native (shared core `messageScrollerShouldSmoothScroll`; Vue previously always smoothed, React ignored the axis); React Native Skeleton pulse follows provider motion and is static under reduced/none or OS reduce-motion (`useReduceMotion()` hook exported); interactive classes in advanced-inputs/agent-chat/data/layout/navigation/feedback CSS now transition on `--sb-motion-fast` instead of snapping (reduced-motion rules already covered them).
+
+### Commits since last tag
+
+- chore(release): include site app in version bump, add 0.2.0 migration notes
+- fix(motion): scroll guards honour axis+OS, RN skeleton/scroll motion, CSS transitions
+- feat(motion): origin-aware menu and popover enter motion
+- Merge pull request #43 from wraporians/feat/skeleton-handoff
+- Merge pull request #49 from wraporians/fix/sidebar-example-expanded-v2
+- fix(sidebar): open example expanded and show initials in collapsed rail
+- Merge pull request #47 from wraporians/fix/root-wrangler-previews
+- fix(site): add root wrangler config for Cloudflare previews
+- Merge pull request #46 from wraporians/fix/site-example-navigation
+- fix(site): enable Cloudflare Worker Previews for branch builds
+- fix(site): reset live example per component slug
+- feat(skeleton): handoff region with aria-busy and CLS-free crossfade
+- docs(site): document Cloudflare redeploy trigger
+- Merge pull request #42 from wraporians/feat/monorepo-site-v2
+- feat(site): monorepo site on published 0.1.0 packages, live examples for all 66
+- Merge pull request #39 from wraporians/muse/post-release-copy
+- docs: drop pre-release copy, real 0.1.0 install commands
 
 ## v0.1.0 — 2026-12-29
 

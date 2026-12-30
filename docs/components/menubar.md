@@ -30,4 +30,5 @@ import "@steadyblocks/tokens/navigation.css"; // web only
 - Triggers carry `aria-haspopup="menu"`, `aria-expanded` and `aria-controls`. Hovering another trigger while a menu is open switches menus (web). Activation fires `onSelect` (Vue `@select`), closes the menu and returns focus.
 - Destructive items use `variant="destructive"` plus explicit wording — never colour alone. `MenubarShortcut` is decorative (`aria-hidden`).
 - React Native: triggers are ≥44dp `menuitem` Pressables in a horizontal scroll row (sm via hitSlop); each menu opens in a native Modal panel (backdrop/Android back close).
+- Enter motion is origin-aware CSS only: fade + scale .98→1 from the trigger corner (`--sb-motion-fast`), including when switching menus. Focus lands immediately; `data-sb-motion="none"`/`"reduced"` and `prefers-reduced-motion` make it instant. React Native keeps the native Modal presentation.
 - Semantic tokens only (`--sb-surface-raised`, `--sb-text`, `--sb-border`, `--sb-focus`); forced colours and reduced motion respected.

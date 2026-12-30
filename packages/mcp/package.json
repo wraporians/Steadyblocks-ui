@@ -1,6 +1,6 @@
 {
   "name": "@steadyblocks/mcp",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Steadyblocks MCP server (stdio, JSON-RPC) for AI coding agents",
   "license": "MIT",
   "type": "module",
