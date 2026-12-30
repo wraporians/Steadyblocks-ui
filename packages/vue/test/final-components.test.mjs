@@ -108,4 +108,5 @@ test("sidebar: nav landmark, current, badge, collapsed names", async () => {
   }));
   assert.match(collapsed, /sb-sidebar--collapsed/);
   assert.match(collapsed, /aria-label="Inbox, 3"/);
+  assert.match(collapsed, /sb-sidebar__item-initial" aria-hidden="true">H<\/span>/);
 });

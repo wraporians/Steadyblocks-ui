@@ -26,6 +26,10 @@ export function sidebarItemLabel(item: SidebarItem, collapsed?: boolean): string
   const base = item.badge ? `${item.label}, ${item.badge}` : item.label;
   return collapsed ? base : base;
 }
+/** Visible rail glyph when collapsed (web parity with React Native initials). */
+export function sidebarItemInitial(item: SidebarItem): string {
+  return item.label.trim().charAt(0).toUpperCase() || "?";
+}
 export function sidebarToggleLabel(collapsed: boolean, label: string): string {
   return collapsed ? `Expand ${label}` : `Collapse ${label}`;
 }
@@ -36,7 +40,7 @@ export const sidebarSpec: ComponentSpec = {
   aria: {
     role: "nav landmark with a label; groups are headed lists (heading + ul/li); items with href are real links, items without are real buttons",
     current: "exactly one item may be current: aria-current=page plus a visible current style and the word current is never colour alone",
-    collapse: "collapse toggle is a button with aria-expanded naming Expand/Collapse <label>; collapsed items keep their full accessible names (labels hide visually only)",
+    collapse: "collapse toggle is a button with aria-expanded naming Expand/Collapse <label>; collapsed items keep their full accessible names and show the label initial in the rail (full labels hide visually only)",
     badge: "badge counts render as text next to the label and inside the accessible name when collapsed",
   },
   keyboard: [

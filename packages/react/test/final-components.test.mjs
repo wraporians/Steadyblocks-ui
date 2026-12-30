@@ -147,4 +147,6 @@ test("sidebar: nav landmark, groups, current, badge, collapse toggle", () => {
   assert.match(collapsed, /data-collapsed="true" class="sb-sidebar sb-sidebar--collapsed"/);
   assert.match(collapsed, /aria-expanded="false" aria-label="Expand Primary"/);
   assert.match(collapsed, /aria-label="Inbox, 3"/);
+  assert.match(collapsed, /sb-sidebar__item-initial" aria-hidden="true">H<\/span>/);
+  assert.match(collapsed, /sb-sidebar__item-initial" aria-hidden="true">I<\/span>/);
 });

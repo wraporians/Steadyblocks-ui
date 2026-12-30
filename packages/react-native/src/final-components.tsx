@@ -9,7 +9,7 @@ import {
   codeBlockCopyLabel, codeBlockLanguageLabel, dataTableNextSort,
   dataTablePageCount, dataTablePageRows, dataTableStatusText, datePickerError,
   datePickerValueText, filterDataTableRows, questionnaireProgress,
-  questionnaireQuestionError, questionnaireStepText, sidebarItemLabel,
+  questionnaireQuestionError, questionnaireStepText, sidebarItemInitial, sidebarItemLabel,
   sidebarToggleLabel, sortDataTableRows, toggleDataTableSelection,
   toggleQuestionnaireOption,
 } from "@steadyblocks/core";
@@ -627,7 +627,7 @@ export const Sidebar = forwardRef<View, SidebarProps>(function Sidebar(
                   </>
                 ) : (
                   <Text style={[styles.bold, { color: colors.color }]}>
-                    {item.label.charAt(0)}
+                    {sidebarItemInitial(item)}
                   </Text>
                 )}
               </Pressable>

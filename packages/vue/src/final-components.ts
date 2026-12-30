@@ -8,7 +8,7 @@ import {
   dataTableStatusText, datePickerClassName, datePickerError,
   datePickerValueText, filterDataTableRows, questionnaireClassName,
   questionnaireProgress, questionnaireQuestionError, questionnaireStepText,
-  sidebarClassName, sidebarItemLabel, sidebarToggleLabel, sortDataTableRows,
+  sidebarClassName, sidebarItemInitial, sidebarItemLabel, sidebarToggleLabel, sortDataTableRows,
   toggleDataTableSelection, toggleQuestionnaireOption,
   safeHref,
 } from "@steadyblocks/core";
@@ -587,6 +587,8 @@ export const Sidebar = defineComponent({
     return () => {
       const { class: _class, ...rest } = attrs;
       const itemContent = (item: SidebarItem) => [
+        h("span", { class: "sb-sidebar__item-initial", "aria-hidden": "true" },
+          sidebarItemInitial(item)),
         h("span", { class: "sb-sidebar__item-label" }, item.label),
         item.current
           ? h("span", { class: "sb-sidebar__current-cue" }, "Current") : null,

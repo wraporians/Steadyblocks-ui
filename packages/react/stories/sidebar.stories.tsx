@@ -16,9 +16,9 @@ export const Expanded = () => {
   const [last, setLast] = useState("(none)");
   return (
     <div>
-      <Sidebar label="Primary" title="Steadyblocks" groups={groups}
+      <Sidebar label="Primary" title="Steadyblocks" groups={groups} defaultCollapsed={false}
         footer="Signed in as Alex" onSelect={(item) => setLast(item.label)} />
-      <p>Last selected: {last} — collapse keeps full accessible names.</p>
+      <p>Last selected: {last} — use the « toggle to collapse to initials; full accessible names stay.</p>
     </div>
   );
 };

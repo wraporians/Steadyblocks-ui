@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Sidebar fix: collapsed web rail no longer renders empty boxes — React/Vue items show the label initial (`sidebarItemInitial` in core, parity with React Native), footer hides visually when collapsed, full accessible names unchanged. Site/docs examples open expanded with groups, labels and the current item; example generation now fails if a chosen story opens collapsed/empty/closed or renders empty data (all 66 chosen stories audited; Skeleton `CardLoading` is intentional populated loading content, overlay triggers stay visible). Until the site pin bumps past 0.1.0, `apps/site` carries a scoped CSS bridge so the published package's collapsed rail shows the first letter instead of blank items.
+
 - Site deploy fix (root config): Cloudflare Workers Builds runs from the repo root, so `npx wrangler preview` never saw `apps/site/wrangler.toml` and preview builds still failed after the previews block landed there. Added root `wrangler.toml` (`previews = { }`, assets `./apps/site/dist`, SPA `not_found_handling`, same name/compatibility_date) and `wrangler@^4.177.0` as a root devDependency so `npx wrangler` at root resolves the pinned binary; site checks now guard root/site config parity and both wrangler ranges, deploy docs corrected to repo-root builds.
 
 - Site deploy fix: Cloudflare branch preview builds (`npx wrangler preview`) failed before deploying — `apps/site/wrangler.toml` now carries the required top-level `previews = { }` block (empty; no vars/bindings/secrets, assets stay top-level) and `wrangler@^4.177.0` is an `apps/site` devDependency (Worker Previews need ≥ 4.135.0, and the build does not use a global install). Site checks guard both.
