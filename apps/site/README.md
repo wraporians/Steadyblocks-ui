@@ -61,7 +61,9 @@ add a `public/_redirects` `/*` rule, it loops on Workers. Verify a deep
 link refresh (`/components/button`), `/registry.json`, and dark mode
 after deploy. The old `wraporians/steadyblocks` site repo is archived
 only after this deploy is verified live; rollback is pointing the Worker
-back at that repo.
+back at that repo. Redeploy: Workers Builds has no retry button for a
+settings change — any commit to `main` triggers a fresh build with the
+new settings, so land the settings change first, then push.
 
 ## NFR
 
