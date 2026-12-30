@@ -1,12 +1,13 @@
-import { defineComponent, h, ref } from "vue";
+import { defineComponent, h, onBeforeUnmount, ref, watch } from "vue";
 import type { PropType } from "vue";
 import {
   avatarClassName, avatarInitials, avatarSizes, badgeClassName, badgeVariants, progressClassName,
-  progressPercent, separatorClassName, separatorOrientations, skeletonClassName, skeletonVariants,
+  progressPercent, separatorClassName, separatorOrientations, skeletonClassName, skeletonRegionClassName,
+  skeletonRegionRemainingMs, skeletonVariants, SKELETON_HANDOFF_MS, SKELETON_MIN_DISPLAY_MS,
   spinnerClassName, spinnerSizes,
 } from "@steadyblocks/core";
 import type {
-  AvatarSize, BadgeVariant, SeparatorOrientation, SkeletonVariant, SpinnerSize,
+  AvatarSize, BadgeVariant, SeparatorOrientation, SkeletonRegionPhase, SkeletonVariant, SpinnerSize,
 } from "@steadyblocks/core";
 
 const cls = (base: string, attrs: Record<string, unknown>) =>
@@ -105,6 +106,57 @@ export const Skeleton = defineComponent({
           height: props.height ?? (props.variant === "text" ? undefined : props.variant === "circular" ? props.width : "1rem"),
         },
       });
+  },
+});
+
+export const SkeletonRegion = defineComponent({
+  name: "SbSkeletonRegion",
+  inheritAttrs: false,
+  props: {
+    loading: { type: Boolean, required: true },
+    label: { type: String, default: "Loading" },
+    minDisplayMs: { type: Number, default: SKELETON_MIN_DISPLAY_MS },
+    minHeight: { type: [Number, String] as PropType<number | string>, default: undefined },
+  },
+  setup(props, { attrs, slots }) {
+    const phase = ref<SkeletonRegionPhase>(props.loading ? "loading" : "ready");
+    const root = ref<HTMLElement | null>(null);
+    let shownAt = props.loading ? Date.now() : 0;
+    let timers: ReturnType<typeof setTimeout>[] = [];
+    const clear = () => { timers.forEach(clearTimeout); timers = []; };
+    watch(() => props.loading, (loading) => {
+      clear();
+      if (loading) { shownAt = Date.now(); phase.value = "loading"; return; }
+      if (phase.value !== "loading") return;
+      const wait = skeletonRegionRemainingMs(shownAt, Date.now(), props.minDisplayMs);
+      timers.push(setTimeout(() => {
+        const reduced = typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        const token = root.value && typeof window !== "undefined"
+          ? Number.parseFloat(window.getComputedStyle(root.value).getPropertyValue("--sb-motion-base"))
+          : Number.NaN;
+        const fadeMs = reduced ? 0 : Number.isFinite(token) ? token : SKELETON_HANDOFF_MS;
+        if (fadeMs <= 0) { phase.value = "ready"; return; }
+        phase.value = "handoff";
+        timers.push(setTimeout(() => { phase.value = "ready"; }, fadeMs));
+      }, wait));
+    });
+    onBeforeUnmount(clear);
+    return () => h("div", {
+      ...attrs,
+      ref: root,
+      "aria-busy": phase.value === "loading" ? "true" : undefined,
+      class: cls(skeletonRegionClassName(phase.value), attrs),
+      style: { minHeight: props.minHeight },
+    }, [
+      h("span", { role: "status", "aria-live": "polite", class: "sb-skeleton-region__status" },
+        phase.value === "loading" ? props.label : ""),
+      phase.value !== "ready"
+        ? h("div", { "aria-hidden": "true", class: "sb-skeleton-region__fallback" }, slots.fallback?.())
+        : null,
+      phase.value !== "loading"
+        ? h("div", { class: "sb-skeleton-region__content" }, slots.default?.())
+        : null,
+    ]);
   },
 });
 

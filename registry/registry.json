@@ -200,7 +200,9 @@
         "rectangular"
       ],
       "states": [
-        "loading"
+        "loading",
+        "handoff",
+        "ready"
       ]
     },
     {

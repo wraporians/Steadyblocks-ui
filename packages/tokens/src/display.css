@@ -17,6 +17,13 @@
 .sb-skeleton--text{height:1em;border-radius:var(--sb-radius-small)}
 .sb-skeleton--circular{border-radius:50%}
 @keyframes sb-skeleton-pulse{0%,100%{opacity:1}50%{opacity:.45}}
+.sb-skeleton-region{position:relative;display:grid}
+.sb-skeleton-region__fallback,.sb-skeleton-region__content{grid-area:1/1;min-width:0}
+.sb-skeleton-region--handoff .sb-skeleton-region__fallback{animation:sb-skeleton-region-out var(--sb-motion-base) var(--sb-ease-out) forwards;pointer-events:none}
+.sb-skeleton-region--handoff .sb-skeleton-region__content{animation:sb-skeleton-region-in var(--sb-motion-base) var(--sb-ease-out)}
+.sb-skeleton-region__status{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+@keyframes sb-skeleton-region-in{from{opacity:0}to{opacity:1}}
+@keyframes sb-skeleton-region-out{from{opacity:1}to{opacity:0}}
 .sb-spinner{display:inline-block;border-radius:50%;border:2px solid var(--sb-border);border-top-color:var(--sb-accent);animation:sb-spinner-spin var(--sb-motion-spin) linear infinite;vertical-align:middle}
 .sb-spinner--sm{width:var(--sb-space-4);height:var(--sb-space-4)}
 .sb-spinner--md{width:var(--sb-space-6);height:var(--sb-space-6)}
@@ -26,5 +33,5 @@
 .sb-progress__bar{display:block;width:100%;height:100%;border-radius:inherit;background:var(--sb-accent);transform-origin:left;transition:transform var(--sb-motion-slow) var(--sb-ease-out)}
 .sb-progress--indeterminate .sb-progress__bar{width:40%;animation:sb-progress-slide calc(var(--sb-motion-spin)*1.75) var(--sb-ease-in-out) infinite}
 @keyframes sb-progress-slide{0%{transform:translateX(-100%)}100%{transform:translateX(250%)}}
-@media (prefers-reduced-motion:reduce){.sb-skeleton,.sb-progress--indeterminate .sb-progress__bar{animation:none}.sb-spinner{animation-duration:var(--sb-motion-spin)}.sb-progress__bar{transition:none}}
+@media (prefers-reduced-motion:reduce){.sb-skeleton-region--handoff .sb-skeleton-region__fallback,.sb-skeleton-region--handoff .sb-skeleton-region__content{animation:none}.sb-skeleton,.sb-progress--indeterminate .sb-progress__bar{animation:none}.sb-spinner{animation-duration:var(--sb-motion-spin)}.sb-progress__bar{transition:none}}
 @media (forced-colors:active){.sb-badge,.sb-avatar,.sb-progress{border:1px solid ButtonText}.sb-separator{background:ButtonText}.sb-progress__bar{background:Highlight}.sb-spinner{border-color:ButtonText;border-top-color:Highlight}}

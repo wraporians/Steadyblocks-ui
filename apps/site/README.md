@@ -27,6 +27,10 @@ then prove the new artifact before the docs claim it.
 to `@steadyblocks/react`). All 66 components have a live example,
 lazy-loaded per component page; the Code tab shows the story source.
 Generated files are committed — edit the story, re-run, commit both.
+A story using an export the pinned release does not ship yet (e.g.
+`SkeletonRegion` after 0.1.0) is listed in the generator's
+`UNRELEASED_STORIES` and stripped from the site example until the pin
+bumps past that release; delete the entry in the pin-bump PR.
 Button/Input/Dialog/Tabs additionally have hand-written examples in
 `src/ui.tsx` (variants, validation, modal, keyboard), also on the
 published package. The homepage bench form is built from the package too.

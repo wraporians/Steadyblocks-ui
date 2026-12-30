@@ -1,10 +1,10 @@
 import { forwardRef, useEffect, useRef, useState } from "react";
 import type { ReactNode } from "react";
-import { ActivityIndicator, Animated, Image, StyleSheet, Text, View } from "react-native";
+import { AccessibilityInfo, ActivityIndicator, Animated, Image, StyleSheet, Text, View } from "react-native";
 import type { StyleProp, ViewProps, ViewStyle } from "react-native";
-import { avatarInitials, progressPercent } from "@steadyblocks/core";
+import { avatarInitials, progressPercent, skeletonRegionRemainingMs, SKELETON_MIN_DISPLAY_MS } from "@steadyblocks/core";
 import type {
-  AvatarSize, BadgeVariant, SeparatorOrientation, SkeletonVariant, SpinnerSize,
+  AvatarSize, BadgeVariant, SeparatorOrientation, SkeletonRegionPhase, SkeletonVariant, SpinnerSize,
 } from "@steadyblocks/core";
 import { useSteadyblocksTheme } from "./theme.js";
 import {
@@ -137,6 +137,90 @@ export const Skeleton = forwardRef<View, SkeletonProps>(function Skeleton(
   );
 });
 
+export interface SkeletonRegionProps extends ViewProps {
+  /** True while content loads; the fallback shows for at least `minDisplayMs`. */
+  loading: boolean;
+  /** Status text announced once while loading; name the task. */
+  label?: string;
+  /** Minimum skeleton display time in ms (anti-flash floor); 0 disables. */
+  minDisplayMs?: number;
+  /** Reserved geometry: keeps the region at least this tall across the swap. */
+  minHeight?: number;
+  /** Skeleton placeholder(s) matching the content geometry; nothing pressable. */
+  fallback?: ReactNode;
+  children?: ReactNode;
+}
+/**
+ * Loading handoff region (RN parity with web): busy state + one polite
+ * announcement while loading, then an opacity-only crossfade driven by the
+ * comfort motion axis; instant when motion is none or OS reduce-motion is on.
+ * Children unmount while loading.
+ */
+export const SkeletonRegion = forwardRef<View, SkeletonRegionProps>(function SkeletonRegion(
+  { loading, label = "Loading", minDisplayMs = SKELETON_MIN_DISPLAY_MS, minHeight, fallback, children, style, ...props }, ref,
+) {
+  const { comfort } = useSteadyblocksTheme();
+  const [phase, setPhase] = useState<SkeletonRegionPhase>(loading ? "loading" : "ready");
+  const phaseRef = useRef(phase);
+  phaseRef.current = phase;
+  const shownAt = useRef(loading ? Date.now() : 0);
+  const contentOpacity = useRef(new Animated.Value(1)).current;
+  const fallbackOpacity = useRef(new Animated.Value(1)).current;
+  useEffect(() => {
+    if (loading) {
+      shownAt.current = Date.now();
+      contentOpacity.setValue(1);
+      fallbackOpacity.setValue(1);
+      setPhase("loading");
+      return;
+    }
+    if (phaseRef.current !== "loading") return;
+    let cancelled = false;
+    let animation: Animated.CompositeAnimation | undefined;
+    const wait = skeletonRegionRemainingMs(shownAt.current, Date.now(), minDisplayMs);
+    const timer = setTimeout(() => {
+      void AccessibilityInfo.isReduceMotionEnabled().then((osReduce) => {
+        if (cancelled) return;
+        const fadeMs = osReduce ? 0 : comfort.motionDuration;
+        if (fadeMs <= 0) { setPhase("ready"); return; }
+        contentOpacity.setValue(0);
+        setPhase("handoff");
+        animation = Animated.parallel([
+          Animated.timing(contentOpacity, { toValue: 1, duration: fadeMs, useNativeDriver: true }),
+          Animated.timing(fallbackOpacity, { toValue: 0, duration: fadeMs, useNativeDriver: true }),
+        ]);
+        animation.start(({ finished }) => { if (finished && !cancelled) setPhase("ready"); });
+      });
+    }, wait);
+    return () => { cancelled = true; clearTimeout(timer); animation?.stop(); };
+  }, [loading, minDisplayMs, comfort.motionDuration, contentOpacity, fallbackOpacity]);
+  return (
+    <View
+      {...props}
+      ref={ref}
+      accessibilityState={{ busy: phase === "loading" }}
+      style={[{ minHeight }, style as StyleProp<ViewStyle>]}
+    >
+      <Text accessibilityLiveRegion="polite" style={styles.skeletonRegionStatus}>
+        {phase === "loading" ? label : ""}
+      </Text>
+      {phase !== "loading" && (
+        <Animated.View style={{ opacity: contentOpacity }}>{children}</Animated.View>
+      )}
+      {phase !== "ready" && (
+        <Animated.View
+          accessibilityElementsHidden
+          importantForAccessibility="no-hide-descendants"
+          pointerEvents="none"
+          style={[phase === "handoff" ? StyleSheet.absoluteFillObject : undefined, { opacity: fallbackOpacity }]}
+        >
+          {fallback}
+        </Animated.View>
+      )}
+    </View>
+  );
+});
+
 export interface SpinnerProps extends ViewProps {
   size?: SpinnerSize;
   /** Accessible status label; name the actual task. */
@@ -195,6 +279,7 @@ export const Progress = forwardRef<View, ProgressProps>(function Progress(
 });
 
 const styles = StyleSheet.create({
+  skeletonRegionStatus: { position: "absolute", width: 1, height: 1, opacity: 0, overflow: "hidden" },
   badge: {
     alignSelf: "flex-start",
     borderWidth: 1,
