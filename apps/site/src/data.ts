@@ -1,6 +1,7 @@
 export type ComponentEntry = { slug: string; name: string; category: string; description: string; variants: string[]; sizes: string[]; frameworks: string[]; css: string; rich: boolean };
-/* Catalogue from registry/registry.json (66); descriptions from docs/components/*.md.
-   Every component has a live example generated from its React story. */
+/* Catalogue from registry/registry.json (67); descriptions from docs/components/*.md.
+   66 components have a live example from published 0.2.0; Icon ships in the
+   next release, so its page is a searchable catalogue preview, not a live example. */
 export const COMPONENTS: ComponentEntry[] = [
   { slug: "button", name: "Button", category: "Actions", description: "Triggers an action. Four variants, three sizes, loading and disabled states.", variants: ["primary", "secondary", "ghost", "danger"], sizes: ["sm", "md", "lg"], frameworks: ["react", "vue", "react-native"], css: "button.css", rich: true },
   { slug: "input", name: "Input", category: "Forms", description: "Single-line text entry with invalid, readonly and required states.", variants: [], sizes: ["sm", "md", "lg"], frameworks: ["react", "vue", "react-native"], css: "input.css", rich: true },
@@ -27,6 +28,7 @@ export const COMPONENTS: ComponentEntry[] = [
   { slug: "button-group", name: "Button Group", category: "Actions", description: "Related actions attached into one unit with shared borders and radius.", variants: ["horizontal", "vertical"], sizes: [], frameworks: ["react", "vue", "react-native"], css: "layout.css", rich: true },
   { slug: "kbd", name: "Kbd", category: "Display", description: "Keyboard key label for documenting shortcuts.", variants: [], sizes: ["sm", "md", "lg"], frameworks: ["react", "vue", "react-native"], css: "layout.css", rich: true },
   { slug: "typography", name: "Typography", category: "Display", description: "Type scale with semantic elements.", variants: ["h1", "h2", "h3", "h4", "lead", "body", "small", "muted", "code"], sizes: [], frameworks: ["react", "vue", "react-native"], css: "layout.css", rich: true },
+  { slug: "icon", name: "Icon", category: "Display", description: "200 original stroke icons. Individual exports (HomeIcon) tree-shake; decorative by default, label when the icon alone carries meaning. Ships in the next release — not in published 0.2.0 yet.", variants: ["decorative", "labelled"], sizes: ["sm", "md", "lg"], frameworks: ["react", "vue", "react-native"], css: "icon.css", rich: false },
   { slug: "popover", name: "Popover", category: "Overlays", description: "Non-modal anchored panel for small interactive content.", variants: ["top", "bottom", "left", "right"], sizes: [], frameworks: ["react", "vue", "react-native"], css: "overlay.css", rich: true },
   { slug: "tooltip", name: "Tooltip", category: "Overlays", description: "Short plain-text hint shown on hover and keyboard focus.", variants: ["top", "bottom", "left", "right"], sizes: [], frameworks: ["react", "vue", "react-native"], css: "overlay.css", rich: true },
   { slug: "hover-card", name: "Hover Card", category: "Overlays", description: "Rich preview of a linked thing (person, repo, product) on hover and keyboard focus.", variants: ["top", "bottom", "left", "right"], sizes: [], frameworks: ["react", "vue", "react-native"], css: "overlay.css", rich: true },

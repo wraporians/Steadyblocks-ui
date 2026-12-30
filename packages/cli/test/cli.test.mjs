@@ -83,11 +83,11 @@ test("detectPackageManager from lockfiles", () => {
 
 test("list: every component in react, vue and react-native", () => {
   const components = listComponents();
-  assert.deepEqual(components.map((c) => c.name), ["button", "input", "dialog", "card", "badge", "avatar", "separator", "skeleton", "spinner", "progress", "label", "textarea", "checkbox", "switch", "radio-group", "alert", "accordion", "collapsible", "tabs", "toggle", "aspect-ratio", "breadcrumb", "button-group", "kbd", "typography", "popover", "tooltip", "hover-card", "sheet", "drawer", "field", "input-group", "input-otp", "native-select", "slider", "dropdown-menu", "select", "table", "pagination", "scroll-area", "alert-dialog", "context-menu", "menubar", "navigation-menu", "toggle-group", "attachment", "bubble", "message", "message-scroller", "trace", "empty", "item", "marker", "direction", "toast", "calendar", "carousel", "combobox", "command", "resizable", "chart", "code-block", "data-table", "date-picker", "questionnaire", "sidebar"]);
+  assert.deepEqual(components.map((c) => c.name), ["button", "input", "dialog", "card", "badge", "avatar", "separator", "skeleton", "spinner", "progress", "label", "textarea", "checkbox", "switch", "radio-group", "alert", "accordion", "collapsible", "tabs", "toggle", "aspect-ratio", "breadcrumb", "button-group", "kbd", "typography", "icon", "popover", "tooltip", "hover-card", "sheet", "drawer", "field", "input-group", "input-otp", "native-select", "slider", "dropdown-menu", "select", "table", "pagination", "scroll-area", "alert-dialog", "context-menu", "menubar", "navigation-menu", "toggle-group", "attachment", "bubble", "message", "message-scroller", "trace", "empty", "item", "marker", "direction", "toast", "calendar", "carousel", "combobox", "command", "resizable", "chart", "code-block", "data-table", "date-picker", "questionnaire", "sidebar"]);
   const dialog = components.find((c) => c.name === "dialog");
   assert.deepEqual(dialog.availableIn, ["react", "vue", "react-native"]);
   assert.deepEqual(dialog.unavailableIn, []);
-  for (const name of ["button", "input", "card", "badge", "avatar", "separator", "skeleton", "spinner", "progress", "label", "textarea", "checkbox", "switch", "radio-group", "alert", "accordion", "collapsible", "tabs", "toggle", "aspect-ratio", "breadcrumb", "button-group", "kbd", "typography", "popover", "tooltip", "hover-card", "sheet", "drawer", "field", "input-group", "input-otp", "native-select", "slider", "dropdown-menu", "select", "table", "pagination", "scroll-area", "alert-dialog", "context-menu", "menubar", "navigation-menu", "toggle-group", "attachment", "bubble", "message", "message-scroller", "trace", "empty", "item", "marker", "direction", "toast", "calendar", "carousel", "combobox", "command", "resizable", "chart", "code-block", "data-table", "date-picker", "questionnaire", "sidebar"]) {
+  for (const name of ["button", "input", "card", "badge", "avatar", "separator", "skeleton", "spinner", "progress", "label", "textarea", "checkbox", "switch", "radio-group", "alert", "accordion", "collapsible", "tabs", "toggle", "aspect-ratio", "breadcrumb", "button-group", "kbd", "typography", "icon", "popover", "tooltip", "hover-card", "sheet", "drawer", "field", "input-group", "input-otp", "native-select", "slider", "dropdown-menu", "select", "table", "pagination", "scroll-area", "alert-dialog", "context-menu", "menubar", "navigation-menu", "toggle-group", "attachment", "bubble", "message", "message-scroller", "trace", "empty", "item", "marker", "direction", "toast", "calendar", "carousel", "combobox", "command", "resizable", "chart", "code-block", "data-table", "date-picker", "questionnaire", "sidebar"]) {
     assert.deepEqual(components.find((c) => c.name === name).availableIn, ["react", "vue", "react-native"]);
   }
   assert.match(formatList(), /dialog\s+react yes\s+vue yes\s+react-native yes/);
@@ -126,7 +126,7 @@ test("planInstall: dialog to react-native plans a native Modal install", () => {
   );
   assert.throws(
     () => planInstall({ component: "hologram", framework: "react" }),
-    /Unknown component "hologram"\. Available components: button, input, dialog, card, badge, avatar, separator, skeleton, spinner, progress, label, textarea, checkbox, switch, radio-group, alert, accordion, collapsible, tabs, toggle, aspect-ratio, breadcrumb, button-group, kbd, typography, popover, tooltip, hover-card, sheet, drawer, field, input-group, input-otp, native-select, slider, dropdown-menu, select, table, pagination, scroll-area, alert-dialog, context-menu, menubar, navigation-menu, toggle-group, attachment, bubble, message, message-scroller, trace, empty, item, marker, direction, toast, calendar, carousel, combobox, command, resizable, chart, code-block, data-table, date-picker, questionnaire, sidebar/,
+    /Unknown component "hologram"\. Available components: button, input, dialog, card, badge, avatar, separator, skeleton, spinner, progress, label, textarea, checkbox, switch, radio-group, alert, accordion, collapsible, tabs, toggle, aspect-ratio, breadcrumb, button-group, kbd, typography, icon, popover, tooltip, hover-card, sheet, drawer, field, input-group, input-otp, native-select, slider, dropdown-menu, select, table, pagination, scroll-area, alert-dialog, context-menu, menubar, navigation-menu, toggle-group, attachment, bubble, message, message-scroller, trace, empty, item, marker, direction, toast, calendar, carousel, combobox, command, resizable, chart, code-block, data-table, date-picker, questionnaire, sidebar/,
   );
 });
 
@@ -182,7 +182,7 @@ test("CLI init + add + list in a React project (pnpm)", () => {
   assert.equal(list.status, 0);
   assert.match(list.stdout, /dialog\s+react yes\s+vue yes\s+react-native yes/);
   const listJson = JSON.parse(execFileSync(process.execPath, [bin, "list", "--json"], { cwd: dir, encoding: "utf8" }));
-  assert.equal(listJson.components.length, 66);
+  assert.equal(listJson.components.length, 67);
 });
 
 test("CLI in a React Native project: dialog add records, no CSS", () => {

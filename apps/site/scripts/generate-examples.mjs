@@ -29,14 +29,25 @@ const PREFERRED = {
   sidebar: 'Expanded',
 };
 
+// Components in the registry but not yet in the published package the site
+// pins (0.2.0): no live example until the release + pin bump lands. Their
+// catalogue pages say so plainly instead of faking a preview.
+const UNRELEASED = new Set(['icon']);
 const files = readdirSync(storiesDir).filter((f) => f.endsWith('.stories.tsx')).sort();
 const slugs = [];
 const seenCode = new Map();
 for (const file of files) {
   const slug = file.replace('.stories.tsx', '');
+  if (UNRELEASED.has(slug)) continue;
   slugs.push(slug);
   let src = readFileSync(join(storiesDir, file), 'utf8');
   src = src.replaceAll('"../src/index.js"', '"@steadyblocks/react"');
+  if (slug === 'sidebar') {
+    // Sidebar item icons ship with Icon in the next release; published
+    // 0.2.0 SidebarItem has no icon field, so strip it from the example
+    // (preview and CODE stay identical to what 0.2.0 renders: initials).
+    src = src.replace(/, icon: "[a-z-]+"/g, '').replace('collapse to icons', 'collapse to initials');
+  }
   src = src.replace(/^export default .*;$/m, '');
   const exports = [...src.matchAll(/^export const (\w+)/gm)].map((m) => m[1]);
   if (!exports.length) throw new Error(`no story export in ${file}`);

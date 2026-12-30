@@ -17,6 +17,7 @@ import type {
   QuestionnaireAnswers, QuestionnaireQuestion, SidebarGroup, SidebarItem,
 } from "@steadyblocks/core";
 import { Calendar } from "./advanced-inputs.js";
+import { Icon } from "./icon.js";
 
 const useBaseId = (id: string | undefined, prefix: string) => {
   const generated = useId().replace(/[^a-zA-Z0-9_-]/g, "");
@@ -625,8 +626,16 @@ export const Sidebar = forwardRef<HTMLElement, SidebarProps>(function Sidebar(
                   <a className="sb-sidebar__item" href={safeHref(item.href)}
                     aria-current={item.current ? "page" : undefined}
                     aria-label={isCollapsed ? sidebarItemLabel(item, true) : undefined}
+                    title={isCollapsed ? sidebarItemLabel(item, true) : undefined}
                     onClick={() => onSelect?.(item)}>
-                    <span className="sb-sidebar__item-initial" aria-hidden="true">{sidebarItemInitial(item)}</span>
+                    {item.icon ? (
+                      <span className="sb-sidebar__item-icon">
+                        <Icon {...(typeof item.icon === "string"
+                          ? { name: item.icon } : { definition: item.icon })} size="md" />
+                      </span>
+                    ) : (
+                      <span className="sb-sidebar__item-initial" aria-hidden="true">{sidebarItemInitial(item)}</span>
+                    )}
                     <span className="sb-sidebar__item-label">{item.label}</span>
                     {item.current
                       ? <span className="sb-sidebar__current-cue">Current</span> : null}
@@ -638,8 +647,16 @@ export const Sidebar = forwardRef<HTMLElement, SidebarProps>(function Sidebar(
                     disabled={item.disabled}
                     aria-current={item.current ? "page" : undefined}
                     aria-label={isCollapsed ? sidebarItemLabel(item, true) : undefined}
+                    title={isCollapsed ? sidebarItemLabel(item, true) : undefined}
                     onClick={() => onSelect?.(item)}>
-                    <span className="sb-sidebar__item-initial" aria-hidden="true">{sidebarItemInitial(item)}</span>
+                    {item.icon ? (
+                      <span className="sb-sidebar__item-icon">
+                        <Icon {...(typeof item.icon === "string"
+                          ? { name: item.icon } : { definition: item.icon })} size="md" />
+                      </span>
+                    ) : (
+                      <span className="sb-sidebar__item-initial" aria-hidden="true">{sidebarItemInitial(item)}</span>
+                    )}
                     <span className="sb-sidebar__item-label">{item.label}</span>
                     {item.current
                       ? <span className="sb-sidebar__current-cue">Current</span> : null}

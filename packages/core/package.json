@@ -274,6 +274,10 @@
     "./sidebar": {
       "types": "./dist/sidebar.d.ts",
       "import": "./dist/sidebar.js"
+    },
+    "./icon": {
+      "types": "./dist/icon.d.ts",
+      "import": "./dist/icon.js"
     }
   },
   "scripts": {

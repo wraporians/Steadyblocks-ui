@@ -2,7 +2,7 @@
 
 React Native adapter: all 66 Steadyblocks components (Dialog included, via native Modal) driven by the core specs.
 
-Part of [Steadyblocks](https://steadyblocks.dev) — 66 components for React,
+Part of [Steadyblocks](https://steadyblocks.dev) — 67 components for React,
 Vue 3, and React Native from one framework-neutral spec per component.
 Full docs: https://steadyblocks.dev · Agent index: https://steadyblocks.dev/llms.txt
 
@@ -39,7 +39,7 @@ export default function App() {
 
 ## What is in here
 
-66 of 66 components, `Dialog` included (native `Modal`,
+67 of 67 components, `Dialog` included (native `Modal`,
 `accessibilityViewIsModal`, controlled `open`/`onClose`/`title`).
 Components also work without a provider: `level` palette following the OS
 colour scheme. `useSteadyblocksTheme()` returns

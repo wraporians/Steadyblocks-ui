@@ -242,7 +242,7 @@ export function formatList(): string {
     `Steadyblocks components (registry v${version}, status: implemented unless noted):`,
     ...rows,
     "",
-    "All 66 components are in React, Vue and React Native.",
+    "All 67 components are in React, Vue and React Native.",
     "Add one with: steadyblocks add <component>   (run `steadyblocks init` first in your project)",
   ].join("\n");
 }
@@ -439,6 +439,7 @@ export function planInstall(input: {
     skeleton: "Skeletons are aria-hidden; wrap async content in SkeletonRegion (aria-busy + one status announcement + min-display + crossfade, instant under reduced motion).",
     spinner: 'Spinner is role="status"; label the actual task, e.g. label="Saving".',
     progress: 'Progress requires label="…" naming what is progressing; omit value for indeterminate.',
+    icon: "Icon is one of 200 stroke icons: prefer the individual export (HomeIcon) so bundlers tree-shake the rest; Icon name= pulls the full set. Decorative by default — pass label only when the icon alone conveys meaning; size/strokeWidth/color/rotate/flips/paths configurable, never emoji as icons.",
   };
   if (displayNotes[component.name]) notes.push(displayNotes[component.name]);
   const formNotes: Record<string, string> = {
@@ -524,7 +525,7 @@ export function planInstall(input: {
     "data-table": "DataTable is data-driven: label (caption) + columns=[{ key, label, sortable, align }] + rows=[{ id, cells, keywords }]; sortable headers carry aria-sort, selectable adds checkbox selection with a Selected cue, searchable adds a labelled filter, pageSize adds pagination. Sort/selection/page are controlled (sort/selectedIds/page, Vue v-model:sort/selected-ids/page) or default* uncontrolled; sorting is client-side over the rows given. React Native: horizontal ScrollView of row Views, >=44dp sort/page/checkbox Pressables.",
     "date-picker": "DatePicker is the form field: visible label + native date input on web (platform picker and typing always work) with a Calendar toggle panel (aria-haspopup/expanded/controls, Escape closes); value/onValueChange or v-model are ISO yyyy-mm-dd, min/max/disabledDates constrain both routes, description/error/required follow the form contract. React Native: yyyy-mm-dd TextInput plus Calendar day Pressables.",
     questionnaire: "Questionnaire is stepped data: title + questions=[{ id, label, type: single|multiple|text, options, description, required, placeholder }]; one fieldset/legend per step, progress text + progressbar, Back/Next with required-step validation announced, answers/onAnswersChange (Vue v-model:answers, v-model:step) and onSubmit/@submit with the final answers. Scoring/branching belongs to the app. React Native: radio/checkbox Pressables >=44dp plus TextInput.",
-    sidebar: "Sidebar is the nav landmark: label names it, groups=[{ id, label, items: [{ id, label, href, current, disabled, badge }] }], title/footer compose around the list; href items are real links, others buttons, exactly one current item gets aria-current=page plus a Current cue, collapsed/onCollapsedChange (Vue v-model:collapsed) keeps full accessible names. React Native: link/button Pressables >=44dp with selected state; no drawer/gesture behaviour bundled.",
+    sidebar: "Sidebar is the nav landmark: label names it, groups=[{ id, label, items: [{ id, label, href, current, disabled, badge, icon }] }]; icon is an IconName or imported definition (homeIcon, tree-shaken), expanded icon + label, collapsed icon only with full accessible name, title/footer compose around the list; href items are real links, others buttons, exactly one current item gets aria-current=page plus a Current cue, collapsed/onCollapsedChange (Vue v-model:collapsed) keeps full accessible names. React Native: link/button Pressables >=44dp with selected state; no drawer/gesture behaviour bundled.",
   };
   if (finalComponentNotes[component.name]) notes.push(finalComponentNotes[component.name]);
   if (isNative) {

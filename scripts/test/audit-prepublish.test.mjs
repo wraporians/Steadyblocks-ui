@@ -16,8 +16,8 @@ test("exportName maps kebab names and keeps the OTP acronym", () => {
 test("audit runs all nine phases over the full registry", () => {
   const report = auditRepo(root);
   assert.deepEqual(report.phases.map((phase) => phase.name), [...PHASES]);
-  assert.equal(report.summary.components, 66);
-  assert.equal(report.summary.target, 66);
+  assert.equal(report.summary.components, 67);
+  assert.equal(report.summary.target, 67);
   for (const phase of report.phases) {
     assert.ok(["PASS", "FAIL", "WARN", "SKIP"].includes(phase.status), phase.name);
     assert.ok(phase.checks.length > 0, phase.name);
@@ -52,7 +52,7 @@ test("coverage wiring passes the tests gate", () => {
 
 test("report names phases, counts and honest skips", () => {
   const text = formatReport(auditRepo(root));
-  assert.match(text, /66 of 66 components/);
+  assert.match(text, /67 of 67 components/);
   assert.match(text, /\[WARN\] quality/);
   assert.match(text, /sonarqube/);
   assert.match(text, /AUDIT PASS/);

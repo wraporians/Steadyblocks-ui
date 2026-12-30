@@ -53,7 +53,7 @@ export function handleJsonRpc(message: unknown): Record<string, unknown> | null 
         serverInfo,
         instructions:
           "Steadyblocks: detect_framework first, then list_components/get_component/install_component. " +
-          "All 66 components are in React, Vue and React Native; Svelte/Angular/Solid are detected but have no adapter yet. migration_plan/upgrade_diff are not implemented yet and say so.",
+          "All 67 components are in React, Vue and React Native; Svelte/Angular/Solid are detected but have no adapter yet. migration_plan/upgrade_diff are not implemented yet and say so.",
       });
     }
     case "ping":

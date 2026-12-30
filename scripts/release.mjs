@@ -25,7 +25,7 @@ import { execFileSync } from "node:child_process";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { auditRepo, formatReport } from "./audit-prepublish.mjs";
+import { auditRepo, formatReport, TARGET_COMPONENTS } from "./audit-prepublish.mjs";
 
 export const PACKAGE_DIRS = ["core", "tokens", "react", "vue", "react-native", "cli", "mcp"];
 export const APP_DIRS = ["docs", "site", "storybook-react", "storybook-vue"];
@@ -143,7 +143,7 @@ export function buildReleasePlan(root, { bump = "minor", date, noTag = false } =
     version: nextVersion,
     date: releaseDate,
     components: registry.components.length,
-    target: 66,
+    target: TARGET_COMPONENTS,
     commits: state.lastTag ? state.commits : [], unreleased,
   });
   return {
@@ -153,7 +153,7 @@ export function buildReleasePlan(root, { bump = "minor", date, noTag = false } =
     tag: `v${nextVersion}`,
     date: releaseDate,
     components: registry.components.length,
-    target: 66,
+    target: TARGET_COMPONENTS,
     versions, appVersions, unreleased,
     files,
     changelogEntry: entry,

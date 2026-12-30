@@ -10,6 +10,7 @@
 import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { ICON_CATALOGUE } from "./icon-catalogue.mjs";
 
 const here = dirname(fileURLToPath(import.meta.url));
 export const docsDir = join(here, "..");
@@ -636,6 +637,15 @@ const theme = ref("level");
     rn: `import { Typography } from "@steadyblocks/react-native";\n\n<Typography variant="h2">Layout primitives</Typography>`,
     rnNote: "Text scale; heading variants announce as native headers, muted/lead use the muted token, code is monospace on surface.",
   },
+  icon: {
+    summary: "200 original stroke icons on a 24 grid. Individual exports (HomeIcon) tree-shake; Icon by dynamic name pulls the full set. Decorative by default, label when the icon alone carries meaning.",
+    a11y: ["Decorative by default: hidden from assistive tech, surrounding text/control carries the name.", "label renders role=img with that name; never label inside an already-labelled control.", "Never a button/link, not focusable; never emoji as icons."],
+    agentRules: ['Import { HomeIcon } or { Icon } from the package root; prefer individual exports for tree-shaking.', "name/paths/segments/definition, size, strokeWidth, color (currentColor), rotate, flips, viewBox configurable in every framework.", "Sidebar items accept icon (name or homeIcon definition); collapsed rail shows the icon, full accessible names stay."],
+    react: `import { HomeIcon, Icon } from "@steadyblocks/react";\nimport "@steadyblocks/tokens/icon.css";\n\n<HomeIcon />\n<Icon name="settings" size="lg" />`,
+    vue: `<script setup>\nimport { HomeIcon, Icon } from "@steadyblocks/vue";\n</script>\n<template><HomeIcon /><Icon name="settings" size="lg" /></template>`,
+    rn: `import { HomeIcon, Icon } from "@steadyblocks/react-native";\n\n<HomeIcon />\n<Icon name="settings" size="lg" />`,
+    rnNote: "Segments render as rotated Views (no SVG dependency); colour defaults to theme text, label becomes accessibilityLabel.",
+  },
   popover: {
     summary: "A non-modal panel anchored to its trigger — filters, share options, small forms. Escape or a click outside closes it and focus returns to the trigger.",
     a11y: ["Trigger button carries aria-haspopup=\"dialog\", aria-expanded and aria-controls.", "Content is a non-modal role=\"dialog\" labelled by the trigger, hidden while closed.", "Tab moves into the content and on through the page; focus is never trapped. Escape closes and returns focus."],
@@ -1004,7 +1014,7 @@ const theme = ref("level");
   sidebar: {
     summary: "Nav landmark with grouped links/buttons, current-page marking and collapse toggle.",
     a11y: ["nav landmark with label; group headings + lists; href items are links, others buttons.", "One current item: aria-current=page plus a Current text cue; badges are text.", "Collapse toggle aria-expanded; collapsed items keep full accessible names."],
-    agentRules: ['Import { Sidebar } from the package root.', "label + groups=[{ id, label, items: [{ id, label, href, current, badge }] }].", "Mark current from the router; collapsed/onCollapsedChange or v-model:collapsed."],
+    agentRules: ['Import { Sidebar } from the package root.', "label + groups=[{ id, label, items: [{ id, label, href, current, badge, icon }] }]; icon is a name or homeIcon definition.", "Mark current from the router; collapsed/onCollapsedChange or v-model:collapsed."],
     react: `import { Sidebar } from "@steadyblocks/react";\nimport "@steadyblocks/tokens/final-components.css";\n\n<Sidebar label="Primary" title="Steadyblocks" groups={groups} />`,
     vue: `<script setup>\nimport { Sidebar } from "@steadyblocks/vue";\n</script>\n<template><Sidebar label="Primary" title="Steadyblocks" :groups="groups" /></template>`,
     rn: `import { Sidebar } from "@steadyblocks/react-native";\n\n<Sidebar label="Primary" title="Steadyblocks" groups={groups} />`,
@@ -1453,7 +1463,7 @@ function paginationDemo(){return `<div class="demo"><p class="demo__label">Live 
 function scrollAreaDemo(){return `<div class="demo"><p class="demo__label">Live demo — Tab to the region, arrow keys scroll</p>
 <div class="sb-scroll-area sb-scroll-area--vertical" style="max-height:220px">
 <div class="sb-scroll-area__viewport" role="region" aria-label="Release notes" tabindex="0" style="max-height:220px">
-<p>Release note 1: data and navigation primitives.</p><p>Release note 2: dropdown menu keyboard model.</p><p>Release note 3: grouped select listbox.</p><p>Release note 4: sortable table headers.</p><p>Release note 5: pagination range helper.</p><p>Release note 6: labelled scroll regions.</p><p>Release note 7: real ESLint gate.</p><p>Release note 8: registry at 66 of 66.</p><p>Release note 9: navigation primitives — alert dialog, context menu, menubar, navigation menu, toggle group.</p><p>Release note 10: agent/chat primitives — attachment, bubble, message, message scroller, trace.</p><p>Release note 11: feedback primitives — empty, item, marker, direction, toast.</p><p>Release note 12: advanced inputs — calendar, carousel, combobox, command, resizable.</p><p>Release note 13: final components — chart, code block, data table, date picker, questionnaire, sidebar. Registry complete at 66 of 66.</p>
+<p>Release note 1: data and navigation primitives.</p><p>Release note 2: dropdown menu keyboard model.</p><p>Release note 3: grouped select listbox.</p><p>Release note 4: sortable table headers.</p><p>Release note 5: pagination range helper.</p><p>Release note 6: labelled scroll regions.</p><p>Release note 7: real ESLint gate.</p><p>Release note 8: registry at 66 of 66.</p><p>Release note 9: navigation primitives — alert dialog, context menu, menubar, navigation menu, toggle group.</p><p>Release note 10: agent/chat primitives — attachment, bubble, message, message scroller, trace.</p><p>Release note 11: feedback primitives — empty, item, marker, direction, toast.</p><p>Release note 12: advanced inputs — calendar, carousel, combobox, command, resizable.</p><p>Release note 13: final components — chart, code block, data table, date picker, questionnaire, sidebar. Registry complete at 66 of 66.</p><p>Release note 14: icon — 200 stroke icons, individual tree-shakeable exports, searchable catalogue, Sidebar item icons. Registry at 67 of 67.</p>
 </div>
 </div></div>`;}
 
@@ -1755,14 +1765,26 @@ function sidebarDemo(){return `<div class="demo"><p class="demo__label">Live dem
 </nav></div>`;}
 
 
-const DEMOS = { chart: chartDemo, "code-block": codeBlockDemo, "data-table": dataTableDemo, "date-picker": datePickerDemo, questionnaire: questionnaireDemo, sidebar: sidebarDemo, calendar: calendarDemo, carousel: carouselDemo, combobox: comboboxDemo, command: commandDemo, resizable: resizableDemo, empty: emptyDemo, item: itemDemo, marker: markerDemo, direction: directionDemo, toast: toastDemo, attachment: attachmentDemo, bubble: bubbleDemo, message: messageDemo, "message-scroller": messageScrollerDemo, trace: traceDemo, "alert-dialog": alertDialogDemo, "context-menu": contextMenuDemo, menubar: menubarDemo, "navigation-menu": navigationMenuDemo, "toggle-group": toggleGroupDemo, "dropdown-menu": dropdownMenuDemo, select: selectDemo, table: tableDemo, pagination: paginationDemo, "scroll-area": scrollAreaDemo, field: fieldDemo, "input-group": inputGroupDemo, "input-otp": inputOtpDemo, "native-select": nativeSelectDemo, slider: sliderDemo, popover: popoverDemo, tooltip: tooltipDemo, "hover-card": hoverCardDemo, sheet: sheetDemo, drawer: drawerDemo, "aspect-ratio": aspectRatioDemo, breadcrumb: breadcrumbDemo, "button-group": buttonGroupDemo, kbd: kbdDemo, typography: typographyDemo, alert: alertDemo, accordion: accordionDemo, collapsible: collapsibleDemo, tabs: tabsDemo, toggle: toggleDemo, button: buttonDemo, input: inputDemo, dialog: dialogDemo, card: cardDemo, badge: badgeDemo, avatar: avatarDemo, separator: separatorDemo, skeleton: skeletonDemo, spinner: spinnerDemo, progress: progressDemo, label: labelDemo, textarea: textareaDemo, checkbox: checkboxDemo, switch: switchDemo, "radio-group": radioGroupDemo };
+function iconDemo(){
+  const cells = ICON_CATALOGUE.map(({ name, segments }) =>
+    `<figure class="icon-cell" data-icon-name="${esc(name)}" style="margin:0;display:grid;gap:6px;justify-items:center;padding:12px">`
+    + `<svg class="sb-icon sb-icon--lg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">`
+    + segments.map(([x1,y1,x2,y2]) => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"></line>`).join("")
+    + `</svg><figcaption style="font-size:12px">${esc(name)}</figcaption></figure>`).join("\n");
+  return `<div class="demo"><p class="demo__label">Live demo — searchable catalogue of all 200 icons</p>
+<label>Search icons <input type="search" data-icon-search placeholder="Try arrow, chart, user"></label>
+<p data-icon-count>${ICON_CATALOGUE.length} of 200 icons. Import one as its own component (HomeIcon) so the rest tree-shake away.</p>
+<div style="display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(96px,1fr))">${cells}</div></div>`;
+}
+
+const DEMOS = { icon: iconDemo, chart: chartDemo, "code-block": codeBlockDemo, "data-table": dataTableDemo, "date-picker": datePickerDemo, questionnaire: questionnaireDemo, sidebar: sidebarDemo, calendar: calendarDemo, carousel: carouselDemo, combobox: comboboxDemo, command: commandDemo, resizable: resizableDemo, empty: emptyDemo, item: itemDemo, marker: markerDemo, direction: directionDemo, toast: toastDemo, attachment: attachmentDemo, bubble: bubbleDemo, message: messageDemo, "message-scroller": messageScrollerDemo, trace: traceDemo, "alert-dialog": alertDialogDemo, "context-menu": contextMenuDemo, menubar: menubarDemo, "navigation-menu": navigationMenuDemo, "toggle-group": toggleGroupDemo, "dropdown-menu": dropdownMenuDemo, select: selectDemo, table: tableDemo, pagination: paginationDemo, "scroll-area": scrollAreaDemo, field: fieldDemo, "input-group": inputGroupDemo, "input-otp": inputOtpDemo, "native-select": nativeSelectDemo, slider: sliderDemo, popover: popoverDemo, tooltip: tooltipDemo, "hover-card": hoverCardDemo, sheet: sheetDemo, drawer: drawerDemo, "aspect-ratio": aspectRatioDemo, breadcrumb: breadcrumbDemo, "button-group": buttonGroupDemo, kbd: kbdDemo, typography: typographyDemo, alert: alertDemo, accordion: accordionDemo, collapsible: collapsibleDemo, tabs: tabsDemo, toggle: toggleDemo, button: buttonDemo, input: inputDemo, dialog: dialogDemo, card: cardDemo, badge: badgeDemo, avatar: avatarDemo, separator: separatorDemo, skeleton: skeletonDemo, spinner: spinnerDemo, progress: progressDemo, label: labelDemo, textarea: textareaDemo, checkbox: checkboxDemo, switch: switchDemo, "radio-group": radioGroupDemo };
 
 // --- Pages -------------------------------------------------------------------
 
 function homePage(registry, prefix) {
   const palettes = registry.themes.curatedPalettes;
   return `
-<p class="eyebrow">[ registry · 66 of 66 ]</p>
+<p class="eyebrow">[ registry · 67 of 67 ]</p>
 <h1>Agent-ready UI components you actually own</h1>
 <p class="lede">Framework-agnostic components with comfort-first tokens and accessibility built into the contract — installed correctly by you or by your AI coding agent, the same way every time.</p>
 <div class="notice"><p><strong>0.1.0 is published on npm.</strong> Install commands on this site install the real packages. Sixty-six components are implemented for React, Vue and React Native.</p></div>
@@ -2171,7 +2193,7 @@ export function renderPages(registry = loadRegistry()) {
     const path = `components/${component.name}/`;
     add(path, titleCase(component.name), DETAILS[component.name].summary.replace(/<[^>]+>/g, ""), componentPage(component, prefixFor(path)));
   }
-  add("react-native/", "React Native", "SteadyblocksProvider, native tokens and all 66 components on React Native.", reactNativePage(registry, prefixFor("react-native/")));
+  add("react-native/", "React Native", "SteadyblocksProvider, native tokens and all 67 components on React Native.", reactNativePage(registry, prefixFor("react-native/")));
   add("accessibility/", "Accessibility", "Accessibility contracts for every Steadyblocks component: native elements, visible focus, WCAG AA tokens.", accessibilityPage(registry, prefixFor("accessibility/")));
   add("agents/", "Agents & MCP", "llms.txt, registry.json and the Steadyblocks MCP server tools for AI coding agents.", agentsPage(registry, prefixFor("agents/")));
   return pages;

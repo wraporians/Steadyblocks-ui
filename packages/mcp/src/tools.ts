@@ -201,7 +201,7 @@ export function listComponentsTool(args: Args = {}) {
     version,
     framework: framework ?? null,
     components,
-    note: "All 66 components are in React, Vue and React Native.",
+    note: "All 67 components are in React, Vue and React Native.",
   };
 }
 
@@ -404,6 +404,34 @@ export function checkAccessibilityTool(args: Args = {}) {
         rule: "button-loading-label",
         message: "Loading button without a visible label: loading must keep the label visible with aria-busy.",
         fix: "Keep text children while loading; the adapter sets aria-busy/accessibilityState busy and disables activation.",
+      });
+    }
+  }
+
+  if (component.name === "icon") {
+    checked.push("icon-decorative-or-labelled", "icon-no-emoji", "icon-tree-shakeable");
+    if (has(snippet, /[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/u)) {
+      findings.push({
+        severity: "error",
+        rule: "icon-no-emoji",
+        message: "Emoji used as an Icon. The core spec requires stroke Icon geometry, never emoji.",
+        fix: 'Use an individual export such as <HomeIcon /> or <Icon name="home" />.',
+      });
+    }
+    if (anyProp("label") && (prop("decorative") === true || snippetHasProp("decorative"))) {
+      findings.push({
+        severity: "warning",
+        rule: "icon-decorative-or-labelled",
+        message: "Icon has both label and decorative: decorative wins and the label is dropped.",
+        fix: "Keep label alone for a meaningful icon, or decorative alone beside named text.",
+      });
+    }
+    if (has(snippet, /<Icon\s[^>]*\bname\s*=/)) {
+      findings.push({
+        severity: "warning",
+        rule: "icon-tree-shakeable",
+        message: "Icon with a string name pulls all 200 icons into the bundle.",
+        fix: "Prefer the individual export (for example <HomeIcon />) unless the name is genuinely dynamic.",
       });
     }
   }
@@ -1618,7 +1646,7 @@ export const toolDefinitions: Array<{
   },
   {
     name: "list_components",
-    description: "List Steadyblocks components with per-framework availability (all 66 in react, vue and react-native).",
+    description: "List Steadyblocks components with per-framework availability (all 67 in react, vue and react-native).",
     inputSchema: {
       type: "object",
       properties: { framework: { type: "string", enum: [...adapterFrameworks] } },

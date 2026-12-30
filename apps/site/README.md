@@ -24,7 +24,7 @@ then prove the new artifact before the docs claim it.
 
 `pnpm --filter @steadyblocks/site generate:examples` regenerates
 `src/examples/<slug>.tsx` from the React stories (import source rewritten
-to `@steadyblocks/react`). All 66 components have a live example,
+to `@steadyblocks/react`). 66 of 67 components have a live example (Icon ships next release; catalogue preview only),
 lazy-loaded per component page; the Code tab shows the story source.
 Generated files are committed — edit the story, re-run, commit both.
 Stories must only use exports the pinned release ships; if a story
