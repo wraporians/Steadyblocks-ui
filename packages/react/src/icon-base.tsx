@@ -28,6 +28,8 @@ export const BaseIcon = forwardRef<SVGSVGElement, IconProps>(function BaseIcon(
   const px = sanitizeIconSize(size);
   const isDecorative = decorative ?? !label;
   const transform = iconTransformCss({ rotate, flipHorizontal, flipVertical });
+  const drawn = [...new Map(resolveIconSegments({ name, paths, segments, definition })
+    .map((segment) => [segment.join(","), segment])).values()];
   return (
     <svg
       {...props}
@@ -48,9 +50,9 @@ export const BaseIcon = forwardRef<SVGSVGElement, IconProps>(function BaseIcon(
       className={iconClassName(size as IconSize | number, className)}
       style={{ ...(transform ? { transform } : null), ...style }}
     >
-      {resolveIconSegments({ name, paths, segments, definition }).map(
-        ([x1, y1, x2, y2], index) => (
-          <line key={index} x1={x1} y1={y1} x2={x2} y2={y2} />
+      {drawn.map(
+        ([x1, y1, x2, y2]) => (
+          <line key={`${x1},${y1}-${x2},${y2}`} x1={x1} y1={y1} x2={x2} y2={y2} />
         ),
       )}
     </svg>

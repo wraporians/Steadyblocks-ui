@@ -33,10 +33,10 @@ export const BaseIcon = forwardRef<View, IconProps>(function BaseIcon(
   const stroke = sanitizeStrokeWidth(strokeWidth);
   const vb = parseIconViewBox(viewBox ?? definition?.viewBox);
   const isDecorative = decorative ?? !label;
-  const drawn = transformIconSegments(
+  const drawn = [...new Map(transformIconSegments(
     resolveIconSegments({ name, paths, segments, definition }),
     { rotate, flipHorizontal, flipVertical, viewBox: viewBox ?? definition?.viewBox },
-  );
+  ).map((segment) => [segment.join(","), segment])).values()];
   return (
     <View
       {...props}
@@ -47,11 +47,11 @@ export const BaseIcon = forwardRef<View, IconProps>(function BaseIcon(
       importantForAccessibility={isDecorative ? "no-hide-descendants" : undefined}
       style={[{ width: px, height: px }, style]}
     >
-      {drawn.map((segment, index) => {
+      {drawn.map((segment) => {
         const layout = iconSegmentLayout(segment, px, vb, stroke);
         return (
           <View
-            key={index}
+            key={`${segment[0]},${segment[1]}-${segment[2]},${segment[3]}`}
             style={{
               position: "absolute",
               left: layout.left,

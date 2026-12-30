@@ -23,16 +23,17 @@ export default function IconCatalogue() {
       {matches.length === 0
         ? <div className="pending"><p style={{ margin: 0 }}>No icon matches “{query}”.</p></div>
         : (
-          <div style={{ display: 'grid', gap: 12, gridTemplateColumns: 'repeat(auto-fill, minmax(96px, 1fr))' }}>
+          <div style={{ display: 'grid', gap: 4, gridTemplateColumns: 'repeat(auto-fill, minmax(80px, 1fr))' }}>
             {matches.map((icon) => (
-              <figure key={icon.name} style={{ margin: 0, display: 'grid', gap: 6, justifyItems: 'center', padding: 12 }}>
+              <figure key={icon.name} style={{ margin: 0, display: 'grid', gridTemplateRows: '32px 30px', gap: 6, justifyItems: 'center', alignItems: 'center', alignContent: 'center', height: 84, boxSizing: 'border-box', padding: 8, textAlign: 'center' }}>
                 <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor"
                   strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
-                  {icon.segments.map(([x1, y1, x2, y2], i) => (
-                    <line key={i} x1={x1} y1={y1} x2={x2} y2={y2} />
+                  {[...new Map(icon.segments.map((segment) => [segment.join(','), segment])).values()]
+                    .map(([x1, y1, x2, y2]) => (
+                    <line key={`${x1},${y1}-${x2},${y2}`} x1={x1} y1={y1} x2={x2} y2={y2} />
                   ))}
                 </svg>
-                <figcaption className="small">{icon.name}</figcaption>
+                <figcaption className="small" style={{ height: 30, lineHeight: 1.25, textAlign: 'center', overflowWrap: 'anywhere', display: 'flex', alignItems: 'flex-start', justifyContent: 'center' }}>{icon.name}</figcaption>
               </figure>
             ))}
           </div>
