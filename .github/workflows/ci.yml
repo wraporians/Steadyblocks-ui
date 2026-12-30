@@ -23,6 +23,7 @@ jobs:
       - run: pnpm test:scripts
       - run: pnpm build
       - run: pnpm test:coverage
+      - run: pnpm audit
       - run: pnpm audit:prepublish
       - run: pnpm docs:build
       - run: pnpm build-storybook
