@@ -7,7 +7,7 @@ your coding agent) run the printed commands. That is deliberate: the same
 plan logic powers the MCP `install_component` tool, so humans and agents get
 identical instructions.
 
-> Run it without installing: `npx @steadyblocks/cli@0.1.0 <command>`.
+> Run it without installing: `npx @steadyblocks/cli@0.2.0 <command>`.
 > Inside this repo, run the built bin instead:
 > `node packages/cli/dist/index.js <command>` after `pnpm build`.
 
@@ -105,7 +105,7 @@ steadyblocks: error: Detected svelte, but @steadyblocks/svelte is not implemente
 
 ```console
 $ steadyblocks list
-Steadyblocks components (registry v0.1.0, status: implemented unless noted):
+Steadyblocks components (registry v0.2.0, status: implemented unless noted):
   button   react yes  vue yes  react-native yes  (variants: primary/secondary/ghost/danger; sizes: sm/md/lg)
   input    react yes  vue yes  react-native yes  (sizes: sm/md/lg)
   dialog   react yes  vue yes  react-native yes  (sizes: sm/md/lg)

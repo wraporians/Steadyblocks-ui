@@ -16,7 +16,7 @@ Docs: <https://steadyblocks.dev> ·
 Registry: <https://steadyblocks.dev/registry.json> ·
 Agent index: <https://steadyblocks.dev/llms.txt>
 
-> **Status: `0.1.0` is published on npm** (all seven `@steadyblocks/*`
+> **Status: `0.2.0` is published on npm** (all seven `@steadyblocks/*`
 > packages, with provenance attestations). APIs can still change before
 > `1.0.0`; pin exact versions if that matters to you.
 
@@ -68,13 +68,13 @@ is Node standard library only — no MCP SDK.
 
 ```console
 # React
-pnpm add @steadyblocks/react@0.1.0 @steadyblocks/tokens@0.1.0
+pnpm add @steadyblocks/react@0.2.0 @steadyblocks/tokens@0.2.0
 
 # Vue 3
-pnpm add @steadyblocks/vue@0.1.0 @steadyblocks/tokens@0.1.0
+pnpm add @steadyblocks/vue@0.2.0 @steadyblocks/tokens@0.2.0
 
 # React Native (tokens come through the provider)
-pnpm add @steadyblocks/react-native@0.1.0
+pnpm add @steadyblocks/react-native@0.2.0
 ```
 
 Or let the CLI work out which one you need. It reads your `package.json`,
@@ -85,9 +85,9 @@ deliberate: the same plan logic backs the MCP `install_component` tool, so a
 human and an agent following the plan do exactly the same thing.
 
 ```console
-npx @steadyblocks/cli@0.1.0 init --palette harbour --mode dark
-npx @steadyblocks/cli@0.1.0 add button input dialog
-npx @steadyblocks/cli@0.1.0 list
+npx @steadyblocks/cli@0.2.0 init --palette harbour --mode dark
+npx @steadyblocks/cli@0.2.0 add button input dialog
+npx @steadyblocks/cli@0.2.0 list
 ```
 
 Detection order matters and is handled: `react-native`/`expo` wins over
@@ -312,7 +312,7 @@ same registry so they cannot disagree with each other:
   "mcpServers": {
     "steadyblocks": {
       "command": "npx",
-      "args": ["-y", "@steadyblocks/mcp@0.1.0"]
+      "args": ["-y", "@steadyblocks/mcp@0.2.0"]
     }
   }
 }
@@ -331,7 +331,7 @@ after `pnpm build`.
 | `install_component` | Ordered install plan, `executes: false` — it never runs installs or edits files |
 | `check_accessibility` | Static snippet/config check against the spec rules (see limits above) |
 | `migration_plan` | **Not implemented.** Returns a structured `not_yet_implemented` result |
-| `upgrade_diff` | **Not implemented.** Only `0.1.0` is released so far; there is no earlier version to diff against |
+| `upgrade_diff` | **Not implemented yet,** even though `0.1.0` and `0.2.0` are both released |
 
 The server is read-only. No tool writes files, installs packages, or reaches
 the network. `steadyblocks migrate` is likewise not implemented and says so.
@@ -411,7 +411,7 @@ Read `CONTRIBUTING.md` first. The short version:
 
 ## Status and limits, in one place
 
-- `0.1.0` is published on npm with provenance attestations. APIs can change
+- `0.2.0` is published on npm with provenance attestations. APIs can change
   before `1.0.0`.
 - React, Vue, and React Native: all 66 components, `Dialog` included
   (native `Modal` on React Native).
