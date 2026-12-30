@@ -68,7 +68,7 @@ if (existsSync(dist)) {
   const rootWranglerVer = rootWranglerRange.match(/(\d+)\.(\d+)\.(\d+)/);
   ok(rootWranglerVer && (+rootWranglerVer[1] > 4 || (+rootWranglerVer[1] === 4 && +rootWranglerVer[2] >= 135)), `root wrangler devDependency >= 4.135.0 for Worker Previews (${rootWranglerRange || 'missing'})`);
   const sitemap = readFileSync(join(dist, 'sitemap.xml'), 'utf8');
-  ok((sitemap.match(/<url>/g) || []).length === 80, 'sitemap lists 80 subroutes');
+  ok((sitemap.match(/<url>/g) || []).length === 79 && !sitemap.includes('steadyblocks.dev/docs</loc>'), 'sitemap lists 79 subroutes, /docs redirect target only');
   const assets = readdirSync(join(dist, 'assets'));
   const js = assets.filter((a) => a.endsWith('.js'));
   const bundle = js.map((a) => readFileSync(join(dist, 'assets', a), 'utf8')).join('');
@@ -111,7 +111,11 @@ const comfortSrc = readFileSync(join(root,'src/comfort.tsx'),'utf8');
 ok(comfortSrc.includes('role="group"') && comfortSrc.includes('aria-label={props.label}'), 'segmented control group label');
 const pagesSrc = readFileSync(join(root,'src/pages.tsx'),'utf8');
 ok(pagesSrc.includes('border-strong 3.33:1'), 'Kiln dark border receipt regenerated');
-ok(/\.docs article\{order:-1/.test(css) && css.includes('.comp-nav:not(.open)'), 'mobile article first, sidebar collapsed');
+ok(/\.docs article\{order:-1/.test(css) && !css.includes('.comp-nav') && !pagesSrc.includes('comp-nav'), 'no component side menu (left table only), mobile docs article first');
+ok(pagesSrc.includes('className="comp-table"') && pagesSrc.includes('ComponentTable rows={COMPONENTS}') && css.includes('.comp-layout{'), 'components master-detail: left table, detail on click');
+ok(readFileSync(join(root, 'src/router.tsx'), 'utf8').includes("'/docs': '/docs/getting-started'"), '/docs redirects to /docs/getting-started');
+const a11yReceipts = readFileSync(join(root, '..', '..', 'docs/a11y-receipts.md'), 'utf8');
+ok(slugs.every((s) => a11yReceipts.includes(`| ${s} |`)) && a11yReceipts.includes('not run yet'), 'a11y receipts checklist covers all components, honestly not run');
 // Live-review regressions (2026-12-29): menu cascade, mode toggle semantics,
 // copy-button target, compact height arithmetic, pending boilerplate, llms link.
 ok(css.includes('.tool-btn.menu-toggle{display:none}') && css.includes('.tool-btn.menu-toggle{display:inline-flex}'), 'menu toggle hidden on desktop, shown mobile (specificity beats .tool-btn)');
@@ -130,7 +134,7 @@ ok(app.includes('aria-controls="comfort-panel"') && app.includes('id="comfort-pa
 const uiSrc = readFileSync(join(root,'src/ui.tsx'),'utf8');
 ok(uiSrc.includes('aria-live="polite"') && uiSrc.includes('Copy failed'), 'copy button live region + error state');
 ok(/\.docs nav a\{[^}]*min-height:44px/.test(css), 'docs nav links meet 44px target');
-ok(pagesSrc.indexOf('<h1>{entry.name}</h1>') < pagesSrc.indexOf('<h2>Components</h2>'), 'component article h1 precedes nav headings in DOM');
+ok(pagesSrc.includes('<Heading>{entry.name}</Heading>') && !pagesSrc.includes('<h2>Components</h2>'), 'component heading level follows page (h1 detail, h2 index), no nav heading');
 ok(css.includes('html[data-sb-motion]{--motion-fast:0ms'), 'OS reduced-motion beats motion axis specificity');
 const routerSrc = readFileSync(join(root,'src/router.tsx'),'utf8');
 ok(routerSrc.includes('prefers-reduced-motion: reduce') && routerSrc.includes("behavior: reduced ? 'auto' : 'smooth'"), 'smooth scroll guarded by axis + OS');
