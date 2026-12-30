@@ -29,14 +29,14 @@ export const Catalogue = () => {
       h("p", null, `${matches.length} of 200 icons. Import one as its own `
         + "component (for example HomeIcon) so the rest tree-shake away."),
       h("div", {
-        style: "display:grid;gap:12px;"
-          + "grid-template-columns:repeat(auto-fill,minmax(96px,1fr))",
+        style: "display:grid;gap:4px;"
+          + "grid-template-columns:repeat(auto-fill,minmax(80px,1fr))",
       }, matches.map((name) => h("figure", {
         key: name,
-        style: "margin:0;display:grid;gap:6px;justify-items:center;padding:12px",
+        style: "margin:0;display:grid;grid-template-rows:32px 30px;gap:6px;justify-items:center;align-items:center;align-content:center;height:84px;box-sizing:border-box;padding:8px;text-align:center",
       }, [
         h(Icon, { name, size: "lg" }),
-        h("figcaption", { style: "font-size:12px" }, name),
+        h("figcaption", { style: "font-size:12px;height:30px;line-height:1.25;text-align:center;overflow-wrap:anywhere;display:flex;align-items:flex-start;justify-content:center" }, name),
       ]))),
       matches.length === 0 ? h("p", null, `No icon matches “${query.value}”.`) : null,
     ]);

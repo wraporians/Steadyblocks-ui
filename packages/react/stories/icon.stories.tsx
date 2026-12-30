@@ -27,13 +27,15 @@ export const Catalogue = () => {
         placeholder="Try arrow, chart, user…" />
       <p>{matches.length} of 200 icons. Import one as its own component
         (for example HomeIcon) so the rest tree-shake away.</p>
-      <div style={{ display: "grid", gap: 12,
-        gridTemplateColumns: "repeat(auto-fill, minmax(96px, 1fr))" }}>
+      <div style={{ display: "grid", gap: 4,
+        gridTemplateColumns: "repeat(auto-fill, minmax(80px, 1fr))" }}>
         {matches.map((name) => (
           <figure key={name} style={{ margin: 0, display: "grid", gap: 6,
-            justifyItems: "center", padding: 12 }}>
+            gridTemplateRows: "32px 30px", justifyItems: "center",
+            alignItems: "center", alignContent: "center", height: 84,
+            boxSizing: "border-box", padding: 8, textAlign: "center" }}>
             <Icon name={name} size="lg" />
-            <figcaption style={{ fontSize: 12 }}>{name}</figcaption>
+            <figcaption style={{ fontSize: 12, height: 30, lineHeight: 1.25, textAlign: "center", overflowWrap: "anywhere", display: "flex", alignItems: "flex-start", justifyContent: "center" }}>{name}</figcaption>
           </figure>
         ))}
       </div>

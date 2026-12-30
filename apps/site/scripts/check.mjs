@@ -161,6 +161,9 @@ ok(rootReadme.includes('`0.2.0` is published on npm') && !rootReadme.includes('@
   'root README names 0.2.0 as current (install pins swept)');
 ok(rootLlms.includes('currently 0.2.0 published on npm'), 'root llms.txt names 0.2.0 as current');
 ok(readFileSync(join(root, 'scripts/generate-examples.mjs'), 'utf8').includes("UNRELEASED = new Set(['icon'])"), 'Icon excluded from live examples until it ships (not in pinned 0.2.0)');
+const iconPage = readFileSync(join(root, 'src/icon-catalogue-page.tsx'), 'utf8');
+ok(iconPage.includes('minmax(80px, 1fr)') && iconPage.includes("gridTemplateRows: '32px 30px'") && iconPage.includes('height: 84') && iconPage.includes("textAlign: 'center'") && iconPage.includes("overflowWrap: 'anywhere'"),
+  'icon catalogue cells are dense, fixed-height, centred (long names like calendar-check wrap centred)');
 ok(readFileSync(join(root, '..', '..', '.npmrc'), 'utf8').includes('link-workspace-packages=false'),
   'root .npmrc forces registry resolution for pinned packages');
 const exampleFiles = readdirSync(join(root, 'src/examples')).filter((f) => f.endsWith('.tsx'));

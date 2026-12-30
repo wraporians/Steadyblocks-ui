@@ -23,11 +23,11 @@ export const IconCatalogue = () => (
           <Icon name="arrow-right" flipHorizontal />
           <Icon paths={["M4 18 L12 6 L20 18"]} label="Custom peak" size="lg" />
         </View>
-        <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 16 }}>
+        <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 4 }}>
           {iconNames.slice(0, 40).map((name) => (
-            <View key={name} style={{ alignItems: "center", gap: 4, width: 72 }}>
+            <View key={name} style={{ alignItems: "center", justifyContent: "center", gap: 6, width: 80, height: 84, padding: 8 }}>
               <Icon name={name} size="lg" />
-              <Text style={{ fontSize: 11 }}>{name}</Text>
+              <Text style={{ fontSize: 11, lineHeight: 14, height: 28, textAlign: "center" }}>{name}</Text>
             </View>
           ))}
         </View>

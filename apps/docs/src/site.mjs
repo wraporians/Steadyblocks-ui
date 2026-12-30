@@ -1767,14 +1767,14 @@ function sidebarDemo(){return `<div class="demo"><p class="demo__label">Live dem
 
 function iconDemo(){
   const cells = ICON_CATALOGUE.map(({ name, segments }) =>
-    `<figure class="icon-cell" data-icon-name="${esc(name)}" style="margin:0;display:grid;gap:6px;justify-items:center;padding:12px">`
+    `<figure class="icon-cell" data-icon-name="${esc(name)}" style="margin:0;display:grid;grid-template-rows:32px 30px;gap:6px;justify-items:center;align-items:center;align-content:center;height:84px;box-sizing:border-box;padding:8px;text-align:center">`
     + `<svg class="sb-icon sb-icon--lg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">`
     + segments.map(([x1,y1,x2,y2]) => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"></line>`).join("")
-    + `</svg><figcaption style="font-size:12px">${esc(name)}</figcaption></figure>`).join("\n");
+    + `</svg><figcaption style="font-size:12px;height:30px;line-height:1.25;text-align:center;overflow-wrap:anywhere;display:flex;align-items:flex-start;justify-content:center">${esc(name)}</figcaption></figure>`).join("\n");
   return `<div class="demo"><p class="demo__label">Live demo — searchable catalogue of all 200 icons</p>
 <label>Search icons <input type="search" data-icon-search placeholder="Try arrow, chart, user"></label>
 <p data-icon-count>${ICON_CATALOGUE.length} of 200 icons. Import one as its own component (HomeIcon) so the rest tree-shake away.</p>
-<div style="display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(96px,1fr))">${cells}</div></div>`;
+<div style="display:grid;gap:4px;grid-template-columns:repeat(auto-fill,minmax(80px,1fr))">${cells}</div></div>`;
 }
 
 const DEMOS = { icon: iconDemo, chart: chartDemo, "code-block": codeBlockDemo, "data-table": dataTableDemo, "date-picker": datePickerDemo, questionnaire: questionnaireDemo, sidebar: sidebarDemo, calendar: calendarDemo, carousel: carouselDemo, combobox: comboboxDemo, command: commandDemo, resizable: resizableDemo, empty: emptyDemo, item: itemDemo, marker: markerDemo, direction: directionDemo, toast: toastDemo, attachment: attachmentDemo, bubble: bubbleDemo, message: messageDemo, "message-scroller": messageScrollerDemo, trace: traceDemo, "alert-dialog": alertDialogDemo, "context-menu": contextMenuDemo, menubar: menubarDemo, "navigation-menu": navigationMenuDemo, "toggle-group": toggleGroupDemo, "dropdown-menu": dropdownMenuDemo, select: selectDemo, table: tableDemo, pagination: paginationDemo, "scroll-area": scrollAreaDemo, field: fieldDemo, "input-group": inputGroupDemo, "input-otp": inputOtpDemo, "native-select": nativeSelectDemo, slider: sliderDemo, popover: popoverDemo, tooltip: tooltipDemo, "hover-card": hoverCardDemo, sheet: sheetDemo, drawer: drawerDemo, "aspect-ratio": aspectRatioDemo, breadcrumb: breadcrumbDemo, "button-group": buttonGroupDemo, kbd: kbdDemo, typography: typographyDemo, alert: alertDemo, accordion: accordionDemo, collapsible: collapsibleDemo, tabs: tabsDemo, toggle: toggleDemo, button: buttonDemo, input: inputDemo, dialog: dialogDemo, card: cardDemo, badge: badgeDemo, avatar: avatarDemo, separator: separatorDemo, skeleton: skeletonDemo, spinner: spinnerDemo, progress: progressDemo, label: labelDemo, textarea: textareaDemo, checkbox: checkboxDemo, switch: switchDemo, "radio-group": radioGroupDemo };
