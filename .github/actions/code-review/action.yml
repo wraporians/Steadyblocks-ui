@@ -1,0 +1,64 @@
+name: Code Review Agent (vendored)
+description: >-
+  Diff-only deterministic review (regression/a11y/perf/security) with optional
+  BYOK AI explanations. AI never blocks. Vendored for dogfooding; see README.md.
+inputs:
+  fail-on:
+    description: 'none|info|warning|error — none is advisory and always exits 0'
+    default: 'none'
+  base:
+    description: 'Base commit SHA or ref to diff against (merge-base diff)'
+    required: true
+  config:
+    description: 'Optional review config JSON path (rule severities, ignore path prefixes)'
+    required: false
+    default: ''
+  ai-api-key:
+    description: 'Optional BYOK key for advisory AI explanations; empty disables the AI layer'
+    required: false
+    default: ''
+  ai-endpoint:
+    description: 'OpenAI-compatible endpoint'
+    required: false
+    default: ''
+  ai-model:
+    description: 'Model name'
+    required: false
+    default: ''
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-node@v4
+      with:
+        node-version: 22
+    - name: Self-test review engine
+      shell: bash
+      run: node "${{ github.action_path }}/test/run-tests.js"
+    - name: Review diff
+      shell: bash
+      env:
+        REVIEW_AI_API_KEY: ${{ inputs.ai-api-key }}
+        REVIEW_AI_ENDPOINT: ${{ inputs.ai-endpoint }}
+        REVIEW_AI_MODEL: ${{ inputs.ai-model }}
+        GH_TOKEN: ${{ github.token }}
+        FAIL_ON: ${{ inputs.fail-on }}
+        BASE_SHA: ${{ inputs.base }}
+        CONFIG: ${{ inputs.config }}
+        PR_NUMBER: ${{ github.event.pull_request.number }}
+      run: |
+        set +e
+        node "${{ github.action_path }}/src/cli.js" --base "$BASE_SHA" --fail-on "$FAIL_ON" ${CONFIG:+--config "$CONFIG"} > review.md
+        code=$?
+        cat review.md >> "$GITHUB_STEP_SUMMARY"
+        if [ -n "$PR_NUMBER" ]; then
+          # Update the existing marker comment instead of spamming a new one per push.
+          # Fork PRs get a read-only token, so commenting may fail; that must not fail the job.
+          existing=$(gh api "repos/${{ github.repository }}/issues/$PR_NUMBER/comments" --paginate \
+            --jq '.[] | select(.body | contains("<!-- code-review-agent -->")) | .id' 2>/dev/null | head -1)
+          if [ -n "$existing" ]; then
+            gh api -X PATCH "repos/${{ github.repository }}/issues/comments/$existing" -F body=@review.md >/dev/null 2>&1 || true
+          else
+            gh pr comment "$PR_NUMBER" --body-file review.md || true
+          fi
+        fi
+        exit $code
