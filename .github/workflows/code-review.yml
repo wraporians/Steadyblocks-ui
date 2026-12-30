@@ -1,0 +1,33 @@
+name: Code Review (advisory)
+
+# Dogfood of the vendored code-review agent (.github/actions/code-review).
+# Advisory only: fail-on none, never a required check, never blocks merge.
+# Promote later by setting fail-on: error and making the job required,
+# after the false-positive rate on real PRs is known.
+on:
+    pull_request:
+
+permissions:
+    contents: read
+    pull-requests: write
+
+concurrency:
+    group: code-review-${{ github.event.pull_request.number }}
+    cancel-in-progress: true
+
+jobs:
+    review:
+        name: Code review agent (advisory)
+        runs-on: ubuntu-latest
+        steps:
+            - uses: actions/checkout@v4
+              with:
+                  fetch-depth: 0
+            - uses: ./.github/actions/code-review
+              with:
+                  fail-on: none
+                  base: ${{ github.event.pull_request.base.sha }}
+                  config: .github/actions/code-review/review.config.json
+                  # AI layer stays off until a BYOK secret is configured on purpose.
+                  # Fork PRs never receive secrets, so they always run deterministic-only.
+                  ai-api-key: ${{ secrets.REVIEW_AI_API_KEY }}
