@@ -3,12 +3,12 @@ import { COMPONENTS } from './data';
 import { ComfortControls, useComfort } from './comfort';
 import { Logo } from './ui';
 import { applyMeta, matchRoute, spaClick, useRoute } from './router';
-import { A, Blocks, ComponentDetail, ComponentsIndex, DOC_TITLES, DocsIndex, DocsPage, Home, NotFound, Playground, Pricing, Themes } from './pages';
+import { A, Blocks, ComponentDetail, ComponentsIndex, DOC_TITLES, DocsPage, Home, NotFound, Playground, Pricing, Themes } from './pages';
 
 const NAV: [string, string][] = [
   ['/components', 'Components'],
   ['/themes', 'Themes'],
-  ['/docs', 'Docs'],
+  ['/docs/getting-started', 'Docs'],
   ['/playground', 'Playground'],
   ['/blocks', 'Blocks'],
   ['/pricing', 'Pricing'],
@@ -115,7 +115,6 @@ export default function App() {
     const entry = COMPONENTS.find((c) => c.slug === compMatch[1]);
     page = entry ? <ComponentDetail entry={entry} nav={nav} /> : <NotFound nav={nav} />;
   } else if (path === '/themes') page = <Themes nav={nav} />;
-  else if (path === '/docs') page = <DocsIndex nav={nav} />;
   else if (docMatch) page = <DocsPage slug={docMatch[1]} nav={nav} />;
   else if (path === '/playground') page = <Playground nav={nav} />;
   else if (path === '/blocks') page = <Blocks nav={nav} />;
@@ -136,7 +135,7 @@ export default function App() {
           </button>
           <nav id="main-nav" className={menuOpen ? 'main open' : 'main'} aria-label="Main">
             {NAV.map(([to, label]) => (
-              <a key={to} href={to} aria-current={path === to || path.startsWith(to + '/') ? 'page' : undefined}
+              <a key={to} href={to} aria-current={path === to || path.startsWith(to + '/') || (to.startsWith('/docs/') && path.startsWith('/docs/')) ? 'page' : undefined}
                 onClick={spaClick(nav, to)}>{label}</a>
             ))}
           </nav>

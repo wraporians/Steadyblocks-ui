@@ -11,11 +11,23 @@ export type Nav = (to: string) => void;
 
 const normalize = (p: string) => p.replace(/\/+$/, '') || '/';
 
+/** /docs is not a page: it redirects to the first guide. Client-side
+ *  replace (Workers SPA fallback serves the shell for both paths;
+ *  a _redirects rule would loop, see scripts/check.mjs). */
+export const REDIRECTS: Record<string, string> = { '/docs': '/docs/getting-started' };
+const resolve = (p: string) => REDIRECTS[normalize(p)] ?? normalize(p);
+
 export function useRoute(): [string, Nav, boolean] {
-  const [path, setPath] = useState(() => normalize(window.location.pathname));
+  const [path, setPath] = useState(() => resolve(window.location.pathname));
   const [isPop, setIsPop] = useState(false);
 
-  const nav = useCallback<Nav>((to) => {
+  useEffect(() => {
+    const target = REDIRECTS[normalize(window.location.pathname)];
+    if (target) window.history.replaceState(null, '', target);
+  }, []);
+
+  const nav = useCallback<Nav>((rawTo) => {
+    const to = resolve(rawTo);
     if (normalize(to) === normalize(window.location.pathname)) {
       // Motion axis and OS preference both veto smooth scrolling.
       const motion = document.documentElement.dataset.sbMotion;
@@ -32,7 +44,7 @@ export function useRoute(): [string, Nav, boolean] {
   }, []);
 
   useEffect(() => {
-    const onPop = () => { setIsPop(true); setPath(normalize(window.location.pathname)); };
+    const onPop = () => { setIsPop(true); setPath(resolve(window.location.pathname)); };
     window.addEventListener('popstate', onPop);
     return () => window.removeEventListener('popstate', onPop);
   }, []);
