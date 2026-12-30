@@ -42,6 +42,7 @@ export const navigationMenuSpec: ComponentSpec = {
     "Label the nav landmark, give each disclosure item a stable value, and mark the current page link active (aria-current=\"page\").",
     "One panel open at a time; Escape closes it and returns focus to the trigger. Panels hold links, not forms or actions.",
     "Control the open panel with value/onValueChange (React, React Native) or v-model (Vue), or leave uncontrolled.",
+    "Enter motion is CSS-only and origin-aware (fade + scale .98 to 1 from the trigger corner, --sb-motion-fast); never delay, move or drop focus for it, and keep data-sb-motion=none/reduced and prefers-reduced-motion instant.",
     "Style only through semantic tokens; never hard-code colours or remove the focus ring.",
   ],
 };

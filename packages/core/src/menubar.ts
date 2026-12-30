@@ -52,6 +52,7 @@ export const menubarSpec: ComponentSpec = {
     "Label the menubar and give every MenubarMenu a stable value and a text trigger label naming its command group.",
     "Items are actions with text labels; destructive items use variant=\"destructive\" plus explicit wording. Activation fires onSelect.",
     "One menu open at a time; hovering another trigger while a menu is open switches menus (web). React Native opens each menu in a Modal panel.",
+    "Enter motion is CSS-only and origin-aware (fade + scale .98 to 1 from the trigger corner, --sb-motion-fast); focus lands on an item immediately, including when switching menus — never delay or move focus for animation, and keep data-sb-motion=none/reduced and prefers-reduced-motion instant.",
     "Style only through semantic tokens; never hard-code colours or remove the focus ring.",
   ],
 };

@@ -18,4 +18,5 @@ import "@steadyblocks/tokens/data.css"; // web only
 - Controlled (`value`/`onValueChange`, Vue `v-model`) or uncontrolled (`defaultValue`); `name` renders a hidden input on web for form submission.
 - Prefer NativeSelect when the platform picker is fine; use Select for grouped options or consistent cross-platform styling.
 - React Native: combobox trigger (≥44dp, expanded state, value text) opening a Modal radio option list with group headings; backdrop/Android back close.
+- Enter motion is origin-aware CSS only: fade + scale .98→1 from the trigger edge (`--sb-motion-fast`). Focus stays on the trigger throughout; `data-sb-motion="none"`/`"reduced"` and `prefers-reduced-motion` make it instant. React Native keeps the native Modal presentation.
 - Semantic tokens only (`--sb-surface-raised`, `--sb-text`, `--sb-border`, `--sb-focus`); forced colours and reduced motion respected.
