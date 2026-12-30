@@ -57,7 +57,12 @@ command `pnpm install --frozen-lockfile && pnpm --filter @steadyblocks/site buil
 `cd ../.. && pnpm install --frozen-lockfile && pnpm --filter @steadyblocks/site build`),
 output directory `apps/site/dist`. SPA fallback comes from
 `wrangler.toml` (`not_found_handling = "single-page-application"`) — never
-add a `public/_redirects` `/*` rule, it loops on Workers. Verify a deep
+add a `public/_redirects` `/*` rule, it loops on Workers. Branch preview
+builds run `npx wrangler preview`, which requires the top-level
+`previews = { }` block in `wrangler.toml` (empty: this Worker has no
+vars/bindings/secrets, assets and compatibility settings stay top-level)
+and `wrangler` ≥ 4.135.0 in `apps/site` devDependencies — the site check
+guards both. Verify a deep
 link refresh (`/components/button`), `/registry.json`, and dark mode
 after deploy. The old `wraporians/steadyblocks` site repo is archived
 only after this deploy is verified live; rollback is pointing the Worker

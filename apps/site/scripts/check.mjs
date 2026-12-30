@@ -37,7 +37,14 @@ if (existsSync(dist)) {
   // True SPA: one shell, no prerendered route folders, fallback config present.
   ok(!existsSync(join(dist, 'components', 'index.html')), 'SPA: no prerendered route folders');
   ok(!existsSync(join(dist, '_redirects')), 'no _redirects in dist (Workers SPA handling via wrangler.toml; _redirects /* rule loops)');
-  ok(readFileSync(join(root, 'wrangler.toml'), 'utf8').includes('not_found_handling = "single-page-application"'), 'wrangler SPA not_found_handling');
+  const wranglerToml = readFileSync(join(root, 'wrangler.toml'), 'utf8');
+  ok(wranglerToml.includes('not_found_handling = "single-page-application"'), 'wrangler SPA not_found_handling');
+  // Branch preview builds run `npx wrangler preview`, which exits without a
+  // top-level previews block; it must sit before [assets] to stay top-level.
+  ok(/^\s*previews\s*=\s*\{\s*\}/m.test(wranglerToml.split('[assets]')[0]), 'wrangler top-level previews block (Worker Previews)');
+  const wranglerRange = JSON.parse(readFileSync(join(root, 'package.json'), 'utf8')).devDependencies?.wrangler ?? '';
+  const wranglerVer = wranglerRange.match(/(\d+)\.(\d+)\.(\d+)/);
+  ok(wranglerVer && (+wranglerVer[1] > 4 || (+wranglerVer[1] === 4 && +wranglerVer[2] >= 135)), `wrangler devDependency >= 4.135.0 for Worker Previews (${wranglerRange || 'missing'})`);
   const sitemap = readFileSync(join(dist, 'sitemap.xml'), 'utf8');
   ok((sitemap.match(/<url>/g) || []).length === 79, 'sitemap lists 79 subroutes');
   const assets = readdirSync(join(dist, 'assets'));

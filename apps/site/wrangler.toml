@@ -2,6 +2,10 @@
 # Build: npm run build   Output: dist
 name = "steadyblocks"
 compatibility_date = "2026-12-01"
+# Worker Previews (branch preview builds run `npx wrangler preview`):
+# required block, empty because this Worker has no vars/bindings/secrets —
+# assets and compatibility settings stay top-level and are inherited.
+previews = { }
 
 [assets]
 directory = "./dist"
