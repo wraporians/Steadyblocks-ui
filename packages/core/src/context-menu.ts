@@ -33,6 +33,7 @@ export const contextMenuSpec: ComponentSpec = {
     "Context menu actions must also be reachable without right-click/long-press (a visible button or menu elsewhere); never hide the only path to an action here.",
     "Every item needs a text label naming the action; destructive items use variant=\"destructive\" plus explicit wording.",
     "Control with open/onOpenChange (React, React Native) or v-model:open (Vue), or defaultOpen uncontrolled; item activation fires onSelect.",
+    "Enter motion is CSS-only and origin-aware (fade + scale .98 to 1 from the pointer/trigger corner, --sb-motion-fast); focus lands on the first item immediately — never delay or move focus for animation, and keep data-sb-motion=none/reduced and prefers-reduced-motion instant.",
     "React Native opens on long-press into a Modal menu panel. Style only through semantic tokens; never hard-code colours or remove outlines.",
   ],
 };

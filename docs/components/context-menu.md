@@ -24,4 +24,5 @@ import "@steadyblocks/tokens/navigation.css"; // web only
 - Destructive items use `variant="destructive"` plus explicit wording ("Delete project") — never colour alone. `ContextMenuShortcut` is decorative (`aria-hidden`).
 - The same actions must be reachable without right-click/long-press (a visible button or menu elsewhere); never hide the only path to an action in a context menu.
 - React Native: trigger is a ≥44dp long-press region (`accessibilityHint` "Long press for actions"); content opens in a native Modal panel (backdrop/Android back close), items are `menuitem` Pressables.
+- Enter motion is origin-aware CSS only: fade + scale .98→1 from the pointer (keyboard/long-press: the trigger corner), `--sb-motion-fast`. Focus lands on the first item immediately; `data-sb-motion="none"`/`"reduced"` and `prefers-reduced-motion` make it instant. React Native keeps the native Modal presentation.
 - Semantic tokens only (`--sb-surface-raised`, `--sb-text`, `--sb-border`, `--sb-focus`); forced colours and reduced motion respected.

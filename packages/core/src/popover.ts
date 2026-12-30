@@ -36,6 +36,7 @@ export const popoverSpec: ComponentSpec = {
     "Control with open/onOpenChange (React/RN) or v-model:open (Vue), or defaultOpen uncontrolled; side top/bottom/left/right, align start/center/end.",
     "Popover is non-modal: use it for small interactive panels anchored to a trigger; use Dialog/Sheet when the task must interrupt, Tooltip for a short non-interactive hint.",
     "Do not put content the user must see to complete a task only inside a closed popover.",
+    "Enter motion is CSS-only and origin-aware (fade + scale .98 to 1 from the trigger-facing edge/corner for the chosen side/align, --sb-motion-base); never delay, move or drop focus for it, and keep data-sb-motion=none/reduced and prefers-reduced-motion instant.",
     "Style only through semantic tokens (--sb-surface-raised, --sb-text, --sb-border, --sb-focus); never hard-code colours.",
   ],
 };

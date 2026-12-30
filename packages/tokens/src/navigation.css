@@ -24,7 +24,7 @@
 .sb-context-menu{position:relative;display:block}
 .sb-context-menu__trigger{border:1px dashed var(--sb-border);border-radius:var(--sb-radius-surface);padding:var(--sb-space-4);color:var(--sb-text);background:var(--sb-surface);cursor:context-menu}
 .sb-context-menu__trigger:focus-visible{outline:2px solid var(--sb-focus);outline-offset:2px}
-.sb-context-menu__content,.sb-menubar__content{position:absolute;top:calc(100% + var(--sb-space-1-5));left:0;z-index:50;min-width:14rem;max-width:min(20rem,90vw);padding:var(--sb-space-1-5);background:var(--sb-surface-raised);color:var(--sb-text);border:1px solid var(--sb-border-strong);border-radius:var(--sb-radius-surface);box-shadow:var(--sb-elevation-overlay)}
+.sb-context-menu__content,.sb-menubar__content{position:absolute;top:calc(100% + var(--sb-space-1-5));left:0;transform-origin:top left;z-index:50;min-width:14rem;max-width:min(20rem,90vw);padding:var(--sb-space-1-5);background:var(--sb-surface-raised);color:var(--sb-text);border:1px solid var(--sb-border-strong);border-radius:var(--sb-radius-surface);box-shadow:var(--sb-elevation-overlay)}
 .sb-context-menu__content[hidden],.sb-menubar__content[hidden],.sb-navigation-menu__content[hidden]{display:none}
 .sb-context-menu__item,.sb-menubar__item{font:inherit;font-size:var(--sb-text-body);display:flex;align-items:center;gap:var(--sb-space-2);width:100%;box-sizing:border-box;text-align:left;color:var(--sb-text);background:transparent;border:0;border-radius:var(--sb-radius-control);min-height:var(--sb-control-height);padding:var(--sb-space-2-5) var(--sb-space-3);cursor:pointer}
 .sb-context-menu__item:hover:not(:disabled),.sb-context-menu__item:focus-visible,.sb-menubar__item:hover:not(:disabled),.sb-menubar__item:focus-visible{background:var(--sb-surface);outline:2px solid var(--sb-focus);outline-offset:-2px}
@@ -50,7 +50,7 @@
 .sb-navigation-menu__trigger:hover:not(:disabled),.sb-navigation-menu__trigger[aria-expanded="true"]{background:var(--sb-surface-raised);border-color:var(--sb-border-strong)}
 .sb-navigation-menu__trigger:focus-visible{outline:2px solid var(--sb-focus);outline-offset:2px}
 .sb-navigation-menu__trigger:disabled{cursor:not-allowed;opacity:.55}
-.sb-navigation-menu__content{position:absolute;top:calc(100% + var(--sb-space-1-5));left:0;z-index:50;min-width:14rem;max-width:min(22rem,90vw);padding:var(--sb-space-2);background:var(--sb-surface-raised);color:var(--sb-text);border:1px solid var(--sb-border);border-radius:var(--sb-radius-surface);box-shadow:var(--sb-elevation-overlay)}
+.sb-navigation-menu__content{position:absolute;top:calc(100% + var(--sb-space-1-5));left:0;transform-origin:top left;z-index:50;min-width:14rem;max-width:min(22rem,90vw);padding:var(--sb-space-2);background:var(--sb-surface-raised);color:var(--sb-text);border:1px solid var(--sb-border);border-radius:var(--sb-radius-surface);box-shadow:var(--sb-elevation-overlay)}
 .sb-navigation-menu--vertical .sb-navigation-menu__content{position:static;box-shadow:none;margin:var(--sb-space-1) 0 var(--sb-space-2)}
 .sb-navigation-menu__content ul{list-style:none;margin:0;padding:0}
 .sb-navigation-menu__link{display:flex;align-items:center;gap:var(--sb-space-2);min-height:var(--sb-control-height);padding:var(--sb-space-2-5) var(--sb-space-3);border-radius:var(--sb-radius-control);color:var(--sb-text);text-decoration:none;font-weight:500}
@@ -69,5 +69,10 @@
 .sb-toggle-group__item[aria-pressed="true"]{background:var(--sb-accent);color:var(--sb-on-accent);border-color:var(--sb-accent);font-weight:700;box-shadow:inset 0 0 0 1px var(--sb-on-accent)}
 .sb-toggle-group__item:disabled{cursor:not-allowed;opacity:.55}
 .sb-alert-dialog__action:hover:not(:disabled),.sb-toggle-group__item[aria-pressed="true"]:hover:not(:disabled){background:var(--sb-accent-hover);border-color:var(--sb-accent-hover)}
-@media (prefers-reduced-motion:reduce){.sb-alert-dialog__trigger,.sb-context-menu__item,.sb-menubar__trigger,.sb-navigation-menu__trigger,.sb-toggle-group__item{transition:none}}
+/* Origin-aware enter (origins above): fade + scale from the trigger edge
+   (context menu: from the pointer). sb-overlay-in mirrors overlay.css so
+   this file works standalone. Focus lands immediately — animation never
+   delays or moves it. */
+@media (prefers-reduced-motion:no-preference){.sb-context-menu__content:not([hidden]),.sb-menubar__content:not([hidden]),.sb-navigation-menu__content:not([hidden]){animation:sb-overlay-in var(--sb-motion-fast) var(--sb-ease-out)}@keyframes sb-overlay-in{from{opacity:0;scale:.98}to{opacity:1;scale:1}}}
+@media (prefers-reduced-motion:reduce){.sb-alert-dialog__trigger,.sb-context-menu__item,.sb-context-menu__content,.sb-menubar__trigger,.sb-menubar__content,.sb-navigation-menu__trigger,.sb-navigation-menu__content,.sb-toggle-group__item{transition:none;animation:none}}
 @media (forced-colors:active){.sb-alert-dialog__content,.sb-context-menu__content,.sb-menubar,.sb-menubar__content,.sb-navigation-menu__content,.sb-toggle-group{border:1px solid ButtonText}.sb-alert-dialog__cancel:focus-visible,.sb-alert-dialog__action:focus-visible,.sb-context-menu__trigger:focus-visible,.sb-context-menu__item:focus-visible,.sb-menubar__trigger:focus-visible,.sb-menubar__item:focus-visible,.sb-navigation-menu__trigger:focus-visible,.sb-navigation-menu__link:focus-visible,.sb-toggle-group__item:focus-visible{outline-color:Highlight}.sb-toggle-group__item[aria-pressed="true"]{background:Highlight;color:HighlightText;border-color:Highlight}.sb-navigation-menu__link[aria-current="page"]{box-shadow:inset var(--sb-space-1) 0 0 Highlight}}
