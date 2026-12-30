@@ -51,18 +51,22 @@ pnpm --filter @steadyblocks/site preview   # serve dist/
 
 ## Deploy (Cloudflare Workers static assets)
 
-Point the Worker at this monorepo: root directory `apps/site`, build
-command `pnpm install --frozen-lockfile && pnpm --filter @steadyblocks/site build`
-(run from repo root if the dashboard allows; otherwise
-`cd ../.. && pnpm install --frozen-lockfile && pnpm --filter @steadyblocks/site build`),
-output directory `apps/site/dist`. SPA fallback comes from
-`wrangler.toml` (`not_found_handling = "single-page-application"`) — never
-add a `public/_redirects` `/*` rule, it loops on Workers. Branch preview
-builds run `npx wrangler preview`, which requires the top-level
-`previews = { }` block in `wrangler.toml` (empty: this Worker has no
+Point the Worker at this monorepo with root directory = repo root:
+Workers Builds installs with `pnpm install --frozen-lockfile`, build
+command `npm run build` (Turbo builds every package incl. the site to
+`apps/site/dist`), deploy command `npx wrangler deploy`, branch preview
+deploy command `npx wrangler preview`. Because wrangler runs at the repo
+root, the config it reads is the **root `wrangler.toml`** (assets
+`./apps/site/dist`) — `apps/site/wrangler.toml` only applies when wrangler
+runs inside `apps/site`; keep name/compatibility_date/previews/assets in
+sync across both. SPA fallback comes from
+`not_found_handling = "single-page-application"` — never
+add a `public/_redirects` `/*` rule, it loops on Workers. `wrangler preview`
+requires the top-level `previews = { }` block (empty: this Worker has no
 vars/bindings/secrets, assets and compatibility settings stay top-level)
-and `wrangler` ≥ 4.135.0 in `apps/site` devDependencies — the site check
-guards both. Verify a deep
+and `wrangler` ≥ 4.135.0 as a devDependency at the root (so `npx wrangler`
+resolves the pinned local binary) and in `apps/site` — the site check
+guards all of it, including root/site config parity. Verify a deep
 link refresh (`/components/button`), `/registry.json`, and dark mode
 after deploy. The old `wraporians/steadyblocks` site repo is archived
 only after this deploy is verified live; rollback is pointing the Worker

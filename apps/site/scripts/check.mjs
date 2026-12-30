@@ -45,6 +45,28 @@ if (existsSync(dist)) {
   const wranglerRange = JSON.parse(readFileSync(join(root, 'package.json'), 'utf8')).devDependencies?.wrangler ?? '';
   const wranglerVer = wranglerRange.match(/(\d+)\.(\d+)\.(\d+)/);
   ok(wranglerVer && (+wranglerVer[1] > 4 || (+wranglerVer[1] === 4 && +wranglerVer[2] >= 135)), `wrangler devDependency >= 4.135.0 for Worker Previews (${wranglerRange || 'missing'})`);
+  // Cloudflare Workers Builds actually runs from the REPO ROOT (build:
+  // npm run build, deploy: npx wrangler preview), so the root wrangler.toml
+  // is the config it reads — without it preview builds exit before deploying
+  // even though apps/site/wrangler.toml is correct. Guard root config parity
+  // and a root wrangler devDependency so `npx wrangler` at root resolves the
+  // pinned local binary instead of fetching an unpinned one.
+  const repoRoot = join(root, '..', '..');
+  const rootWranglerPath = join(repoRoot, 'wrangler.toml');
+  ok(existsSync(rootWranglerPath), 'root wrangler.toml exists (Cloudflare builds run from repo root)');
+  if (existsSync(rootWranglerPath)) {
+    const rootWrangler = readFileSync(rootWranglerPath, 'utf8');
+    ok(/^\s*previews\s*=\s*\{\s*\}/m.test(rootWrangler.split('[assets]')[0]), 'root wrangler top-level previews block (Worker Previews)');
+    ok(rootWrangler.includes('directory = "./apps/site/dist"'), 'root wrangler assets directory ./apps/site/dist');
+    ok(rootWrangler.includes('not_found_handling = "single-page-application"'), 'root wrangler SPA not_found_handling');
+    for (const key of ['name', 'compatibility_date']) {
+      const pick = (toml) => toml.match(new RegExp(`^${key}\\s*=\\s*"([^"]+)"`, 'm'))?.[1];
+      ok(pick(rootWrangler) && pick(rootWrangler) === pick(wranglerToml), `root/site wrangler ${key} parity (${pick(rootWrangler)} vs ${pick(wranglerToml)})`);
+    }
+  }
+  const rootWranglerRange = JSON.parse(readFileSync(join(repoRoot, 'package.json'), 'utf8')).devDependencies?.wrangler ?? '';
+  const rootWranglerVer = rootWranglerRange.match(/(\d+)\.(\d+)\.(\d+)/);
+  ok(rootWranglerVer && (+rootWranglerVer[1] > 4 || (+rootWranglerVer[1] === 4 && +rootWranglerVer[2] >= 135)), `root wrangler devDependency >= 4.135.0 for Worker Previews (${rootWranglerRange || 'missing'})`);
   const sitemap = readFileSync(join(dist, 'sitemap.xml'), 'utf8');
   ok((sitemap.match(/<url>/g) || []).length === 79, 'sitemap lists 79 subroutes');
   const assets = readdirSync(join(dist, 'assets'));
