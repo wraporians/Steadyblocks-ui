@@ -80,3 +80,35 @@ test("comfort tokens are consumed by component CSS, hard-coded values are gone",
   assert.ok(!/transition:width/.test(all),"progress animates transform, not width");
   assert.match(all,/\.sb-progress__bar\{[^}]*transform-origin:left[^}]*transition:transform var\(--sb-motion-slow\)/);
 });
+import { createPalette, resolveTheme, validateTheme, contrastRatio, exportThemeCss, exportThemeJson, exportReactNativeTheme } from "../dist/index.js";
+test("createPalette merges over a curated base and normalizes hex",()=>{
+  const p=createPalette({name:"Acme Brand",base:"harbour",light:{accent:"#ABC"},dark:{accent:"#7fd4ff"},status:{light:{danger:"#900"}}});
+  assert.equal(p.id,"acme-brand"); assert.equal(p.light.accent,"#aabbcc");
+  assert.equal(p.light.surface,getTokens("harbour","light").surface);
+  assert.equal(resolveTheme(p,"light").danger,"#990000");
+  assert.equal(resolveTheme(p,"dark",{text:"#fff"}).text,"#ffffff");
+  assert.equal(getTokens(p,"dark").accent,"#7fd4ff");
+});
+test("createPalette rejects invalid colours, tokens and bases loudly",()=>{
+  assert.throws(()=>createPalette({light:{accent:"blue"}}),/Invalid colour for light\.accent/);
+  assert.throws(()=>createPalette({light:{nope:"#fff"}}),/Unknown token "nope"/);
+  assert.throws(()=>createPalette({base:"nope"}),/Unknown base palette/);
+});
+test("validateTheme receipts pass curated and name custom failures",()=>{
+  assert.equal(validateTheme("level").pass,true);
+  assert.equal(validateTheme(createPalette({})).receipts.length,30);
+  const bad=validateTheme(createPalette({light:{text:"#eeeeee"}}));
+  assert.equal(bad.pass,false);
+  assert.ok(bad.failures.some(f=>f.mode==="light"&&f.pair==="text/surface"));
+  assert.ok(Math.abs(contrastRatio("#000","#fff")-21)<0.01);
+});
+test("exports: CSS both modes, DTCG JSON, React Native theme",()=>{
+  const p=createPalette({name:"Acme",light:{accent:"#0b5e7e"}});
+  const css=exportThemeCss(p);
+  assert.match(css,/\[data-sb-palette="acme"\]\[data-sb-mode="light"\]/);
+  assert.match(css,/\[data-sb-palette="acme"\]\[data-sb-mode="dark"\]/);
+  assert.match(css,/--sb-accent: #0b5e7e;/);
+  const json=exportThemeJson(p);
+  assert.deepEqual(json.acme.light.accent,{$type:"color",$value:"#0b5e7e"});
+  assert.equal(exportReactNativeTheme(p).dark.surface,resolveTheme(p,"dark").surface);
+});

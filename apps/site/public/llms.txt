@@ -8,7 +8,7 @@ Packages: @steadyblocks/react, @steadyblocks/vue, @steadyblocks/react-native,
 @steadyblocks/tokens, @steadyblocks/core, @steadyblocks/cli (npx @steadyblocks/cli),
 @steadyblocks/mcp (steadyblocks-mcp, stdio JSON-RPC).
 Registry (machine-readable): https://steadyblocks.dev/registry.json
-Set data-sb-palette (level|harbour|graphite|kiln), data-sb-mode,
+Set data-sb-palette (level|harbour|graphite|kiln, or your own via createPalette + exportThemeCss; builder at /themes), data-sb-mode,
 data-sb-density, data-sb-text-size, data-sb-motion on the root element.
 Import tokens CSS once plus each component CSS file, e.g.
 import "@steadyblocks/tokens/tokens.css"; import "@steadyblocks/tokens/button.css";

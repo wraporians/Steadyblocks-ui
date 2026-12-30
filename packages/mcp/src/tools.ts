@@ -45,6 +45,12 @@ import {
   spacing,
   themeSelector,
   tokensToCssVariables,
+  createPalette,
+  validateTheme,
+  exportThemeCss,
+  exportThemeJson,
+  exportReactNativeTheme,
+  type CustomPaletteInput,
   type PaletteName,
 } from "@steadyblocks/tokens";
 
@@ -238,6 +244,22 @@ export function getComponentTool(args: Args = {}) {
 }
 
 export function getTokensTool(args: Args = {}) {
+  if (args.customTheme && typeof args.customTheme === "object") {
+    let custom;
+    try { custom = createPalette(args.customTheme as CustomPaletteInput); }
+    catch (e) { throw new SteadyblocksError("invalid_custom_theme", e instanceof Error ? e.message : "Invalid customTheme."); }
+    const validation = validateTheme(custom);
+    return {
+      palette: custom.id, name: custom.name, base: custom.base, custom: true,
+      light: getTokens(custom, "light"), dark: getTokens(custom, "dark"),
+      validation, css: exportThemeCss(custom), json: exportThemeJson(custom),
+      reactNative: exportReactNativeTheme(custom),
+      htmlAttributes: { "data-sb-palette": custom.id },
+      rule: validation.pass
+        ? "Custom palette passes every AA receipt. Paste the CSS after tokens.css and set data-sb-palette to the id."
+        : "Custom palette FAILS named AA receipts (validation.failures). Fix those pairs before shipping; do not present it as accessible.",
+    };
+  }
   const palette = validatePalette(str(args, "palette") ?? defaultPalette) as PaletteName;
   const modeArg = str(args, "mode");
   if (modeArg === "system") {
@@ -1638,12 +1660,13 @@ export const toolDefinitions: Array<{
   },
   {
     name: "get_tokens",
-    description: "Get semantic token values, CSS variables and scales for a palette/mode (4 curated palettes, 12 deprecated/alias still accepted; light/dark/system; comfort axes included).",
+    description: "Get semantic token values, CSS variables and scales for a palette/mode (4 curated palettes, 12 deprecated/alias still accepted; light/dark/system; comfort axes included). Or pass customTheme {name, base, light, dark, status} to validate a bring-your-own palette and get AA receipts plus CSS/DTCG/RN exports.",
     inputSchema: {
       type: "object",
       properties: {
         palette: { type: "string", enum: palettes },
         mode: { type: "string", enum: ["light", "dark", "system"] },
+        customTheme: { type: "object", description: "Bring-your-own palette: {name?, base?, light?, dark?, status?} partial token maps of #rgb/#rrggbb" },
       },
     },
   },

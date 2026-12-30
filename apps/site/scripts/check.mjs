@@ -30,6 +30,9 @@ ok(!/\$\d/.test(pages), 'no invented prices in pages');
 for (const banned of ['clears AAA','above 15:1','every component obeys','What ships','afternoon instead','to be confirmed at publish','real form built from'])
   ok(!pages.includes(banned), `P0 copy-truth ban absent: ${banned}`);
 ok(pages.includes('Harbour dark') && pages.includes('Kiln dark'), 'all 8 contrast receipts published');
+const builder = readFileSync(join(root, 'src/theme-builder.tsx'), 'utf8');
+ok(pages.includes('<ThemeBuilder />') && builder.includes('Bring-your-own palette builder'), 'theme builder wired on /themes');
+ok(builder.includes('type="color"') && builder.includes('receipts') && builder.includes('DTCG'), 'builder: colour inputs, receipts, DTCG export/import');
 
 const dist = join(root, 'dist');
 ok(existsSync(join(dist, 'index.html')), 'dist/index.html exists (run npm run build first)');

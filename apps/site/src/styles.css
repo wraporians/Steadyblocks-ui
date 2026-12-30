@@ -187,6 +187,16 @@ dialog.sb-dialog::backdrop{background:rgb(0 0 0/.45);animation:backdrop-in var(-
 .swatches{display:flex;gap:0;border:1px solid var(--border-strong);border-radius:var(--radius-small);overflow:hidden;max-width:420px}
 .swatches span{flex:1;height:40px}
 .mini-scene{border:1px solid var(--border);border-radius:var(--radius-surface);padding:16px;background:var(--raised)}
+.theme-builder{margin:24px 0}
+.builder-controls{display:flex;flex-wrap:wrap;gap:16px;align-items:end;margin-bottom:16px}
+.builder-controls label{display:grid;gap:4px;font-weight:600}
+.builder-grid{display:grid;grid-template-columns:minmax(280px,380px) minmax(0,1fr);gap:32px;align-items:start}
+.token-table{border-collapse:collapse;width:100%}
+.token-table th,.token-table td{padding:4px 8px 4px 0;text-align:left}
+.token-table input[type="color"]{width:44px;height:32px;padding:0;border:1px solid var(--border-strong);background:none}
+.token-table input.mono{width:96px}
+.builder-preview{border:1px solid var(--border);border-radius:var(--radius-surface);padding:16px;background:var(--sb-surface,var(--raised))}
+.receipt-fail{font-weight:700}
 
 /* Blocks / pricing */
 .plan-table td:first-child{font-weight:600}
@@ -221,6 +231,7 @@ dialog.search-dialog::backdrop{background:rgb(0 0 0/.45);animation:backdrop-in v
   .comp-nav:not(.open) h2,.comp-nav:not(.open) h3,.comp-nav:not(.open) ul{display:none}
   .comp-list a{grid-template-columns:minmax(0,1fr);gap:2px}
   .palette-row{grid-template-columns:minmax(0,1fr)}
+  .builder-grid{grid-template-columns:minmax(0,1fr)}
   .hero{padding-top:32px}
   header.site{position:static}
   .header-row{gap:8px;min-height:0;justify-content:space-between}

@@ -230,6 +230,11 @@ configs keep working — `comfort-sage`/`ocean-depth`/`slate-mono`/
 deprecated hue rotations; do not pick any of them for new work. Contrast
 receipts for the curated palettes are generated in
 `docs/contrast-receipts.md` and checked by the pre-publish audit.
+Or bring your own palette: `createPalette({ name, base, light, dark })`
+merges your colours over a curated base, `validateTheme` returns the
+same AA receipts with failures named, and `exportThemeCss` /
+`exportThemeJson` (W3C DTCG) / `exportReactNativeTheme` export it.
+Builder: https://steadyblocks.dev/themes
 
 ```html
 <html data-sb-palette="harbour" data-sb-mode="dark">
