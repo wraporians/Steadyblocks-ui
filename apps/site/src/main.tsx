@@ -27,11 +27,12 @@ import '@steadyblocks/tokens/final-components.css';
 import './styles.css';
 import App from './App';
 import { ComfortProvider } from './comfort';
+import { FrameworkProvider } from './framework';
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <ComfortProvider>
+    <ComfortProvider><FrameworkProvider>
       <App />
-    </ComfortProvider>
+    </FrameworkProvider></ComfortProvider>
   </StrictMode>,
 );

@@ -149,6 +149,10 @@ importers:
         version: 8.4.4(@types/node@22.20.8)(esbuild@0.28.2)(terser@5.51.4)(yaml@2.9.1)
 
   packages/cli:
+    dependencies:
+      '@steadyblocks/tokens':
+        specifier: workspace:*
+        version: link:../tokens
     devDependencies:
       '@types/node':
         specifier: ^22.0.0

@@ -5,6 +5,7 @@ import { EXAMPLE_LOADERS } from './examples';
 import { COMPONENTS, CATEGORIES, type ComponentEntry } from './data';
 import { ComfortControls, comfortCode, useComfort } from './comfort';
 import { ThemeBuilder } from './theme-builder';
+import { importCode, installCommand, usageCode, useFramework } from './framework';
 import { spaClick, type Nav } from './router';
 import { ButtonExamples, CodePanel, DialogExample, InputExamples, PreviewCode, RICH_EXAMPLES, TabsExample } from './ui';
 
@@ -195,7 +196,7 @@ const PROPS: Record<string, [string, string, string][]> = {
 /* Live example: lazy module generated from the component story, running
    the published @steadyblocks/react@0.2.0 package. Code tab shows the
    exact story source with the package import. */
-function LiveExample({ slug }: { slug: string }) {
+function LiveExample({ slug, codeOverride, codeTitle }: { slug: string; codeOverride?: string; codeTitle?: string }) {
   // State is tagged with its slug and reset on every slug change: without
   // this, SPA navigation between component pages kept the first loaded
   // example (e.g. InputGroup "Price") on Slider/Input OTP pages, preview
@@ -215,10 +216,11 @@ function LiveExample({ slug }: { slug: string }) {
   if (failed === slug) return <div className="pending" role="alert">Live example failed to load. Reload the page to retry.</div>;
   if (!mod || mod.slug !== slug) return <div className="pending" role="status">Loading live example…</div>;
   const { Example, code } = mod;
-  return <PreviewCode key={slug} preview={<Example />} code={code} codeTitle={`${slug}.tsx`} />;
+  return <PreviewCode key={slug} preview={<Example />} code={codeOverride ?? code} codeTitle={codeTitle ?? `${slug}.tsx`} />;
 }
 
 export function ComponentDetail({ entry, nav }: { entry: ComponentEntry; nav: Nav }) {
+  const { framework } = useFramework();
   const [navOpen, setNavOpen] = useState(false);
   const rich = RICH_EXAMPLES[entry.slug];
   const importName = entry.name.replace(/ /g, '');
@@ -234,27 +236,33 @@ export function ComponentDetail({ entry, nav }: { entry: ComponentEntry; nav: Na
           {entry.sizes.length > 0 && <> Sizes: {entry.sizes.join(', ')}.</>}
         </p>
 
+        {framework.id !== 'react' && <p className="small muted">Preview runs the React package live; the Code tab, install and import below follow your {framework.label} selection.</p>}
         {rich
-          ? <PreviewCode key={entry.slug} preview={rich.preview()} code={rich.code} codeTitle={`${entry.slug}.tsx`} />
-          : <LiveExample key={entry.slug} slug={entry.slug} />}
+          ? <PreviewCode key={`${entry.slug}-${framework.id}`} preview={rich.preview()}
+              code={framework.id === 'react' ? rich.code : usageCode(framework, importName, entry.variants[0], entry.css)}
+              codeTitle={`${entry.slug}.${framework.ext}`} />
+          : <LiveExample key={`${entry.slug}-${framework.id}`} slug={entry.slug}
+              codeOverride={framework.id === 'react' ? undefined : usageCode(framework, importName, entry.variants[0], entry.css)}
+              codeTitle={`${entry.slug}.${framework.ext}`} />}
 
-        <h2 style={{ marginTop: 40 }}>Installation</h2>
+        <h2 style={{ marginTop: 32 }}>Installation</h2>
         <p className="muted">Published on npm at v0.2.0 with provenance — the same version this page is running.</p>
-        <CodePanel title="Terminal" code={`npm install @steadyblocks/react@0.2.0 @steadyblocks/tokens@0.2.0`} />
+        <CodePanel title={`Terminal (${framework.label})`} code={installCommand(framework).replace('<component>', entry.slug)} />
         <div style={{ height: 12 }} />
-        <CodePanel title="Import" code={`import { ${importName} } from "@steadyblocks/react";\nimport "@steadyblocks/tokens/tokens.css";${entry.css ? `\nimport "@steadyblocks/tokens/${entry.css}";` : ''}`} />
+        <CodePanel title={`Import (${framework.label})`} code={importCode(framework, importName, entry.css)} />
 
-        <h2 style={{ marginTop: 40 }}>Usage</h2>
-        <CodePanel title="Usage" code={rich ? rich.usage : `import { ${importName} } from "@steadyblocks/react";\n\n// See the Code tab above for a complete, working example.`} />
+        <h2 style={{ marginTop: 32 }}>Usage ({framework.label})</h2>
+        <CodePanel title={`Usage (${framework.label})`} code={framework.id === 'react' && rich ? rich.usage : usageCode(framework, importName, entry.variants[0], entry.css)} />
+        <p className="small muted">For AI agents: run <code>npx @steadyblocks/cli add {entry.slug} --framework {framework.id}</code> — it prints the same install/import steps and records the component in steadyblocks.json. Svelte, Angular and Solid adapters are planned; the selector enables them when they ship.</p>
 
-        <h2 style={{ marginTop: 40 }}>Comfort behaviour</h2>
+        <h2 style={{ marginTop: 32 }}>Comfort behaviour</h2>
         <p>
           {entry.name} reads control height, padding, gap, font scale and motion duration from the comfort
           tokens. That is the contract registry components are built to;{' '}
           the live example above proves it for this component — change density or motion in the header and watch it settle.
         </p>
 
-        <h2 style={{ marginTop: 40 }}>Keyboard</h2>
+        <h2 style={{ marginTop: 32 }}>Keyboard</h2>
         <div className="table-scroll">
           <table>
             <thead><tr><th scope="col">Key</th><th scope="col">Action</th></tr></thead>
@@ -265,7 +273,7 @@ export function ComponentDetail({ entry, nav }: { entry: ComponentEntry; nav: Na
           </table>
         </div>
 
-        <h2 style={{ marginTop: 40 }}>Accessibility</h2>
+        <h2 style={{ marginTop: 32 }}>Accessibility</h2>
         <ul className="plain">
           <li>Focus ring is 2px in the palette focus token, offset 2px, visible in forced-colors mode.</li>
           <li>State is never colour alone: text, icon or shape carries it too.</li>
@@ -273,7 +281,7 @@ export function ComponentDetail({ entry, nav }: { entry: ComponentEntry; nav: Na
           <li>Touch target floor: 36px compact, 44px comfortable, 52px spacious (44px minimum on React Native).</li>
         </ul>
 
-        <h2 style={{ marginTop: 40 }}>Props</h2>
+        <h2 style={{ marginTop: 32 }}>Props</h2>
         {!PROPS[entry.slug] && (
           <p className="muted">Variant and size from the registry; the Code tab above shows the full
             prop surface in a working example, and the package types are the reference.</p>
@@ -337,7 +345,7 @@ export function Themes({ nav }: { nav: Nav }) {
         every receipt is measured live, and the export is CSS, DTCG JSON or a React Native
         <code> createPalette</code> call. Failures are named, not hidden.</p>
       <ThemeBuilder />
-      <h2 style={{ marginTop: 40 }}>Curated palettes</h2>
+      <h2 style={{ marginTop: 32 }}>Curated palettes</h2>
       {PALETTES.map((p) => (
         <div className="palette-row" key={p.id}>
           <div>
@@ -370,7 +378,7 @@ export function Themes({ nav }: { nav: Nav }) {
           </div>
         </div>
       ))}
-      <h2 style={{ marginTop: 40 }}>Token contract</h2>
+      <h2 style={{ marginTop: 32 }}>Token contract</h2>
       <p>Semantic tokens only: <code>surface</code>, <code>surface-raised</code>, <code>surface-sunken</code>,{' '}
         <code>text</code>, <code>muted</code>, <code>border</code> (decorative), <code>border-strong</code> (control
         boundary, clears 3:1), <code>accent</code>, <code>accent-hover</code>, <code>on-accent</code>,{' '}
@@ -383,23 +391,42 @@ export function Themes({ nav }: { nav: Nav }) {
 
 /* ---------------- Docs ---------------- */
 
-const DOC_PAGES: Record<string, { title: string; body: (nav: Nav) => ReactNode }> = {
-  'getting-started': {
-    title: 'Getting started',
-    body: (nav) => (<>
-      <p className="lede">Install, import one component, set comfort once. That is the whole first screen.</p>
+
+function GettingStarted({ nav }: { nav: Nav }) {
+  const { framework } = useFramework();
+  return (<>
+      <p className="lede">Install, import one component, set comfort once. That is the whole first screen. Showing {framework.label} — switch in the header, it sticks.</p>
       <div className="notice"><strong>v0.2.0 is live on npm</strong> with provenance attestations.
         This site runs the published packages, pinned, so the examples match what you install.</div>
-      <h2>1. Install</h2>
-      <CodePanel title="Terminal" code={'npm install @steadyblocks/react@0.2.0 @steadyblocks/tokens@0.2.0\n# Vue:          @steadyblocks/vue@0.2.0\n# React Native: @steadyblocks/react-native@0.2.0\n# CLI:          npx @steadyblocks/cli init'} />
-      <h2 style={{ marginTop: 32 }}>2. Import tokens and a component</h2>
-      <CodePanel title="app.tsx" code={'import "@steadyblocks/tokens/tokens.css";\nimport "@steadyblocks/tokens/button.css";\nimport { Button } from "@steadyblocks/react";\n\nexport function Save() {\n  return <Button variant="primary">Save changes</Button>;\n}'} />
-      <h2 style={{ marginTop: 32 }}>3. Set comfort on the root</h2>
-      <CodePanel title="index.html" code={'<html data-sb-palette="level" data-sb-mode="light"\n      data-sb-density="comfortable" data-sb-text-size="standard"\n      data-sb-motion="full">'} />
+      <h2>1. Install ({framework.label})</h2>
+      <CodePanel title="Terminal" code={installCommand(framework).replace('<component>', 'button')} />
+      <h2 style={{ marginTop: 24 }}>2. Import tokens and a component</h2>
+      <CodePanel title={`button.${framework.ext}`} code={usageCode(framework, 'Button', 'primary', 'button.css')} />
+      <h2 style={{ marginTop: 24 }}>3. Set comfort on the root</h2>
+      {framework.css
+        ? <CodePanel title="index.html" code={'<html data-sb-palette="level" data-sb-mode="light"\n      data-sb-density="comfortable" data-sb-text-size="standard"\n      data-sb-motion="full">'} />
+        : <CodePanel title="App.tsx" code={'<SteadyblocksProvider palette="level" mode="light"\n  comfort={{ density: "comfortable", textSize: "standard", motion: "full" }}>\n  {/* your app */}\n</SteadyblocksProvider>'} />}
       <p style={{ marginTop: 16 }}>Next: <A to="/docs/theming" nav={nav}>theming</A>,{' '}
         <A to="/components/button" nav={nav}>Button</A>, or the <A to="/playground" nav={nav}>playground</A>.</p>
-    </>),
-  },
+    </>);
+}
+function AgentsDoc() {
+  const { framework } = useFramework();
+  return (<>
+      <p className="lede">Machine-readable docs for agents. <a href="/llms.txt">llms.txt</a> is live here; <code>registry.json</code> is live here, and <code>@steadyblocks/cli</code> / <code>@steadyblocks/mcp</code> are published on npm at v0.2.0.</p>
+      <ul className="plain">
+        <li><a href="/registry.json">registry.json</a> lists all 66 components, their framework implementations, and their per-component token CSS files — generated from the same registry the packages ship.</li>
+        <li><a href="/llms.txt">llms.txt</a> on this site gives agents the install shape, token contract and comfort axes.</li>
+        <li><code>@steadyblocks/cli</code> provides <code>npx @steadyblocks/cli init|add|list</code> (pass <code>--framework {framework.id}</code> to match this page) and <code>@steadyblocks/mcp</code> exposes component lookup, tokens and accessibility checks over stdio JSON-RPC.</li>
+        <li>Agent rule: set comfort attributes on the root, import token CSS once, and use tokens for heights, radii and durations.</li>
+      </ul>
+      <CodePanel title={`Agent instruction (${framework.label})`} code={`Use ${framework.pkg} components.\n${framework.css ? 'Import "@steadyblocks/tokens/tokens.css" once plus each component CSS file.\nSet data-sb-palette/density/text-size/motion on <html>.' : 'Wrap the app root in SteadyblocksProvider; tokens are JS values, never CSS.'}\nDo not hard-code control heights or motion durations.`} />
+      <p style={{ marginTop: 16 }}>Agent-readiness is table stakes in 2026; the product claim is comfort you can measure.</p>
+    </>);
+}
+
+const DOC_PAGES: Record<string, { title: string; body: (nav: Nav) => ReactNode }> = {
+  'getting-started': { title: 'Getting started', body: (nav) => <GettingStarted nav={nav} /> },
   theming: {
     title: 'Theming',
     body: (nav) => (<>
@@ -445,20 +472,7 @@ const DOC_PAGES: Record<string, { title: string; body: (nav: Nav) => ReactNode }
         results. They will be published as receipts when they exist.</p>
     </>),
   },
-  agents: {
-    title: 'For AI coding agents',
-    body: () => (<>
-      <p className="lede">Machine-readable docs for agents. <a href="/llms.txt">llms.txt</a> is live here; <code>registry.json</code> is live here, and <code>@steadyblocks/cli</code> / <code>@steadyblocks/mcp</code> are published on npm at v0.2.0.</p>
-      <ul className="plain">
-        <li><a href="/registry.json">registry.json</a> lists all 66 components, their framework implementations, and their per-component token CSS files — generated from the same registry the packages ship.</li>
-        <li><a href="/llms.txt">llms.txt</a> on this site gives agents the install shape, token contract and comfort axes.</li>
-        <li><code>@steadyblocks/cli</code> provides <code>npx @steadyblocks/cli init|add|list</code> and <code>@steadyblocks/mcp</code> exposes component lookup, tokens and accessibility checks over stdio JSON-RPC.</li>
-        <li>Agent rule: set comfort attributes on the root, import token CSS once, and use tokens for heights, radii and durations.</li>
-      </ul>
-      <CodePanel title="Agent instruction (excerpt)" code={'Use @steadyblocks/react components.\nImport "@steadyblocks/tokens/tokens.css" once plus each component CSS file.\nSet data-sb-palette/density/text-size/motion on <html>.\nDo not hard-code control heights or motion durations.'} />
-      <p style={{ marginTop: 16 }}>Agent-readiness is table stakes in 2026; the product claim is comfort you can measure.</p>
-    </>),
-  },
+  agents: { title: 'For AI coding agents', body: () => <AgentsDoc /> },
   versions: {
     title: 'Versions',
     body: (nav) => (<>
@@ -584,7 +598,7 @@ export function Playground({ nav }: { nav: Nav }) {
           <h2 style={{ marginTop: 32 }}>Dialog</h2><div className="preview-box"><DialogExample /></div>
         </div>
       </div>
-      <h2 style={{ marginTop: 40 }}>Your setting, as code</h2>
+      <h2 style={{ marginTop: 32 }}>Your setting, as code</h2>
       <CodePanel title="Root element" code={comfortCode(comfort)} />
       <p style={{ marginTop: 16 }}>Component pages: <A to="/components/button" nav={nav}>Button</A>,{' '}
         <A to="/components/input" nav={nav}>Input</A>, <A to="/components/dialog" nav={nav}>Dialog</A>,{' '}

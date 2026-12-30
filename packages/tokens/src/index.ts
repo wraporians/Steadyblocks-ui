@@ -735,3 +735,107 @@ export function exportThemeJson(palette: CustomPalette): Record<string, unknown>
 export function exportReactNativeTheme(palette: CustomPalette): { name: string; light: ThemeTokens; dark: ThemeTokens } {
   return { name: palette.name, light: resolveTheme(palette, "light"), dark: resolveTheme(palette, "dark") };
 }
+
+/* ---------------- Tailwind theme import ----------------
+ * Paste a Tailwind v3 config (theme.extend.colors) or v4 CSS (@theme
+ * --color-* variables); colours are mapped onto semantic tokens by name
+ * and scale step, then validated with the same AA receipts. Parsing is
+ * textual — config code is never evaluated. Fonts/radius/spacing are
+ * reported, not applied: Steadyblocks scales are fixed presets. */
+export interface TailwindImport {
+  palette: CustomPalette;
+  mapped: { from: string; to: string; value: string }[];
+  unmapped: string[];
+  notes: string[];
+  validation: ThemeValidation;
+}
+const TW_SCALE: Record<string, [keyof PaletteTokens, ThemeMode][]> = {
+  "50": [["surface", "light"]], "100": [["surfaceSunken", "light"]],
+  "200": [["border", "light"]], "400": [["borderStrong", "light"], ["accentHover", "dark"]],
+  "500": [["accent", "dark"]], "600": [["accent", "light"]],
+  "700": [["accentHover", "light"]], "900": [["text", "light"], ["surfaceRaised", "dark"]],
+  "950": [["surface", "dark"]],
+};
+export function importTailwindTheme(
+  source: string,
+  options: { name?: string; base?: PaletteName } = {},
+): TailwindImport {
+  if (!source.trim()) throw new Error("Empty Tailwind theme. Paste a tailwind.config theme or v4 @theme CSS.");
+  const colors = new Map<string, string>();
+  // v4: --color-brand-600: #123456;
+  for (const m of source.matchAll(/--color-([a-zA-Z0-9-]+)\s*:\s*(#[0-9a-fA-F]{3,6})\b/g)) {
+    colors.set(m[1].toLowerCase(), m[2]);
+  }
+  // v3: brand: { 600: '#123456', DEFAULT: '#123456' } and flat primary: '#123456'
+  for (const block of source.matchAll(/([a-zA-Z][\w-]*)\s*:\s*\{([^{}]*)\}/g)) {
+    for (const step of block[2].matchAll(/['"]?(\d{2,3}|DEFAULT)['"]?\s*:\s*['"](#[0-9a-fA-F]{3,6})['"]/g)) {
+      colors.set(step[1] === "DEFAULT" ? block[1].toLowerCase() : `${block[1].toLowerCase()}-${step[1]}`, step[2]);
+    }
+  }
+  for (const flat of source.matchAll(/([a-zA-Z][\w-]*)\s*:\s*['"](#[0-9a-fA-F]{3,6})['"]/g)) {
+    if (!colors.has(flat[1].toLowerCase())) colors.set(flat[1].toLowerCase(), flat[2]);
+  }
+  if (!colors.size) throw new Error("No hex colours found. Expected theme.extend.colors (v3) or --color-* variables (v4).");
+
+  const light: Partial<PaletteTokens> = {};
+  const dark: Partial<PaletteTokens> = {};
+  const status: Partial<Record<ThemeMode, Partial<StatusTokens>>> = { light: {}, dark: {} };
+  const mapped: TailwindImport["mapped"] = [];
+  const used = new Set<string>();
+  const set = (from: string, mode: ThemeMode, token: string, value: string) => {
+    const target = (mode === "light" ? light : dark) as Record<string, string>;
+    if (target[token]) return;
+    target[token] = normalizeHex(value, from);
+    mapped.push({ from, to: `${mode}.${token}`, value: target[token] });
+    used.add(from);
+  };
+  const semantic: [RegExp, ThemeMode, keyof PaletteTokens][] = [
+    [/^(background|surface|bg)$/, "light", "surface"], [/^(card|popover|surface-raised|raised)$/, "light", "surfaceRaised"],
+    [/^(muted|surface-sunken|sunken)$/, "light", "surfaceSunken"],
+    [/^(foreground|text|ink)$/, "light", "text"], [/^(muted-foreground|muted-text|secondary-foreground)$/, "light", "muted"],
+    [/^(border)$/, "light", "border"], [/^(input|border-strong)$/, "light", "borderStrong"],
+    [/^(primary|brand|accent)$/, "light", "accent"], [/^(primary-hover|accent-hover)$/, "light", "accentHover"],
+    [/^(primary-foreground|on-primary|on-accent)$/, "light", "onAccent"], [/^(ring|focus)$/, "light", "focus"],
+    [/^(background-dark|dark-background|surface-dark)$/, "dark", "surface"],
+    [/^(foreground-dark|dark-foreground|text-dark)$/, "dark", "text"],
+    [/^(primary-dark|brand-dark|accent-dark)$/, "dark", "accent"],
+  ];
+  for (const [name, value] of colors) {
+    for (const [re, mode, token] of semantic) if (re.test(name)) set(name, mode, token, value);
+    const statusMatch = name.match(/^(destructive|danger|error|success|warning|info)(-foreground)?$/);
+    if (statusMatch) {
+      const key = ({ destructive: "danger", error: "danger" } as Record<string, string>)[statusMatch[1]] ?? statusMatch[1];
+      const token = statusMatch[2] ? `on${key[0].toUpperCase()}${key.slice(1)}` : key;
+      for (const mode of ["light", "dark"] as const) {
+        const target = status[mode] as Record<string, string>;
+        if (!target[token]) { target[token] = normalizeHex(value, name); mapped.push({ from: name, to: `status.${mode}.${token}`, value: target[token] }); }
+      }
+      used.add(name);
+    }
+  }
+  // Brand/primary scale drives accent steps; neutral scale drives surfaces/text.
+  for (const [name, value] of colors) {
+    const m = name.match(/^(brand|primary|accent)-(\d{2,3})$/);
+    if (m && TW_SCALE[m[2]]) for (const [token, mode] of TW_SCALE[m[2]]) {
+      if (token.startsWith("accent")) set(name, mode, token, value);
+    }
+    const n = name.match(/^(neutral|gray|grey|slate|zinc|stone)-(\d{2,3})$/);
+    if (n && TW_SCALE[n[2]]) for (const [token, mode] of TW_SCALE[n[2]]) {
+      if (!token.startsWith("accent")) set(name, mode, token, value);
+    }
+    if (name === "white") set(name, "light", "surfaceRaised", value);
+    if (name === "black") set(name, "light", "text", value);
+  }
+  if (light.accent && !light.focus) set("accent→focus", "light", "focus", light.accent);
+  if (dark.accent && !dark.focus) set("accent→focus", "dark", "focus", dark.accent);
+  const notes: string[] = [];
+  if (/fontFamily|--font-/.test(source)) notes.push("fontFamily found — reported only; Steadyblocks type scale is a fixed preset, set your font stack in your app CSS.");
+  if (/borderRadius|--radius-/.test(source)) notes.push("borderRadius found — reported only; radius steps (small/control/surface) are fixed tokens.");
+  if (/spacing|--spacing/.test(source)) notes.push("spacing found — reported only; comfort density axes drive control height/padding/gap.");
+  const palette = createPalette({ name: options.name ?? "Tailwind import", base: options.base, light, dark, status });
+  return {
+    palette, mapped, notes,
+    unmapped: [...colors.keys()].filter((n) => !used.has(n)),
+    validation: validateTheme(palette),
+  };
+}

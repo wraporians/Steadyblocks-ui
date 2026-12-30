@@ -6,6 +6,7 @@
  * steadyblocks.json and prints the exact install/import/setup steps.
  */
 import { existsSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
+import { exportThemeCss, exportThemeJson, importTailwindTheme } from "@steadyblocks/tokens";
 import { join, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 import {
@@ -36,6 +37,7 @@ Commands:
   init                  Detect your framework, write ${configFileName}, print setup steps
   add <component...>    Print install/import steps for component(s) and record them in ${configFileName}
   list [--json]         List components and per-framework availability
+  theme import <file>   Map a Tailwind v3 config / v4 @theme CSS onto Steadyblocks tokens, print AA receipts
   migrate               Not implemented yet (see docs/mcp.md migration_plan)
 
 Options:
@@ -44,7 +46,9 @@ Options:
   --mode <light|dark|system>             Mode for init (system is React Native only)
   --force                                init: overwrite an existing ${configFileName}
   --cwd <dir>                            Project directory (default: current directory)
-  --json                                 list: machine-readable output
+  --json                                 list/theme: machine-readable output
+  --name <name>                          theme import: palette name
+  --out <file>                           theme import: write exported CSS (or JSON with --json)
   -h, --help                             Show this help
   -v, --version                          Show version
 
@@ -52,10 +56,13 @@ Examples:
   npx @steadyblocks/cli init
   npx @steadyblocks/cli add button
   npx @steadyblocks/cli add input card
-  npx @steadyblocks/cli list`;
+  npx @steadyblocks/cli list
+  npx @steadyblocks/cli theme import tailwind.config.ts --out steadyblocks-theme.css`;
 
 interface Flags {
   framework?: Framework;
+  name?: string;
+  out?: string;
   palette?: string;
   mode?: ThemeMode;
   force: boolean;
@@ -79,6 +86,8 @@ function parseFlags(args: string[]): Flags {
     else if (arg === "--cwd") flags.cwd = resolve(take(arg));
     else if (arg === "--force") flags.force = true;
     else if (arg === "--json") flags.json = true;
+    else if (arg === "--name") flags.name = take(arg);
+    else if (arg === "--out") flags.out = take(arg);
     else if (arg.startsWith("--")) throw new SteadyblocksError("unknown_flag", `Unknown option ${arg}.\n\n${usage}`);
     else flags.positional.push(arg);
   }
@@ -201,6 +210,44 @@ function cmdList(flags: Flags): void {
   }
 }
 
+function cmdTheme(flags: Flags): number {
+  const [sub, file] = flags.positional;
+  if (sub !== "import" || !file) {
+    throw new SteadyblocksError("missing_theme_file", "Usage: steadyblocks theme import <tailwind.config.ts|theme.css> [--name Acme] [--out steadyblocks-theme.css] [--json]");
+  }
+  const path = resolve(flags.cwd, file);
+  if (!existsSync(path)) throw new SteadyblocksError("theme_file_not_found", `No such file: ${path}`);
+  let result;
+  try {
+    result = importTailwindTheme(readFileSync(path, "utf8"), { name: flags.name });
+  } catch (err) {
+    throw new SteadyblocksError("theme_import_failed", (err as Error).message);
+  }
+  const css = exportThemeCss(result.palette);
+  if (flags.out) {
+    writeFileSync(resolve(flags.cwd, flags.out),
+      flags.json ? `${JSON.stringify(exportThemeJson(result.palette), null, 2)}\n` : css);
+  }
+  if (flags.json && !flags.out) {
+    console.log(JSON.stringify({
+      palette: result.palette, mapped: result.mapped, unmapped: result.unmapped,
+      notes: result.notes, validation: result.validation, css,
+    }, null, 2));
+  } else {
+    console.log(`Tailwind import — palette "${result.palette.name}" (id: ${result.palette.id}, base: ${result.palette.base})`);
+    for (const m of result.mapped) console.log(`  mapped   ${m.from} -> ${m.to} ${m.value}`);
+    for (const u of result.unmapped) console.log(`  unmapped ${u} (no semantic role; inherited from base where needed)`);
+    for (const n of result.notes) console.log(`  note     ${n}`);
+    console.log(`Contrast receipts: ${result.validation.receipts.length - result.validation.failures.length}/${result.validation.receipts.length} pass AA`);
+    for (const f of result.validation.failures) {
+      console.log(`  FAIL ${f.mode} ${f.pair}: ${f.ratio}:1, needs ${f.required}:1 (${f.foreground} on ${f.background}) — darken/lighten one side, then re-run.`);
+    }
+    if (flags.out) console.log(`Wrote ${flags.out}. Set data-sb-palette="${result.palette.id}" on your root.`);
+    else console.log(`\n${css}`);
+  }
+  return result.validation.pass ? 0 : 1;
+}
+
 export function main(argv: string[] = process.argv.slice(2)): number {
   const [command, ...rest] = argv;
   try {
@@ -223,6 +270,8 @@ export function main(argv: string[] = process.argv.slice(2)): number {
       case "list":
         cmdList(flags);
         return 0;
+      case "theme":
+        return cmdTheme(flags);
       case "migrate":
         console.error(
           "steadyblocks: error: `steadyblocks migrate` is not implemented yet. " +
