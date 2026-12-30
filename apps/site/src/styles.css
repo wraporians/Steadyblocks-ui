@@ -59,6 +59,8 @@ kbd{border:1px solid var(--border-strong);border-bottom-width:2px}
 header.site{border-bottom:2px solid var(--text);background:var(--surface);position:sticky;top:0;z-index:40}
 .header-row{display:flex;align-items:center;gap:12px;min-height:60px;flex-wrap:wrap;padding-top:8px;padding-bottom:8px}
 .brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--text);font-size:1.125rem;flex:none}
+.logo-course{fill:#16233A}.logo-mid{fill:#1668C4}.logo-slot{fill:#F7F9FB}
+html[data-sb-mode="dark"] .logo-course{fill:#FFFFFF}html[data-sb-mode="dark"] .logo-mid{fill:#2DB4F2}html[data-sb-mode="dark"] .logo-slot{fill:#16233A}
 .brand b{font-weight:600}.brand span{font-weight:400}
 .brand svg{display:block}
 nav.main{display:flex;gap:4px;flex-wrap:nowrap;margin-right:auto}

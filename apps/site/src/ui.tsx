@@ -1,15 +1,23 @@
 import { useEffect, useId, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
 import { Button, Checkbox, Dialog, Input, Tabs, TabsContent, TabsList, TabsTrigger } from '@steadyblocks/react';
 
-/* SB monogram (Suraj pick 2026-12-27): cyan top bar, interlocking blue arms,
-   base follows text colour so it inverts with mode. Geometry: logo-sb assets. */
+/* R3 course S (adopted 2026-12-30, replaces SB monogram): blocky S from
+   masonry courses, Level-blue middle course with bubble slot, datum base.
+   Colours fixed by mode only (brand rule: never recolour per palette);
+   .logo-course/.logo-mid/.logo-slot in styles.css. Geometry:
+   assets/brand/steadyblocks-mark-primary.svg. */
 export function Logo({ size = 34 }: { size?: number }) {
   return (
-    <svg width={size} height={size} viewBox="0 0 240 240" role="img" aria-label="Steadyblocks logo">
-      <path fill="#2DB4F2" d="M24 104 V60 Q24 24 60 24 H180 Q216 24 216 60 V92 Q216 104 204 104 H168 Q156 104 156 92 V76 Q156 64 144 64 H88 Q76 64 76 76 V92 H60 V104 Z" />
-      <path fill="#3E84F7" d="M88 104 V88 Q88 76 100 76 H132 Q144 76 144 88 V104 H180 L216 132 V152 H168 V140 H134 Z" />
-      <path fill="#3E84F7" d="M24 116 H56 V128 H82 L136 168 V184 Q136 196 124 196 H100 Q88 196 88 184 V160 H54 L24 132 Z" />
-      <path fill="var(--text)" d="M24 184 Q24 168 40 168 H76 V196 Q76 208 88 208 H136 Q148 208 148 196 V164 H216 V180 Q216 216 180 216 H60 Q24 216 24 180 Z" />
+    <svg width={size} height={size} viewBox="0 0 96 96" role="img" aria-label="Steadyblocks logo">
+      <rect className="logo-course" x="18" y="10" width="60" height="14" />
+      <rect className="logo-course" x="63" y="24" width="15" height="15" />
+      <rect className="logo-mid" x="18" y="39" width="60" height="14" />
+      <rect className="logo-course" x="18" y="53" width="15" height="15" />
+      <rect className="logo-course" x="18" y="68" width="60" height="14" />
+      <rect className="logo-slot" x="38" y="43.5" width="20" height="5" />
+      <circle className="logo-course" cx="48" cy="46" r="2.5" />
+      <rect className="logo-course" x="10" y="86" width="76" height="5" />
+      <rect className="logo-mid" x="42" y="86" width="12" height="5" />
     </svg>
   );
 }

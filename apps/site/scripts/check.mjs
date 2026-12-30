@@ -145,6 +145,20 @@ ok(pkg.dependencies['@steadyblocks/react'] === '0.2.0' && pkg.dependencies['@ste
   'site pins published @steadyblocks/react+tokens 0.2.0 (not workspace:*)');
 ok(!css.includes('sb-sidebar--collapsed:not(:has('), 'Sidebar CSS bridge removed (0.2.0 ships initials)');
 ok(!readFileSync(join(root, 'scripts/generate-examples.mjs'), 'utf8').includes('UNRELEASED_STORIES'), 'UNRELEASED_STORIES strip removed (SkeletonRegion in 0.2.0)');
+// R3 course S logo (adopted 2026-12-30): SB monogram retired everywhere.
+const ui = readFileSync(join(root, 'src/ui.tsx'), 'utf8');
+ok(ui.includes('R3 course S') && !ui.includes('M24 104'), 'header Logo is R3 course S, SB monogram retired');
+for (const f of ['public/favicon.svg', 'public/logo.svg']) {
+  const svg = readFileSync(join(root, f), 'utf8');
+  ok(svg.includes('viewBox="0 0 96 96"') && svg.includes('#1668C4') && !svg.includes('M24 104'), `${f} is R3 course S`);
+}
+ok(css.includes('.logo-mid{fill:#1668C4}') && css.includes('html[data-sb-mode="dark"] .logo-mid{fill:#2DB4F2}'),
+  'logo colours fixed by mode (Level blue light, cyan dark), never per palette');
+const rootReadme = readFileSync(join(root, '..', '..', 'README.md'), 'utf8');
+const rootLlms = readFileSync(join(root, '..', '..', 'llms.txt'), 'utf8');
+ok(rootReadme.includes('`0.2.0` is published on npm') && !rootReadme.includes('@0.1.0'),
+  'root README names 0.2.0 as current (install pins swept)');
+ok(rootLlms.includes('currently 0.2.0 published on npm'), 'root llms.txt names 0.2.0 as current');
 ok(readFileSync(join(root, '..', '..', '.npmrc'), 'utf8').includes('link-workspace-packages=false'),
   'root .npmrc forces registry resolution for pinned packages');
 const exampleFiles = readdirSync(join(root, 'src/examples')).filter((f) => f.endsWith('.tsx'));
