@@ -28,6 +28,30 @@ const PREFERRED = {
   spinner: 'Sizes',
 };
 
+// Stories for exports not yet in the pinned published package cannot run on
+// the site (it dogfoods the npm artifact, not workspace source). Strip them
+// from the generated example until the site pin bumps past the release that
+// ships them, then delete the entry. SkeletonRegion lands after 0.1.0.
+const UNRELEASED_STORIES = { skeleton: ['Handoff'] };
+
+function stripUnreleased(slug, src) {
+  const names = UNRELEASED_STORIES[slug];
+  if (!names) return src;
+  for (const name of names) {
+    const start = src.indexOf(`export const ${name}`);
+    if (start === -1) throw new Error(`unreleased story ${name} not found in ${slug}`);
+    const next = src.indexOf('\nexport const ', start + 1);
+    src = (src.slice(0, start) + (next === -1 ? '' : src.slice(next + 1))).trimEnd() + '\n';
+  }
+  // Prune named imports the stripped story was the only user of.
+  const body = src.replace(/^import .*;$/gm, '');
+  return src.replace(/^import \{([^}]*)\} from ("[^"]+");$/gm, (line, specs, from) => {
+    const kept = specs.split(',').map((x) => x.trim()).filter(Boolean)
+      .filter((spec) => new RegExp(`\\b${spec.split(' as ').pop()}\\b`).test(body));
+    return kept.length ? `import { ${kept.join(', ')} } from ${from};` : '';
+  }).replace(/\n{3,}/g, '\n\n');
+}
+
 const files = readdirSync(storiesDir).filter((f) => f.endsWith('.stories.tsx')).sort();
 const slugs = [];
 for (const file of files) {
@@ -36,6 +60,7 @@ for (const file of files) {
   let src = readFileSync(join(storiesDir, file), 'utf8');
   src = src.replaceAll('"../src/index.js"', '"@steadyblocks/react"');
   src = src.replace(/^export default .*;$/m, '');
+  src = stripUnreleased(slug, src);
   const exports = [...src.matchAll(/^export const (\w+)/gm)].map((m) => m[1]);
   if (!exports.length) throw new Error(`no story export in ${file}`);
   const chosen = PREFERRED[slug] && exports.includes(PREFERRED[slug]) ? PREFERRED[slug] : exports[0];

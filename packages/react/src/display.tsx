@@ -1,11 +1,12 @@
-import { forwardRef, useState } from "react";
+import { forwardRef, useEffect, useRef, useState } from "react";
 import type { HTMLAttributes, ReactNode } from "react";
 import {
   avatarClassName, avatarInitials, badgeClassName, progressClassName, progressPercent,
-  separatorClassName, skeletonClassName, spinnerClassName,
+  separatorClassName, skeletonClassName, skeletonRegionClassName, skeletonRegionRemainingMs,
+  SKELETON_HANDOFF_MS, SKELETON_MIN_DISPLAY_MS, spinnerClassName,
 } from "@steadyblocks/core";
 import type {
-  AvatarSize, BadgeVariant, SeparatorOrientation, SkeletonVariant, SpinnerSize,
+  AvatarSize, BadgeVariant, SeparatorOrientation, SkeletonRegionPhase, SkeletonVariant, SpinnerSize,
 } from "@steadyblocks/core";
 
 export interface BadgeProps extends HTMLAttributes<HTMLSpanElement> {
@@ -92,6 +93,77 @@ export const Skeleton = forwardRef<HTMLSpanElement, SkeletonProps>(function Skel
       className={skeletonClassName(variant, className)}
       style={{ width, height: height ?? (variant === "text" ? undefined : variant === "circular" ? width : "1rem"), ...style }}
     />
+  );
+});
+
+export interface SkeletonRegionProps extends Omit<HTMLAttributes<HTMLDivElement>, "children"> {
+  /** True while content loads; the fallback shows for at least `minDisplayMs`. */
+  loading: boolean;
+  /** Status text announced once while loading; name the task. */
+  label?: string;
+  /** Minimum skeleton display time in ms (anti-flash floor); 0 disables. */
+  minDisplayMs?: number;
+  /** Reserved geometry: keeps the region at least this tall across the swap. */
+  minHeight?: number | string;
+  /** Skeleton placeholder(s) matching the content geometry; nothing focusable. */
+  fallback?: ReactNode;
+  children?: ReactNode;
+}
+/**
+ * Loading handoff region: aria-busy + one status announcement while loading,
+ * then an opacity-only crossfade to content (instant under reduced motion /
+ * data-sb-motion="none"). Children unmount while loading.
+ */
+export const SkeletonRegion = forwardRef<HTMLDivElement, SkeletonRegionProps>(function SkeletonRegion(
+  { loading, label = "Loading", minDisplayMs = SKELETON_MIN_DISPLAY_MS, minHeight, fallback, children, className, style, ...props }, ref,
+) {
+  const [phase, setPhase] = useState<SkeletonRegionPhase>(loading ? "loading" : "ready");
+  const phaseRef = useRef(phase);
+  phaseRef.current = phase;
+  const shownAt = useRef(loading ? Date.now() : 0);
+  const rootRef = useRef<HTMLDivElement | null>(null);
+  useEffect(() => {
+    if (loading) {
+      shownAt.current = Date.now();
+      setPhase("loading");
+      return;
+    }
+    if (phaseRef.current !== "loading") return;
+    const timers: ReturnType<typeof setTimeout>[] = [];
+    const wait = skeletonRegionRemainingMs(shownAt.current, Date.now(), minDisplayMs);
+    timers.push(setTimeout(() => {
+      const el = rootRef.current;
+      const reduced = typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const token = el && typeof window !== "undefined"
+        ? Number.parseFloat(window.getComputedStyle(el).getPropertyValue("--sb-motion-base"))
+        : Number.NaN;
+      const fadeMs = reduced ? 0 : Number.isFinite(token) ? token : SKELETON_HANDOFF_MS;
+      if (fadeMs <= 0) { setPhase("ready"); return; }
+      setPhase("handoff");
+      timers.push(setTimeout(() => setPhase("ready"), fadeMs));
+    }, wait));
+    return () => timers.forEach(clearTimeout);
+  }, [loading, minDisplayMs]);
+  return (
+    <div
+      {...props}
+      ref={(node) => {
+        rootRef.current = node;
+        if (typeof ref === "function") ref(node);
+        else if (ref) ref.current = node;
+      }}
+      aria-busy={phase === "loading" ? true : undefined}
+      className={skeletonRegionClassName(phase, className)}
+      style={{ minHeight, ...style }}
+    >
+      <span role="status" aria-live="polite" className="sb-skeleton-region__status">
+        {phase === "loading" ? label : ""}
+      </span>
+      {phase !== "ready" && (
+        <div aria-hidden="true" className="sb-skeleton-region__fallback">{fallback}</div>
+      )}
+      {phase !== "loading" && <div className="sb-skeleton-region__content">{children}</div>}
+    </div>
   );
 });
 
