@@ -193,6 +193,13 @@ ok(codes.every(([_slug, c]) => {
   return names.some((n) => new RegExp(`<${n}[\\s/>]`).test(c));
 }), 'every example renders a component it imports');
 ok(!data.includes('**'), 'no raw markdown emphasis in catalogue descriptions');
+// Toast first-impression regression (2026-12-30): triggers were raw native
+// <button>s with no theming; the example must use library Button and cover
+// all four variants.
+const toastCode = codes.find(([s]) => s === 'toast')?.[1] ?? '';
+ok(!toastCode.includes('<button') && toastCode.includes('<Button') &&
+  ['success', 'info', 'warning', 'danger'].every((v) => toastCode.includes(`variant: "${v}"`)),
+  'toast example uses library Button triggers, no raw <button>, all four variants');
 // Sidebar first-impression regression (2026-12-30): example opens expanded
 // with groups/labels/current, never defaultCollapsed; no chosen example
 // opens collapsed or with empty data (audit of all 66 chosen stories).
