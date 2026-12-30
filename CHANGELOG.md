@@ -8,6 +8,7 @@
 - Publishing is an explicit maintainer step; this entry does not claim a publish.
 
 ### Changes
+- Code review agent tuning: triaged the first dogfood warnings (5 on the v0.2.0 release PR, all false positives) — `perf/sync-io` no longer flags test or `scripts/` files, and `react/effect-no-cleanup` no longer flags tests, interface declarations, object-property implementations, or subscriptions whose cleanup is added in the same diff. Real leaks and production sync IO still flag, covered both ways in the engine self-tests; the release PR diff now reviews clean.
 
 - Code review agent dogfood (advisory): vendored diff-only review prototype at `.github/actions/code-review` with `.github/workflows/code-review.yml` running it on pull requests at `fail-on: none` — it posts one updated summary comment and never blocks merge or counts as a required check. Fourteen deterministic rules over changed lines (removed tests/guards/accessibility attributes, HTML sinks, possible hardcoded secrets with values withheld, missing alt, clickable divs, await-in-loop, sync IO, heavy imports, index keys, missing effect cleanup); optional BYOK AI explanations stay off unless `REVIEW_AI_API_KEY` is set, fork PRs always run deterministic-only, and the vendored path is ignore-listed so the agent does not flag its own rule definitions. Promotion to a blocking gate waits on measured false-positive rate; see `.github/actions/code-review/README.md`.
 

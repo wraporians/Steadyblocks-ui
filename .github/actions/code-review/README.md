@@ -42,3 +42,11 @@ before any blocking or publishing.
 Regex/line-based v0: false positives are expected (await-in-loop and
 removed-guard are heuristics). Findings only cover changed lines, so this
 complements CI and the pre-publish audit; it replaces neither.
+
+Tuned from the first dogfood triage (5 warnings on the v0.2.0 release PR,
+all false positives): `perf/sync-io` does not flag test or `scripts/`
+files, and `react/effect-no-cleanup` does not flag tests, interface
+declarations, object-property implementations, or subscriptions whose
+cleanup (`removeEventListener` / `clearInterval` / returned `.remove()`)
+is added in the same diff. Real listener/interval leaks and production
+sync IO still flag; both directions are covered in `test/run-tests.js`.
