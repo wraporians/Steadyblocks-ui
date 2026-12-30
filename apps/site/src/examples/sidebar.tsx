@@ -18,9 +18,9 @@ export const Expanded = () => {
   const [last, setLast] = useState("(none)");
   return (
     <div>
-      <Sidebar label="Primary" title="Steadyblocks" groups={groups}
+      <Sidebar label="Primary" title="Steadyblocks" groups={groups} defaultCollapsed={false}
         footer="Signed in as Alex" onSelect={(item) => setLast(item.label)} />
-      <p>Last selected: {last} — collapse keeps full accessible names.</p>
+      <p>Last selected: {last} — use the « toggle to collapse to initials; full accessible names stay.</p>
     </div>
   );
 };
@@ -28,5 +28,5 @@ export const Collapsed = () => (
   <Sidebar label="Primary" title="Steadyblocks" groups={groups} defaultCollapsed />
 );
 
-export const CODE = "import { useState } from \"react\";\nimport { Sidebar } from \"@steadyblocks/react\";\n\nconst groups = [\n  { id: \"main\", label: \"Main\", items: [\n    { id: \"home\", label: \"Home\", href: \"#home\", current: true },\n    { id: \"inbox\", label: \"Inbox\", href: \"#inbox\", badge: \"3\" },\n    { id: \"reports\", label: \"Reports\", disabled: true },\n  ] },\n  { id: \"account\", label: \"Account\", items: [\n    { id: \"settings\", label: \"Settings\" },\n    { id: \"billing\", label: \"Billing\", href: \"#billing\" },\n  ] },\n];\n\nexport const Example = () => {\n  const [last, setLast] = useState(\"(none)\");\n  return (\n    <div>\n      <Sidebar label=\"Primary\" title=\"Steadyblocks\" groups={groups}\n        footer=\"Signed in as Alex\" onSelect={(item) => setLast(item.label)} />\n      <p>Last selected: {last} — collapse keeps full accessible names.</p>\n    </div>\n  );\n};\n";
+export const CODE = "import { useState } from \"react\";\nimport { Sidebar } from \"@steadyblocks/react\";\n\nconst groups = [\n  { id: \"main\", label: \"Main\", items: [\n    { id: \"home\", label: \"Home\", href: \"#home\", current: true },\n    { id: \"inbox\", label: \"Inbox\", href: \"#inbox\", badge: \"3\" },\n    { id: \"reports\", label: \"Reports\", disabled: true },\n  ] },\n  { id: \"account\", label: \"Account\", items: [\n    { id: \"settings\", label: \"Settings\" },\n    { id: \"billing\", label: \"Billing\", href: \"#billing\" },\n  ] },\n];\n\nexport const Example = () => {\n  const [last, setLast] = useState(\"(none)\");\n  return (\n    <div>\n      <Sidebar label=\"Primary\" title=\"Steadyblocks\" groups={groups} defaultCollapsed={false}\n        footer=\"Signed in as Alex\" onSelect={(item) => setLast(item.label)} />\n      <p>Last selected: {last} — use the « toggle to collapse to initials; full accessible names stay.</p>\n    </div>\n  );\n};\n";
 export default Expanded;

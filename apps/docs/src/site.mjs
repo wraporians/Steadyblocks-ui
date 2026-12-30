@@ -1743,13 +1743,13 @@ function sidebarDemo(){return `<div class="demo"><p class="demo__label">Live dem
 <button type="button" class="sb-sidebar__toggle" aria-expanded="true" aria-label="Collapse Primary" data-sb-sidebar-toggle><span aria-hidden="true" data-sb-sidebar-glyph>«</span></button></div>
 <div class="sb-sidebar__group"><p class="sb-sidebar__group-label">Main</p>
 <ul class="sb-sidebar__list">
-<li><a class="sb-sidebar__item" href="#home" aria-current="page" data-sb-sidebar-item data-label="Home"><span class="sb-sidebar__item-label">Home</span><span class="sb-sidebar__current-cue">Current</span></a></li>
-<li><a class="sb-sidebar__item" href="#inbox" data-sb-sidebar-item data-label="Inbox, 3"><span class="sb-sidebar__item-label">Inbox</span><span class="sb-sidebar__badge">3</span></a></li>
-<li><button type="button" class="sb-sidebar__item" disabled data-sb-sidebar-item data-label="Reports"><span class="sb-sidebar__item-label">Reports</span></button></li>
+<li><a class="sb-sidebar__item" href="#home" aria-current="page" data-sb-sidebar-item data-label="Home"><span class="sb-sidebar__item-initial" aria-hidden="true">H</span><span class="sb-sidebar__item-label">Home</span><span class="sb-sidebar__current-cue">Current</span></a></li>
+<li><a class="sb-sidebar__item" href="#inbox" data-sb-sidebar-item data-label="Inbox, 3"><span class="sb-sidebar__item-initial" aria-hidden="true">I</span><span class="sb-sidebar__item-label">Inbox</span><span class="sb-sidebar__badge">3</span></a></li>
+<li><button type="button" class="sb-sidebar__item" disabled data-sb-sidebar-item data-label="Reports"><span class="sb-sidebar__item-initial" aria-hidden="true">R</span><span class="sb-sidebar__item-label">Reports</span></button></li>
 </ul></div>
 <div class="sb-sidebar__group"><p class="sb-sidebar__group-label">Account</p>
 <ul class="sb-sidebar__list">
-<li><button type="button" class="sb-sidebar__item" data-sb-sidebar-item data-label="Settings"><span class="sb-sidebar__item-label">Settings</span></button></li>
+<li><button type="button" class="sb-sidebar__item" data-sb-sidebar-item data-label="Settings"><span class="sb-sidebar__item-initial" aria-hidden="true">S</span><span class="sb-sidebar__item-label">Settings</span></button></li>
 </ul></div>
 <div class="sb-sidebar__footer">Signed in as Alex</div>
 </nav></div>`;}

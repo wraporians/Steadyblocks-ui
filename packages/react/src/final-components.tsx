@@ -8,7 +8,7 @@ import {
   dataTableStatusText, datePickerClassName, datePickerError,
   datePickerValueText, filterDataTableRows, questionnaireClassName,
   questionnaireProgress, questionnaireQuestionError, questionnaireStepText,
-  sidebarClassName, sidebarItemLabel, sidebarToggleLabel, sortDataTableRows,
+  sidebarClassName, sidebarItemInitial, sidebarItemLabel, sidebarToggleLabel, sortDataTableRows,
   toggleDataTableSelection, toggleQuestionnaireOption,
   safeHref,
 } from "@steadyblocks/core";
@@ -626,6 +626,7 @@ export const Sidebar = forwardRef<HTMLElement, SidebarProps>(function Sidebar(
                     aria-current={item.current ? "page" : undefined}
                     aria-label={isCollapsed ? sidebarItemLabel(item, true) : undefined}
                     onClick={() => onSelect?.(item)}>
+                    <span className="sb-sidebar__item-initial" aria-hidden="true">{sidebarItemInitial(item)}</span>
                     <span className="sb-sidebar__item-label">{item.label}</span>
                     {item.current
                       ? <span className="sb-sidebar__current-cue">Current</span> : null}
@@ -638,6 +639,7 @@ export const Sidebar = forwardRef<HTMLElement, SidebarProps>(function Sidebar(
                     aria-current={item.current ? "page" : undefined}
                     aria-label={isCollapsed ? sidebarItemLabel(item, true) : undefined}
                     onClick={() => onSelect?.(item)}>
+                    <span className="sb-sidebar__item-initial" aria-hidden="true">{sidebarItemInitial(item)}</span>
                     <span className="sb-sidebar__item-label">{item.label}</span>
                     {item.current
                       ? <span className="sb-sidebar__current-cue">Current</span> : null}
