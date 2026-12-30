@@ -106,8 +106,8 @@ demos). `llms.txt` and `registry.json` are copied verbatim into `dist/` as the
 machine-readable entry points. Tests (`apps/docs/test/`, run by turbo `test`)
 assert pages emitted, registry components present with honest availability
 (all 66 in React/Vue/React Native), no placeholder text, and internal links resolving to
-emitted files. The site is client/user-facing only and keeps pre-release
-honesty: nothing on npm yet, CLI prints steps, `migrate`/`migration_plan`/
+emitted files. The site is client/user-facing only and keeps release
+honesty: 0.1.0 published on npm, CLI prints steps, `migrate`/`migration_plan`/
 `upgrade_diff` not implemented.
 
 ## Release gate

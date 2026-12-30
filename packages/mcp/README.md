@@ -6,25 +6,25 @@ Part of [Steadyblocks](https://steadyblocks.dev) — 66 components for React,
 Vue 3, and React Native from one framework-neutral spec per component.
 Full docs: https://steadyblocks.dev · Agent index: https://steadyblocks.dev/llms.txt
 
-> Status: pre-release, `0.1.0`, not published to npm yet. APIs can change
-> before `1.0.0`.
+> Status: `0.1.0` published on npm with provenance attestations. APIs can
+> change before `1.0.0`.
 
 ## Install
 
-Add it to your MCP client config (after the first publish):
+Add it to your MCP client config:
 
 ```json
 {
   "mcpServers": {
     "steadyblocks": {
       "command": "npx",
-      "args": ["-y", "@steadyblocks/mcp"]
+      "args": ["-y", "@steadyblocks/mcp@0.1.0"]
     }
   }
 }
 ```
 
-Before publish, point your client at the built server in the repo:
+Working in the repo instead? Point your client at the built server:
 `"command": "node", "args": ["/path/to/steadyblocks/packages/mcp/dist/index.js"]`
 after `pnpm build`. The bin name is `steadyblocks-mcp`.
 
@@ -43,7 +43,7 @@ no MCP SDK.
 | `install_component` | Ordered install plan, `executes: false` — never runs installs or edits files |
 | `check_accessibility` | Static snippet/config check against the spec rules |
 | `migration_plan` | **Not implemented.** Structured `not_yet_implemented` result |
-| `upgrade_diff` | **Not implemented.** Pre-release; no released versions to diff |
+| `upgrade_diff` | **Not implemented.** Only `0.1.0` is released so far |
 
 The server is read-only: no tool writes files, installs packages, or
 reaches the network.

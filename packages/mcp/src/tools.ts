@@ -1586,8 +1586,8 @@ export function upgradeDiffTool(args: Args = {}) {
     toVersion: str(args, "toVersion") ?? str(args, "to") ?? null,
     currentVersion: version,
     message:
-      `Steadyblocks is pre-release (registry v${version}, nothing published to npm yet), so there are no released versions to diff. ` +
-      "upgrade_diff will compare registry/component contracts between two published versions once releases exist.",
+      `Steadyblocks registry v${version} is the only released version so far, so there is no earlier version to diff against. ` +
+      "upgrade_diff will compare registry/component contracts between two published versions once a second version is published.",
     existsToday: {
       registry: "registry/registry.json (components, implementations, themes, tooling)",
       components: componentNames(),
@@ -1688,7 +1688,7 @@ export const toolDefinitions: Array<{
   },
   {
     name: "upgrade_diff",
-    description: "Diff Steadyblocks versions. NOT implemented yet (pre-release, nothing published) — returns a structured not-yet result.",
+    description: "Diff Steadyblocks versions. NOT implemented yet (only one released version so far) — returns a structured not-yet result.",
     inputSchema: {
       type: "object",
       properties: { fromVersion: { type: "string" }, toVersion: { type: "string" } },

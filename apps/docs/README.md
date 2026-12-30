@@ -24,7 +24,7 @@ switcher re-themes every demo via `data-sb-palette`/`data-sb-mode`, and the
 Dialog demo opens the real native `<dialog>`. `llms.txt` and `registry.json`
 are copied verbatim into `dist/` as machine-readable entry points.
 
-Honest pre-release status throughout: nothing is published to npm yet, the
+Honest release status throughout: 0.1.0 is published on npm, the
 CLI prints steps instead of installing, `steadyblocks migrate` /
 `migration_plan` / `upgrade_diff` are not implemented. All 66 components
 are in React, Vue and React Native. Client/user-facing only — no internal
