@@ -125,5 +125,26 @@ if (existsSync(dist)) {
   ok(reg.components.length === 66 && reg.version === '0.1.0', 'dist/registry.json hosted, 66 components, v0.1.0');
 }
 ok(pages.includes("title: 'Versions'") && pages.includes("title: 'Migration'"), 'versions + migration guides present');
+// Example-mapping regressions (2026-12-30): Slider/Input OTP showed the
+// InputGroup "Price" example because LiveExample state survived SPA
+// navigation. Guard the fix and the all-66 mapping itself.
+ok(pagesSrc.includes('key={entry.slug}') && pagesSrc.includes('mod.slug !== slug') && pagesSrc.includes('}, [slug]);'),
+  'LiveExample resets per slug (key + slug-tagged state + effect dep)');
+const loaderSlugs = [...readFileSync(join(root, 'src/examples/index.ts'), 'utf8').matchAll(/'([a-z0-9-]+)': \(\) => import/g)].map((m) => m[1]);
+ok(loaderSlugs.length === 66 && slugs.every((s) => loaderSlugs.includes(s)),
+  'example loaders cover exactly the 66 catalogue slugs');
+const codes = exampleFiles.map((f) => {
+  const m = readFileSync(join(root, 'src/examples', f), 'utf8').match(/export const CODE = ("(?:[^"\\]|\\.)*");/);
+  return [f.replace('.tsx', ''), m ? JSON.parse(m[1]) : ''];
+});
+ok(codes.every(([, c]) => c.includes('from "@steadyblocks/react"') && c.includes('export const Example')),
+  'every example CODE imports the package and exports Example');
+ok(new Set(codes.map(([, c]) => c)).size === 66, 'all 66 example CODE bodies are unique (no duplicate/wrong mapping)');
+ok(codes.every(([_slug, c]) => {
+  const names = [...c.matchAll(/import \{([^}]+)\} from "@steadyblocks\/react"/g)]
+    .flatMap((m) => m[1].split(',').map((n) => n.trim()).filter(Boolean));
+  return names.some((n) => new RegExp(`<${n}[\\s/>]`).test(c));
+}), 'every example renders a component it imports');
+ok(!data.includes('**'), 'no raw markdown emphasis in catalogue descriptions');
 console.log(fail.length ? `\n${fail.length} check(s) failed` : '\nAll checks passed');
 process.exit(fail.length ? 1 : 0);
