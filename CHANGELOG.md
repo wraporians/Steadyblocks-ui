@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Release audit gate: the v0.2.0 tag publish failed on `pnpm audit` (moderate `minimatch` GHSA-p9q2-3w37-w9wr, dev-only transitive via c8/typescript-eslint; nothing published, all packages remain 0.1.0 on npm). Fixed by overriding `minimatch@11` to `^11.0.25` and regenerating the lockfile, and made `pnpm audit` impossible to skip in release preparation: CI runs it on every PR/push, `scripts/release.mjs --execute` runs it before writing any version (no waiver), `pnpm release:gate` chains it with the pre-publish audit, and docs/AGENTS.md record it as mandatory. After this merges, re-tag v0.2.0 on the new main commit.
+
 ## v0.2.0 — 2026-12-30
 
 - Registry: 66 of 66 components implemented (React, Vue and React Native).

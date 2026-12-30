@@ -20,7 +20,9 @@
     "lint:root": "eslint eslint.config.mjs scripts",
     "check:comfort-css": "node scripts/check-comfort-css.mjs",
     "tokens:receipts": "node scripts/generate-contrast-receipts.mjs",
-    "tokens:receipts:check": "node scripts/generate-contrast-receipts.mjs --check"
+    "tokens:receipts:check": "node scripts/generate-contrast-receipts.mjs --check",
+    "audit:deps": "pnpm audit",
+    "release:gate": "pnpm audit && pnpm audit:prepublish"
   },
   "devDependencies": {
     "@eslint/js": "^9.39.0",
@@ -36,7 +38,8 @@
   "pnpm": {
     "overrides": {
       "test-exclude@8.0.0>glob": "^14.0.6",
-      "test-exclude@8.0.0>minimatch": "^11.0.8"
+      "test-exclude@8.0.0>minimatch": "^11.0.25",
+      "minimatch@11": "^11.0.25"
     }
   }
 }

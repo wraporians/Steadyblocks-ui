@@ -6,7 +6,7 @@ import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import {
-  APP_DIRS, PACKAGE_DIRS, buildReleasePlan, consumeUnreleased, extractUnreleased, bumpVersion, changelogEntry, formatPlan, parseArgs,
+  APP_DIRS, PACKAGE_DIRS, buildReleasePlan, consumeUnreleased, extractUnreleased, bumpVersion, changelogEntry, executeRelease, formatPlan, parseArgs,
 } from "../release.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
@@ -101,4 +101,22 @@ test("consumeUnreleased removes the section even at end of file", () => {
   assert.equal(consumeUnreleased("## Unreleased\n\n- x\n"), "");
   assert.equal(consumeUnreleased("## Unreleased\n\n- x\n\n## v1\n- y\n"), "## v1\n- y\n");
   assert.equal(parseArgs(["--bump", "minor", "--execute", "--no-tag"]).noTag, true);
+});
+
+test("pnpm audit is a mandatory, unwaivable release gate everywhere", () => {
+  const ci = readFileSync(join(root, ".github/workflows/ci.yml"), "utf8");
+  const release = readFileSync(join(root, ".github/workflows/release.yml"), "utf8");
+  assert.match(ci, /- run: pnpm audit\n/);
+  assert.match(release, /- run: pnpm audit\n/);
+  const pkg = JSON.parse(readFileSync(join(root, "package.json"), "utf8"));
+  assert.equal(pkg.scripts["audit:deps"], "pnpm audit");
+  assert.equal(pkg.scripts["release:gate"], "pnpm audit && pnpm audit:prepublish");
+  // executeRelease must run the dependency audit before anything else and
+  // refuse when it fails; there is no waiver path for it.
+  let called = false;
+  assert.throws(
+    () => executeRelease(root, {}, { dependencyAudit: () => { called = true; throw new Error("advisory"); } }),
+    /advisory/,
+  );
+  assert.equal(called, true);
 });

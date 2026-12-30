@@ -13,7 +13,8 @@
  *   node scripts/release.mjs --bump patch --dry-run  # explicit dry-run
  *   node scripts/release.mjs --bump major --execute  # real release commit+tag
  *
- * A real run is an explicit maintainer step. It requires: pre-publish audit
+ * A real run is an explicit maintainer step. It requires: `pnpm audit`
+ * (dependency advisories, online, no waiver) and the pre-publish audit
  * passing (scripts/audit-prepublish.mjs, waivers must be passed through
  * explicitly), a clean git tree, the main branch, and a free tag. It
  * writes versions + CHANGELOG.md + docs/releases/<version>.md, commits
@@ -166,6 +167,7 @@ export function buildReleasePlan(root, { bump = "minor", date, noTag = false } =
       entry,
       "## Gates",
       "",
+      "- Dependency audit (`pnpm audit`) passed with no advisories — mandatory, no waiver.",
       "- Pre-publish audit (`pnpm audit:prepublish`) passed, or waivers are recorded in the release commit message.",
       "- `pnpm typecheck`, `pnpm test`, Storybook builds and docs build passed (see docs/release.md).",
       "- Publishing to npm and pushing the tag are explicit manual maintainer steps.",
@@ -210,7 +212,20 @@ function writeVersion(root, path, nextVersion) {
   writeFileSync(full, `${JSON.stringify(data, null, 2)}\n`);
 }
 
-export function executeRelease(root, plan, { waivers = [], noTag = false } = {}) {
+export function runDependencyAudit(root) {
+  try {
+    execFileSync("pnpm", ["audit"], { cwd: root, encoding: "utf8", stdio: "inherit" });
+  } catch {
+    throw new Error(
+      "Dependency audit (`pnpm audit`) failed; refusing to release. " +
+        "Fix every advisory (update or override the vulnerable dependency, regenerate pnpm-lock.yaml) " +
+        "and re-run. This gate has no waiver: it is what stopped the v0.2.0 tag publish (minimatch GHSA-p9q2-3w37-w9wr).",
+    );
+  }
+}
+
+export function executeRelease(root, plan, { waivers = [], noTag = false, dependencyAudit = runDependencyAudit } = {}) {
+  dependencyAudit(root);
   const report = auditRepo(root, { waivers });
   if (!report.ok) {
     throw new Error(
