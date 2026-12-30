@@ -23,4 +23,5 @@ Vue uses the same parts from `@steadyblocks/vue` with `v-model:open`; React Nati
 - The trigger label names what opens ("Filters"), never "Click here". Do not hide content required to complete a task in a closed popover.
 - Use Dialog/Sheet when the task must interrupt; Tooltip for a short non-interactive hint; HoverCard for a hover preview.
 - React Native: `Pressable` trigger (≥44dp, `accessibilityState={{ expanded, disabled }}`) toggles a native `Modal` panel; backdrop press and Android back close.
+- Enter motion is origin-aware CSS only: fade + scale .98→1 from the trigger-facing edge/corner for the chosen `side`/`align` (`--sb-motion-base`, `--sb-ease-out`; Tooltip/HoverCard share it, Sheet/Drawer scale from their anchored side at `--sb-motion-slow`). Focus is never delayed or moved by it; `data-sb-motion="none"`/`"reduced"` and `prefers-reduced-motion` make it instant. React Native keeps the native Modal presentation.
 - Semantic tokens only; forced colours respected.

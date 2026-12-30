@@ -74,6 +74,7 @@ export const selectSpec: ComponentSpec = {
     "Prefer NativeSelect when the platform picker is fine; use Select for grouped/described options or consistent styling.",
     "Control with value/onValueChange (React, React Native) or v-model (Vue), or defaultValue uncontrolled.",
     "Group related options with the group field; keep disabled options visible with a reason in the label when it matters.",
+    "Enter motion is CSS-only and origin-aware (fade + scale .98 to 1 from the trigger edge, --sb-motion-fast); focus stays on the trigger — never delay or move it for animation, and keep data-sb-motion=none/reduced and prefers-reduced-motion instant.",
     "Style only through semantic tokens (--sb-surface-raised, --sb-text, --sb-border, --sb-focus); never hard-code colours.",
   ],
 };

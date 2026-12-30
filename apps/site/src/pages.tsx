@@ -458,7 +458,8 @@ const DOC_PAGES: Record<string, { title: string; body: (nav: Nav) => ReactNode }
       <div className="table-scroll"><table>
         <thead><tr><th scope="col">Version</th><th scope="col">Status</th><th scope="col">Notes</th></tr></thead>
         <tbody>
-          <tr><th scope="row">0.1.0</th><td>Current, on npm with provenance</td><td>66 components for React, Vue and React Native; comfort axes; CLI and MCP. This site runs these exact packages.</td></tr>
+          <tr><th scope="row">0.2.0</th><td>Prepared, not published yet</td><td>SkeletonRegion handoff, origin-aware menu motion, motion-axis fixes, collapsed Sidebar initials. This site still runs the published 0.1.0 packages until 0.2.0 ships and the site pin bumps.</td></tr>
+          <tr><th scope="row">0.1.0</th><td>Current on npm, with provenance</td><td>66 components for React, Vue and React Native; comfort axes; CLI and MCP. This site runs these exact packages.</td></tr>
         </tbody></table></div>
       <h2 style={{ marginTop: 32 }}>How versioning works</h2>
       <ul className="plain">
@@ -483,11 +484,15 @@ const DOC_PAGES: Record<string, { title: string; body: (nav: Nav) => ReactNode }
         <li>Re-check comfort attributes on your root element if the release notes mention token renames.</li>
         <li>Compare against this site: examples here run the current published version, so a component page is the reference behaviour.</li>
       </ol>
-      <h2 style={{ marginTop: 32 }}>From 0.1.0</h2>
-      <p>0.1.0 is the first published version, so there is nothing to migrate from yet. The first
-        breaking release will ship its guide here, with before/after code per change and a codemod
-        where the change is mechanical. Until then, pin exact versions
-        (<code>@steadyblocks/react@0.1.0</code>) so upgrades are a deliberate step, not a surprise.</p>
+      <h2 style={{ marginTop: 32 }}>0.1.0 to 0.2.0</h2>
+      <p>0.2.0 is prepared but not published yet; stay on 0.1.0 until it lands on npm.
+        No API was removed or renamed, so the upgrade is a version bump of every
+        <code>@steadyblocks/*</code> package together, then your typecheck.</p>
+      <ul className="plain">
+        <li><strong>New:</strong> <code>SkeletonRegion</code> (React, Vue, React Native) for async regions with <code>aria-busy</code>, one loading announcement and a minimum-display floor; <code>sidebarItemInitial</code> in core; <code>useReduceMotion</code> in React Native.</li>
+        <li><strong>Behaviour:</strong> menus and popovers enter from their trigger edge; MessageScroller and the React Native Skeleton pulse now honour the motion axis and OS reduced-motion; a collapsed Sidebar rail shows label initials instead of empty boxes.</li>
+        <li><strong>Check:</strong> if you styled the collapsed Sidebar rail yourself, remove workarounds for blank items; if you relied on always-smooth MessageScroller scrolling, it now jumps under reduced motion, as it should.</li>
+      </ul>
       <p style={{ marginTop: 16 }}>Version policy: <A to="/docs/versions" nav={nav}>versions</A>.</p>
     </>),
   },

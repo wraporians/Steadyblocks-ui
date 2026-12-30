@@ -1,6 +1,7 @@
-import { createContext, useContext, useMemo } from "react";
+import { createContext, useContext, useEffect, useMemo, useState } from "react";
 import type { ReactNode } from "react";
-import { useColorScheme } from "react-native";
+import { AccessibilityInfo, useColorScheme } from "react-native";
+import { subscribeReduceMotion } from "./logic.js";
 import { defaultPalette, getComfortTokens, getNativeTokens } from "@steadyblocks/tokens";
 import type {
   ComfortAxes, ComfortTokens, NativeTokens, PaletteName, ThemeMode,
@@ -60,4 +61,11 @@ export function useSteadyblocksTheme(): SteadyblocksTheme {
     tokens: getNativeTokens(defaultPalette, mode),
     comfort: getComfortTokens(),
   };
+}
+
+/** OS reduce-motion setting, live-updated. False until the platform answers. */
+export function useReduceMotion(): boolean {
+  const [reduced, setReduced] = useState(false);
+  useEffect(() => subscribeReduceMotion(AccessibilityInfo, setReduced), []);
+  return reduced;
 }

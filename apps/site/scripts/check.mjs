@@ -151,7 +151,7 @@ ok(exampleFiles.every((f) => readFileSync(join(root, 'src/examples', f), 'utf8')
   'every example imports the published package');
 if (existsSync(dist)) {
   const reg = JSON.parse(readFileSync(join(dist, 'registry.json'), 'utf8'));
-  ok(reg.components.length === 66 && reg.version === '0.1.0', 'dist/registry.json hosted, 66 components, v0.1.0');
+  ok(reg.components.length === 66 && reg.version === pkg.version, 'dist/registry.json hosted, 66 components, version matches site package (pins stay on published release until pin-bump)');
 }
 ok(pages.includes("title: 'Versions'") && pages.includes("title: 'Migration'"), 'versions + migration guides present');
 // Example-mapping regressions (2026-12-30): Slider/Input OTP showed the

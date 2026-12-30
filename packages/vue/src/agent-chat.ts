@@ -7,7 +7,8 @@ import {
   attachmentRemoveLabel, attachmentStatuses, bubbleAlignments, bubbleClassName,
   bubblePositions, bubbleVariants, formatTraceDuration, messageAccessibleLabel,
   messageClassName, messageKinds, messageScrollerClassName,
-  messageScrollerIsAtBottom, messageScrollerViewportClassName,
+  messageScrollerIsAtBottom, messageScrollerShouldSmoothScroll,
+  messageScrollerViewportClassName,
   messageStatusLabel, messageStatuses, traceClassName, traceStepClassName,
   traceStepStatusLabel, traceSummary,
   safeHref,
@@ -205,7 +206,13 @@ export const MessageScroller = defineComponent({
     const scrollToLatest = (smooth = true) => {
       const el = viewportRef.value;
       if (!el) return;
-      el.scrollTo({ top: el.scrollHeight, behavior: smooth ? "smooth" : "auto" });
+      const reduced = typeof window !== "undefined"
+        && window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+      const motion = el.closest?.("[data-sb-motion]")
+        ?.getAttribute("data-sb-motion") as "full" | "reduced" | "none" | null;
+      const behavior = messageScrollerShouldSmoothScroll(
+        { smooth, motion, prefersReducedMotion: reduced }) ? "smooth" : "auto";
+      el.scrollTo({ top: el.scrollHeight, behavior });
       atBottom.value = true;
     };
     const followIfAtBottom = () => {
