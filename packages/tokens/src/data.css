@@ -82,6 +82,8 @@
 .sb-scroll-area__viewport::-webkit-scrollbar-track{background:var(--sb-surface-sunken)}
 .sb-scroll-area__viewport:focus-visible{outline:2px solid var(--sb-focus);outline-offset:2px}
 .sb-pagination__link[aria-current="page"]:hover:not(:disabled){background:var(--sb-accent-hover);border-color:var(--sb-accent-hover)}
+.sb-dropdown-menu__trigger,.sb-select__trigger,.sb-pagination__link{transition:background-color var(--sb-motion-fast) var(--sb-ease-out),color var(--sb-motion-fast) var(--sb-ease-out),border-color var(--sb-motion-fast) var(--sb-ease-out)}
+@media (prefers-reduced-motion:reduce){.sb-dropdown-menu__trigger,.sb-select__trigger,.sb-pagination__link{transition:none}}
 /* Origin-aware enter (origins above): fade + scale from the trigger edge.
    sb-overlay-in mirrors overlay.css so this file works standalone; the
    independent scale/translate properties keep align-center centred.

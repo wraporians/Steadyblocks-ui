@@ -69,6 +69,8 @@
 .sb-toggle-group__item[aria-pressed="true"]{background:var(--sb-accent);color:var(--sb-on-accent);border-color:var(--sb-accent);font-weight:700;box-shadow:inset 0 0 0 1px var(--sb-on-accent)}
 .sb-toggle-group__item:disabled{cursor:not-allowed;opacity:.55}
 .sb-alert-dialog__action:hover:not(:disabled),.sb-toggle-group__item[aria-pressed="true"]:hover:not(:disabled){background:var(--sb-accent-hover);border-color:var(--sb-accent-hover)}
+.sb-alert-dialog__trigger,.sb-context-menu__item,.sb-menubar__trigger,.sb-navigation-menu__trigger,.sb-toggle-group__item{transition:background-color var(--sb-motion-fast) var(--sb-ease-out),color var(--sb-motion-fast) var(--sb-ease-out),border-color var(--sb-motion-fast) var(--sb-ease-out)}
+@media (prefers-reduced-motion:reduce){.sb-alert-dialog__trigger,.sb-context-menu__item,.sb-menubar__trigger,.sb-navigation-menu__trigger,.sb-toggle-group__item{transition:none}}
 /* Origin-aware enter (origins above): fade + scale from the trigger edge
    (context menu: from the pointer). sb-overlay-in mirrors overlay.css so
    this file works standalone. Focus lands immediately — animation never

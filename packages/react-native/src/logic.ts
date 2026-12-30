@@ -883,3 +883,30 @@ export function dialogAnimationType(
 ): "fade" | "none" {
   return motion === "full" && !osReduceMotion ? "fade" : "none";
 }
+
+/** Skeleton pulse period; 0 (static) under reduced/none or OS reduce-motion. */
+export function skeletonPulseMs(comfort: ComfortTokens, osReduceMotion?: boolean): number {
+  return comfort.motion === "full" && !osReduceMotion
+    ? Math.max(comfort.motionDurationSlow, 1) * 2.5 : 0;
+}
+
+export interface ReduceMotionSource {
+  isReduceMotionEnabled(): Promise<boolean>;
+  addEventListener(
+    event: "reduceMotionChanged",
+    listener: (value: boolean) => void,
+  ): { remove(): void };
+}
+
+/** Subscribe to OS reduce-motion: initial value + live changes, cleanup-safe. */
+export function subscribeReduceMotion(
+  source: ReduceMotionSource,
+  onChange: (value: boolean) => void,
+): () => void {
+  let live = true;
+  source.isReduceMotionEnabled()
+    .then((value) => { if (live) onChange(value); })
+    .catch(() => {});
+  const sub = source.addEventListener("reduceMotionChanged", onChange);
+  return () => { live = false; sub.remove(); };
+}
