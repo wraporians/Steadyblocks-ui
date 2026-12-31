@@ -1,0 +1,34 @@
+{
+  "detector": {
+    "ignoreRules": [
+      "overused-font"
+    ],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": [
+          "apps/site/src/examples/**"
+        ],
+        "reason": "Clay preset (roadmapped) uses a cream palette deliberately; AA receipts gate it, not this fashion rule. Narrow or remove when presets land."
+      },
+      {
+        "rule": "hard-offset-shadow",
+        "value": "*",
+        "files": [
+          "apps/site/src/examples/**"
+        ],
+        "reason": "Brutal preset (roadmapped) uses hard offset shadows deliberately; boundary contrast is the point. Narrow or remove when presets land."
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "**/playground-rebuild.html"
+        ],
+        "reason": "Verified false positive 2026-12-31: padding via CSS var + :first-child pairing the scanner does not resolve."
+      }
+    ]
+  }
+}
