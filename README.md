@@ -304,6 +304,12 @@ same registry so they cannot disagree with each other:
 - **CLI** — `steadyblocks add <component>` prints the exact install/import/CSS
   steps for the detected framework.
 - **MCP server** — the same plans as tools, for agents that speak MCP.
+- **`skills/`** — reusable agent skills and the standing guardrails rule
+  set for LLMs working in or on this repo: unslop/anti-slop UI rules,
+  humanise-voice copy, verified codebase changes, external-skill
+  adoption, launch clips and social publishing QA. Instructions only, no
+  scripts or hooks; start at [`skills/README.md`](skills/README.md) for
+  the index and rank order.
 
 ### MCP setup
 
@@ -347,6 +353,7 @@ registry/registry.json        single source: components, availability, themes, t
         │                     running the published @steadyblocks/react package (pinned)
         ├── apps/docs         static docs generator, generated from the registry
         ├── llms.txt          agent index
+        ├── skills/           reusable agent skills + LLM guardrails
         └── packages/cli      registry embedded at build time (generated, test-asserted)
                 └── packages/mcp   same engine, exposed as MCP tools
 
