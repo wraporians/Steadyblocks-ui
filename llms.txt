@@ -126,6 +126,18 @@
 
 ## Rules for agents
 - Detect framework first (MCP detect_framework or steadyblocks init). Use package-root imports. Use semantic tokens. Keep ARIA/keyboard/focus contracts. Include all states.
+- Standing guardrails for LLMs: skills/guardrails.md (verified claims, public/internal separation, docs in the same PR as code, no blind commits, conventional feat/fix/perf/docs/chore/refactor/test branches, owner approval for irreversible actions).
+
+## Skills
+- skills/README.md — index and rank order for reusable agent skills (instructions only, no scripts/hooks).
+- skills/guardrails.md — standing rule set for LLMs working in or on this repo.
+- skills/unslop/SKILL.md — anti-AI-slop checklists/passes for UI, copy, video and claims, verified-claims gate, receipts.
+- skills/anti-slop-ui-ux/SKILL.md — hierarchy before completeness, template tells banned, signs checklist, fix-pass order.
+- skills/humanise-voice/SKILL.md — first-person direct engineer copy, AI-tell ban list, read-aloud test.
+- skills/verified-codebase-changes/SKILL.md — reviewable PRs, uncached full checks on the exact branch head, reuse ladder, release with provenance.
+- skills/external-skill-adoption/SKILL.md — audit external skills/templates before adopting subsets.
+- skills/brag-launch-clip/SKILL.md — 15-25s launch promo, plan first, real product UI, owner approval before posting.
+- skills/social-publishing-media-qa/SKILL.md — finished-media checks, duplicate-safe scheduling retries, approval reconciliation.
 
 ## Release gate
 - Pre-publish audit: `pnpm audit:prepublish` (nine phases: typescript, security, quality, accessibility, bundle, api, docs, tests, parity; --phase/--waive/--json). Exits non-zero on unwaived FAIL. Lint is real ESLint (flat config, typescript-eslint + react-hooks); audit fails on placeholder/missing lint. Coverage: `pnpm test:coverage` (c8 over built dist JS + docs/scripts .mjs, all:true, ratchet thresholds lines/statements 74, branches 75, functions 63 from measured 74.38/76.20/63.58 baseline; CI runs it after build in `.github/workflows/ci.yml`). SonarQube/axe/dependency-audit are honest SKIP/WARN until actually run.
