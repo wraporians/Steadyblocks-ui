@@ -38,11 +38,45 @@ Contrast receipts are generated from the token source:
 text/muted/accent/on-accent pairs and 3:1 for focus/border-strong; muted
 is at least 6.99:1 on surface (AA; level light is just under AAA).
 
+## Bring your own palette
+
+The four curated palettes are starting points, not a closed list.
+`createPalette` merges your colours over a curated base (unset tokens
+inherit), validates every hex value (`#rgb`/`#rrggbb`, invalid values
+throw), and `validateTheme` returns the same 30 contrast receipts the
+curated palettes are gated on — failures named by pair, never silently
+accepted.
+
+```ts
+import { createPalette, validateTheme, exportThemeCss } from "@steadyblocks/tokens";
+
+const acme = createPalette({
+  name: "Acme",
+  base: "harbour",
+  light: { accent: "#7c3aed", accentHover: "#6d28d9", focus: "#7c3aed" },
+  dark: { accent: "#a78bfa", onAccent: "#1e1b4b" },
+  status: { light: { info: "#7c3aed" } }, // status pairs are yours too
+});
+validateTheme(acme).failures; // [] before you ship, or named pairs to fix
+exportThemeCss(acme); // paste after tokens.css; set data-sb-palette="acme"
+```
+
+Exports: `exportThemeCss` (both modes, `data-sb-palette="<id>"`
+selectors), `exportThemeJson` (W3C DTCG shape for Figma variables /
+Tokens Studio), `exportReactNativeTheme` (plain token objects). On
+React Native, pass the palette object itself:
+`<SteadyblocksProvider palette={acme}>`, plus optional
+`tokenOverrides` for last-mile tweaks in both modes. `resolveTheme`
+resolves curated names and custom palettes alike. The
+[themes page](https://steadyblocks.dev/themes) builder edits tokens
+live against real components and exports all three formats. Scales,
+radius and type remain fixed presets (CSS-variable overridable on web).
+
 ## Status colours
 
 `danger`/`onDanger`, `success`/`onSuccess`, `warning`/`onWarning` and
 `info`/`onInfo` are part of `ThemeTokens` on web and native alike
-(mode-scoped, not palette-scoped): `--sb-danger`, `--sb-on-danger`,
+(mode-scoped by default; custom palettes may override them per mode): `--sb-danger`, `--sb-on-danger`,
 `--sb-success`, `--sb-on-success`, `--sb-warning`, `--sb-on-warning`,
 `--sb-info`, `--sb-on-info`. Alert/Toast/Marker info variants use `info`,
 not the palette accent. `getNativeTokens` and `dangerTokens` remain

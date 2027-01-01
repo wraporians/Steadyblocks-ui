@@ -4,6 +4,7 @@ import { Button, Checkbox, Input } from '@steadyblocks/react';
 import { EXAMPLE_LOADERS } from './examples';
 import { COMPONENTS, CATEGORIES, type ComponentEntry } from './data';
 import { ComfortControls, comfortCode, useComfort } from './comfort';
+import { ThemeBuilder } from './theme-builder';
 import { spaClick, type Nav } from './router';
 import { ButtonExamples, CodePanel, DialogExample, InputExamples, PreviewCode, RICH_EXAMPLES, TabsExample } from './ui';
 
@@ -339,9 +340,15 @@ export function Themes({ nav }: { nav: Nav }) {
   return (
     <section className="wrap page">
       <h1>Themes</h1>
-      <p className="lede">Four palettes with distinct jobs, light and dark, each carrying density, text size and
-        motion settings. Pick one and the whole site, including this page, restyles.</p>
+      <p className="lede">Four curated palettes, or bring your own: start from one, change any token,
+        keep the contrast receipts. Density, text size and motion ride along either way.</p>
       <div className="notice"><ComfortControls /></div>
+      <h2>Bring your own palette</h2>
+      <p>Edit semantic tokens for light and dark. The preview is real components under your colours,
+        every receipt is measured live, and the export is CSS, DTCG JSON or a React Native
+        <code> createPalette</code> call. Failures are named, not hidden.</p>
+      <ThemeBuilder />
+      <h2 style={{ marginTop: 40 }}>Curated palettes</h2>
       {PALETTES.map((p) => (
         <div className="palette-row" key={p.id}>
           <div>
@@ -378,8 +385,8 @@ export function Themes({ nav }: { nav: Nav }) {
       <p>Semantic tokens only: <code>surface</code>, <code>surface-raised</code>, <code>surface-sunken</code>,{' '}
         <code>text</code>, <code>muted</code>, <code>border</code> (decorative), <code>border-strong</code> (control
         boundary, clears 3:1), <code>accent</code>, <code>accent-hover</code>, <code>on-accent</code>,{' '}
-        <code>focus</code>, plus status colours always paired with text or icon. A Figma variables export
-        (W3C DTCG) is planned from the same source; it is not published yet. Details in <A to="/docs/theming" nav={nav}>theming docs</A>.</p>
+        <code>focus</code>, plus status colours always paired with text or icon. Custom palettes export
+        to CSS, W3C DTCG JSON and React Native from the builder above. Details in <A to="/docs/theming" nav={nav}>theming docs</A>.</p>
       <CodePanel title="Current setting" code={comfortCode(comfort)} />
     </section>
   );
@@ -418,8 +425,9 @@ const DOC_PAGES: Record<string, { title: string; body: (nav: Nav) => ReactNode }
         </tbody></table></div>
       <p style={{ marginTop: 16 }}>Try every axis live on the <A to="/themes" nav={nav}>themes page</A>. Tokens
         in <code>@steadyblocks/tokens</code> use the <code>--sb-*</code> prefix (this site uses unprefixed aliases
-        internally) and are planned to export to Figma variables (W3C DTCG / Tokens Studio). That export is not
-        published yet. <code>prefers-reduced-motion</code> overrides the motion axis to none.</p>
+        internally). Bring your own palette with <code>createPalette</code>, check it with
+        <code> validateTheme</code>, export CSS / DTCG JSON / React Native — the builder on the
+        <A to="/themes" nav={nav}> themes page</A> does all three. <code>prefers-reduced-motion</code> overrides the motion axis to none.</p>
       <CodePanel title="tokens.css (excerpt)" code={':root {\n  --sb-surface: #F2F7FC;\n  --sb-accent: #1668C4;\n  --sb-control-height: 44px;\n  --sb-font-scale: 1;\n  --sb-motion-base: 200ms;\n}'} />
     </>),
   },

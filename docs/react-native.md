@@ -23,7 +23,7 @@ export default function App() {
 
 ## Theming
 
-- `SteadyblocksProvider` takes `palette` (curated level/harbour/graphite/kiln, 12 deprecated/alias still accepted, default `level`), `mode` (`"system"` default, follows OS Appearance via `useColorScheme`, `"light"` or `"dark"`) and comfort axes via `comfort={{ density, motion, textSize }}` or the individual `density`/`motion`/`textSize` props (individual props win), mirroring the web data attributes; Button/Input metrics scale with density/text size and hitSlop keeps touch targets ≥44dp in compact density.
+- `SteadyblocksProvider` takes `palette` (curated level/harbour/graphite/kiln, 12 deprecated/alias still accepted, default `level`, or a custom palette object from `createPalette()` in `@steadyblocks/tokens`, plus optional `tokenOverrides`), `mode` (`"system"` default, follows OS Appearance via `useColorScheme`, `"light"` or `"dark"`) and comfort axes via `comfort={{ density, motion, textSize }}` or the individual `density`/`motion`/`textSize` props (individual props win), mirroring the web data attributes; Button/Input metrics scale with density/text size and hitSlop keeps touch targets ≥44dp in compact density.
 - Components also work without a provider: Level following the OS colour scheme.
 - `useSteadyblocksTheme()` returns `{ palette, mode, tokens, comfort }`. Tokens are JS values from `@steadyblocks/tokens` (`getNativeTokens(palette, mode)`, plus `spacing`, `radius`, `fontSize`) — never hard-code colours.
 

@@ -822,3 +822,13 @@ test("final components: get_component spec and accessibility checks", () => {
   });
   assert.equal(goodSidebar.ok, true);
 });
+test("get_tokens customTheme validates and exports a bring-your-own palette", () => {
+  const t = callTool("get_tokens", { customTheme: { name: "Acme", base: "harbour", light: { accent: "#0b5e7e" } } });
+  assert.equal(t.palette, "acme"); assert.equal(t.custom, true);
+  assert.equal(t.validation.receipts.length, 30);
+  assert.match(t.css, /data-sb-palette="acme"/);
+  assert.equal(t.json.acme.light.accent.$value, "#0b5e7e");
+  const bad = callTool("get_tokens", { customTheme: { light: { text: "#eeeeee" } } });
+  assert.equal(bad.validation.pass, false);
+  assert.throws(() => callTool("get_tokens", { customTheme: { light: { accent: "blue" } } }), /Invalid colour/);
+});
