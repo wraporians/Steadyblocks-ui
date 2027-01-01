@@ -33,6 +33,16 @@ ok(pages.includes('Harbour dark') && pages.includes('Kiln dark'), 'all 8 contras
 const builder = readFileSync(join(root, 'src/theme-builder.tsx'), 'utf8');
 ok(pages.includes('<ThemeBuilder />') && builder.includes('Bring-your-own palette builder'), 'theme builder wired on /themes');
 ok(builder.includes('type="color"') && builder.includes('receipts') && builder.includes('DTCG'), 'builder: colour inputs, receipts, DTCG export/import');
+ok(builder.includes('Import your Tailwind theme') && builder.includes('parseTailwind'), 'builder: Tailwind paste-import with mapping report');
+const framework = readFileSync(join(root, 'src/framework.tsx'), 'utf8');
+const frameworkApp = readFileSync(join(root, 'src/App.tsx'), 'utf8');
+ok(framework.includes("localStorage") && framework.includes("'sb-framework'") && framework.includes("status: 'planned'") && frameworkApp.includes('<FrameworkSelector />'),
+  'framework selector persistent, planned adapters disabled in extensible registry');
+ok(pages.includes('installCommand(framework)') && pages.includes('usageCode(framework') && pages.includes('--framework {framework.id}'),
+  'component install/import/code + agent CLI note follow framework selection');
+const spacingCss = readFileSync(join(root, 'src/styles.css'), 'utf8');
+ok(spacingCss.includes('.wrap{max-width:1280px') && spacingCss.includes('.hero{padding-top:40px') && spacingCss.includes('.page{padding-top:32px'),
+  'site spacing/width: 1280 wrap, tighter page/hero rhythm');
 
 const dist = join(root, 'dist');
 ok(existsSync(join(dist, 'index.html')), 'dist/index.html exists (run npm run build first)');
@@ -178,7 +188,7 @@ ok(pages.includes("title: 'Versions'") && pages.includes("title: 'Migration'"), 
 // Example-mapping regressions (2026-12-30): Slider/Input OTP showed the
 // InputGroup "Price" example because LiveExample state survived SPA
 // navigation. Guard the fix and the published-66 mapping itself.
-ok(pagesSrc.includes('key={entry.slug}') && pagesSrc.includes('mod.slug !== slug') && pagesSrc.includes('}, [slug]);'),
+ok(pagesSrc.includes('key={`${entry.slug}-${framework.id}`}') && pagesSrc.includes('mod.slug !== slug') && pagesSrc.includes('}, [slug]);'),
   'LiveExample resets per slug (key + slug-tagged state + effect dep)');
 const loaderSlugs = [...readFileSync(join(root, 'src/examples/index.ts'), 'utf8').matchAll(/'([a-z0-9-]+)': \(\) => import/g)].map((m) => m[1]);
 ok(loaderSlugs.length === 66 && slugs.filter((s) => s !== 'icon').every((s) => loaderSlugs.includes(s)) && !loaderSlugs.includes('icon'),

@@ -13,6 +13,15 @@ identical instructions.
 
 ## Commands
 
+### `steadyblocks theme import <file> [--name <name>] [--out <file>] [--json]`
+
+Maps a Tailwind v3 config or v4 `@theme` CSS file onto Steadyblocks
+semantic tokens (see docs/theming.md), prints mapped/unmapped colours
+and the 30 AA contrast receipts, and writes the exported theme CSS
+with `--out` (DTCG JSON with `--json --out`). Exit code 1 when any
+receipt fails, with the exact pair and ratio to fix. For agents:
+`--json` prints palette, mapping, notes, validation and CSS.
+
 ### `steadyblocks init [--palette <name>] [--mode <light|dark|system>] [--framework <react|vue|react-native>] [--force]`
 
 Reads `package.json` in the current directory (or `--cwd <dir>`) and detects

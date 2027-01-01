@@ -39,6 +39,56 @@ function download(name: string, text: string) {
   URL.revokeObjectURL(url);
 }
 
+/* Tailwind import (local mirror of @steadyblocks/tokens importTailwindTheme;
+   site pins 0.2.0 which predates it). Textual parse only, never evaluated. */
+function parseTailwind(source: string, current: Record<Mode, Tokens>) {
+  const colors = new Map<string, string>();
+  for (const m of source.matchAll(/--color-([a-zA-Z0-9-]+)\s*:\s*(#[0-9a-fA-F]{3,6})\b/g)) colors.set(m[1].toLowerCase(), m[2]);
+  for (const block of source.matchAll(/([a-zA-Z][\w-]*)\s*:\s*\{([^{}]*)\}/g))
+    for (const step of block[2].matchAll(/['"]?(\d{2,3}|DEFAULT)['"]?\s*:\s*['"](#[0-9a-fA-F]{3,6})['"]/g))
+      colors.set(step[1] === 'DEFAULT' ? block[1].toLowerCase() : `${block[1].toLowerCase()}-${step[1]}`, step[2]);
+  for (const flat of source.matchAll(/([a-zA-Z][\w-]*)\s*:\s*['"](#[0-9a-fA-F]{3,6})['"]/g))
+    if (!colors.has(flat[1].toLowerCase())) colors.set(flat[1].toLowerCase(), flat[2]);
+  if (!colors.size) throw new Error('No hex colours found. Paste theme.extend.colors (v3) or @theme --color-* CSS (v4).');
+  const next = structuredClone(current);
+  const mapped: string[] = []; const used = new Set<string>();
+  const set = (from: string, mode: Mode, token: string, value: string) => {
+    const n = norm(value); if (!n) return;
+    next[mode][token] = n; mapped.push(`${from} → ${mode}.${token}`); used.add(from);
+  };
+  const semantic: [RegExp, Mode, string][] = [
+    [/^(background|surface|bg)$/, 'light', 'surface'], [/^(card|popover|raised)$/, 'light', 'surfaceRaised'],
+    [/^(muted|sunken)$/, 'light', 'surfaceSunken'], [/^(foreground|text|ink)$/, 'light', 'text'],
+    [/^(muted-foreground|muted-text)$/, 'light', 'muted'], [/^border$/, 'light', 'border'],
+    [/^(input|border-strong)$/, 'light', 'borderStrong'], [/^(primary|brand|accent)$/, 'light', 'accent'],
+    [/^(primary-foreground|on-accent)$/, 'light', 'onAccent'], [/^(ring|focus)$/, 'light', 'focus'],
+    [/^(background-dark|surface-dark)$/, 'dark', 'surface'], [/^(foreground-dark|text-dark)$/, 'dark', 'text'],
+    [/^(primary-dark|accent-dark)$/, 'dark', 'accent'],
+  ];
+  for (const [name, value] of colors) {
+    for (const [re, mode, token] of semantic) if (re.test(name)) set(name, mode, token, value);
+    const s = name.match(/^(destructive|danger|error|success|warning|info)(-foreground)?$/);
+    if (s) {
+      const key = s[1] === 'destructive' || s[1] === 'error' ? 'danger' : s[1];
+      const token = s[2] ? `on${key[0].toUpperCase()}${key.slice(1)}` : key;
+      set(name, 'light', token, value); set(name, 'dark', token, value);
+    }
+    const brand = name.match(/^(brand|primary|accent)-(500|600|700)$/);
+    if (brand) set(name, brand[2] === '500' ? 'dark' : 'light', brand[2] === '700' ? 'accentHover' : 'accent', value);
+    const neutral = name.match(/^(neutral|gray|grey|slate|zinc|stone)-(50|100|200|400|900|950)$/);
+    if (neutral) {
+      const map: Record<string, [Mode, string]> = { '50': ['light', 'surface'], '100': ['light', 'surfaceSunken'], '200': ['light', 'border'], '400': ['light', 'borderStrong'], '900': ['light', 'text'], '950': ['dark', 'surface'] };
+      const [mode, token] = map[neutral[2]]; set(name, mode, token, value);
+    }
+  }
+  if (next.light.accent) next.light.focus = next.light.accent;
+  if (next.dark.accent) next.dark.focus = next.dark.accent;
+  const notes: string[] = [];
+  if (/fontFamily|--font-/.test(source)) notes.push('fontFamily reported only — type scale is a fixed preset.');
+  if (/borderRadius|--radius-/.test(source)) notes.push('borderRadius reported only — radius tokens are fixed.');
+  return { next, mapped, unmapped: [...colors.keys()].filter((n) => !used.has(n)), notes };
+}
+
 export function ThemeBuilder() {
   const [base, setBase] = useState('level');
   const [name, setName] = useState('Custom');
@@ -47,6 +97,8 @@ export function ThemeBuilder() {
   const [copied, setCopied] = useState('');
   const [importText, setImportText] = useState('');
   const [importError, setImportError] = useState('');
+  const [twText, setTwText] = useState('');
+  const [twReport, setTwReport] = useState<string[]>([]);
   const id = name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || 'custom';
   const receipts = useMemo(() => (['light', 'dark'] as Mode[]).flatMap((m) =>
     PAIRS.map(([pair, fg, bg, required]) => ({ mode: m, pair, ratio: ratio(tokens[m][fg], tokens[m][bg]), required }))), [tokens]);
@@ -78,8 +130,31 @@ export function ThemeBuilder() {
     } catch (e) { setImportError(e instanceof Error ? e.message : 'Could not parse that JSON.'); }
   }
 
+  function importTailwind() {
+    try {
+      const r = parseTailwind(twText, tokens);
+      setTokens(r.next);
+      setTwReport([
+        ...r.mapped.map((m) => `Mapped ${m}`),
+        ...r.unmapped.map((u) => `Unmapped ${u} — no semantic role, base value kept`),
+        ...r.notes,
+        'Check the AA receipts below; failures are named with exact pairs.',
+      ]);
+      setImportError('');
+    } catch (e) { setImportError(e instanceof Error ? e.message : 'Could not parse that Tailwind theme.'); }
+  }
+
   return (
     <div className="theme-builder">
+
+      <label style={{ display: 'block', marginBottom: 16 }}>Import your Tailwind theme
+        <span className="small muted" style={{ display: 'block' }}>Paste tailwind.config theme.extend.colors (v3) or @theme --color-* CSS (v4). Colours map to semantic tokens; AA receipts below name any failure. CLI: <code>npx @steadyblocks/cli theme import tailwind.config.ts</code></span>
+        <textarea className="mono" rows={5} style={{ width: '100%' }} value={twText}
+          onChange={(e) => setTwText(e.target.value)}
+          placeholder={"theme: { extend: { colors: { brand: { 600: '#1668c4' }, background: '#ffffff', foreground: '#16233a' } } }"} />
+      </label>
+      <button type="button" className="btn btn-secondary btn-sm" onClick={importTailwind}>Import Tailwind theme</button>
+      {twReport.length > 0 && <ul className="plain small" aria-live="polite" style={{ marginTop: 12 }}>{twReport.map((r) => <li key={r}>{r}</li>)}</ul>}
       <div className="builder-controls">
         <label>Start from
           <select value={base} onChange={(e) => pickBase(e.target.value)}>
