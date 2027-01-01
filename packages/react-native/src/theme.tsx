@@ -2,13 +2,14 @@ import { createContext, useContext, useEffect, useMemo, useState } from "react";
 import type { ReactNode } from "react";
 import { AccessibilityInfo, useColorScheme } from "react-native";
 import { subscribeReduceMotion } from "./logic.js";
-import { defaultPalette, getComfortTokens, getNativeTokens } from "@steadyblocks/tokens";
+import { defaultPalette, getComfortTokens, resolveTheme } from "@steadyblocks/tokens";
 import type {
-  ComfortAxes, ComfortTokens, NativeTokens, PaletteName, ThemeMode,
+  ComfortAxes, ComfortTokens, CustomPalette, NativeTokens, PaletteName, ThemeMode, ThemeTokens,
 } from "@steadyblocks/tokens";
 
 export interface SteadyblocksTheme {
-  palette: PaletteName;
+  /** Curated palette name, or the custom palette object passed to the provider. */
+  palette: PaletteName | CustomPalette;
   mode: ThemeMode;
   tokens: NativeTokens;
   /** Comfort axes (density/motion/text-size) as JS token values. */
@@ -17,7 +18,10 @@ export interface SteadyblocksTheme {
 const ThemeContext = createContext<SteadyblocksTheme | null>(null);
 
 export interface SteadyblocksProviderProps extends ComfortAxes {
-  palette?: PaletteName;
+  /** Curated name, or a CustomPalette from createPalette() in @steadyblocks/tokens. */
+  palette?: PaletteName | CustomPalette;
+  /** Last-mile token overrides applied over the resolved palette, both modes. */
+  tokenOverrides?: Partial<ThemeTokens>;
   /** "system" (default) follows the OS Appearance setting; or pin "light"/"dark". */
   mode?: ThemeMode | "system";
   /**
@@ -30,7 +34,7 @@ export interface SteadyblocksProviderProps extends ComfortAxes {
 }
 
 export function SteadyblocksProvider({
-  palette = defaultPalette, mode = "system", comfort, density: densityProp, motion: motionProp, textSize: textSizeProp, children,
+  palette = defaultPalette, tokenOverrides, mode = "system", comfort, density: densityProp, motion: motionProp, textSize: textSizeProp, children,
 }: SteadyblocksProviderProps) {
   const scheme = useColorScheme();
   const resolved: ThemeMode = mode === "system" ? (scheme === "dark" ? "dark" : "light") : mode;
@@ -41,10 +45,10 @@ export function SteadyblocksProvider({
     () => ({
       palette,
       mode: resolved,
-      tokens: getNativeTokens(palette, resolved),
+      tokens: resolveTheme(palette, resolved, tokenOverrides),
       comfort: getComfortTokens({ density, motion, textSize }),
     }),
-    [palette, resolved, density, motion, textSize],
+    [palette, tokenOverrides, resolved, density, motion, textSize],
   );
   return <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>;
 }
@@ -58,7 +62,7 @@ export function useSteadyblocksTheme(): SteadyblocksTheme {
   return {
     palette: defaultPalette,
     mode,
-    tokens: getNativeTokens(defaultPalette, mode),
+    tokens: resolveTheme(defaultPalette, mode),
     comfort: getComfortTokens(),
   };
 }

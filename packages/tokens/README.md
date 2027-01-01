@@ -80,3 +80,17 @@ This package's version always matches the others.
 ## License
 
 MIT.
+
+## Bring your own palette
+
+```ts
+import { createPalette, validateTheme, exportThemeCss } from "@steadyblocks/tokens";
+
+const acme = createPalette({ name: "Acme", base: "harbour", light: { accent: "#7c3aed" } });
+validateTheme(acme).pass; // 30 AA contrast receipts, failures named
+exportThemeCss(acme); // both modes; set data-sb-palette="acme"
+```
+
+Also `exportThemeJson` (W3C DTCG) and `exportReactNativeTheme`.
+React Native: `<SteadyblocksProvider palette={acme}>`. Builder:
+https://steadyblocks.dev/themes

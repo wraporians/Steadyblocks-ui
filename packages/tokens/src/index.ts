@@ -501,13 +501,13 @@ export const statusTokens: Record<ThemeMode, StatusTokens> = {
 /** @deprecated Use statusTokens. Kept so existing imports keep working. */
 export const dangerTokens = statusTokens;
 
-export function getTokens(palette: PaletteName = defaultPalette, mode: ThemeMode = "light"): ThemeTokens {
-  return { ...palettes[palette][mode], ...statusTokens[mode] };
+export function getTokens(palette: PaletteName | CustomPalette = defaultPalette, mode: ThemeMode = "light"): ThemeTokens {
+  return resolveTheme(palette, mode);
 }
 /** @deprecated ThemeTokens now includes status colours; use getTokens. */
 export type NativeTokens = ThemeTokens;
 /** @deprecated Use getTokens; native and web share one contract. */
-export function getNativeTokens(palette: PaletteName = defaultPalette, mode: ThemeMode = "light"): ThemeTokens {
+export function getNativeTokens(palette: PaletteName | CustomPalette = defaultPalette, mode: ThemeMode = "light"): ThemeTokens {
   return getTokens(palette, mode);
 }
 
@@ -611,4 +611,127 @@ export function tokensToCssVariables(tokens: ThemeTokens, comfort?: ComfortAxes)
   const vars = Object.fromEntries(Object.entries(tokens).map(([k, v]) => [cssVar[k as keyof ThemeTokens], v]));
   return comfort ? { ...vars, ...comfortToCssVariables(comfort) } : vars;
 }
-export function themeSelector(palette: PaletteName, mode: ThemeMode): string { return `[data-sb-palette="${palette}"][data-sb-mode="${mode}"]`; }
+export function themeSelector(palette: PaletteName | string, mode: ThemeMode): string { return `[data-sb-palette="${palette}"][data-sb-mode="${mode}"]`; }
+
+/* ---------------- Bring your own palette ----------------
+ * Four curated palettes are starting points, not a closed list.
+ * createPalette merges your colours over a curated base, validates
+ * every hex value, and validateTheme returns the same contrast
+ * receipts the curated palettes are gated on. AA failures are
+ * reported by name, never silently accepted. */
+
+export interface CustomPaletteInput {
+  /** Display name; also slugified into the data-sb-palette id. */
+  name?: string;
+  /** Curated (or any resolving) palette to inherit unset tokens from. */
+  base?: PaletteName;
+  light?: Partial<PaletteTokens>;
+  dark?: Partial<PaletteTokens>;
+  status?: Partial<Record<ThemeMode, Partial<StatusTokens>>>;
+}
+export interface CustomPalette extends Palette {
+  /** Slug for data-sb-palette="…" and export selectors. */
+  id: string;
+  base: PaletteName;
+  status: Record<ThemeMode, StatusTokens>;
+}
+
+const HEX = /^#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6})$/;
+export function normalizeHex(value: string, token: string): string {
+  if (!HEX.test(value)) throw new Error(`Invalid colour for ${token}: "${value}". Use #rgb or #rrggbb.`);
+  const hex = value.slice(1).toLowerCase();
+  return `#${hex.length === 3 ? [...hex].map((c) => c + c).join("") : hex}`;
+}
+function mergeTokens<T extends object>(base: T, overrides: Partial<T> | undefined, label: string): T {
+  const out = { ...base };
+  for (const [key, value] of Object.entries(overrides ?? {})) {
+    if (!(key in base)) throw new Error(`Unknown token "${key}" in ${label}. Tokens: ${Object.keys(base).join(", ")}.`);
+    (out as Record<string, string>)[key] = normalizeHex(String(value), `${label}.${key}`);
+  }
+  return out;
+}
+export function createPalette(input: CustomPaletteInput = {}): CustomPalette {
+  const base = input.base ?? defaultPalette;
+  if (!(base in palettes)) throw new Error(`Unknown base palette "${base}". Palettes: ${paletteNames.join(", ")}.`);
+  const name = input.name?.trim() || "Custom";
+  const id = name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "") || "custom";
+  return {
+    id, name, base,
+    light: mergeTokens(palettes[base].light, input.light, "light"),
+    dark: mergeTokens(palettes[base].dark, input.dark, "dark"),
+    status: {
+      light: mergeTokens(statusTokens.light, input.status?.light, "status.light"),
+      dark: mergeTokens(statusTokens.dark, input.status?.dark, "status.dark"),
+    },
+  };
+}
+/** Resolve any palette (curated name or custom object) to full tokens, with optional last-mile overrides. */
+export function resolveTheme(
+  palette: PaletteName | CustomPalette = defaultPalette,
+  mode: ThemeMode = "light",
+  overrides?: Partial<ThemeTokens>,
+): ThemeTokens {
+  const base: ThemeTokens = typeof palette === "string"
+    ? { ...palettes[palette][mode], ...statusTokens[mode] }
+    : { ...palette[mode], ...palette.status[mode] };
+  return overrides ? mergeTokens(base, overrides, "overrides") : base;
+}
+
+function luminance(hex: string): number {
+  const n = normalizeHex(hex, "colour").slice(1);
+  const channel = (i: number) => {
+    const c = parseInt(n.slice(i, i + 2), 16) / 255;
+    return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+  };
+  return 0.2126 * channel(0) + 0.7152 * channel(2) + 0.0722 * channel(4);
+}
+/** WCAG contrast ratio between two hex colours, 1–21. */
+export function contrastRatio(foreground: string, background: string): number {
+  const [hi, lo] = [luminance(foreground), luminance(background)].sort((a, b) => b - a);
+  return (hi + 0.05) / (lo + 0.05);
+}
+export interface ContrastReceipt {
+  mode: ThemeMode; pair: string; foreground: string; background: string;
+  ratio: number; required: number; pass: boolean;
+}
+export interface ThemeValidation { pass: boolean; receipts: ContrastReceipt[]; failures: ContrastReceipt[]; }
+/** The receipt table curated palettes are gated on, for your palette. */
+export function validateTheme(palette: PaletteName | CustomPalette): ThemeValidation {
+  const receipts: ContrastReceipt[] = [];
+  for (const mode of ["light", "dark"] as const) {
+    const t = resolveTheme(palette, mode);
+    const pairs: [string, string, string, number][] = [
+      ["text/surface", t.text, t.surface, 4.5], ["text/raised", t.text, t.surfaceRaised, 4.5],
+      ["text/sunken", t.text, t.surfaceSunken, 4.5], ["muted/surface", t.muted, t.surface, 4.5],
+      ["muted/raised", t.muted, t.surfaceRaised, 4.5], ["accent/surface", t.accent, t.surface, 4.5],
+      ["on-accent/accent", t.onAccent, t.accent, 4.5], ["on-accent/accent-hover", t.onAccent, t.accentHover, 4.5],
+      ["focus/surface", t.focus, t.surface, 3], ["border-strong/surface", t.borderStrong, t.surface, 3],
+      ["border-strong/raised", t.borderStrong, t.surfaceRaised, 3],
+      ["on-danger/danger", t.onDanger, t.danger, 4.5], ["on-success/success", t.onSuccess, t.success, 4.5],
+      ["on-warning/warning", t.onWarning, t.warning, 4.5], ["on-info/info", t.onInfo, t.info, 4.5],
+    ];
+    for (const [pair, foreground, background, required] of pairs) {
+      const ratio = Math.round(contrastRatio(foreground, background) * 100) / 100;
+      receipts.push({ mode, pair, foreground, background, ratio, required, pass: ratio >= required });
+    }
+  }
+  const failures = receipts.filter((r) => !r.pass);
+  return { pass: failures.length === 0, receipts, failures };
+}
+/** Both modes as CSS, ready to paste after tokens.css. Set data-sb-palette to the palette id. */
+export function exportThemeCss(palette: CustomPalette): string {
+  const block = (mode: ThemeMode) =>
+    `${themeSelector(palette.id, mode)} {\n${Object.entries(tokensToCssVariables(resolveTheme(palette, mode))).map(([k, v]) => `  ${k}: ${v};`).join("\n")}\n}`;
+  return `/* ${palette.name} (base: ${palette.base}) — Steadyblocks custom palette */\n${block("light")}\n${block("dark")}\n`;
+}
+/** W3C DTCG-shaped JSON (Figma variables / Tokens Studio import shape). */
+export function exportThemeJson(palette: CustomPalette): Record<string, unknown> {
+  const mode = (m: ThemeMode) => Object.fromEntries(
+    Object.entries(resolveTheme(palette, m)).map(([k, v]) => [k, { $type: "color", $value: v }]),
+  );
+  return { [palette.id]: { $description: `${palette.name} (base: ${palette.base})`, light: mode("light"), dark: mode("dark") } };
+}
+/** Plain token objects for React Native (SteadyblocksProvider palette prop takes the CustomPalette itself). */
+export function exportReactNativeTheme(palette: CustomPalette): { name: string; light: ThemeTokens; dark: ThemeTokens } {
+  return { name: palette.name, light: resolveTheme(palette, "light"), dark: resolveTheme(palette, "dark") };
+}
