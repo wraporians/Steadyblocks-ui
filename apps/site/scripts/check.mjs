@@ -153,6 +153,9 @@ for (const f of ['public/favicon.svg', 'public/logo.svg']) {
   const svg = readFileSync(join(root, f), 'utf8');
   ok(svg.includes('viewBox="0 0 96 96"') && svg.includes('#1668C4') && !svg.includes('M24 104'), `${f} is R3 course S`);
 }
+const favicon = readFileSync(join(root, 'public/favicon.svg'), 'utf8');
+ok(!favicon.includes('<circle') && favicon.includes('width="76" height="8"'),
+  'favicon uses responsive variant (no bubble, datum 8 thick) for 16/32px');
 ok(css.includes('.logo-mid{fill:#1668C4}') && css.includes('html[data-sb-mode="dark"] .logo-mid{fill:#2DB4F2}'),
   'logo colours fixed by mode (Level blue light, cyan dark), never per palette');
 const rootReadme = readFileSync(join(root, '..', '..', 'README.md'), 'utf8');
