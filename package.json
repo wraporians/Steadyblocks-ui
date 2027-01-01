@@ -40,9 +40,10 @@
   },
   "pnpm": {
     "overrides": {
-      "test-exclude@8.0.0>glob": "^14.0.6",
+      "test-exclude@8.0.0>glob": "^15.0.14",
       "test-exclude@8.0.0>minimatch": "^11.0.25",
-      "minimatch@11": "^11.0.25"
+      "minimatch@11": "^11.0.25",
+      "miniflare>ws": "^8.23.4"
     }
   }
 }
