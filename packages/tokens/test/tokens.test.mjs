@@ -80,7 +80,7 @@ test("comfort tokens are consumed by component CSS, hard-coded values are gone",
   assert.ok(!/transition:width/.test(all),"progress animates transform, not width");
   assert.match(all,/\.sb-progress__bar\{[^}]*transform-origin:left[^}]*transition:transform var\(--sb-motion-slow\)/);
 });
-import { createPalette, resolveTheme, validateTheme, contrastRatio, exportThemeCss, exportThemeJson, exportReactNativeTheme } from "../dist/index.js";
+import { createPalette, resolveTheme, validateTheme, contrastRatio, exportThemeCss, exportThemeJson, exportReactNativeTheme, importTailwindTheme } from "../dist/index.js";
 test("createPalette merges over a curated base and normalizes hex",()=>{
   const p=createPalette({name:"Acme Brand",base:"harbour",light:{accent:"#ABC"},dark:{accent:"#7fd4ff"},status:{light:{danger:"#900"}}});
   assert.equal(p.id,"acme-brand"); assert.equal(p.light.accent,"#aabbcc");
@@ -111,4 +111,25 @@ test("exports: CSS both modes, DTCG JSON, React Native theme",()=>{
   const json=exportThemeJson(p);
   assert.deepEqual(json.acme.light.accent,{$type:"color",$value:"#0b5e7e"});
   assert.equal(exportReactNativeTheme(p).dark.surface,resolveTheme(p,"dark").surface);
+});
+
+test("importTailwindTheme maps v3 config + v4 CSS, reports unmapped, validates AA",()=>{
+  const v3=importTailwindTheme(`export default { theme:{ extend:{ colors:{
+    brand:{50:"#f2f7fc",600:"#1668c4",700:"#0f56a6"}, neutral:{900:"#16233a",200:"#c7d8e8"},
+    destructive:"#b3261e", weird:"#123456" }, fontFamily:{sans:["Inter"]} } } }`,{name:"Acme"});
+  assert.equal(v3.palette.light.accent,"#1668c4");
+  assert.equal(v3.palette.light.accentHover,"#0f56a6");
+  assert.equal(v3.palette.light.text,"#16233a");
+  assert.equal(v3.palette.status.light.danger,"#b3261e");
+  assert.ok(v3.unmapped.includes("weird"));
+  assert.ok(v3.notes.some(n=>n.includes("fontFamily")));
+  assert.equal(v3.validation.receipts.length,30);
+  const v4=importTailwindTheme(`@theme { --color-primary: #0b5e7e; --color-background: #ffffff; --color-foreground: #12202a; }`);
+  assert.equal(v4.palette.light.accent,"#0b5e7e");
+  assert.equal(v4.palette.light.surface,"#ffffff");
+  assert.throws(()=>importTailwindTheme(""),/Empty Tailwind/);
+  assert.throws(()=>importTailwindTheme("colors: {}"),/No hex colours/);
+  const bad=importTailwindTheme(`--color-foreground:#eeeeee; --color-background:#ffffff;`);
+  assert.equal(bad.validation.pass,false);
+  assert.ok(bad.validation.failures.some(f=>f.pair==="text/surface"));
 });

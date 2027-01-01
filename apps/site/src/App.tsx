@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { COMPONENTS } from './data';
 import { ComfortControls, useComfort } from './comfort';
 import { Logo } from './ui';
+import { FrameworkSelector } from './framework';
 import { applyMeta, matchRoute, spaClick, useRoute } from './router';
 import { A, Blocks, ComponentDetail, ComponentsIndex, DOC_TITLES, DocsIndex, DocsPage, Home, NotFound, Playground, Pricing, Themes } from './pages';
 
@@ -141,6 +142,7 @@ export default function App() {
             ))}
           </nav>
           <div className="header-tools">
+            <FrameworkSelector />
             <button type="button" className="tool-btn" onClick={() => setSearchOpen(true)}>
               Search <kbd>Ctrl K</kbd>
             </button>

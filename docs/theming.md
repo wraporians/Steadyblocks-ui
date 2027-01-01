@@ -72,6 +72,22 @@ resolves curated names and custom palettes alike. The
 live against real components and exports all three formats. Scales,
 radius and type remain fixed presets (CSS-variable overridable on web).
 
+### Import your Tailwind theme
+
+Already have a Tailwind config? `importTailwindTheme(source)` maps it
+onto semantic tokens — v3 `theme.extend.colors` and v4 `@theme`
+`--color-*` variables, parsed textually (config code is never
+evaluated). Semantic names win (`background`, `foreground`, `primary`,
+`ring`, `destructive`…), brand/primary scale steps drive accent/hover,
+neutral scales drive surfaces/text/borders. It returns the palette,
+what mapped where, unmapped colours, and the AA validation receipts —
+failures named with exact pairs to fix. `fontFamily`/`borderRadius`/
+`spacing` are reported, not applied (fixed presets). Same flow in the
+[themes builder](https://steadyblocks.dev/themes) (paste, preview,
+copy the exported CSS) and the CLI:
+`npx @steadyblocks/cli theme import tailwind.config.ts --out steadyblocks-theme.css`
+(exit 1 when receipts fail).
+
 ## Status colours
 
 `danger`/`onDanger`, `success`/`onSuccess`, `warning`/`onWarning` and
